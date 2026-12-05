@@ -158,5 +158,83 @@ class GIRawRecurrenceProbeTests(unittest.TestCase):
         self.assertTrue(all(v == 9.0 for v in d_values))
 
 
+    def test_i_feedback_homogeneous_stability_across_full_q_regimes(self):
+        # q = 1 + epsilon2 * beta. With zero forcing, I_n = q**n * I_0.
+        # This covers positive/negative, stable/neutral/unstable multipliers.
+        epsilon2 = 0.1
+        initial = 1.0
+        steps = 20
+        cases = (
+            (-1.1, "negative unstable"),
+            (-1.0, "negative neutral"),
+            (-0.5, "negative stable"),
+            (0.0, "zero multiplier"),
+            (0.5, "positive stable"),
+            (1.0, "positive neutral"),
+            (1.1, "positive unstable"),
+        )
+        for q, label in cases:
+            beta = (q - 1.0) / epsilon2
+            with self.subTest(q=q, regime=label):
+                values = iterate_i_macro_feedback(
+                    initial,
+                    [0.0] * steps,
+                    [0.0] * steps,
+                    alpha=0.0,
+                    beta=beta,
+                    delta=0.0,
+                    epsilon2=epsilon2,
+                )
+                for n, actual in enumerate(values):
+                    self.assertAlmostEqual(actual, initial * (q**n), places=11)
+                if abs(q) < 1.0:
+                    self.assertLess(abs(values[-1]), abs(initial))
+                elif abs(q) == 1.0:
+                    self.assertAlmostEqual(abs(values[-1]), abs(initial), places=11)
+                else:
+                    self.assertGreater(abs(values[-1]), abs(initial))
+
+    def test_i_feedback_constant_forcing_converges_to_nonzero_fixed_point_when_abs_q_lt_1(self):
+        # Constant g = alpha*E + delta*D. For beta != 0:
+        # I* = -g/beta, I_n = I* + q**n * (I_0 - I*).
+        epsilon2 = 0.1
+        initial = 0.65
+        forcing = 0.4
+        steps = 60
+        for q in (-0.5, 0.0, 0.5):
+            beta = (q - 1.0) / epsilon2
+            with self.subTest(q=q):
+                values = iterate_i_macro_feedback(
+                    initial,
+                    [forcing] * steps,
+                    [0.0] * steps,
+                    alpha=1.0,
+                    beta=beta,
+                    delta=0.0,
+                    epsilon2=epsilon2,
+                )
+                fixed_point = -forcing / beta
+                for n, actual in enumerate(values):
+                    expected = fixed_point + (q**n) * (initial - fixed_point)
+                    self.assertAlmostEqual(actual, expected, places=11)
+                self.assertAlmostEqual(values[-1], fixed_point, places=10)
+
+    def test_i_feedback_beta_zero_with_constant_forcing_grows_linearly(self):
+        epsilon2 = 0.1
+        initial = 0.7
+        forcing = 0.4
+        steps = 25
+        values = iterate_i_macro_feedback(
+            initial,
+            [forcing] * steps,
+            [0.0] * steps,
+            alpha=1.0,
+            beta=0.0,
+            delta=0.0,
+            epsilon2=epsilon2,
+        )
+        for n, actual in enumerate(values):
+            self.assertAlmostEqual(actual, initial + epsilon2 * forcing * n, places=12)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
