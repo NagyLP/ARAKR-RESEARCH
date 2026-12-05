@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD at this snapshot: `265604a3b9a8ca1550179ef069c9339001db9dd2`
+- Master HEAD at this snapshot: `6334cfdd5896f100ecceb0a2a45b9afd0b5005fd`
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -37,7 +37,7 @@
 | SHA-02 native C++ CSHA256 harness | EXECUTED; compile and run SUCCESS in GitHub Actions |
 | SHA-02 full CBlockHeader::GetHash integration | EXECUTED / PASS in Actions; actual CBlockHeader + Serialize/VectorWriter + HashWriter + CSHA256 path verified |
 | SHA-02 C1 from native Core internal state | NOT IMPLEMENTED; C1 remains from Python compression reference |
-| SHA-02 192-round archive | NOT ARCHIVED |
+| SHA-02 192-round archive | EXECUTED / ARCHIVED; deterministic CSV and compressed record committed; Issue #13 completed |
 | SHA-02 independent source/implementation review | OPEN / UNASSIGNED (Issue #7) |
 | Original GI recurrence transcription | RECORDED from MASTER-R1 |
 | GI dimensional analysis | PRELIMINARY / CONDITIONAL |
@@ -65,7 +65,7 @@ GitHub Actions run [#47559633992](https://github.com/NagyLP/ARAKR-RESEARCH/actio
 - Python reference job: Python 3.14.4, 7 tests passed.
 - Native C++ output ended with `RESULT=PASS`.
 
-Full-header integration result: the actual `CBlockHeader` object was serialized with Core `VectorWriter` / `Serialize()`, compared byte-for-byte against the 80-byte Genesis header, then passed through the pinned `CBlockHeader::GetHash()` implementation, `HashWriter`, and Core `CSHA256`. Output: `serialized_header_bytes=80`, raw C3 and displayed Genesis hash matched, `RESULT=PASS`. Remaining limits: C1 is obtained from the Python SHA-256 compression reference, not Core's private internal state; no full node build or 192-round archive has been produced; no independent third-party verification is claimed.
+Full-header integration result: the actual `CBlockHeader` object was serialized with Core `VectorWriter` / `Serialize()`, compared byte-for-byte against the 80-byte Genesis header, then passed through the pinned `CBlockHeader::GetHash()` implementation, `HashWriter`, and Core `CSHA256`. Output: `serialized_header_bytes=80`, raw C3 and displayed Genesis hash matched, `RESULT=PASS`. Remaining limits: C1 is obtained from the Python SHA-256 compression reference, not Core's private internal state; no full node build is claimed; the deterministic 192-round trace is now archived separately; no independent third-party verification is claimed.
 
 ## Crypto implementation correction
 
@@ -128,3 +128,14 @@ Open review packets:
 - PR #10 status synchronization merged at `e0c0e3e2762559223c242e4d676d239f86309b8f`.
 - PR #11 full-header harness/test-design merged at `c457c79b2d0a4bf0e807bc6a24b400c4a50a9ed5`.
 - PR #12 (workflow integration job) merged at `265604a3b9a8ca1550179ef069c9339001db9` after its Actions checks passed.
+
+
+## 2026-12-05 21:07 CET — Superseding state snapshot
+
+- Current observed master HEAD: `6334cfdd5896f100ecceb0a2a45b9afd0b5005fd` (PR #19 merge).
+- PR #1 bootstrap is already merged. The old `research/bootstrap-r1` branch is 76 commits behind and 0 ahead of master; do not merge it again.
+- The SHA-02 192-round deterministic trace, Python generator, tests, metadata, compressed archive and checksums are present. Issue #13 was closed as completed.
+- The C++ trace implementation is present and the report records a local cross-implementation PASS. GitHub Actions C++ cross-check job is not yet confirmed passing; the latest observed post-merge run #47563125431 ran only the Python test job.
+- Independent review issues #4, #5 and #7 remain open and unassigned. Four Copilot profile definitions exist under `.github/agents/`; no active Copilot session is confirmed.
+- No local native Git pull is claimed from the assistant environment. GitHub API branch and file operations are available.
+- SHA-03 and ARAKR training remain LOCKED.
