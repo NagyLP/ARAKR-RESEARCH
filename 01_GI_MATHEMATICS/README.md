@@ -62,4 +62,4 @@
 - Regression tests now compare iterative output to the closed-form sum and exercise \(\beta=0\) and \(\beta<0\) boundaries.
 
 - The exact solution gives \(I_t=q^tI_0+\varepsilon_2\sum_{k=0}^{t-1}q^{t-1-k}(\alpha E_k+\delta D_k)\), \(q=1+\varepsilon_2\beta\). The sufficient lower-bound assumptions require non-negative E/D and positive I0; I positivity follows from the recurrence.
-- ARAKR-GI-DYN-003 adds an exact-solution numerical comparison and \(\beta=0\)/\(\beta<0\) boundary tests; these remain IMPLEMENTED / AWAITING EXECUTION until CI completes.
+- ARAKR-GI-DYN-003 adds an exact-solution numerical comparison and \(\beta=0\)/\(\beta<0\) boundary tests; PR #42 and post-merge CI passed (44 tests each).

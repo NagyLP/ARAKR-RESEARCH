@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD at this snapshot: `d963f7b03c983bbc61f5bc52efcab2dac029657c` (PR #37 merge; verified 2026-12-05)
+- Master HEAD at this snapshot: `06d48503296fdae3f3514f3bf3c386c965c8a799` (PR #42 merge; verified 2026-12-05)
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -36,6 +36,7 @@
 | #34 | H9 operational-state clarification in GI audit | `7f3ff0d2e7ed9c3d91c3875cc0ed8153b560b969` | MERGED |
 | #36 | Conditional exponential I-branch recurrence probe and regression tests | `f2e4918a9d59a8e2ac443bc4961064fd4f8ec23b` | MERGED (owner merge) |
 | #37 | Record executed CI evidence for GI I-branch regression tests | `d963f7b03c983bbc61f5bc52efcab2dac029657c` | MERGED |
+| #42 | Exact I-branch recurrence solution, induction proof, and beta-boundary tests | `06d48503296fdae3f3514f3bf3c386c965c8a799` | MERGED |
 
 ## Current research status
 
@@ -206,7 +207,7 @@ Open review packets:
 - **PR #28:** repository owner merged source reconciliation and the conditional original I-branch lower-bound audit. CI on PR head: Python #47567296671, SHA-02 #47567296690 (5/5), full-header #47567296628 — SUCCESS.
 - **PR #29:** assistant merge; unique PR status-check names and Ruleset policy profile. PR CI: #47567609145, #47567609135 (5/5), #47567609352 — SUCCESS. Post-merge Python #47567663824 — SUCCESS.
 - **PR #30:** assistant merge; identified bypass actor 1144995 and documented removal of unconditional bypass. PR CI: #47567804616, #47567804722 (5/5), #47567804614 — SUCCESS. Post-merge Python #47567880987 — SUCCESS.
-- **GI audit:** `01_GI_MATHEMATICS/GI_STATE_SPACE_DIMENSION_AUDIT_R1.md` is present in master. The original equations are unchanged; the 4-state forward-Euler closure remains a candidate only. The conditional I-branch bound requires same-step `R_macro(t)`, non-negative E/I/D, `alpha,delta>=0`, `beta>0`, `eps2>0`, and `I0>0`. It is not a full-system stability theorem.
+- **GI audit:** `01_GI_MATHEMATICS/GI_STATE_SPACE_DIMENSION_AUDIT_R1.md` is present in master. The original equations are unchanged; the 4-state forward-Euler closure remains a candidate only. The conditional I-branch bound requires same-step `R_macro(t)`, non-negative E/D inputs, `alpha,delta>=0`, `beta>0`, `eps2>0`, and `I0>0`; positivity of I follows by induction. It is not a full-system stability theorem.
 - **Source limitations:** gamma(t) remains format-damaged. H9 has a documented 9w1 stability/harmonization analogy, but no mathematical mapping, units, domain, dependencies or time law. The UPN report and 2026-11-01 reconstruction are partial-source records, not the complete raw original Branch.
 - **Independent review:** Issues #4, #5 and #7 remain OPEN / UNASSIGNED. No Copilot agent session is verified active.
 - **Phase locks:** SHA-03 and ARAKR training remain LOCKED; no agent creation/activation or final architecture acceptance is claimed.
@@ -268,8 +269,24 @@ Open review packets:
 - **PR #37 full-header CI:** run #47570353950, SUCCESS.
 - **PR #37 post-merge Python CI:** run #47570396789, SUCCESS.
 - **New GI test coverage:** three tests verify the conditional I lower bound across multiple non-negative input/parameter sets, equality when E and D inputs are zero, and input-length validation.
-- **Mathematical boundary:** the result remains conditional on same-step \(R_{macro}(t)\), non-negative E/I/D, \(\alpha,\delta\ge0\), \(\beta>0\), \(\epsilon_2>0\), and \(I_0>0\). The tests do not establish that real data always satisfy those assumptions and are not an independent mathematical review.
+- **Mathematical boundary:** the result remains conditional on same-step \(R_{macro}(t)\), non-negative E/D, \(\alpha,\delta\ge0\), \(\beta>0\), \(\epsilon_2>0\), and \(I_0>0\); I positivity follows by induction. The tests do not establish that real data always satisfy those assumptions and are not an independent mathematical review.
 - **GI unresolved:** H9 is semantically described as a 9w1 stability/harmonization analogy, but no operational scalar/function, unit, domain, dependency or time law exists in the source material. M4 is a 4w5 creativity/whimsy analogy, also uncalibrated. Full \(\gamma(t)\) remains format-damaged.
 - **Independent review:** Issue #5 remains OPEN / UNASSIGNED; no Copilot agent session is verified active.
 - **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
 
+
+
+## 2026-12-05 — Current snapshot after PR #42
+
+- **Observed master HEAD:** `06d48503296fdae3f3514f3bf3c386c965c8a799`.
+- **PR #42:** merged exact non-autonomous I-branch solution, proof by induction, and beta-boundary tests. Merge commit: `06d48503296fdae3f3514f3bf3c386c965c8a799`.
+- **Exact I solution:** for \(q=1+\epsilon_2\beta\), \(g_t=\alpha E_t+\delta D_t\), the current-step recurrence has \(I_t=q^tI_0+\epsilon_2\sum_{k=0}^{t-1}q^{t-1-k}g_k\).
+- **Sufficient lower-bound domain:** E/D non-negative, alpha/delta non-negative, beta/epsilon2 positive, and I0 positive. I positivity is a consequence of the recurrence, not a separate assumption.
+- **Boundary interpretation:** beta=0 removes self-amplifying geometric feedback; beta<0 with \(0<q<1\) contracts the I self-feedback absent external forcing. Non-zero external forcing can change the total trajectory.
+- **PR #42 Python CI:** #47571097659 SUCCESS, 44 tests, OK.
+- **PR #42 SHA-02 CI:** #47571097698, all five jobs SUCCESS.
+- **PR #42 full-header CI:** #47571097743 SUCCESS.
+- **Post-merge master Python:** #47571182193 SUCCESS, 44 tests, OK.
+- **GI DYN-003:** EXECUTED_TEST / CI_PASS. This is synthetic regression evidence, not empirical validation or independent mathematical review.
+- **Independent review:** Issue #5 remains OPEN / UNASSIGNED.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED.

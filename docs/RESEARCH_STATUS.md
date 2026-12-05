@@ -4,7 +4,7 @@
 **Audit snapshot:** 2026-12-05 (Europe/Budapest)  
 **Repository:** [NagyLP/ARAKR-RESEARCH](https://github.com/NagyLP/ARAKR-RESEARCH) — PUBLIC by Kapitány instruction  
 **Default branch:** `master`  
-**Master HEAD:** `d963f7b03c983bbc61f5bc52efcab2dac029657c` (PR #37 merge; verified 2026-12-05)
+**Master HEAD:** `06d48503296fdae3f3514f3bf3c386c965c8a799` (PR #42 merge; verified 2026-12-05)
 
 ## Merged work
 
@@ -194,7 +194,7 @@ Post-merge Python workflows also passed after PR #29 (#47567663824) and PR #30 (
 
 ### GI model status
 
-The original MASTER-R1 equations remain unchanged. The new state-space audit documents dimensions, source provenance and minimum closure requirements. The additional I-branch result is conditional on same-step `R_macro(t)`, non-negative E/I/D, `alpha,delta>=0`, `beta>0`, `eps2>0`, and `I0>0`. No original full-system Jacobian or global stability proof has been established. gamma(t) and H9 remain unresolved.
+The original MASTER-R1 equations remain unchanged. The new state-space audit documents dimensions, source provenance and minimum closure requirements. The additional I-branch result is conditional on same-step `R_macro(t)`, non-negative E/D inputs, `alpha,delta>=0`, `beta>0`, `eps2>0`, and `I0>0`; positivity of I follows by induction. No original full-system Jacobian or global stability proof has been established. gamma(t) and H9 remain unresolved.
 
 ### Ruleset `Elsőtiszt` (ID 28832691)
 
@@ -330,3 +330,23 @@ The tests are numerical regression checks for the conditional result; they do no
 - Issue #5 remains OPEN / UNASSIGNED.
 - Request independent verification of the same-step source premise (UPN §4.6), the inequality assumptions, floating-point implementation/tolerance, and boundary cases such as \(\beta=0\) or sign-changing states.
 - H9 remains mathematically unoperationalized despite its 9w1 semantic analogy; \(\gamma(t)\) remains format-damaged.
+
+
+## 2026-12-05 — PR #42: exact I-branch recurrence solution and beta boundaries
+
+- **Current master HEAD:** `06d48503296fdae3f3514f3bf3c386c965c8a799`.
+- **PR #42 merged:** `06d48503296fdae3f3514f3bf3c386c965c8a799`.
+- **Mathematics:** exact non-autonomous solution \(I_t=q^tI_0+\epsilon_2\sum_{k=0}^{t-1}q^{t-1-k}(\alpha E_k+\delta D_k)\), \(q=1+\epsilon_2\beta\).
+- **Sufficient lower-bound assumptions:** E/D non-negative, alpha/delta non-negative, beta/epsilon2 positive, I0 positive. Positivity of I follows by induction.
+- **Boundary cases:** beta=0 with zero external forcing gives constant I; beta<0 and 0<q<1 with zero external forcing contracts; non-zero external forcing is not overgeneralized.
+- **PR Python run #47571097659:** SUCCESS, 44 tests, OK.
+- **SHA-02 run #47571097698:** all five jobs SUCCESS.
+- **Full-header run #47571097743:** SUCCESS.
+- **Post-merge Python run #47571182193:** SUCCESS, 44 tests, OK.
+- **Interpretation:** synthetic regression and exact-solution comparison only; no empirical parameter-domain validation, no independent review, and no full-system stability theorem.
+
+### Outstanding review
+
+- Issue #5 remains OPEN / UNASSIGNED.
+- Independent review should check the recurrence source, exact-solution derivation, sufficient sign assumptions, beta=0/beta<0 boundary interpretation, and floating-point test implementation.
+- H9 remains semantically described but mathematically unoperationalized; gamma(t) remains format-damaged.

@@ -45,7 +45,7 @@ The tests match the conditional algebraic results documented in `GI_STABILITY_PR
 ## Supplementary experiment — exact I-branch solution and feedback boundaries
 
 - **Experiment ID:** ARAKR-GI-DYN-003
-- **Status:** IMPLEMENTED / AWAITING EXECUTION
+- **Status:** EXECUTED — PR #42 GitHub Actions SUCCESS
 - **Source premise:** UPN-REPORT Section 4.6 gives the same-step I recurrence. It is a partial Branch reconstruction, not the complete raw export.
 - **Closed-form target:** with \(q=1+\varepsilon_2\beta\) and \(g_t=\alpha E_t+\delta D_t\),
   \[
@@ -90,3 +90,16 @@ These synthetic checks exercise the algebraic lower bound over selected inputs. 
   - Full CBlockHeader run #47570208617 — SUCCESS.
 - **New tests:** three (multi-case lower-bound check, equality case when E/D inputs are zero, and input-length validation).
 - **Classification:** EXECUTED_TEST / CI_PASS. The mathematical bound remains conditional on its stated state/coefficient assumptions. This is not independent mathematical review and not a full-system stability proof.
+
+
+### Execution evidence — ARAKR-GI-DYN-003 / PR #42
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/42
+- **PR head:** `368507ed73e5e22210a9cd8f2c2a4b10f3f9667c`
+- **Merge commit:** `06d48503296fdae3f3514f3bf3c386c965c8a799`
+- **PR Python CI:** run #47571097659 — `python-tests-pull_request`, SUCCESS; log reports `Ran 44 tests`, `OK`.
+- **SHA-02 CI:** run #47571097698 — all five jobs SUCCESS.
+- **Full CBlockHeader integration:** run #47571097743 — SUCCESS.
+- **Post-merge Python CI:** run #47571182193 — `python-tests-push`, SUCCESS; log reports `Ran 44 tests`, `OK`.
+- **Three new tests:** exact finite-sum comparison, \(\beta=0\) constant-I boundary, and \(\beta<0\), \(0<q<1\) self-feedback contraction with zero external forcing.
+- **Classification:** EXECUTED_TEST / CI_PASS. The exact solution and boundary checks are synthetic; they do not prove empirical state assumptions and are not an independent mathematical audit.
