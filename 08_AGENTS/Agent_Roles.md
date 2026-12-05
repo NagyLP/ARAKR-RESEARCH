@@ -20,3 +20,15 @@ Creating, connecting, or activating additional agents requires explicit Kapitán
 ## Separation of duties
 
 The author of a result must not be its sole independent verifier. The verifier must have enough source, inputs, parameters, and environment detail to reproduce the claim.
+
+
+## GitHub Copilot specialist profile mapping
+
+The following custom agent profiles are prepared under `.github/agents/`:
+
+- `sha02-source-auditor` — SHA-02 source and consensus audit.
+- `crypto-independent-verifier` — separate cryptographic implementation and NIST vector checks.
+- `gi-dynamics-mathematician` — original GI derivations, dimensional audit, and stability review.
+- `research-archive-auditor` — provenance, workflow, and evidence classification audit.
+
+**State:** PROFILE DEFINED; NOT ACTIVE. Profiles become selectable in GitHub Copilot after they are merged into the repository's default branch. Each task must be explicitly assigned to Copilot and the corresponding profile. No actual agent session is claimed until GitHub records the assignment/session and resulting branch or PR.
