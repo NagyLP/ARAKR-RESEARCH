@@ -488,3 +488,39 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Post-merge Python:** #47570396789 SUCCESS.
 - **Evidence classification:** EXECUTED_TEST / CI_PASS, not INDEPENDENTLY VERIFIED.
 
+
+
+## 2026-12-05 — PR #35–#37 completion and live Ruleset audit
+
+### PR #35 — state synchronization after PR #34
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/35 — MERGED.
+- **Merge commit:** `ff62f458d18d1b32df1b3f7cc12fbb0da8efb0a1`.
+- **Scope:** synchronize project state, command log, research status, review queue and Ruleset profile through PR #34; record SHA-02 JSONL integrity, UPN source refinement, and live Ruleset / Auto-merge boundary.
+
+### PR #36 — conditional I-branch feedback tests
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/36 — MERGED.
+- **Merge commit:** `f2e4918a9d59a8e2ac443bc4961064fd4f8ec23b`.
+- **Scope:** add `iterate_i_macro_feedback` with same-step `R_macro(t)) calculation and three regression tests: multi-case conditional lower bound, equality with E/D inputs zero, and mismatched input-length rejection.
+- **PR CI:** Python #47570208590 SUCCESS (41 tests); SHA-02 #47570208605 (5/5 SUCCESS); full CBlockHeader #47570208617 SUCCESS.
+- **Post-merge Python:** #47570230213 SUCCESS (41 tests).
+- **Classification:** executed conditional regression tests; not an independent mathematical review or full-system stability proof.
+
+### PR #37 — record execution evidence
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/37 — MERGED.
+- **Merge commit:** `d963f7b03c983bbc61f5bc52efcab2dac029657c`.
+- **File:** `05_VALIDATION/GI_SYNTHETIC_PROBE_REPORT_2026-12-05.md`.
+- **PR CI:** Python #47570353975 SUCCESS; SHA-02 #47570353933 all 5 jobs SUCCESS; full CBlockHeader #47570353950 SUCCESS.
+- **Post-merge Python push runs:** #47570396789 and #47570447624 both SUCCESS.
+- **Merge method:** explicit merge commit after reviewing all three successful PR workflows; Auto-merge was not used.
+
+### Live Ruleset read-back
+
+- **Ruleset:** `Elsőtiszt`, ID 28832691; `enforcement=active`; target `~DEFAULT_BRANCH` (master).
+- **Rules:** `non_fast_forward` and `deletion` only. No required PR, required status-check, approval, or conversation-resolution rule is active.
+- **Bypass:** Integration ID 1144995 (ChatGPT Codex Connector), `bypass_mode=always`; read-back states `current_user_can_bypass=never`.
+- **Repository settings:** `allow_auto_merge=true`; merge, rebase and squash methods are enabled. Repository-level availability does not enable per-PR Auto-merge.
+- **Safety conclusion:** current settings do not enforce a CI-gated unattended merge. Read-only Ruleset inspection is available via GitHub integration; no Ruleset write/configuration action is exposed. Branch-protection inspection returned 403 under current integration permissions.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED; no independent review, agent activation, or final architecture acceptance is claimed.
