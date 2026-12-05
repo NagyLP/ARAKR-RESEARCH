@@ -488,3 +488,19 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Post-merge Python:** #47570396789 SUCCESS.
 - **Evidence classification:** EXECUTED_TEST / CI_PASS, not INDEPENDENTLY VERIFIED.
 
+
+
+## 2026-12-05 — PR #42: exact I-branch solution and beta-boundary tests
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/42 — MERGED.
+- **Branch:** \`research/gi-i-branch-closed-form-r1\`.
+- **Merge commit:** \`06d48503296fdae3f3514f3bf3c386c965c8a799\`.
+- **Files:** GI state-space/dimensional audit, GI README, GI synthetic test report, \`test_gi_recurrence_probe.py\`.
+- **Mathematical result:** for \(q=1+\epsilon_2\beta\), \(g_t=\alpha E_t+\delta D_t\), \(I_{t+1}=qI_t+\epsilon_2g_t\), with exact solution \(I_t=q^tI_0+\epsilon_2\sum_{k=0}^{t-1}q^{t-1-k}g_k\).
+- **Sufficient growth assumptions:** \(E_t,D_t\ge0\), \(\alpha,\delta\ge0\), \(\beta>0\), \(\epsilon_2>0\), \(I_0>0\). I remains positive by induction; it need not be separately assumed non-negative.
+- **Boundary tests:** beta=0 plus zero forcing gives constant I; beta<0 with 0<q<1 and zero forcing gives geometric contraction; the exact-solution formula is compared against iterative execution.
+- **PR Python CI:** #47571097659 SUCCESS; log reports 44 tests, OK.
+- **SHA-02 CI:** #47571097698, all five jobs SUCCESS.
+- **Full-header CI:** #47571097743 SUCCESS.
+- **Post-merge Python:** #47571182193 SUCCESS; log reports 44 tests, OK.
+- **Evidence class:** EXECUTED_TEST / CI_PASS. Not independent mathematical review; not empirical validation; not a full-system stability theorem.
