@@ -297,3 +297,42 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Base:** current master after PR #14 merge.
 - **Purpose:** synchronize project status, archive README, SHA-02 source audit, execution report, and command log with successful 192-round trace CI.
 - **No direct write to master.**
+
+
+## 2026-12-05 — PR #20 merge observed and follow-on work
+
+- **PR #20:** merged into `master`; merge commit `8183e7b3ab05ba788fce4cd0e7daeb65e8161536`.
+- **Observed merged changes:** updated `docs/RESEARCH_STATUS.md`, `00_COMMAND/PROJECT_STATE.md`, and `08_AGENTS/REVIEW_QUEUE.md` to reflect the archived SHA-02 192-round trace, Issue #13 completion, and the still-unconfirmed C++ Actions cross-check.
+- **Issue #13:** closed as COMPLETED after archive presence was confirmed.
+- **Latest observed Actions run:** #47563949726 (run 152) SUCCESS; the job was Python research tests only.
+- **Follow-on branch:** `research/merge-automation-r3`, created from the PR #20 merge commit.
+- **Purpose:** document safe GitHub native auto-merge and branch protection prerequisites; update the status after the PR #20 merge.
+- **No direct write to master.**
+- **Native auto-merge:** not enabled; repository branch protection and required status checks cannot be inspected or configured through the connected GitHub actions currently available.
+- **Agent activation:** Copilot profiles remain prepared but inactive; no active session is claimed.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
+
+
+## 2026-12-05 — SHA-02 C++ 192-round cross-check passed in PR #21 CI
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/21
+- **SHA-02 workflow run:** https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47564120245 — SUCCESS.
+- **Jobs:** `python-reference`, `bitcoin-core-cpp`, `cblockheader-integration`, `sha02-192-round-trace`, `sha02-192-round-cpp-crosscheck` all SUCCESS.
+- **C++ cross-check job ID:** `145811887433`.
+- **Log inspection:** Python and C++ both generated 192 rounds; all four reference digests/hashes matched; `cmp` passed; `CROSS_IMPLEMENTATION=PASS`.
+- **CSV SHA-256:** both Python and C++ outputs `b2ff531dca58c1aa18213d2d1da4c670b1cb5ba8d4eaea3ffd3627a220ae2c3e`.
+- **Artifact:** ID `15951490426`, 9,224 bytes, artifact ZIP SHA-256 `d1e4469d11909e4b05555c05c3973c615ad73a837a6bb2e5ce4816fd4e70a398`.
+- **Retention caveat:** workflow requested 400 days; GitHub capped the artifact at 90 days under repository policy.
+- **Classification:** EXECUTED_TEST / CROSS_IMPLEMENTATION_PASS; not third-party independent verification.
+
+
+## 2026-12-05 — PR #22 merge and repeated PR #21 validation
+
+- **Latest observed master HEAD:** `2ea106dd46bc8378abd320a9c87859e4fde878bf`, merge commit for PR #22 (GI stability audit).
+- **PR #21:** still open at the time of this log update; source branch `research/merge-automation-r3`; its base was PR #20 merge `8183e7b3ab05ba788fce4cd0e7daeb65e8161536`.
+- **Branch divergence:** master is three commits ahead of PR #21 branch due to PR #22; PR #21 has ten commits beyond the common base. Its changed file paths do not overlap PR #22's two changed files.
+- **SHA-02 run #47564294529:** SUCCESS; all five jobs succeeded, including `sha02-192-round-cpp-crosscheck`.
+- **Python research suite #47564294561:** SUCCESS.
+- **Full-header integration #47564294535:** SUCCESS.
+- **C++ cross-check job ID:** `145812431598`; Python and C++ outputs were generated and compared by `cmp`; job concluded SUCCESS.
+- **Classification:** EXECUTED_TEST / CROSS_IMPLEMENTATION_PASS; not external third-party audit.
