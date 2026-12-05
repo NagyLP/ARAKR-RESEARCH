@@ -207,7 +207,7 @@ Open review packets:
 - **PR #28:** repository owner merged source reconciliation and the conditional original I-branch lower-bound audit. CI on PR head: Python #47567296671, SHA-02 #47567296690 (5/5), full-header #47567296628 — SUCCESS.
 - **PR #29:** assistant merge; unique PR status-check names and Ruleset policy profile. PR CI: #47567609145, #47567609135 (5/5), #47567609352 — SUCCESS. Post-merge Python #47567663824 — SUCCESS.
 - **PR #30:** assistant merge; identified bypass actor 1144995 and documented removal of unconditional bypass. PR CI: #47567804616, #47567804722 (5/5), #47567804614 — SUCCESS. Post-merge Python #47567880987 — SUCCESS.
-- **GI audit:** `01_GI_MATHEMATICS/GI_STATE_SPACE_DIMENSION_AUDIT_R1.md` is present in master. The original equations are unchanged; the 4-state forward-Euler closure remains a candidate only. The conditional I-branch bound requires same-step `R_macro(t)`, non-negative E/I/D, `alpha,delta>=0`, `beta>0`, `eps2>0`, and `I0>0`. It is not a full-system stability theorem.
+- **GI audit:** `01_GI_MATHEMATICS/GI_STATE_SPACE_DIMENSION_AUDIT_R1.md` is present in master. The original equations are unchanged; the 4-state forward-Euler closure remains a candidate only. The conditional I-branch bound requires same-step `R_macro(t)`, non-negative E/D inputs, `alpha,delta>=0`, `beta>0`, `eps2>0`, and `I0>0`; positivity of I follows by induction. It is not a full-system stability theorem.
 - **Source limitations:** gamma(t) remains format-damaged. H9 has a documented 9w1 stability/harmonization analogy, but no mathematical mapping, units, domain, dependencies or time law. The UPN report and 2026-11-01 reconstruction are partial-source records, not the complete raw original Branch.
 - **Independent review:** Issues #4, #5 and #7 remain OPEN / UNASSIGNED. No Copilot agent session is verified active.
 - **Phase locks:** SHA-03 and ARAKR training remain LOCKED; no agent creation/activation or final architecture acceptance is claimed.
@@ -278,8 +278,8 @@ Open review packets:
 
 ## 2026-12-05 — Current snapshot after PR #42
 
-- **Observed master HEAD:** \`06d48503296fdae3f3514f3bf3c386c965c8a799\`.
-- **PR #42:** merged exact non-autonomous I-branch solution, proof by induction, and beta-boundary tests. Merge commit: \`06d48503296fdae3f3514f3bf3c386c965c8a799\`.
+- **Observed master HEAD:** `06d48503296fdae3f3514f3bf3c386c965c8a799`.
+- **PR #42:** merged exact non-autonomous I-branch solution, proof by induction, and beta-boundary tests. Merge commit: `06d48503296fdae3f3514f3bf3c386c965c8a799`.
 - **Exact I solution:** for \(q=1+\epsilon_2\beta\), \(g_t=\alpha E_t+\delta D_t\), the current-step recurrence has \(I_t=q^tI_0+\epsilon_2\sum_{k=0}^{t-1}q^{t-1-k}g_k\).
 - **Sufficient lower-bound domain:** E/D non-negative, alpha/delta non-negative, beta/epsilon2 positive, and I0 positive. I positivity is a consequence of the recurrence, not a separate assumption.
 - **Boundary interpretation:** beta=0 removes self-amplifying geometric feedback; beta<0 with \(0<q<1\) contracts the I self-feedback absent external forcing. Non-zero external forcing can change the total trajectory.
