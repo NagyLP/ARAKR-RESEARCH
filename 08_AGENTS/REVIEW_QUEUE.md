@@ -138,7 +138,7 @@ SHA-02 workflow run #47564294529 passed all five jobs, including the C++ trace c
 
 ## 2026-12-05 — Issue #5: GI I-branch regression execution
 
-- **PR #36** added \`iterate_i_macro_feedback\` and three regression tests for the conditional lower bound \(I_t\ge I_0(1+\epsilon_2\beta)^t\).
+- **PR #36** added `iterate_i_macro_feedback` and three regression tests for the conditional lower bound \(I_t\ge I_0(1+\epsilon_2\beta)^t\).
 - **PR #37** recorded successful execution evidence in the GI synthetic test report.
 - **CI:** PR #36 Python #47570208590 SUCCESS (41 tests); PR #36 post-merge Python #47570230213 SUCCESS (41 tests); PR #37 Python #47570353975 SUCCESS; PR #37 post-merge Python #47570396789 SUCCESS. SHA-02 and full-header workflows also passed on both PR heads.
 - **Review tasks:** independently check the induction, sign/domain assumptions, same-step source premise from UPN §4.6, numerical tolerance and edge cases \(\beta=0\), zero initial I, or negative/sign-changing inputs.
