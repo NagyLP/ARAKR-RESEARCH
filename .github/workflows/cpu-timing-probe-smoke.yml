@@ -1,0 +1,60 @@
+name: CPU timing probe build smoke test
+
+on:
+  push:
+    branches:
+      - master
+      - "research/**"
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile x86-64 probe
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic \
+            04_IMPLEMENTATIONS/Cpp/cpu_timing_probe.cpp \
+            -o cpu_timing_probe
+
+      - name: Run structural smoke sample
+        run: |
+          ./cpu_timing_probe --samples 32 --iterations 64 --warmup 100 --working-set-kib 16 --output cpu_timing_probe.csv
+          python3 05_VALIDATION/validate_cpu_timing_probe.py cpu_timing_probe.csv
+
+      - name: Upload smoke-test output
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpu-timing-probe-smoke
+          path: |
+            cpu_timing_probe.csv
+            cpu_timing_probe.csv.meta.txt
+
+  windows-msvc-build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure MSVC developer environment
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Compile x64 probe with MSVC
+        shell: cmd
+        run: |
+          cl /nologo /std:c++17 /O2 /EHsc /W4 ^
+            04_IMPLEMENTATIONS\Cpp\cpu_timing_probe.cpp ^
+            /Fe:cpu_timing_probe.exe
+
+      - name: Verify executable CLI
+        shell: cmd
+        run: cpu_timing_probe.exe --help

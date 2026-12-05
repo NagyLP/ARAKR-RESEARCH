@@ -182,6 +182,74 @@ The proposed ARAKR experiment should keep separate columns for:
 
 Only raw noise from a separately assessed source receives entropy credit. Frequency, temperature, and workload telemetry are initially explanatory measurements, not credited entropy.
 
+## 4B. Separate CPU frequency telemetry: APERF / MPERF
+
+Timing-jitter sampling and effective-frequency telemetry must be recorded as separate channels.
+
+### Intel APERF / MPERF
+
+On supported Intel processors, CPUID.06H:ECX[0] indicates the presence of the P-state hardware-coordination feedback counters:
+
+- IA32_MPERF: MSR 0xE7.
+- IA32_APERF: MSR 0xE8.
+
+The counters are per logical processor and count performance only while that logical processor is in C0. Intel specifies that **only the APERF/MPERF ratio has an architectural meaning**, not the individual raw counter values. For a measurement window:
+
+```text
+delta_APERF = APERF_end - APERF_start
+delta_MPERF = MPERF_end - MPERF_start
+relative_effective_performance = delta_APERF / delta_MPERF
+```
+
+Converting this ratio into an absolute frequency requires the correct platform-specific reference frequency and interpretation. Do not hard-code a generic base clock or equate the ratio to a universal GHz value. Both counter reads should be closely paired; account for wraparound, per-logical-CPU scope, and C0-only counting. Access to the MSRs is normally mediated by privileged operating-system code or a supported performance-monitoring interface.
+
+### Linux observation path
+
+When Linux uses the Intel `intel_pstate` driver in active mode, the `power:pstate_sample` trace event can expose fields including `mperf`, `aperf`, `tsc`, and `freq`. This is a driver- and mode-specific diagnostic path, not a portable Linux guarantee. The generic `power:cpu_frequency` event may report a requested/scaling state and must not automatically be treated as a direct physical clock measurement.
+
+Example from the Linux kernel documentation:
+
+~~~text
+cd /sys/kernel/tracing/
+echo 1 > events/power/pstate_sample/enable
+echo 1 > events/power/cpu_frequency/enable
+cat trace
+~~~
+
+This requires tracefs access and appropriate privileges; the `pstate_sample` event is available only when `intel_pstate` operates in active mode.
+
+### Security interpretation
+
+APERF/MPERF and frequency trace events are **telemetry**, not entropy. They are valuable for correlating timestamp jitter with the processor's performance state and workload. A DVFS transition can be caused by predictable load, firmware policy, thermal limits, or power-management decisions; its occurrence is not automatically unpredictable or secret.
+
+The probe should therefore keep at least three distinct observations:
+
+1. RDTSCP elapsed ticks around the fixed workload.
+2. APERF/MPERF or supported equivalent performance telemetry over the same time window.
+3. Environmental and workload covariates (temperature, package power, utilization, interrupts, cache/memory activity).
+
+Do not subtract a predicted frequency estimate from the TSC delta and declare the residual to be entropy. The residual still needs a source model, attacker analysis, min-entropy estimation, restart assessment, and health tests.
+
+For AMD processors, use the relevant AMD architecture manual and feature checks; do not assume Intel CPUID bits or MSR semantics can be copied verbatim to another vendor.
+
+## 4C. What the current NIST CPU-jitter certificates establish
+
+The NIST CMVP records provide strong evidence that CPU execution-time jitter can be used in validated entropy-source implementations, including multiple processor families. They do **not** certify the ARAKR probe or transfer their entropy estimates to a different machine or measurement loop.
+
+Examples:
+
+| Certificate | Implementation | NIST classification | Listed validated environments |
+|---|---|---|---|
+| E28 | Userspace Standalone CPU Time Jitter RNG 3.4.0, internal timer | Non-Physical | Intel Xeon Silver 4215R, AMD EPYC 7371, Ampere Altra Q80-30, IBM z15, IBM POWER10 |
+| E127 | Userspace CPU Time Jitter RNG 3.4.0 user space | Non-Physical | Intel Xeon Platinum 8259CL, AWS Graviton, Intel Xeon Gold 5512U |
+| E280 | AWS-LC CPU Jitter RNG 3.6.3 | Non-Physical | Intel Cascade Lake, Intel Sapphire Rapids, Intel Ice Lake, AMD EPYC Genoa, AWS Graviton4 |
+
+The E127 and E28 public-use documents describe 256-bit full-entropy conditioned output blocks for the listed configurations; the sources collect timing variations from defined code/memory-access operations and apply conditioning and health tests. E280 is a separate AWS-LC implementation/version. These results demonstrate that the general execution-time-jitter method is not limited to one x86 CPU family, but the vendor, implementation version, timer path, operating system, and exact operational environment remain part of the validation boundary.
+
+**Critical interpretation:** “256 bits of full entropy per 256-bit output block” is a statement about the assessed source and its specified conditioning pipeline in its listed environment. It does not mean an individual TSC delta, a clock transition, or every raw time sample contains 256 bits of entropy. The ESV certificates are also vendor-specific; the NIST records list restricted reuse.
+
+The ARAKR measurement probe remains a raw-instrumentation tool only. It has no NIST source validation, no approved entropy estimate, no SP 800-90B health tests, and no DRBG output.
+
 ## 5. AI parameters: useful cryptographic role and limits
 
 ### Useful role: model identity and integrity
@@ -201,6 +269,22 @@ model artifacts
 The fingerprint can identify an exact checkpoint/configuration artifact and bind it into a protocol or key-derivation context. Canonical serialization must include exact tensor names/order, shapes, dtype encodings, byte order, quantization data, and agreed rules for tokenizer/configuration/adapters/assets.
 
 A digest proves content identity relative to a trusted expected digest. It does not prove who published the model. Authenticate the manifest with a digital signature or another appropriate authentication mechanism.
+
+### Research direction: AI-synthesized cryptographic parameter sets
+
+This is distinct from fingerprinting model weights. An AI system may generate or search for a **public, versioned parameter set** for a separately specified cryptographic construction. Potential examples include candidate S-box tables, permutation parameters, round constants, or constrained parameters for a standardized construction where parameter selection is permitted.
+
+The model is only a candidate generator. The resulting parameter set must be frozen and tested independently of the model that generated it. At minimum:
+
+- Define the primitive and exact parameter schema before candidate generation.
+- Enforce required structural properties (for an S-box, for example: bijectivity, differential distribution, linear approximation bounds, algebraic degree, and relevant boomerang properties).
+- Evaluate diffusion, invertibility, symmetry, weak-key/weak-parameter classes, and known attack surfaces for the complete construction.
+- Run differential, linear, algebraic, related-key, implementation, and side-channel analyses as relevant to the primitive.
+- Compare against established standards and public cryptanalytic baselines.
+- Publish the parameter set and deterministic generation procedure; retain exact seeds and model/version provenance where appropriate.
+- Require independent implementations and review. AI-generated novelty is not evidence of security.
+
+A public parameter set does not become secret because an AI generated it. A model that changes cryptographic parameters dynamically per message or session introduces a larger, harder-to-audit attack surface unless the complete adaptive protocol is specified and independently analyzed. This route is researchable, but it does not justify replacing a standard cipher with a neural network.
 
 ### Unsupported role: weights as entropy or as a key by themselves
 
@@ -298,6 +382,12 @@ No SHA-03 or ARAKR training lock is changed by this note.
 7. NIST CMVP Entropy Certificate E354 (JENT v3.4.0, 2026-08-26): https://csrc.nist.gov/projects/cryptographic-module-validation-program/entropy-validations/certificate/354
 8. Linux kernel CPU Jitter RNG configuration: https://github.com/torvalds/linux/blob/master/crypto/Kconfig
 9. NIST SP 800-90B final and current errata note: https://csrc.nist.gov/pubs/sp/800/90/b/final
-5. Linux kernel crypto/Kconfig, CPU Jitter RNG option: https://github.com/torvalds/linux/blob/master/crypto/Kconfig
-6. Intel, *64 and IA-32 Architectures Software Developer's Manual*, TSC frequency and constant-TSC behavior (October 2024): https://cdrdv2-public.intel.com/835781/325462-sdm-vol-1-2abcd-3abcd-4.pdf
-7. Qaiss et al., *ML Models Are Not Ciphers: Power Analysis for Weight Extraction Is Harder Than You Think*, arXiv:2611.12532, 2026-11-09 (preprint): https://arxiv.org/abs/2611.12532
+10. NIST CMVP Entropy Certificate E28 (Userspace Standalone CPU Time Jitter RNG 3.4.0): https://csrc.nist.gov/projects/cryptographic-module-validation-program/entropy-validations/certificate/28
+11. NIST CMVP Entropy Certificate E127 (Userspace CPU Time Jitter RNG 3.4.0 user space): https://csrc.nist.gov/projects/cryptographic-module-validation-program/entropy-validations/certificate/127
+12. NIST CMVP Entropy Certificate E280 (AWS-LC CPU Jitter RNG 3.6.3): https://csrc.nist.gov/projects/cryptographic-module-validation-program/entropy-validations/certificate/280
+13. NIST E127 public-use document, CPU Time Jitter RNG 3.4.0 user space: https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/entropy/E127_PublicUse.pdf
+14. NIST E28 public-use document, Standalone CPU Time Jitter RNG 3.4.0: https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/entropy/E28_PublicUse.pdf
+15. Intel SDM Vol. 3B, Section 14.2, APERF/MPERF counters: https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-3b-part-2-manual.pdf
+16. Linux kernel `intel_pstate` documentation, diagnostics and trace events: https://docs.kernel.org/admin-guide/pm/intel_pstate.html
+17. Intel, *64 and IA-32 Architectures Software Developer's Manual*, TSC frequency and constant-TSC behavior (October 2024): https://cdrdv2-public.intel.com/835781/325462-sdm-vol-1-2abcd-3abcd-4.pdf
+18. Qaiss et al., *ML Models Are Not Ciphers: Power Analysis for Weight Extraction Is Harder Than You Think*, arXiv:2611.12532, 2026-11-09 (preprint): https://arxiv.org/abs/2611.12532

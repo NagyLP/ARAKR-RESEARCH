@@ -40,6 +40,6 @@ Current status: AI model-weight hashing is a proposed pipeline only. No real mod
 
 See [AI-Parameter Integrity and CPU Timing-Jitter Entropy — R1](../02_CRYPTOGRAPHY/CPU_CLOCK_JITTER_ENTROPY_RESEARCH_R1.md) for the distinction between:
 - AI parameter fingerprints as deterministic model identity / integrity data; and
-- CPU execution-time jitter as a candidate NIST-classified non-physical entropy source, subject to source-specific assessment; direct oscillator/PLL phase-noise measurement is a separate physical-source hypothesis.
+- CPU execution-time jitter as a candidate NIST-classified non-physical entropy source; direct oscillator/PLL phase-noise measurement is a separate physical-source hypothesis. AI-generated public parameter sets are a third, distinct research direction and require independent cryptanalysis.
 
 The model fingerprint is public context or domain separation in the hybrid proposal. It is not counted as entropy and is not treated as a cryptographic key.
