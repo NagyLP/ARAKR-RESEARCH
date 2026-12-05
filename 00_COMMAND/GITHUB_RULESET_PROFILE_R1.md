@@ -13,7 +13,7 @@ The repository API read-back reports:
 - Target is the default branch (`~DEFAULT_BRANCH`); this correctly resolves to `master`.
 - `rules=[]`: no protections are currently enabled in this ruleset.
 - One bypass actor is present: type `Integration`, actor ID `1144995`, `bypass_mode=always`.
-- The actor's display identity was not resolved in this audit. Its bypass scope should be confirmed by the repository owner.
+- Actor ID `1144995` is identified in the project handover as the **ChatGPT Codex Connector** GitHub App. This is the integration used for the current GitHub connector workflow.
 - Repository-level `allow_auto_merge=true` is separate from the ruleset's protections. Auto-merge availability does not mean that required checks or PR rules are configured.
 
 An active ruleset with an empty rules array is not yet a protected-branch policy. GitHub applies a ruleset when its enforcement is active, but only the selected rules have an effect.
@@ -42,7 +42,7 @@ Do not enable signed-commit enforcement until the repository's commit-signing po
 
 The current bypass entry is an Integration with `always` mode. This can bypass the ruleset instead of merely participating in the normal PR/check process.
 
-Recommended: remove the bypass entry unless the owner can identify a necessary, trusted integration and explicitly approves its privilege. Do not leave an unidentified integration with unconditional bypass. If an integration must be retained for operational reasons, evaluate the narrower PR-only bypass mode and test its behavior on a non-master branch first.
+**Recommended: remove the ChatGPT Codex Connector from the bypass list.** The current `always` mode allows this integration to bypass the Ruleset, including the intended PR/status-check gates. The PR-only mode is narrower only in requiring a pull request; GitHub documents that the actor can still bypass branch protections and merge that PR. Therefore PR-only bypass is not an acceptable substitute for required CI/review enforcement. The connector should create and merge PRs only when all normal rules are met. If the connector cannot merge after bypass removal, the repository owner can perform the final merge manually in the GitHub UI after checks pass.
 
 The owner should retain normal repository administration access. The goal is not to lock the owner out; it is to prevent routine automation from silently bypassing review and CI rules.
 
