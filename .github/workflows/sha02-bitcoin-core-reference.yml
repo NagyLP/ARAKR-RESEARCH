@@ -70,7 +70,7 @@ jobs:
       - name: Execute native Bitcoin Core CSHA256 test
         run: ./build/sha02_genesis
 
-  cblockheader-integration:
+  sha02-core-cblockheader-integration:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout ARAKR repository

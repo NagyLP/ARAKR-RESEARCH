@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  cblockheader-integration:
+  full-header-cblockheader-integration:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout ARAKR repository
