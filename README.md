@@ -13,7 +13,7 @@ This repository is the public, version-controlled research archive for ARAKR. It
 ## Research areas
 
 1. Gazdasági Intimitás (GI): dynamic mathematical model and stability analysis.
-2. Cryptography: SHA-256d, SHAKE256, TupleHash, and proposed wide-pipe constructions.
+2. Cryptography: SHA-256d, SHAKE256, TupleHash, proposed wide-pipe constructions, and CPU timing-jitter entropy research (not yet implemented for ARAKR).
 3. AI model parameters: canonical serialization, integrity fingerprints, and independently testable hypotheses.
 4. Engineering and validation: C++, Python, JavaScript, CPU/microarchitecture, ISA, benchmarks, reproducible experiments, and multi-agent review.
 
