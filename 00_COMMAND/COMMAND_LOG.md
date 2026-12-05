@@ -216,3 +216,61 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Branch:** `research/status-sync-sha02-r1`.
 - **Purpose:** update project state, status, command log, agent role mapping, and independent review queue after PR #9 merged.
 - **No direct write to master.**
+
+
+## 2026-12-05 — PR #10 and PR #11 merge confirmation
+
+### PR #10 — post-PR9 status synchronization
+- **State:** CLOSED / MERGED.
+- **Merge commit:** `e0c0e3e2762559223c242e4d676d239f86309b8f`.
+- **Scope:** project status, command log, Copilot profile state, and review queue synchronization.
+
+### PR #11 — full CBlockHeader integration harness and test design
+- **State:** CLOSED / MERGED.
+- **Merge commit:** `c457c79b2d0a4bf0e807bc6a24b400c4a50a9ed5`.
+- **Scope:** `04_IMPLEMENTATIONS/Cpp/sha02_cblockheader_integration.cpp` and `05_VALIDATION/SHA02_CBLOCKHEADER_INTEGRATION_TEST_DESIGN_R1.md`.
+- **Important:** PR #11 did not include the workflow extension that launches the integration job; this was added in the later PR #12.
+
+## 2026-12-05 — Full CBlockHeader Genesis integration executed
+
+- **Dedicated job:** https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825243
+- **Combined SHA-02 workflow:** https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825249
+- **Integrated Python suite:** https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825167
+- **Result:** all relevant jobs SUCCESS; integrated Python suite 22/22 tests passed.
+- **Source pin:** Bitcoin Core v27.0 commit `d82283950f5ff3b2116e705f931c6e89e5fdd0be`, checked during each native job.
+- **Runner:** Linux x86_64.
+- **Compiler:** GCC 15.2.0.
+- **Full header job:** compiled `src/crypto/sha256.cpp`, `src/primitives/block.cpp`, and the ARAKR integration harness from the pinned Core source.
+- **Execution path:** actual `CBlockHeader` object → Core `VectorWriter` / `Serialize()` → actual `CBlockHeader::GetHash()` → `HashWriter` → `CSHA256`.
+- **Observed:** serialized header length 80; bytes matched the exact Genesis header; raw C3 and displayed Genesis hash matched; `RESULT=PASS`.
+- **Remaining:** C1 still comes from the Python compression reference; full Bitcoin Core node not built; 192-round archive missing; independent review not completed.
+- **Classification:** EXECUTED_TEST, not INDEPENDENTLY_VERIFIED.
+
+## 2026-12-05 — PR #12 workflow extension
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/12
+- **State at this log update:** OPEN / DRAFT / NOT MERGED.
+- **Branch:** `research/sha02-full-header-ci-r2`.
+- **Change:** add the `cblockheader-integration` job to the existing SHA-02 workflow on PR validation.
+- **CI:** all three pull-request workflow runs completed successfully (full-header job #47560825243; combined SHA-02 #47560825249; Python suite #47560825167).
+- **Master:** remains at PR #11 merge commit for the snapshot; no direct write or merge was performed by the assistant.
+
+
+## 2026-12-05 — PR #12 workflow extension merged
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/12
+- **State:** CLOSED / MERGED.
+- **Merge commit:** `265604a3b9a8ca1550179ef069c9339001db9dd2`.
+- **Merged path:** `.github/workflows/sha02-bitcoin-core-reference.yml`; adds the full `CBlockHeader` integration job to the existing SHA-02 workflow.
+- **Actions validation before merge:**
+  - Run #47560825243: full `cblockheader-integration` job SUCCESS.
+  - Run #47560825249: `bitcoin-core-cpp`, `cblockheader-integration`, `python-reference` all SUCCESS.
+  - Run #47560825167: 22 Python tests passed.
+- **Master now contains:** the full test harness, test design, and the active workflow job required to execute it.
+
+## 2026-12-05 — Post-PR12 status synchronization
+
+- **Base master commit:** `265604a3b9a8ca1550179ef069c9339001db9dd2`.
+- **Branch:** `research/status-sync-sha02-fullheader-r1`.
+- **Purpose:** synchronize project state, status, command log, review queue, and SHA-02 evidence documents after PR #12 merged.
+- **No direct write to master.**
