@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD at this snapshot: `2ea106dd46bc8378abd320a9c87859e4fde878bf` (PR #22 merge)
+- Master HEAD at this snapshot: `7fa22b3e5661252217fafc02e446b7eb64e37809` (PR #21 merge)
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -167,3 +167,13 @@ Open review packets:
 - PR #21 updated-head validation: SHA-02 workflow #47564294529 SUCCESS (all five jobs), Python research suite #47564294561 SUCCESS, full-header integration #47564294535 SUCCESS.
 - The 192-round Python/C++ byte-for-byte comparison has passed in GitHub Actions.
 - SHA-03 and ARAKR training remain LOCKED.
+
+
+## 2026-12-05 — PR #21 merged
+
+- PR #21 merged to master at `7fa22b3e5661252217fafc02e446b7eb64e37809`.
+- The GitHub merge automation policy is documented; auto-merge and branch protection are not yet confirmed enabled.
+- SHA-02 cross-implementation CI run #47564294529 passed all five SHA-02 jobs, including the 192-round C++ trace comparison.
+- Python research suite #47564294561 and full-header integration #47564294535 passed.
+- The C++/Python trace outputs are byte-identical with matching SHA-256 checksum `b2ff531dca58c1aa18213d2d1da4c670b1cb5ba8d4eaea3ffd3627a220ae2c3e`.
+- No external independent audit is claimed. SHA-03 and ARAKR training remain LOCKED.
