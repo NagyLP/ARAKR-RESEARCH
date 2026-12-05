@@ -37,7 +37,7 @@
 | SHA-02 native C++ CSHA256 harness | EXECUTED; compile and run SUCCESS in GitHub Actions |
 | SHA-02 full CBlockHeader::GetHash integration | EXECUTED / PASS in Actions; actual CBlockHeader + Serialize/VectorWriter + HashWriter + CSHA256 path verified |
 | SHA-02 C1 from native Core internal state | NOT IMPLEMENTED; C1 remains from Python compression reference |
-| SHA-02 192-round archive | NOT ARCHIVED |
+| SHA-02 192-round record | FRESH DETERMINISTIC 192-round trace committed (Python reference); historical SHA-02-R8 trace not recovered |
 | SHA-02 independent source/implementation review | OPEN / UNASSIGNED (Issue #7) |
 | Original GI recurrence transcription | RECORDED from MASTER-R1 |
 | GI dimensional analysis | PRELIMINARY / CONDITIONAL |
@@ -115,7 +115,7 @@ Open review packets:
 
 ## Next work
 
-1. Recover or reconstruct the 192-round record only from authoritative evidence and an explicit instrumentation protocol.
+1. Preserve the new deterministic 192-round trace; separately determine whether an older historical SHA-02-R8 record exists and can be recovered.
 2. Activate the specialist Copilot profiles through GitHub issue assignment, if the Kapitány authorizes their use and the plan/repository settings permit it.
 3. Obtain independent review results for issues #4, #5 and #7.
 4. Recover the authoritative `gamma(t)` definition and `H9` meaning.
@@ -128,3 +128,14 @@ Open review packets:
 - PR #10 status synchronization merged at `e0c0e3e2762559223c242e4d676d239f86309b8f`.
 - PR #11 full-header harness/test-design merged at `c457c79b2d0a4bf0e807bc6a24b400c4a50a9ed5`.
 - PR #12 (workflow integration job) merged at `265604a3b9a8ca1550179ef069c9339001db9` after its Actions checks passed.
+
+
+## New 192-round Genesis trace
+
+- Experiment: `ARAKR-SHA02-GENESIS-192R-R1`.
+- Round count: 3 SHA-256 compression blocks × 64 rounds = 192.
+- Blocks: first SHA-256 of the 80-byte header (2 blocks), second SHA-256 of the 32-byte first digest (1 block).
+- All round rows are committed as a gzip-compressed, base64-encoded CSV under `07_ARCHIVE/SHA-02-R1/`.
+- Generator and seven tests are committed; deterministic artifact checksums are recorded in the archive metadata/report.
+- The trace is new and reproducible, not a recovered historical SHA-02-R8 log and not a dump of Bitcoin Core's private internal SHA-256 state.
+- GitHub Actions workflow now runs the seven trace tests, regenerates the record, and uploads CSV/gzip/metadata with 400-day retention. CI result is pending.
