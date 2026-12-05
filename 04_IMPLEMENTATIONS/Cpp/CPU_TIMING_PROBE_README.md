@@ -70,3 +70,18 @@ Working-set size is rounded up to a power-of-two number of 64-bit words. The act
 6. Obtain raw-source samples in the format required by SP 800-90B before making any entropy claim.
 
 A successful CI smoke test only shows that the program compiles, executes, and writes a structurally valid CSV. It does not validate jitter quality or entropy.
+
+## Optional effective-frequency telemetry (Linux / Intel)
+
+The probe in this repository records RDTSCP elapsed ticks only. It does **not** read APERF/MPERF. On a Linux host using `intel_pstate` active mode, a separate diagnostic sample may be obtained through the kernel's tracepoint:
+
+~~~bash
+sudo sh -c 'echo 1 > /sys/kernel/tracing/events/power/pstate_sample/enable'
+sudo sh -c 'echo 1 > /sys/kernel/tracing/events/power/cpu_frequency/enable'
+sudo cat /sys/kernel/tracing/trace_pipe
+~~~
+
+The availability of tracefs and the `pstate_sample` event depends on kernel configuration and `intel_pstate` active mode. This is not a portable x86 or Windows interface. For direct APERF/MPERF reads, use a supported, privileged OS/performance-monitoring path; do not make an application issue privileged MSR instructions directly.
+
+Record the effective-frequency telemetry in a separate file and align the measurement time window with the probe run. Never concatenate APERF/MPERF values into timestamp deltas or treat frequency-state changes as entropy.
+
