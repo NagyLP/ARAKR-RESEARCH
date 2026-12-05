@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD at this snapshot: `8183e7b3ab05ba788fce4cd0e7daeb65e8161536` (PR #20 merge)
+- Master HEAD at this snapshot: `2ea106dd46bc8378abd320a9c87859e4fde878bf` (PR #22 merge)
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -158,3 +158,12 @@ Open review packets:
 - Job log confirms Python/C++ CSV byte-for-byte equality; both SHA-256 checksums equal `b2ff531dca58c1aa18213d2d1da4c670b1cb5ba8d4eaea3ffd3627a220ae2c3e`.
 - Artifact ID `15951490426`; actual retention is 90 days due repository maximum.
 - This is cross-implementation execution evidence, not an external cryptographic audit.
+
+
+## 2026-12-05 — Latest master and repeat validation
+
+- Latest observed master HEAD: `2ea106dd46bc8378abd320a9c87859e4fde878bf`, PR #22 merge.
+- PR #21 remains an open documentation/automation PR; its branch is three commits behind master due to the concurrent PR #22 merge. The changed file sets do not overlap.
+- PR #21 updated-head validation: SHA-02 workflow #47564294529 SUCCESS (all five jobs), Python research suite #47564294561 SUCCESS, full-header integration #47564294535 SUCCESS.
+- The 192-round Python/C++ byte-for-byte comparison has passed in GitHub Actions.
+- SHA-03 and ARAKR training remain LOCKED.
