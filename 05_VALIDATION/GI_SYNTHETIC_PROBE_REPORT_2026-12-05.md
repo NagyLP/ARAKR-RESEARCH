@@ -41,6 +41,23 @@ The tests match the conditional algebraic results documented in `GI_STABILITY_PR
 - No boundedness or stability proof for the coupled system is claimed.
 - No independent reviewer or independent codebase reproduced these tests.
 
+
+## Supplementary experiment — exact I-branch solution and feedback boundaries
+
+- **Experiment ID:** ARAKR-GI-DYN-003
+- **Status:** IMPLEMENTED / AWAITING EXECUTION
+- **Source premise:** UPN-REPORT Section 4.6 gives the same-step I recurrence. It is a partial Branch reconstruction, not the complete raw export.
+- **Closed-form target:** with \(q=1+\varepsilon_2\beta\) and \(g_t=\alpha E_t+\delta D_t\),
+  \[
+  I_t=q^tI_0+\varepsilon_2\sum_{k=0}^{t-1}q^{t-1-k}g_k.
+  \]
+- **Added tests:**
+  1. Compare the iterative same-step recurrence with the exact finite-sum expression for a non-constant E/D input sequence.
+  2. At \(\beta=0\) with zero E/D forcing, verify that I remains constant (no self-amplifying geometric term).
+  3. At \(\beta<0\), \(0<1+\varepsilon_2\beta<1\), and zero E/D forcing, verify geometric contraction from the negative self-feedback coefficient.
+- **Sufficient lower-bound conditions:** \(E_t,D_t\ge0\), \(\alpha,\delta\ge0\), \(\beta>0\), \(\varepsilon_2>0\), and \(I_0>0\). The recurrence itself implies \(I_t>0\) for all later t.
+- **Interpretation:** these are synthetic algebraic checks, not empirical validation, not a proof of the state assumptions, and not a full-system stability result.
+
 ## Archive references
 
 - Analysis: `01_GI_MATHEMATICS/GI_STABILITY_PRELIMINARY_AUDIT_R1.md`
@@ -53,7 +70,7 @@ The tests match the conditional algebraic results documented in `GI_STABILITY_PR
 - **Status:** EXECUTED — PR #36 GitHub Actions SUCCESS
 - **Source premise:** UPN-REPORT Section 4.6 explicitly writes the same-step input (R_{macro}(t)) in the I recurrence. The report remains a partial Branch reconstruction, not the complete raw export.
 - **Test helper:** `iterate_i_macro_feedback` computes (R_{macro}(t)=\alpha E_t+\beta I_t+\delta D_t) from the current I state and the supplied current-step E/D inputs.
-- **Conditional test domain:** non-negative E/I/D, alpha and delta non-negative, beta and epsilon2 positive, and I0 positive.
+- **Conditional test domain:** non-negative E/D inputs, alpha and delta non-negative, beta and epsilon2 positive, and I0 positive. Positivity of I_t follows by induction from the recurrence; it is not assumed independently.
 - **Assertions:** for each step, the simulated I state must be at least (I_0(1+\epsilon_2\beta)^t). When E and D inputs are zero, equality is expected up to floating-point tolerance.
 - **Boundary test:** unequal E/D input sequence lengths must raise `ValueError`.
 
