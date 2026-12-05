@@ -297,3 +297,20 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Base:** current master after PR #14 merge.
 - **Purpose:** synchronize project status, archive README, SHA-02 source audit, execution report, and command log with successful 192-round trace CI.
 - **No direct write to master.**
+
+
+## 2026-12-05 21:07 CET — Fresh GitHub audit and automation/status branch
+
+- **Kapitány instruction:** perform remote pull/merge operations where supported, continue development, and investigate multi-agent execution.
+- **Observed master HEAD before this branch:** `6334cfdd5896f100ecceb0a2a45b9afd0b5005fd`, merge commit for PR #19.
+- **Prior bootstrap PR #1:** already merged. The old bootstrap branch was 0 ahead / 76 behind current master; no repeat merge was attempted.
+- **New branch:** `research/automation-status-sync-r2`, created from the observed master commit above.
+- **Issue #13:** closed as COMPLETED after verifying the 192-round generator, test suite, execution report, metadata and compressed archive are present in master.
+- **Status corrections:** updated `docs/RESEARCH_STATUS.md`, `00_COMMAND/PROJECT_STATE.md`, and `08_AGENTS/REVIEW_QUEUE.md` to record the archived trace and the current C++ CI uncertainty.
+- **Automation policy:** added `00_COMMAND/GITHUB_MERGE_AUTOMATION.md` with native auto-merge prerequisites, merge-method rules, local Git commands, and multi-agent branch discipline.
+- **CI evidence:** latest observed run #47563125431 / run number 146 succeeded, but the job list shows only `python-tests`. It does not prove the C++ cross-check job passed.
+- **C++ trace report:** records local C++20/Python byte-for-byte PASS. The GitHub Actions `sha02-192-round-cpp-crosscheck` job remains unconfirmed.
+- **Agent profiles:** four Copilot custom-agent definitions exist in `.github/agents/`; no active Copilot session is verified. The connector does not expose a Copilot-agent launch/assignment action. Existing review issues #4, #5 and #7 remain unassigned.
+- **Native pull limitation:** GitHub API operations were used. A native local `git pull` was not executed in the assistant's container; previous direct Git network access failed due DNS.
+- **Merge policy:** do not enable native auto-merge until the Kapitány confirms `master` branch protection and required status checks in GitHub settings. The current connector cannot inspect/configure rulesets.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
