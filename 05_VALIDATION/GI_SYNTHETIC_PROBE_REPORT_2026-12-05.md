@@ -63,11 +63,11 @@ These synthetic checks exercise the algebraic lower bound over selected inputs. 
 ### Execution evidence — PR #36
 
 - **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/36
-- **PR head:** \`8c22cbef5801cac1d52ca0449106f2e19eb2c4c3\`
-- **Merge commit:** \`f2e4918a9d59a8e2ac443bc4961064fd4f8ec23b\`
-- **PR Python CI run:** #47570208590 — job \`python-tests-pull_request\`, SUCCESS.
-- **Post-merge Python CI run:** #47570230213 — job \`python-tests-push\`, SUCCESS.
-- Both logs report: \`Ran 41 tests\`, \`OK\`.
+- **PR head:** `8c22cbef5801cac1d52ca0449106f2e19eb2c4c3`
+- **Merge commit:** `f2e4918a9d59a8e2ac443bc4961064fd4f8ec23b`
+- **PR Python CI run:** #47570208590 — job `python-tests-pull_request`, SUCCESS.
+- **Post-merge Python CI run:** #47570230213 — job `python-tests-push`, SUCCESS.
+- Both logs report: `Ran 41 tests`, `OK`.
 - PR-wide validation:
   - SHA-02 run #47570208605 — all five jobs SUCCESS.
   - Full CBlockHeader run #47570208617 — SUCCESS.
