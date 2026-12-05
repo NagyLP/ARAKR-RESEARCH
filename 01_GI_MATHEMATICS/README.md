@@ -56,7 +56,7 @@
 
 ## Exact I-branch solution and feedback boundaries
 
-- \`GI_STATE_SPACE_DIMENSION_AUDIT_R1.md\` now records the exact non-autonomous recurrence solution \(I_t=q^tI_0+\varepsilon_2\sum_{k=0}^{t-1}q^{t-1-k}(\alpha E_k+\delta D_k)\), with \(q=1+\varepsilon_2\beta\).
-- For non-negative E/D contributions and \(\beta>0,\varepsilon_2>0\), the sum is non-negative and the exponential lower bound follows.
+- `GI_STATE_SPACE_DIMENSION_AUDIT_R1.md` now records the exact non-autonomous recurrence solution \(I_t=q^tI_0+\varepsilon_2\sum_{k=0}^{t-1}q^{t-1-k}(\alpha E_k+\delta D_k)\), with \(q=1+\varepsilon_2\beta\).
+- For non-negative E/D contributions, \(\alpha,\delta\ge0\), \(\beta>0,\varepsilon_2>0\), and \(I_0>0\), the sum is non-negative and the exponential lower bound follows; positivity of each later I state follows by induction, so it need not be assumed separately.
 - The audit records the \(\beta=0\) additive-input boundary and the \(\beta<0\), \(0<q<1\) contraction-only case; neither is overgeneralized to arbitrary external forcing.
 - Regression tests now compare iterative output to the closed-form sum and exercise \(\beta=0\) and \(\beta<0\) boundaries.
