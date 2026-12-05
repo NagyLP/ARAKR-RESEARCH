@@ -27,7 +27,7 @@
 | P1 | GI stability | Preliminary dimensional and conditional analysis documented. Full-system Jacobian and stability NOT established. Five synthetic tests passed locally and in CI. |
 | P2 | SHA-02 Bitcoin Core v27.0 | Exact source commit audited. Native Core CSHA256 and the full CBlockHeader::GetHash()/Serialize()/HashWriter path both executed successfully in Actions against the Genesis header. |
 | P2 | SHA-02 C1/C2/C3 | C1 from Python compression reference; C2/C3 and displayed hash reproduced by native Core CSHA256. All MASTER-R1 constants match. |
-| P2 | SHA-02 history | 192-round archive NOT ARCHIVED; independent review Issue #7 OPEN / UNASSIGNED. |
+| P2 | SHA-02 192-round record | Fresh deterministic 192-round Genesis compression trace committed in `07_ARCHIVE/SHA-02-R1/`; historical SHA-02-R8 trace not recovered; independent review Issue #7 OPEN / UNASSIGNED. |
 | P2 | GI-SHA-1024 | SHAKE256 / TupleHash256 reference code and NIST sample test archived. Ten crypto tests passed; 1024-bit output length is not 512-bit collision security. |
 | P3 | AI model parameters | Research requirements documented; canonical tensor/metadata serialization not implemented. |
 | P4 | GI Wide-Pipe | 2048-bit-state / 1024-bit-output target remains a hypothesis; no full construction or security proof. |
@@ -77,7 +77,7 @@ A GitHub read-back comparison found an incorrect 16th Keccak round constant in a
 
 ## Next technical priorities
 
-1. Recover the 192-round SHA-02 record from authoritative evidence or a defined instrumentation protocol.
+1. Preserve and independently review the fresh 192-round trace; separately investigate whether a distinct historical SHA-02-R8 record exists.
 2. Activate specialist Copilot profiles through issue assignment if explicitly authorized by the Kapitány.
 3. Obtain independent reviews for SHA-02, GI and SHAKE/TupleHash.
 4. Recover gamma(t) and H9 from the authoritative historical GI source.
@@ -90,3 +90,18 @@ A GitHub read-back comparison found an incorrect 16th Keccak round constant in a
 - PR #10 merged at `e0c0e3e2762559223c242e4d676d239f86309b8f`.
 - PR #11 merged at `c457c79b2d0a4bf0e807bc6a24b400c4a50a9ed5`.
 - PR #12 merged at `265604a3b9a8ca1550179ef069c9339001db9dd2`; its full-header CI job and companion SHA-02 checks passed.
+
+
+## 192-round SHA-02 trace
+
+A new deterministic instrumented Genesis SHA-256d trace is committed:
+- Experiment ID: `ARAKR-SHA02-GENESIS-192R-R1`.
+- Two 64-round compression blocks for the first SHA-256 (80-byte header).
+- One 64-round compression block for the second SHA-256 (32-byte first digest).
+- Total: 192 rounds, indexed 0–191.
+- Seven local tests passed; the workflow generates the CSV, gzip, and metadata and uploads them as a 400-day Actions artifact.
+- Compressed trace is also committed in `07_ARCHIVE/SHA-02-R1/SHA02_GENESIS_192_ROUND_TRACE.csv.gz.base64`.
+- CSV SHA-256: `b2ff531dca58c1aa18213d2d1da4c670b1cb5ba8d4eaea3ffd3627a220ae2c3e`.
+- gzip SHA-256: `0684a86e098b7d6ace4f2c070137abd4b8874a3b2972a4c92f0042873b3383cf`.
+
+This is a fresh Python reference trace. It is not a recovered historical SHA-02-R8 record and is not an instrumented dump of Bitcoin Core's private compression state.
