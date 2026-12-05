@@ -382,7 +382,7 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Merge commit:** `ef6c11628f2ef583d3a06c94504dd95e1499658c`.
 - **Files:** GI state-space audit and GI README index.
 - **Source:** Library reconstruction dated 2026-11-01 gives explicit `Luck(t)` and `R_macro(t)`, but is based on partial UPN material and is not the complete original Branch.
-- **Derivation:** conditional exponential lower bound `I_t >= (1+eps2*beta)^t*I_0` for current-step macro input, non-negative E/I/D, `alpha,delta>=0`, `beta>0`, `eps2>0`, `I_0>0`.
+- **Derivation:** conditional exponential lower bound `I_t >= (1+eps2*beta)^t*I_0` for current-step macro input, non-negative E/D, `alpha,delta>=0`, `beta>0`, `eps2>0`, `I_0>0`; I positivity follows by induction.
 - **Limit:** not a full-system stability theorem; time-index interpretation requires full raw-source authentication. gamma(t) damaged; H9's mathematical mapping is unspecified (its 9w1 semantic analogy is documented in UPN-REPORT).
 - **CI:** Python #47567296671 SUCCESS; SHA-02 #47567296690 5/5 SUCCESS; CBlockHeader #47567296628 SUCCESS.
 - **Issue #5:** reviewer request extended; remains OPEN / UNASSIGNED.
