@@ -17,6 +17,7 @@
 - [PR #10 — post-PR9 status synchronization](https://github.com/NagyLP/ARAKR-RESEARCH/pull/10): MERGED.
 - [PR #11 — full CBlockHeader integration harness and test design](https://github.com/NagyLP/ARAKR-RESEARCH/pull/11): MERGED.
 - [PR #12 — enable full-header integration in the active SHA-02 workflow](https://github.com/NagyLP/ARAKR-RESEARCH/pull/12): MERGED.
+- [PR #14 — synchronize full-header evidence and archive the 192-round trace](https://github.com/NagyLP/ARAKR-RESEARCH/pull/14): MERGED.
 
 ## Workstream status
 
