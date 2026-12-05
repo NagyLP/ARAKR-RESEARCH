@@ -273,3 +273,29 @@ Open review packets:
 - **Independent review:** Issue #5 remains OPEN / UNASSIGNED; no Copilot agent session is verified active.
 - **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
 
+
+
+## 2026-12-05 — Current snapshot after PR #37
+
+- **Observed master HEAD:** `d963f7b03c983bbc61f5bc52efcab2dac029657c` (PR #37 merge).
+- **PR #35:** project-state synchronization after PR #34; merged as `ff62f458d18d1b32df1b3f7cc12fbb0da8efb0a1`.
+- **PR #36:** added same-step I-branch macro-feedback recurrence helper and three regression tests; merged as `f2e4918a9d59a8e2ac443bc4961064fd4f8ec23b`.
+- **PR #37:** recorded PR #36 execution evidence in `05_VALIDATION/GI_SYNTHETIC_PROBE_REPORT_2026-12-05.md`; merged as `d963f7b03c983bbc61f5bc52efcab2dac029657c`.
+- **PR #36 validation:** Python PR run #47570208590 SUCCESS (41 tests); SHA-02 run #47570208605 (5/5 SUCCESS); full CBlockHeader run #47570208617 SUCCESS; post-merge Python run #47570230213 SUCCESS (41 tests).
+- **PR #37 validation:** Python run #47570353975 SUCCESS; SHA-02 run #47570353933 (5/5 jobs SUCCESS); full-header run #47570353950 SUCCESS. Post-merge Python push runs #47570396789 and #47570447624 both SUCCESS.
+- **GI status:** ARAKR-GI-DYN-002 is EXECUTED_TEST / CI_PASS. The numerical lower bound remains conditional on non-negative E/I/D, `alpha,delta>=0`, `beta>0`, `eps2>0`, `I0>0`, and the documented same-step `R_macro(t)` recurrence. This is not a full-system stability theorem or an independent mathematical review.
+- **Source limitations:** UPN material is partial, not the complete raw original Branch. `gamma(t)` remains format-damaged. H9's semantic 9w1 analogy is documented, but its formula, scale, units, domain, dependencies and time law remain undefined.
+- **Independent review:** Issues #4 (Keccak/SHAKE/TupleHash), #5 (GI mathematics), and #7 (Bitcoin Core SHA-02) remain OPEN / UNASSIGNED. No independent reviewer result is recorded.
+- **Agent status:** specialist profile files exist; no active Copilot agent session is verified. The connector has no action to launch custom-agent sessions. No agent creation or activation is claimed.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED; final architecture acceptance remains reserved to the Kapitány.
+
+### Live GitHub Ruleset snapshot — ID 28832691 (`Elsőtiszt`)
+
+- `enforcement=active`; target is `~DEFAULT_BRANCH` (master).
+- Live rules: `non_fast_forward` and `deletion` only.
+- No required-pull-request, required-status-check, approval, or conversation-resolution rule is active.
+- Bypass actor: Integration ID `1144995` (ChatGPT Codex Connector), `bypass_mode=always`; read-back reports `current_user_can_bypass=never`.
+- Repository `allow_auto_merge=true`; merge-commit, rebase and squash methods are enabled at repository level. This does not turn on Auto-merge for an individual PR.
+- Conclusion: the current Ruleset is not a safe unattended CI merge gate. Do not rely on Auto-merge until the PR and exact status-check rules are actually active and the unconditional integration bypass is removed or explicitly redesigned.
+- PR #37 was merged explicitly with a merge commit after all three PR workflows passed. It was not merged by Auto-merge.
+- No local native `git pull` is claimed; repository operations in this session used the GitHub integration.
