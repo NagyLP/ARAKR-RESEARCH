@@ -100,7 +100,7 @@ A GitHub read-back comparison found an incorrect 16th Keccak round constant in a
 - **Earlier bootstrap branch:** `research/bootstrap-r1` is an ancestor of current master (0 commits ahead, 76 behind at audit); it must not be merged again.
 - **SHA-02 192-round archive:** present in `07_ARCHIVE/SHA-02-R1/SHA02_GENESIS_192_ROUND_TRACE.csv.gz.base64`; source generator and 7-test suite are present.
 - **SHA-02 C++ trace:** corrected Genesis header byte sequence is committed by PR #19. Local C++20/Python byte-for-byte cross-check is reported PASS in the C++ report.
-- **C++ GitHub CI limitation:** the observed post-merge run #47563125431 was the Python research suite only. No successful GitHub Actions run for job `sha02-192-round-cpp-crosscheck` was found in the queried commit/event records. The C++ report's CI status remains PENDING until that exact job is observed passing.
+- **C++ GitHub CI limitation:** the observed post-merge run #47563125431 was the Python research suite only. The exact job was subsequently found and its logs inspected: `sha02-192-round-cpp-crosscheck` SUCCESS in run #47564120245. The C++ report now records a successful GitHub Actions cross-check: run #47564120245, job `sha02-192-round-cpp-crosscheck`, including byte-for-byte CSV equality.
 - **Current Python CI:** run [#47563125431](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47563125431), run number 146, SUCCESS; its only job was `python-tests`.
 - **Issue #13:** CLOSED / COMPLETED after confirming the trace generator, tests, archive and report are present in master.
 - **Independent review:** Issues #4, #5 and #7 remain OPEN / UNASSIGNED. Copilot profiles are definitions; no agent session is confirmed active.
@@ -118,3 +118,12 @@ A GitHub read-back comparison found an incorrect 16th Keccak round constant in a
 - **Merge automation:** repository auto-merge and master branch protection are not confirmed configured. A policy document is being added; no unsafe automatic merge is enabled.
 - **Copilot specialist profiles:** remain available as definitions; Issues #4, #5 and #7 are still unassigned. No agent session is confirmed active.
 - **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
+
+
+## 2026-12-05 — SHA-02 Python/C++ cross-check confirmed in GitHub Actions
+
+- Run [#47564120245](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47564120245): SUCCESS.
+- Five SHA-02 jobs succeeded: `python-reference`, `bitcoin-core-cpp`, `cblockheader-integration`, `sha02-192-round-trace`, and `sha02-192-round-cpp-crosscheck`.
+- The C++ cross-check job log was inspected. Python and C++ each generated 192 rounds; `cmp` passed; both CSV SHA-256 values were `b2ff531dca58c1aa18213d2d1da4c670b1cb5ba8d4eaea3ffd3627a220ae2c3e`; `CROSS_IMPLEMENTATION=PASS`.
+- GitHub Actions artifact ID `15951490426`; actual retention capped at 90 days by repository policy, despite workflow requesting 400.
+- Classification: EXECUTED_TEST / CROSS_IMPLEMENTATION_PASS. Not independent third-party verification.
