@@ -144,3 +144,16 @@ SHA-02 workflow run #47564294529 passed all five jobs, including the C++ trace c
 - **Review tasks:** independently check the induction, sign/domain assumptions, same-step source premise from UPN §4.6, numerical tolerance and edge cases \(\beta=0\), zero initial I, or negative/sign-changing inputs.
 - **Limit:** tests are synthetic and do not prove empirical sign constraints, full-system stability or independent verification.
 - **Issue #5:** remains OPEN / UNASSIGNED; no Copilot session is confirmed active.
+
+
+## 2026-12-05 — Review queue refresh after PR #37
+
+- PR #36's conditional same-step I-branch regression tests are merged and executed. Execution evidence is recorded in `05_VALIDATION/GI_SYNTHETIC_PROBE_REPORT_2026-12-05.md` and PR #37.
+- ARAKR-GI-DYN-002: `EXECUTED_TEST / CI_PASS`; the lower-bound result remains conditional on its stated state/coefficient domain and source time-index interpretation.
+- Issue #5 remains OPEN / UNASSIGNED for independent review of the original recurrence, dimensions, conditional bounds, counterexamples and missing H9/`gamma(t)` operationalization.
+- Issue #4 remains OPEN / UNASSIGNED for independent Keccak-f[1600], SHAKE256 and TupleHash256 verification.
+- Issue #7 remains OPEN / UNASSIGNED for independent Bitcoin Core v27 SHA-02 / consensus-path review.
+- No independent reviewer report has been received in the reviewed issue states.
+- Specialist Copilot profile definitions remain available, but no active Copilot session is verified; no agent session is claimed.
+- SHA-03 and ARAKR training remain LOCKED.
+- Ruleset `Elsőtiszt` (ID 28832691) is active on master but currently contains only `non_fast_forward` and `deletion`; it does not require PRs or CI. The ChatGPT Codex Connector integration (1144995) retains `always` bypass. Do not treat Auto-merge as a protected CI gate in this configuration.
