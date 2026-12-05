@@ -1,6 +1,6 @@
 # ARAKR GitHub Copilot Custom Agent Profiles
 
-**Status:** PROFILE DEFINITIONS PREPARED; not yet confirmed active.  
+**Status:** THREE EXISTING PROFILES AUTHORIZED FOR SCOPED ACTIVATION; sessions not yet confirmed.  
 **Repository:** `NagyLP/ARAKR-RESEARCH`  
 **Profiles are discovered after they are merged into the default branch.**
 
@@ -15,13 +15,22 @@
 
 ## Starting parallel GitHub Copilot tasks
 
-GitHub's documented cloud-agent flow is issue assignment:
+The Kapitány has authorized these three existing profiles only:
 
-1. Open one of the linked issues on GitHub.
-2. In the issue sidebar, open **Assignees** and choose **Copilot**.
-3. In the assignment dialog, open the agent dropdown and select the corresponding specialist profile.
-4. Keep each agent on its own issue and let it produce its own branch and pull request.
-5. Review each pull request independently; do not merge one agent's changes merely because another agent passed.
+| GitHub issue | Copilot custom profile | Assignment purpose |
+|---|---|---|
+| #5 | `gi-dynamics-mathematician` | GI mathematical falsification and dimensional audit |
+| #7 | `sha02-source-auditor` | Bitcoin Core v27.0 SHA-256d / full header / PoW source audit |
+| #4 | `crypto-independent-verifier` | Keccak-f[1600], SHAKE256 and TupleHash256 independent reproduction |
+
+For each issue, use the GitHub UI:
+1. Open the issue and the **Assignees** selector.
+2. Choose **Copilot**.
+3. In the custom-agent selector choose the matching profile in the table above.
+4. Start the task; the agent should create its own branch and PR.
+5. Review each output independently. No agent is authorized to merge its own PR or another reviewer's PR.
+
+Cloud Agent access must first be enabled for `NagyLP/ARAKR-RESEARCH` in the user's GitHub Copilot settings. Each issue assignment is a separate action.
 
 The three research tracks are deliberately separated:
 - SHA-02: exact Bitcoin Core source path and consensus byte order.
@@ -31,8 +40,10 @@ The three research tracks are deliberately separated:
 ## Availability and activation caveats
 
 - GitHub documents Copilot cloud agents as available on paid Copilot plans; repository, account, organization, and policy settings can still disable access.
-- The connected GitHub API integration did not persist the attempted `copilot` assignee on Issue #7; a subsequent read showed `assignees: null`.
-- Therefore no Copilot agent is reported as assigned or running from this workspace.
+- Earlier API assignment attempts did not persist the `copilot` assignee; a subsequent read showed `assignees: null`. The current GitHub connector does not expose a custom-agent session launch action.
+- Therefore no Copilot agent is reported as assigned or running until GitHub UI assignment is completed and read-back confirms it.
+- On personal Copilot plans, check the GitHub setting **Allow GitHub to use my data for AI model training** before sharing any non-public task content; repository visibility does not replace account data controls.
+- GitHub account-level Cloud Agent access and repository access must be enabled separately from the presence of custom profile files.
 - These files are custom-agent definitions, not proof of agent execution.
 - A session is considered active only after GitHub shows a Copilot assignment/session, agent-created branch, comments, commits, or pull request.
 
