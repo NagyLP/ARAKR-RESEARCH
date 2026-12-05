@@ -1,0 +1,25 @@
+# GI Mathematics
+
+## Canonical records
+
+- Original handover transcription: [`research/GI/ORIGINAL_MODEL.md`](../research/GI/ORIGINAL_MODEL.md)
+- Working status and open questions: this directory.
+- Later operationalizations must be versioned separately and must not overwrite the original model.
+
+## Research sequence
+
+1. Recover every original equation exactly from the Kapitány's MASTER-R1 handover.
+2. Define every symbol, domain, unit, time basis, and parameter range.
+3. Audit dimensional consistency.
+4. Establish admissible state space and initial conditions.
+5. Derive the discrete-time Jacobian for a fully specified model.
+6. Analyze boundedness, fixed points, local stability, eigenvalues, and spectral radius.
+7. Test the derivations against synthetic cases.
+8. Compare any stabilized variant against the original without conflating the two.
+
+## Open issues
+
+- The complete formula for `gamma(t)` is not present in the handover extract and must not be reconstructed by guesswork.
+- `H9` appears in the D recurrence but has no definition in the available handover.
+- Units and time periods for discretionary income and total capital require an explicit convention.
+- Stability claims require stated assumptions and a proof; qualitative growth observations are not proofs.
