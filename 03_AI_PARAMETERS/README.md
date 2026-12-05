@@ -29,3 +29,10 @@ Before implementation, define:
 - Test vectors and at least one independent parser.
 
 No model fingerprint has been executed or independently verified in this repository yet.
+
+
+## MASTER-R1 Section 7 traceability
+
+See [MASTER-R1 Section 7 — AI Parameters and Cryptography Traceability](MASTER_R1_SECTION_7_TRACEABILITY.md) for a source-to-repository matrix, implementation status, and a carefully qualified comparison of SHA-256d, SHAKE256-1024, and TupleHash256-1024.
+
+Current status: AI model-weight hashing is a proposed pipeline only. No real model checkpoint has been canonically serialized or fingerprinted. AI hypothesis generation and the integrated AI–GI–CRYPTO architecture remain research directions, not running subsystems.
