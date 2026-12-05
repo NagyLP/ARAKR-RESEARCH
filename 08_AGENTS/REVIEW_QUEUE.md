@@ -78,3 +78,11 @@ GitHub Actions run #47564120245 completed successfully. The `sha02-192-round-cpp
 ## 2026-12-05 — Repeated CI result on PR #21 head
 
 SHA-02 workflow run #47564294529 passed all five jobs, including the C++ trace cross-check. The Python research suite #47564294561 and separate full-header integration run #47564294535 also passed. Issue #7 remains open for external source/consensus review; CI cross-implementation is not third-party independent verification.
+
+
+## 2026-12-05 — GI coupled-feedback audit available for independent review
+
+- PR #24 merged: `01_GI_MATHEMATICS/GI_COUPLED_FEEDBACK_CONDITIONAL_AUDIT_R1.md`.
+- Issue #5 now includes the new candidate closure, spectral-radius argument, and explicit questions for independent review.
+- Review remains OPEN / UNASSIGNED. No Copilot agent session is verified active.
+- Review boundary: the candidate closure is not the original GI specification; no full original-system stability claim is made.
