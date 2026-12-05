@@ -1,4 +1,8 @@
 import hashlib
+import os
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 from sha02_round_trace import EXPECTED_TRACE_BYTES, EXPECTED_TRACE_SHA256, canonical_jsonl, trace_genesis
@@ -48,6 +52,21 @@ class SHA02RoundTraceTests(unittest.TestCase):
         archive=root/"07_ARCHIVE"/"SHA02_192_ROUND_TRACE_2026-12-05.jsonl"
         self.assertTrue(archive.is_file(),f"Missing trace archive: {archive}")
         self.assertEqual(archive.read_bytes(),self.result["payload"])
+
+    def test_cli_regenerates_identical_archive(self):
+        root=Path(__file__).resolve().parents[1]
+        script=root/"04_IMPLEMENTATIONS"/"Python"/"sha02_round_trace.py"
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output=Path(temp_dir)/"regenerated.jsonl"
+            env=os.environ.copy()
+            env["PYTHONPATH"]=str(root/"04_IMPLEMENTATIONS"/"Python")
+            completed=subprocess.run(
+                [sys.executable,str(script),"--output",str(output)],
+                cwd=root,env=env,capture_output=True,text=True,check=True
+            )
+            self.assertEqual(output.read_bytes(),self.result["payload"])
+            self.assertIn("round_records=192",completed.stdout)
+            self.assertIn(EXPECTED_TRACE_SHA256,completed.stdout)
 
 if __name__=="__main__":
     unittest.main(verbosity=2)
