@@ -5,6 +5,7 @@ on:
     branches:
       - "research/sha02-bitcoin-core-v27-r1"
       - "research/sha02-full-header-ci-r2"
+      - "research/sha02-pow-runtime-integration-r1"
   pull_request:
     branches:
       - master
@@ -96,7 +97,7 @@ jobs:
           uname -a
           g++ --version | head -n 1
 
-      - name: Compile full CBlockHeader integration harness
+      - name: Compile CBlockHeader and Proof-of-Work integration harness
         shell: bash
         run: |
           mkdir -p build
@@ -105,11 +106,13 @@ jobs:
             -I bitcoin-core/src \
             bitcoin-core/src/crypto/sha256.cpp \
             bitcoin-core/src/primitives/block.cpp \
+            bitcoin-core/src/arith_uint256.cpp \
+            bitcoin-core/src/pow.cpp \
             04_IMPLEMENTATIONS/Cpp/sha02_cblockheader_integration.cpp \
             -Wl,--gc-sections \
             -o build/sha02_cblockheader_integration
 
-      - name: Execute full CBlockHeader integration
+      - name: Execute full CBlockHeader and Proof-of-Work integration
         run: ./build/sha02_cblockheader_integration
 
   sha02-192-round-trace:
