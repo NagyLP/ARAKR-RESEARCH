@@ -297,3 +297,17 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Base:** current master after PR #14 merge.
 - **Purpose:** synchronize project status, archive README, SHA-02 source audit, execution report, and command log with successful 192-round trace CI.
 - **No direct write to master.**
+
+
+## 2026-12-05 — PR #20 merge observed and follow-on work
+
+- **PR #20:** merged into `master`; merge commit `8183e7b3ab05ba788fce4cd0e7daeb65e8161536`.
+- **Observed merged changes:** updated `docs/RESEARCH_STATUS.md`, `00_COMMAND/PROJECT_STATE.md`, and `08_AGENTS/REVIEW_QUEUE.md` to reflect the archived SHA-02 192-round trace, Issue #13 completion, and the still-unconfirmed C++ Actions cross-check.
+- **Issue #13:** closed as COMPLETED after archive presence was confirmed.
+- **Latest observed Actions run:** #47563949726 (run 152) SUCCESS; the job was Python research tests only.
+- **Follow-on branch:** `research/merge-automation-r3`, created from the PR #20 merge commit.
+- **Purpose:** document safe GitHub native auto-merge and branch protection prerequisites; update the status after the PR #20 merge.
+- **No direct write to master.**
+- **Native auto-merge:** not enabled; repository branch protection and required status checks cannot be inspected or configured through the connected GitHub actions currently available.
+- **Agent activation:** Copilot profiles remain prepared but inactive; no active session is claimed.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
