@@ -274,3 +274,21 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Branch:** `research/status-sync-sha02-fullheader-r1`.
 - **Purpose:** synchronize project state, status, command log, review queue, and SHA-02 evidence documents after PR #12 merged.
 - **No direct write to master.**
+
+
+## 2026-12-05 — New deterministic SHA-02 Genesis 192-round trace
+
+- **Experiment:** `ARAKR-SHA02-GENESIS-192R-R1`.
+- **Definition:** SHA256d of the 80-byte Genesis header comprises two SHA-256 compression blocks in the first hash plus one compression block in the second hash; each block has 64 rounds, giving 192 total rounds.
+- **Global index:** 0–63 = first SHA-256 data block / C1; 64–127 = first SHA-256 padding block / C2; 128–191 = second SHA-256 padding block / C3.
+- **Instrumented fields:** K, W, T1, T2, eight-word state before/after each round; per-block input, initial state and output state.
+- **Local runtime:** Python 3.13.5.
+- **Local tests:** 7 passed, 0 failed.
+- **Generator:** `04_IMPLEMENTATIONS/Python/sha02_192_round_trace.py`.
+- **Tests:** `05_VALIDATION/test_sha02_192_round_trace.py`.
+- **Archive:** `07_ARCHIVE/SHA-02-R1/SHA02_GENESIS_192_ROUND_TRACE.csv.gz.base64`; metadata in adjacent JSON.
+- **CSV SHA-256:** `b2ff531dca58c1aa18213d2d1da4c670b1cb5ba8d4eaea3ffd3627a220ae2c3e`.
+- **gzip SHA-256:** `0684a86e098b7d6ace4f2c070137abd4b8874a3b2972a4c92f0042873b3383cf`.
+- **CI:** workflow job added to generate and upload the record with 400-day retention; Actions result pending at this log entry.
+- **C1/C2/C3/display hash:** all match the immutable MASTER-R1 references.
+- **Limit:** new deterministic Python trace, not recovery of a historical SHA-02-R8 log and not a Core private-state dump.
