@@ -456,6 +456,7 @@ Only after these definitions are recovered should the project construct the defi
 
 - **Source transcription:** read back from `research/GI/ORIGINAL_MODEL.md`; recurrence and M4/H9 semantics cross-checked against UPN-REPORT Section 4.5–4.6 and the 2026-11-01 reconstruction. Both Library records state/reflect partial Branch provenance, not a complete raw export.
 - **Original I-branch exponential bound:** mathematically derived in Sections 7–7.2 under β>0, ε2>0, non-negative E/D, α,δ≥0, and I0>0; I_t>0 follows by induction. Section 7.1 gives the exact closed form; Section 7.2 records β=0 and β<0 boundaries.
+- **Regression experiment ARAKR-GI-DYN-003:** exact-solution comparison and beta-boundary tests are IMPLEMENTED; awaiting CI execution on its dedicated PR.
 - **Dimensional constraints:** derived conditionally in Sections 3–4.
 - **Four-state closure:** candidate only, inherited from the separate coupled-feedback audit.
 - **Numerical eigenvalue cross-check:** the illustrative 4×4 matrix was recomputed in a local NumPy execution; eigenvalues were approximately \(0,\ 1.67416574,\ 0.92583426,\ 1\), with \(\rho(A)=1.6741657386773943\). This reproduces the illustrative value, not an empirical result.
