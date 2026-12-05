@@ -133,10 +133,15 @@ jobs:
           PYTHONPATH: 04_IMPLEMENTATIONS/Python
         run: python 04_IMPLEMENTATIONS/Python/sha02_192_round_trace.py --output-dir build/sha02-192-round
 
-      - name: Verify the generated record
+      - name: Verify generated record and committed archive
         shell: bash
         run: |
           test "$(wc -l < build/sha02-192-round/SHA02_GENESIS_192_ROUND_TRACE.csv)" -eq 193
+          base64 --decode 07_ARCHIVE/SHA-02-R1/SHA02_GENESIS_192_ROUND_TRACE.csv.gz.base64 > build/sha02-192-round/COMMITTED_TRACE.csv.gz
+          cmp build/sha02-192-round/SHA02_GENESIS_192_ROUND_TRACE.csv.gz build/sha02-192-round/COMMITTED_TRACE.csv.gz
+          gzip -t build/sha02-192-round/COMMITTED_TRACE.csv.gz
+          gzip -dc build/sha02-192-round/COMMITTED_TRACE.csv.gz > build/sha02-192-round/RESTORED_TRACE.csv
+          cmp build/sha02-192-round/SHA02_GENESIS_192_ROUND_TRACE.csv build/sha02-192-round/RESTORED_TRACE.csv
           sha256sum build/sha02-192-round/SHA02_GENESIS_192_ROUND_TRACE.csv
           sha256sum build/sha02-192-round/SHA02_GENESIS_192_ROUND_TRACE.csv.gz
           cat build/sha02-192-round/SHA02_GENESIS_192_ROUND_TRACE_METADATA.json
