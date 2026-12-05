@@ -57,3 +57,15 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **master:** not modified by these bootstrap writes.
 - **Tests:** no SHA-02, SHAKE256, TupleHash, GI numerical, C++ or benchmark test was run as part of this bootstrap.
 - **Verification level:** GitHub write/read-back confirmed for the listed files; this is not an independent repository audit.
+
+
+## 2026-12-05 — Draft review opened
+
+- **Pull request:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/1
+- **PR number:** 1
+- **Source branch:** `research/bootstrap-r1`
+- **Target branch:** `master`
+- **State:** OPEN / DRAFT / NOT MERGED.
+- **Head commit at PR creation:** `8a068cf69cd6e6e3083afa758ca887bc5b15556e`
+- **Purpose:** Kapitány review of governance/index bootstrap and GI transcription correction.
+- **No direct write to master and no merge operation was performed.**
