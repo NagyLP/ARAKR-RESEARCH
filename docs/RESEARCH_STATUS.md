@@ -299,9 +299,9 @@ All are GitHub Actions execution results, not independent mathematical or crypto
 
 ## 2026-12-05 — GI I-branch feedback regression tests (PR #36–#37)
 
-- **Current master HEAD:** \`d963f7b03c983bbc61f5bc52efcab2dac029657c\`.
-- **PR #36:** merged the same-step I-feedback recurrence probe and three tests for the conditional exponential lower bound; merge commit \`f2e4918a9d59a8e2ac443bc4961064fd4f8ec23b\`.
-- **PR #37:** updated the synthetic report to EXECUTED and recorded CI logs; merge commit \`d963f7b03c983bbc61f5bc52efcab2dac029657c\`.
+- **Current master HEAD:** `d963f7b03c983bbc61f5bc52efcab2dac029657c`.
+- **PR #36:** merged the same-step I-feedback recurrence probe and three tests for the conditional exponential lower bound; merge commit `f2e4918a9d59a8e2ac443bc4961064fd4f8ec23b`.
+- **PR #37:** updated the synthetic report to EXECUTED and recorded CI logs; merge commit `d963f7b03c983bbc61f5bc52efcab2dac029657c`.
 
 ### CI execution evidence
 
