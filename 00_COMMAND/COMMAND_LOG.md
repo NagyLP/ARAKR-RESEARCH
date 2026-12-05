@@ -324,3 +324,15 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Artifact:** ID `15951490426`, 9,224 bytes, artifact ZIP SHA-256 `d1e4469d11909e4b05555c05c3973c615ad73a837a6bb2e5ce4816fd4e70a398`.
 - **Retention caveat:** workflow requested 400 days; GitHub capped the artifact at 90 days under repository policy.
 - **Classification:** EXECUTED_TEST / CROSS_IMPLEMENTATION_PASS; not third-party independent verification.
+
+
+## 2026-12-05 — PR #22 merge and repeated PR #21 validation
+
+- **Latest observed master HEAD:** `2ea106dd46bc8378abd320a9c87859e4fde878bf`, merge commit for PR #22 (GI stability audit).
+- **PR #21:** still open at the time of this log update; source branch `research/merge-automation-r3`; its base was PR #20 merge `8183e7b3ab05ba788fce4cd0e7daeb65e8161536`.
+- **Branch divergence:** master is three commits ahead of PR #21 branch due to PR #22; PR #21 has ten commits beyond the common base. Its changed file paths do not overlap PR #22's two changed files.
+- **SHA-02 run #47564294529:** SUCCESS; all five jobs succeeded, including `sha02-192-round-cpp-crosscheck`.
+- **Python research suite #47564294561:** SUCCESS.
+- **Full-header integration #47564294535:** SUCCESS.
+- **C++ cross-check job ID:** `145812431598`; Python and C++ outputs were generated and compared by `cmp`; job concluded SUCCESS.
+- **Classification:** EXECUTED_TEST / CROSS_IMPLEMENTATION_PASS; not external third-party audit.
