@@ -133,13 +133,35 @@ jobs:
           PYTHONPATH: 04_IMPLEMENTATIONS/Python
         run: python 04_IMPLEMENTATIONS/Python/sha02_192_round_trace.py --output-dir build/sha02-192-round
 
-      - name: Verify the generated record
+      - name: Generate the detailed 192-round JSONL trace
+        env:
+          PYTHONPATH: 04_IMPLEMENTATIONS/Python
+        run: python 04_IMPLEMENTATIONS/Python/sha02_round_trace.py --output build/sha02-192-round/SHA02_192_ROUND_TRACE_2026-12-05.jsonl
+
+      - name: Verify generated CSV against committed archive
         shell: bash
         run: |
           test "$(wc -l < build/sha02-192-round/SHA02_GENESIS_192_ROUND_TRACE.csv)" -eq 193
+          base64 --decode 07_ARCHIVE/SHA-02-R1/SHA02_GENESIS_192_ROUND_TRACE.csv.gz.base64 > build/sha02-192-round/COMMITTED_TRACE.csv.gz
+          cmp build/sha02-192-round/SHA02_GENESIS_192_ROUND_TRACE.csv.gz build/sha02-192-round/COMMITTED_TRACE.csv.gz
+          gzip -t build/sha02-192-round/COMMITTED_TRACE.csv.gz
+          gzip -dc build/sha02-192-round/COMMITTED_TRACE.csv.gz > build/sha02-192-round/RESTORED_TRACE.csv
+          cmp build/sha02-192-round/SHA02_GENESIS_192_ROUND_TRACE.csv build/sha02-192-round/RESTORED_TRACE.csv
           sha256sum build/sha02-192-round/SHA02_GENESIS_192_ROUND_TRACE.csv
           sha256sum build/sha02-192-round/SHA02_GENESIS_192_ROUND_TRACE.csv.gz
           cat build/sha02-192-round/SHA02_GENESIS_192_ROUND_TRACE_METADATA.json
+
+      - name: Verify the detailed JSONL trace and committed archive
+        shell: bash
+        run: |
+          trace=build/sha02-192-round/SHA02_192_ROUND_TRACE_2026-12-05.jsonl
+          test "$(wc -l < "$trace")" -eq 192
+          test "$(wc -c < "$trace")" -eq 61666
+          actual="$(sha256sum "$trace" | awk '{print $1}')"
+          expected="74f2a74bbc4b00143f3b5c734596ddbafa6a248fe32df2baec21cdeda81f8739"
+          test "$actual" = "$expected"
+          cmp "$trace" 07_ARCHIVE/SHA02_192_ROUND_TRACE_2026-12-05.jsonl
+          sha256sum "$trace"
 
       - name: Archive the CSV, compressed trace, and metadata
         uses: actions/upload-artifact@v4

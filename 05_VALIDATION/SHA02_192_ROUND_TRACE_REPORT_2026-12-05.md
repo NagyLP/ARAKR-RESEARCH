@@ -71,3 +71,20 @@ This is a new deterministic instrumented trace, not a recovered historical SHA-0
 GitHub Actions run [#47561777917](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47561777917) completed successfully for the SHA-02 reference workflow. The workflow includes the `sha02-192-round-trace` job, which runs the seven trace tests, regenerates CSV/gzip/metadata, validates the CSV row count, calculates both checksums, and uploads artifact `SHA02-GENESIS-192-ROUND-R1` with 400-day retention.
 
 The integrated Python test suite also ran as [#47561777889](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47561777889). The trace files are additionally committed in the repository, so the record does not depend solely on the expiring Actions artifact.
+
+
+## Supplementary canonical JSONL record
+
+The repository now also carries a detailed canonical JSONL encoding of all 192 compression rounds. This is supplementary to the CSV trace/archive and preserves the same round-level fields in a machine-readable record.
+
+- Generator: `04_IMPLEMENTATIONS/Python/sha02_round_trace.py`.
+- Tests: `05_VALIDATION/test_sha02_round_trace.py`.
+- Archive: `07_ARCHIVE/SHA02_192_ROUND_TRACE_2026-12-05.jsonl`.
+- Checksum manifest: `07_ARCHIVE/SHA02_192_ROUND_TRACE_SHA256SUMS.txt`.
+- Record count: 192.
+- Byte length: 61,666.
+- SHA-256: `74f2a74bbc4b00143f3b5c734596ddbafa6a248fe32df2baec21cdeda81f8739`.
+
+The test suite checks the three block starting states explicitly: SHA-256 IV for the first block, C1 after the first 64-byte block for the second first-hash block, and SHA-256 IV reset for the second hash. It also checks per-round state continuity and byte-for-byte regeneration of the committed JSONL archive.
+
+The SHA-02 workflow now regenerates both CSV and JSONL records, verifies the CSV gzip against the committed base64 archive, and compares the generated JSONL byte-for-byte with the committed source artifact. This remains author-generated instrumentation plus CI execution evidence, not independent third-party verification.
