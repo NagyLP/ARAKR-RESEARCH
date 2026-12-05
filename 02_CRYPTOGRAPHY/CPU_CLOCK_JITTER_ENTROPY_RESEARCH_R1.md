@@ -1,7 +1,7 @@
 # AI-Parameter Integrity and CPU Timing-Jitter Entropy — R1
 
 **Date:** 2026-12-05  
-**Baseline:** master at 2485be6d827ce5f20d43b59afd2de889b9361e25  
+**Baseline for R2 correction:** master at 209e2120a43489eab0b7da6b54947ce34e1f5e80 (post-PR #51)  
 **Source attachment reviewed:** Gemini(1).docx, 7 pages  
 **Evidence status:** SOURCE_FACT + DERIVATION + HYPOTHESIS + OPEN_QUESTION  
 **Implementation status:** RESEARCH NOTE ONLY — no ARAKR hardware entropy source or new cipher is implemented.
@@ -10,9 +10,9 @@
 
 The two directions have different, complementary roles:
 
-1. **CPU execution-time jitter** is a plausible physical noise source. Properly collected and assessed, it can contribute entropy to a standard random-bit-generation pipeline. The promising mechanism is *timing jitter*, not the mere fact that a CPU changes its nominal clock frequency.
+1. **CPU execution-time jitter** is a candidate *non-physical* entropy source in the NIST SP 800-90B classification used by Jitterentropy. It is hardware-dependent timing variability measured while fixed operations execute against a high-resolution timer. It is not the same thing as measuring physical oscillator/PLL phase noise or directly reading the live CPU core frequency.
 2. **AI model parameters** are useful as a deterministic model identity / integrity input once checkpoint contents have a canonical serialization. A hash of weights does not turn the weights into a source of entropy or a cryptographic key.
-3. **Hybrid candidate:** use an assessed physical entropy source (possibly CPU timing jitter) to seed a standard DRBG; use a canonical AI-model fingerprint as public context or a domain-separation value when deriving model-bound keys. The model fingerprint must not be counted as additional entropy.
+3. **Hybrid candidate:** use an assessed entropy source (which may be classified as physical or non-physical) to seed a standard DRBG; use a canonical AI-model fingerprint as public context or a domain-separation value when deriving model-bound keys. The model fingerprint must not be counted as additional entropy.
 
 This architecture is more defensible than treating neural-network weights as secret keys or creating a bespoke cipher directly from observed CPU frequency changes.
 
@@ -122,11 +122,11 @@ The residual ηn is **not** automatically random or unpredictable. It may contai
 
 ## 4. Cryptographic interpretation of CPU timing jitter
 
-A relevant existing design family already exists: Jitterentropy gathers execution-time variations measured with a high-resolution timestamp. The Linux kernel exposes a CPU Jitter Non-Deterministic RNG configuration. The Jitterentropy project explicitly warns that hypervisors can trap/emulate timestamp instructions and degrade entropy, and recommends health tests and use as a seed source for a deterministic RNG when higher throughput is needed.
+A relevant existing design family already exists: Jitterentropy gathers execution-time variations using a high-resolution timer while fixed software operations execute. The Linux kernel exposes a CPU Jitter Non-Deterministic RNG configuration and describes it as a source intended to seed a deterministic RNG, not as a cryptographic whitener. The current Jitterentropy maintainer manual (version 3.4.0, dated 2026-07-29) characterizes its noise source as software-based: the measured entropy is associated with execution-time variation of the conditioning operation and the high-resolution timer. The manual attributes timing variation to CPU-component synchronization and wait states; it explicitly says this source does not depend on physical environmental properties such as temperature or voltage/current. This is materially different from directly measuring oscillator/PLL phase noise.
 
 NIST SP 800-90B specifies design and validation requirements for entropy sources, including min-entropy estimation and health testing. Its purpose is to assess the source before its output is combined with a deterministic generator. It is not enough to pass generic randomness tests on a byte stream.
 
-A public SP 800-90B non-proprietary assessment document for Kernel CPU Time Jitter (JENT v2.2.0) reports platform-specific raw-data min-entropy estimates. For the listed Xeon/OS combinations, the reported values in its table are approximately 2.93, 4.08, and 3.24 bits per 8-bit raw sample. These values belong to the stated implementation, CPUs, OS versions, and test procedure; they are not transferable entropy claims for arbitrary CPUs or this ARAKR project.
+NIST certificate E117 (2024-02-09) records JENT v2.2.0 as a **Non-Physical** source for three listed Xeon/Rocky Linux combinations. Its public-use document reports 57.9947 bits of entropy per 64-bit output. The raw-data table reports platform-specific min-entropy values of 2.929234, 4.083602, and 3.241812 bits per 8-bit sample; the document also reports a restart-test minimum of 1 bit. These are not transferable entropy claims for arbitrary CPUs or this ARAKR project. A later NIST certificate, E354 (2026-08-26), records JENT v3.4.0 as Non-Physical with a 256-bit full-entropy output for one listed environment: Rocky Linux 9 on Intel Xeon E3-1270 v6 (Kaby Lake). Its reuse status is restricted to the vendor. This is strong evidence for that assessed implementation/environment, not a universal CPU guarantee.
 
 ### Recommended architecture
 
@@ -159,9 +159,28 @@ Rules:
 - Do not assume all bits of a timestamp delta contain entropy.
 - Do not infer entropy from a uniform histogram or NIST SP 800-22 results alone.
 - Estimate min-entropy for the actual source and operating envelope; repeat restart and health testing.
-- Treat virtual machines and timestamp emulation as separate operating conditions.
+- Treat virtual machines and timestamp emulation as separate operating conditions. The JENT v3.4.0 manual argues that timing jitter can persist under common virtualization arrangements, but that is not a blanket guarantee for every hypervisor or timer implementation; evaluate the exact target environment.
 - On health-test failure, inhibit entropy output or fail closed according to the source design.
 - Prefer an established, reviewed entropy-source implementation and standard DRBG over a bespoke clock-derived cipher.
+
+## 4A. Direct oscillator / PLL phase noise — a separate research track
+
+The attachment's emphasis on clock-period change can be interpreted in two different ways:
+
+1. **Execution-time jitter:** measure the duration of a fixed operation using a high-resolution timer. This is the established Jitterentropy approach described above and is classified as non-physical in the cited NIST certificates.
+2. **Physical clock-source phase noise:** directly measure phase/frequency fluctuations of an oscillator or clock-generation circuit (for example, a reference oscillator or accessible clock output) with suitable calibrated instrumentation.
+
+These are not interchangeable. An invariant timestamp counter can tick at a fixed rate while the CPU core changes operating frequency. Conversely, observing frequency-state changes (DVFS/P-states/turbo) does not by itself establish unpredictable entropy: the changes may be workload- or policy-driven and can be externally influenced or predicted.
+
+A physical oscillator/PLL path therefore needs its own hardware access path, calibrated reference, phase-noise/time-interval measurements, adversary model, source-specific min-entropy assessment, and health tests. The CPU's internal core clock is commonly not exposed as a direct, user-readable signal. RDTSCP/TSC deltas alone must not be presented as direct core-clock phase-noise measurements.
+
+The proposed ARAKR experiment should keep separate columns for:
+- timestamp delta / measured execution duration;
+- available hardware frequency counters (where supported);
+- independent reference-clock or external phase-noise observations (only where instrumentation is available);
+- temperature, voltage, and load as explanatory covariates.
+
+Only raw noise from a separately assessed source receives entropy credit. Frequency, temperature, and workload telemetry are initially explanatory measurements, not credited entropy.
 
 ## 5. AI parameters: useful cryptographic role and limits
 
@@ -240,7 +259,7 @@ A sample count, output bit length, Shannon entropy estimate, or statistical-test
 
 ### Phase C — reference comparison
 
-Compare the ARAKR measurement harness against the established Jitterentropy implementation on the same host and conditions. The first target is reproducible raw-data collection and entropy assessment, not a custom RNG output.
+Compare the ARAKR measurement harness against the established Jitterentropy implementation on the same host and conditions. The first target is reproducible raw-data collection and entropy assessment, not a custom RNG output. The ARAKR harness must not claim equivalence to JENT's internal source or certification merely because it records timestamp deltas.
 
 ### Phase D — AI model identity
 
@@ -274,6 +293,11 @@ No SHA-03 or ARAKR training lock is changed by this note.
 2. NIST SP 800-90B, *Recommendation for the Entropy Sources Used for Random Bit Generation*: https://csrc.nist.gov/pubs/sp/800/90/b/final
 3. NIST SP 800-90B Non-Proprietary Public Use Document, *Kernel CPU Time Jitter*, v2.2.0 (2023-11-02): https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/entropy/E117_PublicUse.pdf
 4. Jitterentropy Library, design and operational considerations: https://github.com/smuellerDD/jitterentropy-library
+5. Stephan Müller, *CPU Time Jitter Based Non-Physical True Random Number Generator*, Jitterentropy v3.4.0 manual, 2026-07-29: https://chronox.de/jent/releases/3.6.0/CPU-Jitter-NPTRNG-v3.4.0.pdf
+6. NIST CMVP Entropy Certificate E117 (JENT v2.2.0, 2024-02-09): https://csrc.nist.gov/projects/cryptographic-module-validation-program/entropy-validations/certificate/117
+7. NIST CMVP Entropy Certificate E354 (JENT v3.4.0, 2026-08-26): https://csrc.nist.gov/projects/cryptographic-module-validation-program/entropy-validations/certificate/354
+8. Linux kernel CPU Jitter RNG configuration: https://github.com/torvalds/linux/blob/master/crypto/Kconfig
+9. NIST SP 800-90B final and current errata note: https://csrc.nist.gov/pubs/sp/800/90/b/final
 5. Linux kernel crypto/Kconfig, CPU Jitter RNG option: https://github.com/torvalds/linux/blob/master/crypto/Kconfig
 6. Intel, *64 and IA-32 Architectures Software Developer's Manual*, TSC frequency and constant-TSC behavior (October 2024): https://cdrdv2-public.intel.com/835781/325462-sdm-vol-1-2abcd-3abcd-4.pdf
 7. Qaiss et al., *ML Models Are Not Ciphers: Power Analysis for Weight Extraction Is Harder Than You Think*, arXiv:2611.12532, 2026-11-09 (preprint): https://arxiv.org/abs/2611.12532
