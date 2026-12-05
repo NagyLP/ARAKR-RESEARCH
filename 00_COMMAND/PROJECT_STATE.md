@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD at this snapshot: `e103a0dcc7004cc4ec594506b8cb3fa797b71f54` (PR #30 merge; verified 2026-12-05)
+- Master HEAD at this snapshot: `7f3ff0d2e7ed9c3d91c3875cc0ed8153b560b969` (PR #34 merge; verified 2026-12-05)
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -31,6 +31,9 @@
 | #28 | GI source reconciliation and conditional I-branch exponential lower bound | `ef6c11628f2ef583d3a06c94504dd95e1499658c` | MERGED (owner merge) |
 | #29 | CI check-name disambiguation and Ruleset profile | `c6c9fd58f800ce6713b5cf6c2125728eefe6116d` | MERGED |
 | #30 | Identify ChatGPT Codex Connector bypass and document remediation | `e103a0dcc7004cc4ec594506b8cb3fa797b71f54` | MERGED |
+| #32 | Canonical SHA-02 192-round JSONL trace and archive integrity checks | `7b3677a5314dafb5259a7adc2746647b12f333b7` | MERGED |
+| #33 | UPN source reconciliation for M4/H9 semantics and same-step recurrence notation | `0ac63e6d0dbdf3377cceb318b2806ee72e9cbded` | MERGED (owner merge) |
+| #34 | H9 operational-state clarification in GI audit | `7f3ff0d2e7ed9c3d91c3875cc0ed8153b560b969` | MERGED |
 
 ## Current research status
 
@@ -202,16 +205,48 @@ Open review packets:
 - **PR #29:** assistant merge; unique PR status-check names and Ruleset policy profile. PR CI: #47567609145, #47567609135 (5/5), #47567609352 — SUCCESS. Post-merge Python #47567663824 — SUCCESS.
 - **PR #30:** assistant merge; identified bypass actor 1144995 and documented removal of unconditional bypass. PR CI: #47567804616, #47567804722 (5/5), #47567804614 — SUCCESS. Post-merge Python #47567880987 — SUCCESS.
 - **GI audit:** `01_GI_MATHEMATICS/GI_STATE_SPACE_DIMENSION_AUDIT_R1.md` is present in master. The original equations are unchanged; the 4-state forward-Euler closure remains a candidate only. The conditional I-branch bound requires same-step `R_macro(t)`, non-negative E/I/D, `alpha,delta>=0`, `beta>0`, `eps2>0`, and `I0>0`. It is not a full-system stability theorem.
-- **Source limitations:** gamma(t) remains format-damaged; H9 remains undefined. The 2026-11-01 GI reconstruction is supporting evidence from partial UPN material, not the complete raw original Branch.
+- **Source limitations:** gamma(t) remains format-damaged. H9 has a documented 9w1 stability/harmonization analogy, but no mathematical mapping, units, domain, dependencies or time law. The UPN report and 2026-11-01 reconstruction are partial-source records, not the complete raw original Branch.
 - **Independent review:** Issues #4, #5 and #7 remain OPEN / UNASSIGNED. No Copilot agent session is verified active.
 - **Phase locks:** SHA-03 and ARAKR training remain LOCKED; no agent creation/activation or final architecture acceptance is claimed.
 
 ### Ruleset snapshot — ID 28832691 (`Elsőtiszt`)
 
 - Enforcement: ACTIVE; target: `~DEFAULT_BRANCH` (master).
-- Current rules array: `non_fast_forward` only (force-push block). It does not yet require a PR, passing status checks, conversation resolution, or approvals.
+- Current rules array: `non_fast_forward` and `deletion` (force-push and branch-deletion blocks). It still does not require a PR, passing status checks, conversation resolution, or approvals.
 - Bypass actor: Integration ID `1144995`, identified as the ChatGPT Codex Connector; `bypass_mode=always`. Removal is recommended and is not yet confirmed.
 - Repository `allow_auto_merge=true` is only feature availability; unattended auto-merge is not considered configured or safe without required rules.
 - Verified PR check contexts: `python-tests-pull_request`, `python-reference`, `bitcoin-core-cpp`, `sha02-core-cblockheader-integration`, `sha02-192-round-trace`, `sha02-192-round-cpp-crosscheck`, `full-header-cblockheader-integration`.
 - `python-tests-push` is the push/post-merge check, not the PR gate.
 - No native local `git pull` is claimed; branch/file/PR operations were performed through GitHub integration.
+
+
+## 2026-12-05 — Current snapshot after PR #34
+
+- **Observed master HEAD:** `7f3ff0d2e7ed9c3d91c3875cc0ed8153b560b969`.
+- **PR #32:** merged SHA-02 canonical 192-round JSONL trace, tests, checksum manifest, report update, and stronger archive-verification workflow. Merge commit: `7b3677a5314dafb5259a7adc2746647b12f333b7`.
+- **PR #33:** merged by the repository owner. Added UPN GI source reconciliation and updated the dimensional/state-space audit and GI index. Merge commit: `0ac63e6d0dbdf3377cceb318b2806ee72e9cbded`.
+- **PR #34:** merged H9 state-space clarification. Merge commit: `7f3ff0d2e7ed9c3d91c3875cc0ed8153b560b969`.
+- **PR #32 CI:** Python #47569035748 SUCCESS; SHA-02 #47569035648 all 5 jobs SUCCESS; full-header #47569035647 SUCCESS. Post-merge Python #47569131639 SUCCESS.
+- **PR #33 CI:** Python #47569407165 SUCCESS; SHA-02 #47569407324 all 5 jobs SUCCESS; full-header #47569407174 SUCCESS. Post-merge Python #47569420253 SUCCESS.
+- **PR #34 CI:** Python #47569437338 SUCCESS; SHA-02 #47569437303 all 5 jobs SUCCESS; full-header #47569437293 SUCCESS. Post-merge Python #47569509712 SUCCESS.
+- **SHA-02 JSONL:** `07_ARCHIVE/SHA02_192_ROUND_TRACE_2026-12-05.jsonl`, 192 records, 61,666 bytes, SHA-256 `74f2a74bbc4b00143f3b5c734596ddbafa6a248fe32df2baec21cdeda81f8739`. This is a newly generated Python trace, not historic log recovery or third-party independent verification.
+- **Archive integrity CI:** regenerated CSV gzip is byte-compared against the committed base64 archive, decompressed and compared to regenerated CSV; JSONL is regenerated, count/size/checksum checked, and byte-compared to committed JSONL.
+- **GI source correction:** UPN Section 4.5 describes M4 as a 4w5 creativity/whimsy analogy and H9 as a 9w1 stability/harmonization analogy. Neither mapping is numerically operationalized. The complete gamma(t) remains format-damaged.
+- **GI recurrence source:** UPN Section 4.6 explicitly writes Luck(t) and R_macro(t) as current-step E/I/D inputs. The UPN report is a partial forensic reconstruction, not the complete raw Branch export.
+- **H9 state-space:** H9 is semantically described but its mathematical scalar/function mapping, units, range, dependencies and time law remain missing.
+- **Conditional I-branch result:** supported by same-step UPN recurrence notation under the stated non-negative state/coefficient assumptions; still not a full-system Jacobian/stability theorem.
+- **Old PRs #15, #17 and #26:** CLOSED / SUPERSEDED, not merged. Unique JSONL trace content and CSV archive verification were transferred into current-master PR #32; the original profiles/source files were already present in master.
+- **Independent review:** Issues #4, #5 and #7 remain OPEN / UNASSIGNED. No Copilot session is confirmed active.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED; no additional agents created or activated.
+
+### Ruleset snapshot — ID 28832691 (`Elsőtiszt`)
+
+- Enforcement: ACTIVE; target: `~DEFAULT_BRANCH` (master).
+- Latest API rules: `non_fast_forward` and `deletion` — force push and branch deletion are blocked.
+- No PR-required rule, required status-check rule, conversation-resolution rule, or approval rule is present.
+- Bypass actor: Integration ID `1144995` / ChatGPT Codex Connector; `bypass_mode=always`. Removal remains recommended and is not confirmed.
+- Repository `allow_auto_merge=true` enables the Auto-merge feature, but does not automatically enable Auto-merge on each PR.
+- Per-PR Auto-merge was attempted on PR #32 after all conditions were already clean; GitHub rejected it with `Pull request is in clean status`. PR #32 was then merged by an explicit merge-commit action after all seven checks passed.
+- Required PR check contexts have been verified by successful PR runs: `python-tests-pull_request`, `python-reference`, `bitcoin-core-cpp`, `sha02-core-cblockheader-integration`, `sha02-192-round-trace`, `sha02-192-round-cpp-crosscheck`, `full-header-cblockheader-integration`.
+- `python-tests-push` is the post-push/post-merge check, not a required PR check.
+- No native local `git pull` is claimed; repository operations were performed through the GitHub integration.

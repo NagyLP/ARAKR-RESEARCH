@@ -383,7 +383,7 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Files:** GI state-space audit and GI README index.
 - **Source:** Library reconstruction dated 2026-11-01 gives explicit `Luck(t)` and `R_macro(t)`, but is based on partial UPN material and is not the complete original Branch.
 - **Derivation:** conditional exponential lower bound `I_t >= (1+eps2*beta)^t*I_0` for current-step macro input, non-negative E/I/D, `alpha,delta>=0`, `beta>0`, `eps2>0`, `I_0>0`.
-- **Limit:** not a full-system stability theorem; time-index interpretation requires full raw-source authentication. gamma(t) damaged; H9 undefined.
+- **Limit:** not a full-system stability theorem; time-index interpretation requires full raw-source authentication. gamma(t) damaged; H9's mathematical mapping is unspecified (its 9w1 semantic analogy is documented in UPN-REPORT).
 - **CI:** Python #47567296671 SUCCESS; SHA-02 #47567296690 5/5 SUCCESS; CBlockHeader #47567296628 SUCCESS.
 - **Issue #5:** reviewer request extended; remains OPEN / UNASSIGNED.
 
@@ -411,7 +411,56 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 ## 2026-12-05 — Ruleset observation after owner UI changes
 
 - **Ruleset:** `Elsőtiszt`, ID `28832691`, active, target `~DEFAULT_BRANCH` (master).
-- **Latest observed rules:** `non_fast_forward` only. This blocks force pushes but does not require PRs, CI checks, reviews or conversation resolution.
+- **Ruleset snapshot at this earlier point:** `non_fast_forward` only. This blocked force pushes but did not require PRs, CI checks, reviews or conversation resolution; a later UI/API snapshot on 2026-12-05 also shows `deletion`.
 - **Bypass:** Integration ID `1144995` / ChatGPT Codex Connector remains with `always` mode.
 - **Outstanding:** owner-side Ruleset settings and bypass removal are not yet confirmed. Do not say the master branch is fully protected.
 - **Verified PR status checks:** all seven exact names are recorded in `00_COMMAND/GITHUB_RULESET_PROFILE_R1.md`.
+
+
+## 2026-12-05 — PR #32: SHA-02 canonical JSONL round trace
+
+- **Branch:** `research/sha02-roundtrace-jsonl-r2`.
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/32 — MERGED.
+- **Merge commit:** `7b3677a5314dafb5259a7adc2746647b12f333b7`.
+- **Files:** `04_IMPLEMENTATIONS/Python/sha02_round_trace.py`, `05_VALIDATION/test_sha02_round_trace.py`, supplementary report, canonical 192-row JSONL archive, checksum manifest and SHA-02 workflow update.
+- **Archive:** 61,666 bytes; SHA-256 `74f2a74bbc4b00143f3b5c734596ddbafa6a248fe32df2baec21cdeda81f8739`.
+- **PR CI:** Python #47569035748 SUCCESS; SHA-02 #47569035648 all five jobs SUCCESS; full-header #47569035647 SUCCESS.
+- **Auto-merge attempt:** per-PR Auto-merge was attempted after the PR had reached clean status. GitHub returned `Pull request is in clean status`. The PR was then merged by explicit merge-commit action after checks were inspected.
+- **Post-merge Python:** #47569131639 SUCCESS.
+- **Classification:** executed CI tests and author-generated trace; not historical trace recovery or independent third-party audit.
+
+## 2026-12-05 — PR #33: UPN GI source reconciliation
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/33 — MERGED by repository owner.
+- **Merge commit:** `0ac63e6d0dbdf3377cceb318b2806ee72e9cbded`.
+- **Files:** `UPN_GI_SOURCE_RECONCILIATION_R1.md`, updated GI state-space audit and GI README index.
+- **Source:** UPN-REPORT Sections 4.5–4.6 (Library record). The source is partial; no complete raw Branch export or full original server-side chronology is claimed.
+- **Findings:** M4 is described as 4w5 creativity/whimsy; H9 as 9w1 stability/harmonization; gamma(t) remains format-damaged; recurrence inputs explicitly use current-step Luck(t) and R_macro(t).
+- **PR CI:** Python #47569407165 SUCCESS; SHA-02 #47569407324 all five jobs SUCCESS; full-header #47569407174 SUCCESS.
+- **Post-merge Python:** #47569420253 SUCCESS.
+
+## 2026-12-05 — PR #34: H9 state-space clarification
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/34 — MERGED.
+- **Merge commit:** `7f3ff0d2e7ed9c3d91c3875cc0ed8153b560b969`.
+- **File:** `01_GI_MATHEMATICS/GI_STATE_SPACE_DIMENSION_AUDIT_R1.md`.
+- **Change:** H9 is represented as a semantically described but mathematically unoperationalized input. Its scalar/function mapping, units, domain, dependencies and time law remain open.
+- **PR CI:** Python #47569437338 SUCCESS; SHA-02 #47569437303 all five jobs SUCCESS; full-header #47569437293 SUCCESS.
+- **Post-merge Python:** #47569509712 SUCCESS.
+
+## 2026-12-05 — Stale SHA-02 PRs closed as superseded
+
+- **PR #15:** CLOSED / SUPERSEDED, not merged. Its detailed JSONL generator, tests, archive and checksum were transferred to a fresh master-based branch and merged via PR #32.
+- **PR #17:** CLOSED / SUPERSEDED, not merged. Its committed CSV gzip archive verification was transferred into the SHA-02 workflow in PR #32.
+- **PR #26:** CLOSED / SUPERSEDED, not merged. Its source audit, native harness, CI workflow and specialist profile files were already present in master; no unique unmerged implementation remained.
+- Each PR received a comment documenting the superseding path and merge location.
+
+## 2026-12-05 — Current Ruleset / Auto-merge observation
+
+- Ruleset `Elsőtiszt`, ID `28832691`, ACTIVE on `~DEFAULT_BRANCH`.
+- Latest observed rules: `non_fast_forward` and `deletion`.
+- No PR requirement, required status-check rule, conversation-resolution rule or approval rule is present.
+- Bypass actor `1144995` is the ChatGPT Codex Connector and retains `always` mode.
+- Repository-level `allow_auto_merge=true` is feature availability only. It does not enable per-PR Auto-merge by itself.
+- Per-PR Auto-merge enable was rejected on PR #32 because GitHub already considered it clean; explicit merge was then performed after all seven checks passed.
+- A safe automated merge gate still requires the live Ruleset to require PRs and exact status contexts, and requires removal or explicit reconsideration of the unconditional bypass.

@@ -4,7 +4,7 @@
 **Audit snapshot:** 2026-12-05 (Europe/Budapest)  
 **Repository:** [NagyLP/ARAKR-RESEARCH](https://github.com/NagyLP/ARAKR-RESEARCH) — PUBLIC by Kapitány instruction  
 **Default branch:** `master`  
-**Master HEAD:** `e103a0dcc7004cc4ec594506b8cb3fa797b71f54` (PR #30 merge; verified 2026-12-05)
+**Master HEAD:** `7f3ff0d2e7ed9c3d91c3875cc0ed8153b560b969` (PR #34 merge; verified 2026-12-05)
 
 ## Merged work
 
@@ -199,9 +199,99 @@ The original MASTER-R1 equations remain unchanged. The new state-space audit doc
 ### Ruleset `Elsőtiszt` (ID 28832691)
 
 - Active and targets the default branch.
-- The latest API read-back contains only `non_fast_forward` (force-push block).
+- The earlier snapshot contained `non_fast_forward`; a subsequent live Ruleset read-back on 2026-12-05 also shows `deletion`.
 - No required PR rule, required status-check rule, required conversation-resolution rule, or approval rule is present yet.
 - Bypass actor ID `1144995` is ChatGPT Codex Connector with `always` bypass. Removal is recommended; owner action remains pending.
 - Exact verified PR check contexts: `python-tests-pull_request`, `python-reference`, `bitcoin-core-cpp`, `sha02-core-cblockheader-integration`, `sha02-192-round-trace`, `sha02-192-round-cpp-crosscheck`, `full-header-cblockheader-integration`.
 - Keep `python-tests-push` separate from required PR checks.
 - Ruleset still needs owner-side configuration and a test PR to verify enforcement. Repository Auto-merge availability does not prove a safe unattended merge policy.
+
+
+## 2026-12-05 — PR #32–#34 merged; SHA-02 JSONL and GI source refinements
+
+- **Current master HEAD:** `7f3ff0d2e7ed9c3d91c3875cc0ed8153b560b969`.
+- **PR #32** — canonical SHA-02 192-round JSONL trace, tests, checksum manifest and archive integrity CI: merged as `7b3677a5314dafb5259a7adc2746647b12f333b7`.
+- **PR #33** — UPN source reconciliation for M4/H9 semantics and same-step recurrence notation: merged by repository owner as `0ac63e6d0dbdf3377cceb318b2806ee72e9cbded`.
+- **PR #34** — H9 operational-state clarification in the GI state-space audit: merged as `7f3ff0d2e7ed9c3d91c3875cc0ed8153b560b969`.
+
+### CI evidence
+
+| PR | Workflow | Result |
+|---|---|---|
+| #32 | Python #47569035748 | SUCCESS |
+| #32 | SHA-02 #47569035648 | 5/5 jobs SUCCESS |
+| #32 | Full header #47569035647 | SUCCESS |
+| #32 | Post-merge Python #47569131639 | SUCCESS |
+| #33 | Python #47569407165 | SUCCESS |
+| #33 | SHA-02 #47569407324 | 5/5 jobs SUCCESS |
+| #33 | Full header #47569407174 | SUCCESS |
+| #33 | Post-merge Python #47569420253 | SUCCESS |
+| #34 | Python #47569437338 | SUCCESS |
+| #34 | SHA-02 #47569437303 | 5/5 jobs SUCCESS |
+| #34 | Full header #47569437293 | SUCCESS |
+| #34 | Post-merge Python #47569509712 | SUCCESS |
+
+All are GitHub Actions execution results, not independent mathematical or cryptographic reviews.
+
+### SHA-02 JSONL round trace
+
+- Canonical JSONL: `07_ARCHIVE/SHA02_192_ROUND_TRACE_2026-12-05.jsonl`.
+- 192 round records; 61,666 bytes.
+- SHA-256: `74f2a74bbc4b00143f3b5c734596ddbafa6a248fe32df2baec21cdeda81f8739`.
+- Three compression blocks: first SHA-256 block 0; first SHA-256 block 1; second SHA-256 block 0.
+- Tests verify block-start states (IV, C1, IV), round continuity, C1/C2/C3 and displayed hash, padding, archive equality and CLI regeneration.
+- Workflow now checks the committed CSV gzip archive against the freshly generated file and verifies byte-for-byte JSONL regeneration.
+- This is new author-generated trace instrumentation, not historical log recovery or third-party verification.
+
+### GI UPN source reconciliation
+
+- UPN-REPORT Sections 4.5–4.6 now recorded in `01_GI_MATHEMATICS/UPN_GI_SOURCE_RECONCILIATION_R1.md`.
+- M4 is described as a 4w5 creativity/whimsy analogy; H9 as a 9w1 stability/harmonization analogy.
+- Neither analogy supplies a calibrated numerical mapping, units, domain, dependencies or time law.
+- `gamma(t)` remains format-damaged and is not reconstructed.
+- UPN Section 4.6 explicitly records same-step `Luck(t)` and `R_macro(t)` inputs. The source report remains partial and is not the complete raw Branch export.
+- H9 therefore has a known semantic role but remains mathematically unoperationalized.
+- The conditional I-branch lower bound still does not establish a full-system Jacobian or global stability theorem.
+
+### Outstanding independent review
+
+- Issue #5 remains OPEN / UNASSIGNED; it now includes the H9/M4 source distinction and the same-step recurrence proof request.
+- Issues #4 and #7 remain OPEN / UNASSIGNED.
+- No Copilot agent session is verified active.
+- SHA-03 and ARAKR training remain LOCKED.
+
+### Ruleset status
+
+- `Elsőtiszt` Ruleset ID 28832691 remains ACTIVE and targets the default branch.
+- Rules: `non_fast_forward` and `deletion` only.
+- PR-required, required-status-check, conversation-resolution and approval rules remain absent.
+- ChatGPT Codex Connector ID 1144995 retains `always` bypass; removal is recommended.
+- Repository Auto-merge capability is enabled, but per-PR Auto-merge requires an explicit per-PR action and only operates when outstanding merge conditions exist. A clean PR cannot be queued retroactively; PR #32's Auto-merge attempt returned `Pull request is in clean status`, then it was merged explicitly.
+
+
+## 2026-12-05 — PR #32–#34 validation and master state
+
+- **Current master HEAD:** `7f3ff0d2e7ed9c3d91c3875cc0ed8153b560b969`.
+- PR #32 merged canonical JSONL round trace; PR #33 merged UPN source reconciliation (owner merge); PR #34 clarified H9 state-space semantics.
+- Python/SHA-02/full-header CI all passed on the three PR heads:
+  - PR #32: #47569035748; #47569035648 (5/5); #47569035647.
+  - PR #33: #47569407165; #47569407324 (5/5); #47569407174.
+  - PR #34: #47569437338; #47569437303 (5/5); #47569437293.
+- Post-merge Python checks passed: #47569131639, #47569420253, #47569509712.
+- SHA-02 JSONL archive: 192 records, 61,666 bytes, SHA-256 `74f2a74bbc4b00143f3b5c734596ddbafa6a248fe32df2baec21cdeda81f8739`. This is newly generated author instrumentation, not historical log recovery or external audit.
+
+### GI source and review boundary
+
+- UPN Section 4.5: M4 = 4w5 creativity/whimsy analogy; H9 = 9w1 stability/harmonization analogy. Neither is numerically operationalized.
+- Full gamma(t) remains format-damaged.
+- UPN Section 4.6 explicitly gives same-step Luck(t) and R_macro(t) recurrence inputs; the UPN report is a partial reconstruction, not complete raw Branch export.
+- H9's scalar/function mapping, units, domain, dependencies and time law remain open.
+- Issue #5 remains OPEN / UNASSIGNED. The conditional I-branch bound is not a full-system Jacobian/stability theorem.
+
+### Ruleset and Auto-merge boundary
+
+- Ruleset `Elsőtiszt` remains ACTIVE on the default branch.
+- Live rules: `non_fast_forward` and `deletion`; no PR or required-status-check rules.
+- ChatGPT Codex Connector ID 1144995 still has `always` bypass.
+- Repository Auto-merge feature is enabled, but per-PR Auto-merge is not automatic. PR #32's post-checks attempt returned `Pull request is in clean status`; explicit merge followed.
+- Do not treat Auto-merge capability as a substitute for protected-branch conditions.
