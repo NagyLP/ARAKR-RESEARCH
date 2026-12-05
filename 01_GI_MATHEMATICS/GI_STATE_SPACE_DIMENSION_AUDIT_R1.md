@@ -67,16 +67,27 @@ The missing time arguments are intentionally not silently repaired here. All lat
 
 ### 2.1 Source reconciliation and notation provenance
 
-The repository baseline file \`research/GI/ORIGINAL_MODEL.md\` is explicitly marked as a partial transcription. Its recurrence shorthand omits time arguments on Luck, R_macro, and H9.
+The repository baseline file \`research/GI/ORIGINAL_MODEL.md\` is a partial transcription. Its recurrence shorthand omits time arguments on Luck and R_macro and does not fully specify H9.
 
-A separate Library reconstruction, *GI_Adaptacios_Rendszer_Matematikai_Rekonstrukcio_v1_0* (version 1.0, dated 2026-11-01), writes the three recurrences with \`Luck(t)\` and \`R_macro(t)\`; the D update uses \`H_9\` but still does not establish a formal time-dependence rule for H9. That reconstruction states that it uses a partial UPN summary and does not contain the complete raw original Branch export. It is therefore corroborating reconstruction evidence, not primary-source authentication of every index.
+A separate Library source, *UPN-REPORT – BRANCH JELENTÉS*, investigation ID \`UPN-ARAKR-2026-001\`, contains the relevant source-level statements in Sections 4.5–4.6. The report itself states that it is based on partial Branch material, does not have the full raw conversation export, and cannot authenticate all original server-side timestamps. It is therefore the strongest located source record for the present audit, but not a complete raw-Branch export.
 
-For this audit, the safest notation conclusion is:
+The UPN report provides two material clarifications:
 
-- \`R_macro(t)\` and \`Luck(t)\` are explicit in the mathematical reconstruction.
-- The intended same-step use in the recurrence is strongly suggested by that reconstruction, but must be checked against the complete original Branch before being treated as authenticated source syntax.
-- \`H_9\` is present but its definition, units, dependencies, and time-index remain unresolved.
-- The discrete index n used in the forward-Euler candidate remains an analysis convention, not a recovered source fact.
+1. **Semantic meaning of the dynamic-exponent components:** \`M_4\` is described as a 4w5 analogy (creativity/whimsy); \`H_9\` as a 9w1 analogy (stability/harmonization). These are descriptive analogies, not calibrated numeric parameters or mathematical functions.
+2. **Explicit recurrence indexing:** Section 4.6 writes the E, I, and D recurrences with current-step \`Luck(t)\` and \`R_macro(t)\` inputs. This is direct support in the UPN report for the same-step interpretation used in the conditional I-branch proof. The remaining limitation is source provenance: the UPN report is partial, not the complete raw Branch.
+
+The full \`gamma(t)\` expression is still identified as format-damaged in UPN Section 4.5. The report does not supply a recoverable formula.
+
+The corrected source conclusion is:
+
+- \`Luck(t)\` and \`R_macro(t)\` are explicit in UPN Section 4.6.
+- The current-step interpretation for the recurrence is documented in that report, subject to its partial-source limitation.
+- \`H_9\` is **semantically described**, not wholly undefined: it is a 9w1 stability/harmonization analogy. Its mathematical operationalization remains missing: no scalar mapping, formula, scale, units, domain, dependencies, or time law are supplied.
+- \`M_4\` has the corresponding 4w5 creativity/whimsy analogy, but no calibrated mathematical mapping.
+- \`gamma(t)\` remains unrecoverable from the available sources.
+- The discrete index n and forward-Euler accumulator remain analysis conventions, not recovered original equations.
+
+The 2026-11-01 mathematical reconstruction independently repeats the same-step recurrence notation and also records its own partial-source limitation. It is corroborating material, not a substitute for the UPN report or the complete original Branch.
 
 The reconstruction also separates the original A-D model layer from later E-F operationalizations. The later GI index/output equations must not be substituted into the original E/I/D equations or treated as mathematically equivalent.
 
@@ -196,7 +207,7 @@ A useful special case is the common proposal that E, I, D, and R_macro are dimen
 [Luck]=[R_{\mathrm{macro}}][O]T=T.
 \]
 
-But the E recurrence contains \`Luck(t)-E(t)\`; its two terms would have units T and 1, respectively. That subtraction is undefined. Because the mismatch occurs inside the parentheses, changing the numerical value of a dimensionless \`epsilon1\` cannot repair it.
+But the E recurrence contains `Luck(t)-E(t)`; its two terms would have units T and 1, respectively. That subtraction is undefined. Because the mismatch occurs inside the parentheses, changing the numerical value of a dimensionless `epsilon1` cannot repair it.
 
 At least one explicit convention is required, for example:
 
@@ -209,7 +220,7 @@ Both are possible dimensional repairs, not original equations. The 2026-11-01 re
 
 ## 4. Time-index and integration consistency
 
-The repository's partial transcription combines a continuous integral with recurrence notation `t+1`. The 2026-11-01 reconstruction explicitly attaches `(t)` to `Luck` and `R_macro` in the recurrence inputs, but its provenance is a partial UPN summary rather than the complete raw original Branch. Thus same-step evaluation is supported by a later reconstruction, while the exact original indexing and update order are not yet authenticated. These are distinct interpretations:
+The repository's partial MASTER-R1 transcription combines a continuous integral with recurrence notation `t+1`. UPN-REPORT Section 4.6 explicitly writes `Luck(t)` and `R_macro(t)` on the right-hand sides of the E/I/D recurrences; the 2026-11-01 reconstruction repeats this same-step notation. Therefore the same-step input interpretation is documented in two partial-source records. The full raw original Branch is still needed to authenticate the exact chronology and update order beyond those records, while the time grid and meaning of one step remain unspecified. These are distinct interpretations:
 
 - **Continuous time:** t is physical time; the E/I/D equations need a differential or sampled-data interpretation.
 - **Discrete unit steps:** t is a step index; the integral's time unit and the meaning of a one-step interval must be specified.
@@ -307,7 +318,7 @@ This is a necessary-condition calculation for the stated candidate closure. It i
 
 ## 7. Original I-branch conditional exponential lower bound (no Luck closure)
 
-The reconstructed source writes the I recurrence with explicit same-step macro input:
+UPN-REPORT Section 4.6 explicitly writes the I recurrence with the current-step macro input; the 2026-11-01 reconstruction repeats the same form:
 
 \[
 I_{t+1}=I_t+\varepsilon_2R_{\mathrm{macro}}(t),
@@ -361,7 +372,7 @@ The following source decisions are blocking, not optional refinements:
 | ID | Required definition | Why it is required |
 |---|---|---|
 | GI-S01 | Exact `gamma(t)` formula, domain and dependencies | Defines R; determines whether R is merely an output or affects dynamics elsewhere |
-| GI-S02 | Exact `H9` definition, units, domain and time index | Required for D update and its derivatives/sign |
+| GI-S02 | Operational scalar/function mapping for the H9 9w1 stability/harmonization analogy; units, domain, dependencies and time law | The semantic label is known, but the D-update input cannot be numerically evaluated or differentiated until it is operationalized |
 | GI-S03 | Meaning of t, `t+1`, and \(\Delta t\) | Fixes the actual discrete transition and integral approximation |
 | GI-S04 | Units/scales for E, I, D, K, R, R_macro, Luck, O and all coefficients | Makes every sum/product/subtraction meaningful |
 | GI-S05 | Whether updates are simultaneous or sequential | Fixes the transition function and Jacobian |
@@ -374,7 +385,7 @@ Only after these definitions are recovered should the project construct the defi
 
 ## 9. Review and validation status
 
-- **Source transcription:** read back from `research/GI/ORIGINAL_MODEL.md`; notation cross-checked against the separate 2026-11-01 Library reconstruction. The latter is not a complete raw Branch export.
+- **Source transcription:** read back from `research/GI/ORIGINAL_MODEL.md`; recurrence and M4/H9 semantics cross-checked against UPN-REPORT Section 4.5–4.6 and the 2026-11-01 reconstruction. Both Library records state/reflect partial Branch provenance, not a complete raw export.
 - **Original I-branch exponential bound:** mathematically derived in Section 7 under β>0, ε2>0, non-negative E/I/D and α,δ≥0, with I0>0.
 - **Dimensional constraints:** derived conditionally in Sections 3–4.
 - **Four-state closure:** candidate only, inherited from the separate coupled-feedback audit.
@@ -386,4 +397,4 @@ Only after these definitions are recovered should the project construct the defi
 
 ## 10. Next research action
 
-Recover the authoritative source passages for `gamma(t)` and H9, and obtain the complete raw Branch export to authenticate the reconstructed time indices and update order. Preserve the exact source extract and provenance. Do not repair the equations by assumption. Once those inputs are available, create a separately versioned formal specification and only then derive the original model's state transition and Jacobian.
+Recover the complete raw Branch export and the damaged original `gamma(t)` expression. For H9, recover the mathematical mapping from its documented 9w1 stability/harmonization analogy to a scalar/function, including units, domain, dependencies and time law. Preserve exact source extracts and provenance. Do not infer the missing formula from the analogy. Once those inputs are available, create a separately versioned formal specification and only then derive the original model's state transition and Jacobian.
