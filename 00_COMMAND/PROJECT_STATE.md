@@ -177,3 +177,14 @@ Open review packets:
 - Python research suite #47564294561 and full-header integration #47564294535 passed.
 - The C++/Python trace outputs are byte-identical with matching SHA-256 checksum `b2ff531dca58c1aa18213d2d1da4c670b1cb5ba8d4eaea3ffd3627a220ae2c3e`.
 - No external independent audit is claimed. SHA-03 and ARAKR training remain LOCKED.
+
+
+## 2026-12-05 — PR #24 merged
+
+- PR #24 merged at `b9f94ae87edf6d5b00e971b42898c0267f121239`.
+- Added conditional coupled-feedback GI audit with a candidate discrete Luck-state closure and spectral-radius derivation.
+- This is not a proof about the original GI model; missing gamma(t), H9, time indexing and units remain unresolved.
+- Python suite #47564839060: 29 tests passed.
+- SHA-02 workflow #47564838961: all five jobs passed.
+- Issue #5 updated with an independent review request; no reviewer/agent is assigned.
+- SHA-03 and ARAKR training remain LOCKED.

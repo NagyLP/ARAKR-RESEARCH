@@ -151,3 +151,15 @@ A GitHub read-back comparison found an incorrect 16th Keccak round constant in a
 - **Automation status:** process documented; repository native auto-merge and `master` branch protection remain unconfirmed, so automatic unattended merge is not yet enabled.
 - **Agent status:** specialist Copilot profiles exist, but no sessions are confirmed active; Issues #4, #5 and #7 remain unassigned.
 - **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
+
+
+## 2026-12-05 — PR #24 merged: conditional GI coupled-feedback audit
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/24 — MERGED.
+- **Merge commit:** `b9f94ae87edf6d5b00e971b42898c0267f121239`.
+- **Merged artifact:** `01_GI_MATHEMATICS/GI_COUPLED_FEEDBACK_CONDITIONAL_AUDIT_R1.md`.
+- **Scope:** candidate discrete Luck-state closure; 4×4 state matrix; conditional spectral-radius greater-than-one result under positive constant feedback assumptions.
+- **Limit:** proposed closure only. This does not establish instability of the original GI model; gamma(t), H9, time indexing, units, and parameter ranges remain unresolved.
+- **CI:** Python suite #47564839060 SUCCESS, 29 tests; SHA-02 workflow #47564838961 SUCCESS, all five jobs. These are repository execution checks, not independent mathematical verification.
+- **Issue #5:** updated with the new derivation and explicit independent-review questions; still OPEN / UNASSIGNED.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
