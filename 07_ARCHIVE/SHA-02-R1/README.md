@@ -41,3 +41,10 @@ sha256sum SHA02_GENESIS_192_ROUND_TRACE.csv
 ```
 
 The generated trace is a fresh, reproducible Python reference record. It is not claimed to be a recovered historical SHA-02-R8 trace or a direct dump of Bitcoin Core's private compression state.
+
+
+## CI execution record
+
+GitHub Actions run [#47561777917](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47561777917) completed successfully. It runs the seven trace tests, regenerates CSV/gzip/metadata, checks for 193 CSV lines (header + 192 rows), calculates both checksums and uploads artifact `SHA02-GENESIS-192-ROUND-R1` with 400-day retention.
+
+The committed base64/gzip file and the generator are the durable repository archive; the Actions artifact is an additional convenient copy.

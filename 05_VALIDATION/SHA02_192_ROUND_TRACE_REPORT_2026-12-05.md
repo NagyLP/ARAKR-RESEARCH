@@ -3,7 +3,7 @@
 **Experiment ID:** ARAKR-SHA02-GENESIS-192R-R1  
 **Date:** 2026-12-05  
 **Classification:** EXECUTED_TEST / DETERMINISTIC_REFERENCE_TRACE  
-**Status:** Local execution PASS; GitHub Actions artifact pending.
+**Status:** Local and GitHub Actions execution PASS; compressed trace committed and CI artifact uploaded.
 
 ## Definition of the 192 rounds
 
@@ -68,4 +68,6 @@ Gzip:
 
 This is a new deterministic instrumented trace, not a recovered historical SHA-02-R8 log. It uses a transparent Python SHA-256 compression implementation and does not read Bitcoin Core's private internal SHA-256 state. The independent native Bitcoin Core CBlockHeader/HashWriter/CSHA256 integration is documented separately. No mining-performance inference is made.
 
-GitHub Actions will rerun the seven tests, generate CSV/gzip/metadata, and upload all three as artifact `SHA02-GENESIS-192-ROUND-R1` with 400-day retention. The CI artifact ID and run ID will be added after successful completion.
+GitHub Actions run [#47561777917](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47561777917) completed successfully for the SHA-02 reference workflow. The workflow includes the `sha02-192-round-trace` job, which runs the seven trace tests, regenerates CSV/gzip/metadata, validates the CSV row count, calculates both checksums, and uploads artifact `SHA02-GENESIS-192-ROUND-R1` with 400-day retention.
+
+The integrated Python test suite also ran as [#47561777889](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47561777889). The trace files are additionally committed in the repository, so the record does not depend solely on the expiring Actions artifact.

@@ -274,3 +274,26 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Branch:** `research/status-sync-sha02-fullheader-r1`.
 - **Purpose:** synchronize project state, status, command log, review queue, and SHA-02 evidence documents after PR #12 merged.
 - **No direct write to master.**
+
+
+## 2026-12-05 — PR #14 merged; 192-round archive and CI evidence in master
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/14
+- **State:** CLOSED / MERGED.
+- **Merged scope:** post-PR12 status synchronization, SHA-02 full-header evidence, new SHA-02 192-round trace generator/tests/archive, and CI integration.
+- **Trace workflow run:** https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47561777917 — SUCCESS.
+- **Integrated Python test suite:** https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47561777889.
+- **Artifact name:** `SHA02-GENESIS-192-ROUND-R1`; retention 400 days.
+- **Trace tests:** 7 local tests passed; the CI trace job completed successfully.
+- **CSV record:** 192 round rows + header; CSV SHA-256 `b2ff531dca58c1aa18213d2d1da4c670b1cb5ba8d4eaea3ffd3627a220ae2c3e`.
+- **Compressed record:** 8,110 bytes; gzip SHA-256 `0684a86e098b7d6ace4f2c070137abd4b8874a3b2972a4c92f0042873b3383cf`.
+- **Durable repository copy:** `07_ARCHIVE/SHA-02-R1/SHA02_GENESIS_192_ROUND_TRACE.csv.gz.base64`.
+- **Historical boundary:** fresh deterministic 3×64 trace, not recovery of a historical SHA-02-R8 trace and not a Core private-state dump.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
+
+## 2026-12-05 — CI evidence synchronization branch
+
+- **Branch:** `research/sha02-192-round-ci-evidence-r1`.
+- **Base:** current master after PR #14 merge.
+- **Purpose:** synchronize project status, archive README, SHA-02 source audit, execution report, and command log with successful 192-round trace CI.
+- **No direct write to master.**
