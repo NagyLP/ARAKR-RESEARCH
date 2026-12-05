@@ -4,7 +4,7 @@
 **Audit snapshot:** 2026-12-05 (Europe/Budapest)  
 **Repository:** [NagyLP/ARAKR-RESEARCH](https://github.com/NagyLP/ARAKR-RESEARCH) — PUBLIC by Kapitány instruction  
 **Default branch:** `master`  
-**Master HEAD:** `21c8e1eede078cef8a4ba66d478b0d26a552ffbf`
+**Master HEAD:** `265604a3b9a8ca1550179ef069c9339001db9`
 
 ## Merged work
 
@@ -14,6 +14,9 @@
 - [PR #6 — status synchronization](https://github.com/NagyLP/ARAKR-RESEARCH/pull/6): MERGED.
 - [PR #8 — SHA-02 Python Genesis reference](https://github.com/NagyLP/ARAKR-RESEARCH/pull/8): MERGED.
 - [PR #9 — SHA-02 native C++ harness, source audit and Copilot profile definitions](https://github.com/NagyLP/ARAKR-RESEARCH/pull/9): MERGED.
+- [PR #10 — post-PR9 status synchronization](https://github.com/NagyLP/ARAKR-RESEARCH/pull/10): MERGED.
+- [PR #11 — full CBlockHeader integration harness and test design](https://github.com/NagyLP/ARAKR-RESEARCH/pull/11): MERGED.
+- [PR #12 — enable full-header integration in the active SHA-02 workflow](https://github.com/NagyLP/ARAKR-RESEARCH/pull/12): MERGED.
 
 ## Workstream status
 
@@ -22,7 +25,7 @@
 | P0 | Repository infrastructure | Public repository, GitHub API read/write, branch/PR workflow and reproducible Python CI established. |
 | P1 | GI original model | MASTER-R1 E/I/D recurrences transcribed. gamma(t), H9, time indexing, units, and full state closure remain open. |
 | P1 | GI stability | Preliminary dimensional and conditional analysis documented. Full-system Jacobian and stability NOT established. Five synthetic tests passed locally and in CI. |
-| P2 | SHA-02 Bitcoin Core v27.0 | Exact source commit audited. Native Core CSHA256 harness executed successfully in Actions against a manually serialized 80-byte Genesis header. Full CBlockHeader integration remains pending. |
+| P2 | SHA-02 Bitcoin Core v27.0 | Exact source commit audited. Native Core CSHA256 and the full CBlockHeader::GetHash()/Serialize()/HashWriter path both executed successfully in Actions against the Genesis header. |
 | P2 | SHA-02 C1/C2/C3 | C1 from Python compression reference; C2/C3 and displayed hash reproduced by native Core CSHA256. All MASTER-R1 constants match. |
 | P2 | SHA-02 history | 192-round archive NOT ARCHIVED; independent review Issue #7 OPEN / UNASSIGNED. |
 | P2 | GI-SHA-1024 | SHAKE256 / TupleHash256 reference code and NIST sample test archived. Ten crypto tests passed; 1024-bit output length is not 512-bit collision security. |
@@ -41,12 +44,15 @@ GitHub Actions run [#47559633992](https://github.com/NagyLP/ARAKR-RESEARCH/actio
 - runner: Linux x86_64, GCC 15.2.0;
 - Python companion job: 7/7 tests passed.
 
-This verifies the Core SHA-256 primitive against a pre-serialized header buffer; it does not yet execute the complete `CBlockHeader::GetHash()` class/serialization route. C1 remains computed by the Python compression reference. The 192-round archive is missing.
+Runs [#47560825243](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825243) and [#47560825249](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825249) now execute the actual `CBlockHeader` type, Core `Serialize()`/`VectorWriter`, `CBlockHeader::GetHash()`, `HashWriter`, and `CSHA256` from the exact pinned source. The serialized header matches the 80-byte reference exactly and raw C3 / displayed hash match. C1 remains computed by the Python compression reference. The 192-round archive is missing.
 
 ## Other test evidence
 
 - [Crypto Actions run #47558215188](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47558215188): 10 tests passed.
 - [Integrated master run #47558329217](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47558329217): 15 tests passed (10 crypto + 5 GI synthetic).
+- [Full-header integration run #47560825243](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825243): actual header serialization and hash job SUCCESS.
+- [Combined SHA-02 run #47560825249](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825249): three jobs SUCCESS (native primitive, full header, Python reference).
+- [Integrated Python suite #47560825167](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825167): 22 tests passed.
 - These are EXECUTED_TEST results, not INDEPENDENTLY_VERIFIED results.
 
 ## Integrity correction
@@ -71,10 +77,16 @@ A GitHub read-back comparison found an incorrect 16th Keccak round constant in a
 
 ## Next technical priorities
 
-1. Add the complete `CBlockHeader::GetHash()` integration test.
-2. Recover the 192-round SHA-02 record from authoritative evidence or a defined instrumentation protocol.
-3. Activate specialist Copilot profiles through issue assignment if explicitly authorized by the Kapitány.
-4. Obtain independent reviews for SHA-02, GI and SHAKE/TupleHash.
-5. Recover gamma(t) and H9 from the authoritative historical GI source.
-6. Close GI dimensional and state/time definitions, then derive the coupled GI Jacobian.
-7. Freeze canonical GI-state serialization before digest-schema implementation.
+1. Recover the 192-round SHA-02 record from authoritative evidence or a defined instrumentation protocol.
+2. Activate specialist Copilot profiles through issue assignment if explicitly authorized by the Kapitány.
+3. Obtain independent reviews for SHA-02, GI and SHAKE/TupleHash.
+4. Recover gamma(t) and H9 from the authoritative historical GI source.
+5. Close GI dimensional and state/time definitions, then derive the coupled GI Jacobian.
+6. Freeze canonical GI-state serialization before digest-schema implementation.
+
+
+## Latest merge/status snapshot
+
+- PR #10 merged at `e0c0e3e2762559223c242e4d676d239f86309b8f`.
+- PR #11 merged at `c457c79b2d0a4bf0e807bc6a24b400c4a50a9ed5`.
+- PR #12 merged at `265604a3b9a8ca1550179ef069c9339001db9dd2`; its full-header CI job and companion SHA-02 checks passed.
