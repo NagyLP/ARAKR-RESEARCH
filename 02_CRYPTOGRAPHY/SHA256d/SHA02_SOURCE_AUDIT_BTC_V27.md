@@ -1,7 +1,7 @@
 # SHA-02 Source Audit — Bitcoin Core v27.0 Genesis SHA-256d
 
 **Audit ID:** ARAKR-SHA02-BC27-001  
-**Classification:** SOURCE_FACT + DERIVATION + EXECUTED_TEST (Python reference only)  
+**Classification:** SOURCE_FACT + DERIVATION + EXECUTED_TEST (Python and native Bitcoin Core C++ integration)  
 **Pinned repository:** https://github.com/bitcoin/bitcoin  
 **Pinned version / commit:** v27.0 / `d82283950f5ff3b2116e705f931c6e89e5fdd0be`  
 **Audit date:** 2026-12-05
@@ -14,9 +14,10 @@ Three evidence classes are kept separate:
 
 1. **Source trace:** behavior directly visible in the pinned Bitcoin Core files.
 2. **Python reference:** locally executed reconstruction of the serialized 80-byte header, C1 compression state, C2, C3, and displayed Genesis hash.
-3. **Native Core validation:** a C++ harness compiling the pinned `src/crypto/sha256.cpp` and calling `CSHA256` is provided with a dedicated GitHub Actions workflow. It remains PENDING until an Actions log confirms compilation and execution.
+3. **Native Core primitive validation:** the pinned `src/crypto/sha256.cpp` and `CSHA256` harness executed successfully in GitHub Actions.
+4. **Full header integration:** the actual `CBlockHeader` type, `Serialize()/VectorWriter`, `CBlockHeader::GetHash()`, `HashWriter`, and Core `CSHA256` implementation were compiled from the pinned source and executed successfully in GitHub Actions.
 
-The C++ harness tests Bitcoin Core's SHA-256 primitive against the exact manually serialized header. It does not instantiate the full `CBlockHeader` / `HashWriter` serialization stack. This limit is intentional and must not be overstated.
+The earlier primitive-only harness used a manually serialized 80-byte header. The later full-header harness closes that specific integration gap. The complete Bitcoin Core node is not built, and C1 is still obtained from the separate Python compression reference.
 
 ## 2. Source trace
 
@@ -119,8 +120,8 @@ Raw C3 is reversed byte-for-byte to form the displayed Genesis hash. Interpretin
 
 - Python reference: **EXECUTED** locally and in GitHub Actions run [#47559516998](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47559516998); seven unit tests passed.
 - Native Core `CSHA256` C++ harness: **EXECUTED / PASS** in GitHub Actions run [#47559516998](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47559516998). The workflow checked out the exact pinned Bitcoin Core commit, compiled `src/crypto/sha256.cpp`, ran the harness, and returned `RESULT=PASS`.
-- Full `CBlockHeader::GetHash()` runtime integration: not yet executed.
-- The C++ harness hashes the manually serialized header using Bitcoin Core's pinned `CSHA256` source. It does not instantiate the full Core header serialization class.
+- Full `CBlockHeader::GetHash()` runtime integration: **EXECUTED / PASS** in Actions runs [#47560825243](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825243) and [#47560825249](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825249). The actual Core header class, serializer, HashWriter and CSHA256 path were used.
+- The full integration test serializes the actual CBlockHeader instance through Core `VectorWriter` and `Serialize()`, compares all 80 bytes, calls the pinned `CBlockHeader::GetHash()`, and validates raw C3 and displayed hash.
 - No 192-round SHA-02 record is claimed.
 - No mining performance benchmark or 99% mining-loss claim is made.
 - No independent third-party source audit is claimed.
@@ -143,9 +144,31 @@ Observed native output:
 
 The harness does not compute C1 using Core's private internal state and does not instantiate the complete `CBlockHeader::GetHash()` serialization class. C1 remains calculated by the Python compression reference.
 
-## 7. Next steps
+## 7. Full CBlockHeader integration execution evidence
 
-1. Preserve the complete Actions log and toolchain details.
-2. If necessary, extend testing to the full `CBlockHeader::GetHash()` serialization stack.
-3. Generate the 192-round record only from an explicitly specified and instrumented execution.
+The actual pinned Core integration was executed in:
+- [Dedicated integration run #47560825243](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825243) — `cblockheader-integration` SUCCESS.
+- [Combined SHA-02 workflow #47560825249](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825249) — `bitcoin-core-cpp`, `cblockheader-integration`, and `python-reference` all SUCCESS.
+- [Integrated Python suite #47560825167](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825167) — 22 tests passed.
+
+The integration workflow verified the exact Bitcoin Core source commit, compiled `src/crypto/sha256.cpp` and `src/primitives/block.cpp` together with `04_IMPLEMENTATIONS/Cpp/sha02_cblockheader_integration.cpp`, then executed the harness.
+
+Observed output:
+
+```text
+serialized_header_bytes=80
+SERIALIZED_HEADER=0100000000000000000000000000000000000000000000000000000000000000000000003ba3edfd7a7b12b27ac72c3e67768f617fc81bc3888a51323a9fb8aa4b1e5e4a29ab5f49ffff001d1dac2b7c
+C3_RAW=6fe28c0ab6f1b372c1a6a246ae63f74f931e8365e15a089c68d6190000000000
+DISPLAYED_GENESIS_HASH=000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f
+RESULT=PASS
+```
+
+The run used Linux x86_64 and GCC 15.2.0. The exact serialized header matched the Genesis reference byte-for-byte; raw C3 and displayed hash also matched.
+
+## 8. Remaining work and limitations
+
+1. C1 is still obtained from the Python SHA-256 compression reference, not Core's private state.
+2. The complete Bitcoin Core node is not built or executed; the selected pinned translation units and full header hashing/serialization path are.
+3. The 192-round SHA-02 archive remains missing.
 4. Obtain the independent review requested in [GitHub issue #7](https://github.com/NagyLP/ARAKR-RESEARCH/issues/7).
+5. Preserve complete Actions logs and toolchain details with the archived run IDs.
