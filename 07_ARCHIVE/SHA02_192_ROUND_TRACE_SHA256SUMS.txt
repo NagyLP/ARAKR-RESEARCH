@@ -1,0 +1,6 @@
+SHA-02 Genesis 192-round trace checksum
+File: 07_ARCHIVE/SHA02_192_ROUND_TRACE_2026-12-05.jsonl
+Bytes: 61666
+SHA-256: 74f2a74bbc4b00143f3b5c734596ddbafa6a248fe32df2baec21cdeda81f8739
+Format: compact JSONL; sorted keys; ASCII; LF line ending
+Records: 192
