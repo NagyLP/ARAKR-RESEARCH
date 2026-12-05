@@ -257,9 +257,9 @@ It is Markovian only if all quantities needed at step n can be computed from the
 
 - \(M_n=\alpha E_n+\beta I_n+\delta D_n\) is a current-state function under the transcribed macro equation.
 - \(O_n\) may be a declared exogenous input sequence or a specified function of current state/time.
-- \(H9_n\) may be a declared exogenous input sequence or a specified function of current state/time.
-- If O or H9 has its own internal dynamics, that state must be added.
-- If either quantity depends on unrepresented history, the state must be augmented or the system is not Markov in the proposed four coordinates.
+- The H9 symbol has a documented 9w1 stability/harmonization analogy, but no operational scalar/function is specified. Until that mapping is recovered, it can only be represented abstractly as an unresolved input; whether it is exogenous, endogenous, fixed, or time-varying is unknown.
+- If O or the operationalized H9 input has its own internal dynamics, that state must be added.
+- If either input depends on unrepresented history, the state must be augmented or the system is not Markov in the proposed four coordinates.
 - L is sufficient for the integral memory only if the stated integral is the complete history dependence.
 
 The variable `gamma(t)` appears in the R equation but does not appear in the three transcribed E/I/D updates. It must not be inserted into the recurrence Jacobian unless an additional original equation establishes that coupling. If gamma is merely an exogenous output parameter, it need not be a state; if it is endogenous, its defining relation and any required state must be supplied.
