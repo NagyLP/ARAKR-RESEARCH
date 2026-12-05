@@ -117,18 +117,35 @@ Raw C3 is reversed byte-for-byte to form the displayed Genesis hash. Interpretin
 
 ## 5. Status and limitations
 
-- Python reference: **EXECUTED** locally; seven unit tests passed.
-- Native Core `CSHA256` C++ harness: implementation and CI workflow prepared; result **PENDING CI** until Actions logs are checked.
+- Python reference: **EXECUTED** locally and in GitHub Actions run [#47559516998](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47559516998); seven unit tests passed.
+- Native Core `CSHA256` C++ harness: **EXECUTED / PASS** in GitHub Actions run [#47559516998](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47559516998). The workflow checked out the exact pinned Bitcoin Core commit, compiled `src/crypto/sha256.cpp`, ran the harness, and returned `RESULT=PASS`.
 - Full `CBlockHeader::GetHash()` runtime integration: not yet executed.
 - The C++ harness hashes the manually serialized header using Bitcoin Core's pinned `CSHA256` source. It does not instantiate the full Core header serialization class.
 - No 192-round SHA-02 record is claimed.
 - No mining performance benchmark or 99% mining-loss claim is made.
 - No independent third-party source audit is claimed.
 
-## 6. Next steps
+## 6. Native C++ execution evidence
 
-1. Run the pinned-source C++ harness through GitHub Actions and archive the complete log.
-2. Fix build-harness defects without modifying the pinned Bitcoin Core source.
-3. If necessary, add a full Bitcoin Core build/integration path to test the complete `CBlockHeader::GetHash()` stack.
-4. Generate the 192-round record only from an explicitly specified and instrumented execution.
-5. Obtain the independent review requested in [GitHub issue #7](https://github.com/NagyLP/ARAKR-RESEARCH/issues/7).
+GitHub Actions run [#47559516998](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47559516998) completed successfully. Its `bitcoin-core-cpp` job:
+- checked out Bitcoin Core commit `d82283950f5ff3b2116e705f931c6e89e5fdd0be`;
+- built the portable standard implementation with `DISABLE_OPTIMIZED_SHA256`;
+- invoked `SHA256AutoDetect()`, which runs Bitcoin Core's internal SHA-256 self-test;
+- hashed the exact 80-byte serialized Genesis header via Core `CSHA256`;
+- checked the first digest C2, second digest C3, displayed Genesis hash, and chunked `Write()` equivalence;
+- printed `RESULT=PASS`.
+
+Observed native output:
+- C2: `af42031e805ff493a07341e2f74ff58149d22ab9ba19f61343e2c86c71c5d66d`
+- C3: `6fe28c0ab6f1b372c1a6a246ae63f74f931e8365e15a089c68d6190000000000`
+- displayed hash: `000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f`
+- chunked C2: identical to one-shot C2.
+
+The harness does not compute C1 using Core's private internal state and does not instantiate the complete `CBlockHeader::GetHash()` serialization class. C1 remains calculated by the Python compression reference.
+
+## 7. Next steps
+
+1. Preserve the complete Actions log and toolchain details.
+2. If necessary, extend testing to the full `CBlockHeader::GetHash()` serialization stack.
+3. Generate the 192-round record only from an explicitly specified and instrumented execution.
+4. Obtain the independent review requested in [GitHub issue #7](https://github.com/NagyLP/ARAKR-RESEARCH/issues/7).
