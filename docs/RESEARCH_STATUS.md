@@ -4,7 +4,7 @@
 **Audit snapshot:** 2026-12-05 (Europe/Budapest)  
 **Repository:** [NagyLP/ARAKR-RESEARCH](https://github.com/NagyLP/ARAKR-RESEARCH) — PUBLIC by Kapitány instruction  
 **Default branch:** `master`  
-**Master HEAD:** `7f3ff0d2e7ed9c3d91c3875cc0ed8153b560b969` (PR #34 merge; verified 2026-12-05)
+**Master HEAD:** `d963f7b03c983bbc61f5bc52efcab2dac029657c` (PR #37 merge; verified 2026-12-05)
 
 ## Merged work
 
@@ -295,3 +295,38 @@ All are GitHub Actions execution results, not independent mathematical or crypto
 - ChatGPT Codex Connector ID 1144995 still has `always` bypass.
 - Repository Auto-merge feature is enabled, but per-PR Auto-merge is not automatic. PR #32's post-checks attempt returned `Pull request is in clean status`; explicit merge followed.
 - Do not treat Auto-merge capability as a substitute for protected-branch conditions.
+
+
+## 2026-12-05 — GI I-branch feedback regression tests (PR #36–#37)
+
+- **Current master HEAD:** \`d963f7b03c983bbc61f5bc52efcab2dac029657c\`.
+- **PR #36:** merged the same-step I-feedback recurrence probe and three tests for the conditional exponential lower bound; merge commit \`f2e4918a9d59a8e2ac443bc4961064fd4f8ec23b\`.
+- **PR #37:** updated the synthetic report to EXECUTED and recorded CI logs; merge commit \`d963f7b03c983bbc61f5bc52efcab2dac029657c\`.
+
+### CI execution evidence
+
+| PR | Workflow | Result |
+|---|---|---|
+| #36 | Python #47570208590 | SUCCESS — 41 tests |
+| #36 | SHA-02 #47570208605 | 5/5 jobs SUCCESS |
+| #36 | Full header #47570208617 | SUCCESS |
+| #36 | Post-merge Python #47570230213 | SUCCESS — 41 tests |
+| #37 | Python #47570353975 | SUCCESS |
+| #37 | SHA-02 #47570353933 | 5/5 jobs SUCCESS |
+| #37 | Full header #47570353950 | SUCCESS |
+| #37 | Post-merge Python #47570396789 | SUCCESS |
+
+### Test interpretation
+
+The additional three tests exercise:
+1. the \(I_t\ge I_0(1+\epsilon_2\beta)^t\) lower bound under selected non-negative current-step E/D inputs and the stated sign constraints;
+2. equality when the E and D contributions are zero;
+3. input-shape validation.
+
+The tests are numerical regression checks for the conditional result; they do not prove that the real model's state/parameter values always belong to the tested domain, do not operationalize H9 or \(\gamma(t)\), and do not establish full-system stability or independent review.
+
+### Outstanding GI review
+
+- Issue #5 remains OPEN / UNASSIGNED.
+- Request independent verification of the same-step source premise (UPN §4.6), the inequality assumptions, floating-point implementation/tolerance, and boundary cases such as \(\beta=0\) or sign-changing states.
+- H9 remains mathematically unoperationalized despite its 9w1 semantic analogy; \(\gamma(t)\) remains format-damaged.
