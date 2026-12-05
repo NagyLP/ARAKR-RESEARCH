@@ -27,7 +27,7 @@ class GIRawRecurrenceProbeTests(unittest.TestCase):
         values = iterate_d_constant_product(1.0, 2.0, 3.0, 0.25, 40)
         self.assertAlmostEqual(values[-1], 61.0)
 
-    def test_i_feedback_exponential_lower_bound_for_nonnegative_inputs(self):
+    def test_i_feedback_exponential_lower_bound_for_nonnegative_ed_inputs(self):
         cases = (
             {
                 "initial": 0.5,
@@ -68,6 +68,7 @@ class GIRawRecurrenceProbeTests(unittest.TestCase):
                     )
                     tolerance = 1e-12 * max(1.0, abs(lower_bound))
                     self.assertGreaterEqual(actual + tolerance, lower_bound)
+                    self.assertGreater(actual, 0.0)
 
     def test_i_feedback_equals_lower_bound_when_other_inputs_are_zero(self):
         initial = 0.75
