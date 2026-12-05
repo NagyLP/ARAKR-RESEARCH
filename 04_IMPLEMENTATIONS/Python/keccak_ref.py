@@ -75,9 +75,9 @@ def _sponge(data: bytes, output_bytes: int, *, suffix: int, rate: int = _RATE_SH
     """Byte-oriented sponge; suffix is the domain-separation suffix byte."""
     if not isinstance(data, bytes):
         raise TypeError("data must be bytes")
-    if not isinstance(output_bytes, int) or output_bytes < 0:
+    if isinstance(output_bytes, bool) or not isinstance(output_bytes, int) or output_bytes < 0:
         raise ValueError("output_bytes must be a non-negative integer")
-    if rate <= 0 or rate % 8:
+    if isinstance(rate, bool) or not isinstance(rate, int) or rate <= 0 or rate % 8:
         raise ValueError("rate must be a positive multiple of 8 bytes")
 
     padded = bytearray(data)
@@ -109,14 +109,14 @@ def shake256(data: bytes, output_bytes: int) -> bytes:
 
 
 def left_encode(value: int) -> bytes:
-    if not isinstance(value, int) or value < 0 or value >= (1 << 2040):
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0 or value >= (1 << 2040):
         raise ValueError("value must satisfy 0 <= value < 2^2040")
     n = max(1, (value.bit_length() + 7) // 8)
     return bytes([n]) + value.to_bytes(n, "big")
 
 
 def right_encode(value: int) -> bytes:
-    if not isinstance(value, int) or value < 0 or value >= (1 << 2040):
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0 or value >= (1 << 2040):
         raise ValueError("value must satisfy 0 <= value < 2^2040")
     n = max(1, (value.bit_length() + 7) // 8)
     return value.to_bytes(n, "big") + bytes([n])
@@ -129,7 +129,7 @@ def encode_string(value: bytes) -> bytes:
 
 
 def bytepad(value: bytes, width: int) -> bytes:
-    if not isinstance(width, int) or width <= 0:
+    if isinstance(width, bool) or not isinstance(width, int) or width <= 0:
         raise ValueError("width must be positive")
     result = left_encode(width) + value
     return result + (b"\x00" * ((-len(result)) % width))
@@ -141,7 +141,7 @@ def tuplehash256(items: Iterable[bytes], output_bits: int, customization: bytes 
     This is a transparent research reference, not a production implementation.
     output_bits must be a non-negative multiple of 8.
     """
-    if not isinstance(output_bits, int) or output_bits < 0 or output_bits >= (1 << 2040):
+    if isinstance(output_bits, bool) or not isinstance(output_bits, int) or output_bits < 0 or output_bits >= (1 << 2040):
         raise ValueError("output_bits must satisfy 0 <= L < 2^2040")
     if output_bits % 8:
         raise ValueError("this byte-oriented reference accepts byte-aligned output only")
