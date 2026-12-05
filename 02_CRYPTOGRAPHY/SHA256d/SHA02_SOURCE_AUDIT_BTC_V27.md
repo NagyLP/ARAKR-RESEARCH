@@ -172,3 +172,26 @@ The run used Linux x86_64 and GCC 15.2.0. The exact serialized header matched th
 3. The 192-round SHA-02 archive remains missing.
 4. Obtain the independent review requested in [GitHub issue #7](https://github.com/NagyLP/ARAKR-RESEARCH/issues/7).
 5. Preserve complete Actions logs and toolchain details with the archived run IDs.
+
+
+## 9. New instrumented 192-round trace
+
+A new deterministic reference trace is archived under `07_ARCHIVE/SHA-02-R1/`.
+
+The 192 rounds are defined explicitly:
+1. First SHA-256, first 64-byte header block: global rounds 0–63; output state C1.
+2. First SHA-256, second padded block: global rounds 64–127; output state C2.
+3. Second SHA-256, padded C2 digest block: global rounds 128–191; output state C3.
+
+Every row records the round constant K, message schedule word W, T1, T2, and the eight working state words immediately before and after the round. Block metadata records input block, initial state and post-feed-forward state.
+
+Archive files:
+- Generator: `04_IMPLEMENTATIONS/Python/sha02_192_round_trace.py`.
+- Tests: `05_VALIDATION/test_sha02_192_round_trace.py`.
+- Compressed trace: `07_ARCHIVE/SHA-02-R1/SHA02_GENESIS_192_ROUND_TRACE.csv.gz.base64`.
+- Metadata: `07_ARCHIVE/SHA-02-R1/SHA02_GENESIS_192_ROUND_TRACE_METADATA.json`.
+- Report: `05_VALIDATION/SHA02_192_ROUND_TRACE_REPORT_2026-12-05.md`.
+
+The local seven-test run passed. GitHub Actions is configured to repeat the tests, generate CSV/gzip/metadata, and upload an artifact with 400-day retention. The CI run is pending at this report revision.
+
+**Historical boundary:** this is a new deterministic reconstruction of the 3×64 SHA-256 compression rounds for Genesis. It is not represented as a recovered SHA-02-R8 historical log and does not expose Bitcoin Core's private internal state. The previous historical 192-round record, if distinct, remains unrecovered.
