@@ -329,12 +329,14 @@ R_{\mathrm{macro}}(t)=\alpha E_t+\beta I_t+\delta D_t.
 Assume, for every \(t\ge0\):
 
 \[
-E_t\ge0,\quad I_t\ge0,\quad D_t\ge0,
+E_t\ge0,\qquad D_t\ge0,
 \]
 \[
 \alpha\ge0,\quad \delta\ge0,\quad \beta>0,\quad \varepsilon_2>0,
 \]
 and \(I_0>0\).
+
+No separate assumption \(I_t\ge0\) is needed: the recurrence and these conditions imply that I remains strictly positive.
 
 Then:
 
@@ -352,10 +354,17 @@ I_{t+1}
 \ge(1+\varepsilon_2\beta)I_t.
 \]
 
-By induction:
+Let \(q:=1+\varepsilon_2\beta>1\) and \(g_t:=\alpha E_t+\delta D_t\ge0\). The base case is \(I_0=q^0I_0>0\). If \(I_t\ge q^tI_0>0\), then:
 
 \[
-I_t\ge(1+\varepsilon_2\beta)^tI_0.
+I_{t+1}=qI_t+\varepsilon_2g_t
+\ge q^{t+1}I_0>0.
+\]
+
+Thus, by induction:
+
+\[
+I_t\ge(1+\varepsilon_2\beta)^tI_0>0.
 \]
 
 Since \(1+\varepsilon_2\beta>1\), the I component has an exponential lower bound and is unbounded on this admissible trajectory.
@@ -420,7 +429,7 @@ If every \(g_k=0\) up to step \(t-1\), equality holds. If any \(g_k>0\) in that 
 The \(\beta>0\) assumption is therefore essential to the *self-feedback-driven exponential lower bound*, not a claim that all other parameter regimes are bounded.
  This conclusion requires no discrete Luck-state closure, no assumption about O, no mathematical H9 operationalization, and no use of the proposed 4×4 matrix. It follows directly from the original I recurrence and the non-negative state/coefficient assumptions.
 
-The argument is stronger than the previously recorded partial-sum result for this parameter subset. It only requires \(\beta>0\), \(\alpha,\delta\ge0\), and non-negative E/I/D; strict positivity of all three macro coefficients is unnecessary. It does not apply when \(\beta=0\), when either other contribution can be negative, or when the state domain is not non-negative.
+The argument is stronger than the previously recorded partial-sum result for this parameter subset. It only requires \(\beta>0\), \(\alpha,\delta\ge0\), non-negative E/D, and \(I_0>0\); positivity of I at every later step follows from the recurrence. Strict positivity of all three macro coefficients is unnecessary. It does not apply when \(\beta=0\), when either other contribution can be negative, or when the state domain is not non-negative.
 
 This is a conditional divergence theorem for the I component of the transcribed original recurrence. It is not a universal result for all sign choices and is not, by itself, a full-system Jacobian or global stability analysis.
 
@@ -446,7 +455,7 @@ Only after these definitions are recovered should the project construct the defi
 ## 9. Review and validation status
 
 - **Source transcription:** read back from `research/GI/ORIGINAL_MODEL.md`; recurrence and M4/H9 semantics cross-checked against UPN-REPORT Section 4.5–4.6 and the 2026-11-01 reconstruction. Both Library records state/reflect partial Branch provenance, not a complete raw export.
-- **Original I-branch exponential bound:** mathematically derived in Sections 7–7.2 under β>0, ε2>0, non-negative E/I/D and α,δ≥0, with I0>0. Section 7.1 gives the exact closed form; Section 7.2 records β=0 and β<0 boundaries.
+- **Original I-branch exponential bound:** mathematically derived in Sections 7–7.2 under β>0, ε2>0, non-negative E/D, α,δ≥0, and I0>0; I_t>0 follows by induction. Section 7.1 gives the exact closed form; Section 7.2 records β=0 and β<0 boundaries.
 - **Dimensional constraints:** derived conditionally in Sections 3–4.
 - **Four-state closure:** candidate only, inherited from the separate coupled-feedback audit.
 - **Numerical eigenvalue cross-check:** the illustrative 4×4 matrix was recomputed in a local NumPy execution; eigenvalues were approximately \(0,\ 1.67416574,\ 0.92583426,\ 1\), with \(\rho(A)=1.6741657386773943\). This reproduces the illustrative value, not an empirical result.
