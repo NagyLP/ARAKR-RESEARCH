@@ -10,7 +10,6 @@
 #include <algorithm>
 
 namespace {
-constexpr uint32_t MASK = 0xffffffffu;
 constexpr std::array<uint32_t, 8> IV = {
     0x6a09e667u, 0xbb67ae85u, 0x3c6ef372u, 0xa54ff53au,
     0x510e527fu, 0x9b05688cu, 0x1f83d9abu, 0x5be0cd19u
@@ -30,7 +29,7 @@ constexpr std::array<uint8_t, 80> HEADER = {
     0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
     0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
     0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
-    0x00,0x00,0x00,0x3b,0xa3,0xed,0xfd,0x7a,
+    0x00,0x00,0x00,0x00,0x3b,0xa3,0xed,0xfd,0x7a,
     0x7b,0x12,0xb2,0x7a,0xc7,0x2c,0x3e,0x67,
     0x76,0x8f,0x61,0x7f,0xc8,0x1b,0xc3,0x88,
     0x8a,0x51,0x32,0x3a,0x9f,0xb8,0xaa,0x4b,
@@ -97,7 +96,13 @@ int main(int argc,char**argv){
     auto c2bytes=state_bytes(state);auto second=pad(c2bytes);if(second.size()!=1)throw std::runtime_error("Second SHA-256 expected one padded block");
     state=compress(IV,second[0],"second_sha256","sha256_digest_padding",0,rows.size(),rows);
     auto c3bytes=state_bytes(state);std::string c2=bytes_hex(c2bytes),c3=bytes_hex(c3bytes),display=bytes_hex(c3bytes,true);
-    if(rows.size()!=192||c1!=C1_EXPECTED||c2!=C2_EXPECTED||c3!=C3_EXPECTED||display!=DISPLAY_EXPECTED){std::cerr<<"Reference mismatch\n";return 1;}
+    std::cout<<"header_bytes="<<HEADER.size()<<"\ntotal_rounds="<<rows.size()
+             <<"\nC1="<<c1<<"\nC2="<<c2<<"\nC3="<<c3
+             <<"\nDISPLAYED_GENESIS_HASH="<<display<<"\n";
+    if(rows.size()!=192||c1!=C1_EXPECTED||c2!=C2_EXPECTED||c3!=C3_EXPECTED||display!=DISPLAY_EXPECTED){
+        std::cerr<<"Reference mismatch: see computed C1/C2/C3/display values above\n";
+        return 1;
+    }
     std::ofstream out(output,std::ios::binary);if(!out){std::cerr<<"Cannot open output\n";return 2;}
     out<<"global_round,sha_pass,block_role,block_index_in_pass,round_in_block,K,W,T1,T2,state_before,state_after\n";
     for(const auto&r:rows)out<<r.global_round<<','<<r.pass<<','<<r.role<<','<<r.block_index<<','<<r.round<<','<<word_hex(r.k)<<','<<word_hex(r.w)<<','<<word_hex(r.t1)<<','<<word_hex(r.t2)<<','<<r.before<<','<<r.after<<'\n';
