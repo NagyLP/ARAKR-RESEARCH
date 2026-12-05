@@ -4,7 +4,7 @@
 **Audit snapshot:** 2026-12-05 (Europe/Budapest)  
 **Repository:** [NagyLP/ARAKR-RESEARCH](https://github.com/NagyLP/ARAKR-RESEARCH) — PUBLIC by Kapitány instruction  
 **Default branch:** `master`  
-**Master HEAD:** `7fa22b3e5661252217fafc02e446b7eb64e37809` (PR #21 merge; observed 2026-12-05)
+**Master HEAD:** `e103a0dcc7004cc4ec594506b8cb3fa797b71f54` (PR #30 merge; verified 2026-12-05)
 
 ## Merged work
 
@@ -163,3 +163,45 @@ A GitHub read-back comparison found an incorrect 16th Keccak round constant in a
 - **CI:** Python suite #47564839060 SUCCESS, 29 tests; SHA-02 workflow #47564838961 SUCCESS, all five jobs. These are repository execution checks, not independent mathematical verification.
 - **Issue #5:** updated with the new derivation and explicit independent-review questions; still OPEN / UNASSIGNED.
 - **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
+
+
+## 2026-12-05 — PR #27–#30 merged and Ruleset audit
+
+- **Current master HEAD:** `e103a0dcc7004cc4ec594506b8cb3fa797b71f54` (PR #30 merge).
+- **PR #27** — GI state-space and dimensional audit: merged as `96b7361572f1b7572bb1cbd237d51b9da3e1d202`.
+- **PR #28** — source reconciliation and conditional original I-branch exponential lower bound: merged as `ef6c11628f2ef583d3a06c94504dd95e1499658c`.
+- **PR #29** — unique CI check contexts and Ruleset profile: merged as `c6c9fd58f800ce6713b5cf6c2125728eefe6116d`.
+- **PR #30** — Codex Connector bypass identification/remediation note: merged as `e103a0dcc7004cc4ec594506b8cb3fa797b71f54`.
+
+### CI evidence on those PR heads
+
+| PR | Workflow | Result |
+|---|---|---|
+| #27 | Python #47566922775 | SUCCESS |
+| #27 | SHA-02 #47566922760 | 5/5 jobs SUCCESS |
+| #27 | Full header #47566922774 | SUCCESS |
+| #28 | Python #47567296671 | SUCCESS |
+| #28 | SHA-02 #47567296690 | 5/5 jobs SUCCESS |
+| #28 | Full header #47567296628 | SUCCESS |
+| #29 | Python #47567609145 | SUCCESS |
+| #29 | SHA-02 #47567609135 | 5/5 jobs SUCCESS |
+| #29 | Full header #47567609352 | SUCCESS |
+| #30 | Python #47567804616 | SUCCESS |
+| #30 | SHA-02 #47567804722 | 5/5 jobs SUCCESS |
+| #30 | Full header #47567804614 | SUCCESS |
+
+Post-merge Python workflows also passed after PR #29 (#47567663824) and PR #30 (#47567880987). These are GitHub Actions execution results, not independent mathematical or cryptographic reviews.
+
+### GI model status
+
+The original MASTER-R1 equations remain unchanged. The new state-space audit documents dimensions, source provenance and minimum closure requirements. The additional I-branch result is conditional on same-step `R_macro(t)`, non-negative E/I/D, `alpha,delta>=0`, `beta>0`, `eps2>0`, and `I0>0`. No original full-system Jacobian or global stability proof has been established. gamma(t) and H9 remain unresolved.
+
+### Ruleset `Elsőtiszt` (ID 28832691)
+
+- Active and targets the default branch.
+- The latest API read-back contains only `non_fast_forward` (force-push block).
+- No required PR rule, required status-check rule, required conversation-resolution rule, or approval rule is present yet.
+- Bypass actor ID `1144995` is ChatGPT Codex Connector with `always` bypass. Removal is recommended; owner action remains pending.
+- Exact verified PR check contexts: `python-tests-pull_request`, `python-reference`, `bitcoin-core-cpp`, `sha02-core-cblockheader-integration`, `sha02-192-round-trace`, `sha02-192-round-cpp-crosscheck`, `full-header-cblockheader-integration`.
+- Keep `python-tests-push` separate from required PR checks.
+- Ruleset still needs owner-side configuration and a test PR to verify enforcement. Repository Auto-merge availability does not prove a safe unattended merge policy.

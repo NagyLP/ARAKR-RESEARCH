@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD at this snapshot: `7fa22b3e5661252217fafc02e446b7eb64e37809` (PR #21 merge)
+- Master HEAD at this snapshot: `e103a0dcc7004cc4ec594506b8cb3fa797b71f54` (PR #30 merge; verified 2026-12-05)
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -27,6 +27,10 @@
 | #10 | Post-PR9 project status and agent-profile synchronization | `e0c0e3e2762559223c242e4d676d239f86309b8f` | MERGED |
 | #11 | Full CBlockHeader integration harness and test design | `c457c79b2d0a4bf0e807bc6a24b400c4a50a9ed5` | MERGED |
 | #12 | SHA-02 full-header integration job enabled in active CI | `265604a3b9a8ca1550179ef069c9339001db9dd2` | MERGED |
+| #27 | GI state-space closure and dimensional consistency audit R1 | `96b7361572f1b7572bb1cbd237d51b9da3e1d202` | MERGED |
+| #28 | GI source reconciliation and conditional I-branch exponential lower bound | `ef6c11628f2ef583d3a06c94504dd95e1499658c` | MERGED (owner merge) |
+| #29 | CI check-name disambiguation and Ruleset profile | `c6c9fd58f800ce6713b5cf6c2125728eefe6116d` | MERGED |
+| #30 | Identify ChatGPT Codex Connector bypass and document remediation | `e103a0dcc7004cc4ec594506b8cb3fa797b71f54` | MERGED |
 
 ## Current research status
 
@@ -188,3 +192,26 @@ Open review packets:
 - SHA-02 workflow #47564838961: all five jobs passed.
 - Issue #5 updated with an independent review request; no reviewer/agent is assigned.
 - SHA-03 and ARAKR training remain LOCKED.
+
+
+## 2026-12-05 — Current snapshot after PR #30
+
+- **Observed master HEAD:** `e103a0dcc7004cc4ec594506b8cb3fa797b71f54`.
+- **PR #27:** assistant merge; GI state-space/dimensional audit added. CI: Python #47566922775, SHA-02 #47566922760 (5/5), full-header #47566922774 — SUCCESS.
+- **PR #28:** repository owner merged source reconciliation and the conditional original I-branch lower-bound audit. CI on PR head: Python #47567296671, SHA-02 #47567296690 (5/5), full-header #47567296628 — SUCCESS.
+- **PR #29:** assistant merge; unique PR status-check names and Ruleset policy profile. PR CI: #47567609145, #47567609135 (5/5), #47567609352 — SUCCESS. Post-merge Python #47567663824 — SUCCESS.
+- **PR #30:** assistant merge; identified bypass actor 1144995 and documented removal of unconditional bypass. PR CI: #47567804616, #47567804722 (5/5), #47567804614 — SUCCESS. Post-merge Python #47567880987 — SUCCESS.
+- **GI audit:** `01_GI_MATHEMATICS/GI_STATE_SPACE_DIMENSION_AUDIT_R1.md` is present in master. The original equations are unchanged; the 4-state forward-Euler closure remains a candidate only. The conditional I-branch bound requires same-step `R_macro(t)`, non-negative E/I/D, `alpha,delta>=0`, `beta>0`, `eps2>0`, and `I0>0`. It is not a full-system stability theorem.
+- **Source limitations:** gamma(t) remains format-damaged; H9 remains undefined. The 2026-11-01 GI reconstruction is supporting evidence from partial UPN material, not the complete raw original Branch.
+- **Independent review:** Issues #4, #5 and #7 remain OPEN / UNASSIGNED. No Copilot agent session is verified active.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED; no agent creation/activation or final architecture acceptance is claimed.
+
+### Ruleset snapshot — ID 28832691 (`Elsőtiszt`)
+
+- Enforcement: ACTIVE; target: `~DEFAULT_BRANCH` (master).
+- Current rules array: `non_fast_forward` only (force-push block). It does not yet require a PR, passing status checks, conversation resolution, or approvals.
+- Bypass actor: Integration ID `1144995`, identified as the ChatGPT Codex Connector; `bypass_mode=always`. Removal is recommended and is not yet confirmed.
+- Repository `allow_auto_merge=true` is only feature availability; unattended auto-merge is not considered configured or safe without required rules.
+- Verified PR check contexts: `python-tests-pull_request`, `python-reference`, `bitcoin-core-cpp`, `sha02-core-cblockheader-integration`, `sha02-192-round-trace`, `sha02-192-round-cpp-crosscheck`, `full-header-cblockheader-integration`.
+- `python-tests-push` is the push/post-merge check, not the PR gate.
+- No native local `git pull` is claimed; branch/file/PR operations were performed through GitHub integration.

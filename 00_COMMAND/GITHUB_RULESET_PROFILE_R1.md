@@ -11,12 +11,12 @@ The repository API read-back reports:
 
 - Ruleset exists and `enforcement=active`.
 - Target is the default branch (`~DEFAULT_BRANCH`); this correctly resolves to `master`.
-- `rules=[]`: no protections are currently enabled in this ruleset.
+- Current API read-back: `rules=[{"type":"non_fast_forward"}]`. The force-push block is enabled; PR, required status-check, conversation-resolution and approval rules are not enabled in the Ruleset.
 - One bypass actor is present: type `Integration`, actor ID `1144995`, `bypass_mode=always`.
 - Actor ID `1144995` is the **ChatGPT Codex Connector** GitHub App. This identity is confirmed by the project's MASTER-R1 Library handover, which records the same app name, slug, and numeric app ID.
 - Repository-level `allow_auto_merge=true` is separate from the ruleset's protections. Auto-merge availability does not mean that required checks or PR rules are configured.
 
-An active ruleset with an empty rules array is not yet a protected-branch policy. GitHub applies a ruleset when its enforcement is active, but only the selected rules have an effect.
+The active Ruleset currently blocks non-fast-forward updates (force pushes), but is not yet a complete protected-branch policy. Only rules explicitly present in the Ruleset are enforced.
 
 ## 2. Recommended baseline
 
@@ -77,7 +77,7 @@ Auto-merge may be considered after the required rules are verified on a test PR.
 
 ## 6. Verification checklist
 
-After saving the ruleset, read it back through GitHub and confirm:
+After adding the remaining rules, read the Ruleset back through GitHub and confirm:
 
 - `enforcement=active`;
 - `conditions.ref_name.include` contains `~DEFAULT_BRANCH`;
