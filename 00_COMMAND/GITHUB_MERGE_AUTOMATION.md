@@ -1,0 +1,110 @@
+# GitHub Pull, Review and Merge Automation
+
+**Repository:** `NagyLP/ARAKR-RESEARCH`  
+**Default branch:** `master`  
+**Policy owner:** Kapitány  
+**Execution role:** Elsőtiszt
+
+## 1. Current integration boundary
+
+The connected GitHub integration can:
+- read files and commits;
+- create branches and pull requests;
+- update pull request metadata;
+- enable GitHub native auto-merge when repository policy permits;
+- merge a pull request using GitHub's merge API.
+
+It does not provide a native local working-tree checkout. A previous local `git ls-remote` attempt from the assistant's execution container failed because DNS resolution was unavailable. Therefore the assistant must not claim to have run a local `git pull` unless a future command actually succeeds.
+
+The Kapitány may pull locally; the GitHub connector sees the resulting remote refs and commits on subsequent reads.
+
+## 2. Recommended safe repository settings
+
+Before enabling unattended auto-merge, configure GitHub:
+
+1. Open **Settings → General → Pull Requests**.
+2. Enable **Allow auto-merge**.
+3. Open **Settings → Rules → Rulesets** (or Branch protection rules).
+4. Create a rule targeting `master`.
+5. Require changes to enter through pull requests; prohibit force pushes and deletion of `master`.
+6. Require the relevant GitHub Actions checks. At minimum, select the check names actually emitted by the active workflows, including the SHA-02 cross-check job when the PR changes SHA-02 trace code.
+7. For research claims requiring external validation, require a human review or a separate reviewer decision. CI success is not a substitute for independent scientific review.
+
+The connected integration does not expose a branch-protection/ruleset inspection or configuration action. The settings above must therefore be confirmed in GitHub's web UI before relying on auto-merge as a gate.
+
+## 3. Per-PR automatic merge sequence
+
+Once the repository rules above are active:
+
+1. Create a dedicated branch from the latest observed `master`.
+2. Commit changes to that branch only.
+3. Open a PR targeting `master`.
+4. Ensure the PR is not draft and the diff is reviewed.
+5. Enable native GitHub auto-merge with method `merge`.
+6. GitHub merges only when its configured requirements are satisfied.
+7. Read back the PR state and merge commit SHA; then update the project log.
+
+If required checks or reviews are not configured, auto-merge may be eligible immediately. Do not enable it until the Kapitány has confirmed the repository rules are active.
+
+## 4. Merge method policy
+
+| Method | Effect | ARAKR default |
+|---|---|---|
+| Merge commit (`merge`) | Preserves branch commits and creates an explicit integration commit | **Preferred** for research branches |
+| Squash (`squash`) | Collapses a branch into one commit | Use only for trivial, self-contained changes |
+| Rebase (`rebase`) | Replays commits linearly; rewrites commit identities | Avoid for shared multi-agent branches |
+
+There is no combined GitHub PR method called “Merge & Rebase”. Merge and rebase are distinct strategies.
+
+## 5. Local Git commands for the Kapitány
+
+Synchronize a local master safely:
+
+```bash
+git switch master
+git fetch origin
+git pull --ff-only origin master
+```
+
+Update an unpublished, single-owner feature branch:
+
+```bash
+git fetch origin
+git rebase origin/master
+```
+
+For a branch shared with other contributors or agents, do not rebase published commits. Prefer creating a fresh branch from current master or merging master into the work branch under a documented policy.
+
+## 6. GitHub CLI alternative
+
+With GitHub CLI authenticated and repository policy configured:
+
+```bash
+gh pr merge <PR_NUMBER> --auto --merge
+```
+
+This requests GitHub native auto-merge using a merge commit. To merge immediately (not wait for checks), use:
+
+```bash
+gh pr merge <PR_NUMBER> --merge
+```
+
+Do not use the immediate command where required CI/review gates are expected.
+
+## 7. Multi-agent branch discipline
+
+- Keep one issue, one owner/agent, one branch, and one PR per work packet.
+- Do not let two agents edit the same branch concurrently.
+- Give independent reviewers read-only source access and require separate review artifacts.
+- Use merge commits to preserve provenance of each agent contribution.
+- Treat Copilot profile files as templates only. A session is active only after an assignment/session, agent branch, commit, comment, or PR is observable.
+- The current GitHub connector cannot launch or assign Copilot custom-agent sessions directly; the Kapitány must select Copilot and the desired profile in the issue Assignees UI.
+- Never grant an agent permission to unlock SHA-03, start ARAKR training, create further agents, or accept final architecture.
+
+## 8. Current repository automation status
+
+- GitHub Actions workflows exist for Python research tests and SHA-02 native/reference checks.
+- The current latest observed push run `#47563125431` completed successfully, but its only job was `python-tests`.
+- The SHA-02 C++ 192-round cross-check job has not yet been confirmed successful in the queried run records.
+- Native auto-merge and master branch protection are NOT confirmed configured.
+- Until branch protection is confirmed, the Elsőtiszt will run CI, inspect its results, and merge explicitly after checks pass, rather than enabling potentially immediate auto-merge.
