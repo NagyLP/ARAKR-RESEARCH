@@ -105,3 +105,21 @@ SHA-02 workflow run #47564294529 passed all five jobs, including the C++ trace c
 - Issue #4 remains OPEN / UNASSIGNED for independent Keccak/SHAKE256/TupleHash review.
 - Four Copilot profile definitions remain available, but no running session is confirmed.
 - SHA-03 and ARAKR training remain LOCKED.
+
+
+## 2026-12-05 — GI UPN source reconciliation and SHA-02 JSONL supplement
+
+- **PR #32:** SHA-02 canonical 192-round JSONL trace, integrity tests, checksum manifest and archive-checking CI merged. See \`07_ARCHIVE/SHA02_192_ROUND_TRACE_2026-12-05.jsonl\`; 192 records, 61,666 bytes, SHA-256 \`74f2a74bbc4b00143f3b5c734596ddbafa6a248fe32df2baec21cdeda81f8739\`.
+- **PR #33:** UPN source reconciliation merged by repository owner. UPN Sections 4.5–4.6 document M4 (4w5 creativity/whimsy), H9 (9w1 stability/harmonization), and explicit current-step Luck(t)/R_macro(t) recurrence inputs. UPN is a partial report, not a complete raw Branch export.
+- **PR #34:** GI audit clarifies H9 semantic-vs-mathematical status. H9's meaning is documented; its formula/scalar mapping, units, domain, dependencies and time law remain missing. gamma(t) remains format-damaged.
+- **Review status:** Issue #5 remains OPEN / UNASSIGNED; reviewers should independently verify the same-step I-branch derivation and the H9/M4 distinctions. Issues #4 and #7 remain OPEN / UNASSIGNED.
+- **No new agents or sessions:** custom profiles exist, but no Copilot session is verified active.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
+
+## 2026-12-05 — Ruleset and Auto-merge state
+
+- Ruleset \`Elsőtiszt\`, ID 28832691, ACTIVE on \`~DEFAULT_BRANCH\`.
+- Latest observed rules: \`non_fast_forward\`, \`deletion\`.
+- No PR requirement or required CI statuses are active in the Ruleset.
+- ChatGPT Codex Connector ID 1144995 remains with \`always\` bypass.
+- Repository Auto-merge capability is enabled, but no automatic merge can be treated as a protected CI gate until the Ruleset requires PRs and exact status checks.
