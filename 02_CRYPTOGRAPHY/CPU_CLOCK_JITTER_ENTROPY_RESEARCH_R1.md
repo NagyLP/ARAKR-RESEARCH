@@ -1,0 +1,279 @@
+# AI-Parameter Integrity and CPU Timing-Jitter Entropy — R1
+
+**Date:** 2026-12-05  
+**Baseline:** master at 2485be6d827ce5f20d43b59afd2de889b9361e25  
+**Source attachment reviewed:** Gemini(1).docx, 7 pages  
+**Evidence status:** SOURCE_FACT + DERIVATION + HYPOTHESIS + OPEN_QUESTION  
+**Implementation status:** RESEARCH NOTE ONLY — no ARAKR hardware entropy source or new cipher is implemented.
+
+## 1. Executive conclusion
+
+The two directions have different, complementary roles:
+
+1. **CPU execution-time jitter** is a plausible physical noise source. Properly collected and assessed, it can contribute entropy to a standard random-bit-generation pipeline. The promising mechanism is *timing jitter*, not the mere fact that a CPU changes its nominal clock frequency.
+2. **AI model parameters** are useful as a deterministic model identity / integrity input once checkpoint contents have a canonical serialization. A hash of weights does not turn the weights into a source of entropy or a cryptographic key.
+3. **Hybrid candidate:** use an assessed physical entropy source (possibly CPU timing jitter) to seed a standard DRBG; use a canonical AI-model fingerprint as public context or a domain-separation value when deriving model-bound keys. The model fingerprint must not be counted as additional entropy.
+
+This architecture is more defensible than treating neural-network weights as secret keys or creating a bespoke cipher directly from observed CPU frequency changes.
+
+## 2. What the attached source contributes
+
+The attachment proposes a relationship among CPU clock period, jitter, temperature, electrical power, and electromagnetic interference (EMI). It also proposes first-order dynamic models for temperature and EMI.
+
+### Useful ideas present in the source
+
+- Clock timing can be affected by changing physical and operational conditions.
+- Temperature and EMI can be treated as dynamic state variables, rather than as fixed constants.
+- The model should be parameterized by the actual CPU and operating conditions.
+- The source explicitly identifies measurement and experimental validation as further work.
+
+These are useful starting points for an instrumentation model. They do **not** establish cryptographic entropy, unpredictability, or resistance to an attacker.
+
+### Defects that must be corrected before implementation
+
+**A. Symbol collision.** The source uses T for both clock period and CPU temperature. It also uses T0 for a nominal period and a reference temperature in different equations. These quantities need distinct symbols and units.
+
+**B. Unproven Gaussian assumption.** J = σN(0,1) assumes a Gaussian jitter distribution. No measurements, autocorrelation analysis, stationarity evidence, or conditional min-entropy estimate are supplied. A normal-looking histogram would not, by itself, prove cryptographic unpredictability.
+
+**C. Circular / ambiguous period equation.** T = 1/f + σN(0,1) + α(T-T0) + β·EMI reuses T ambiguously and does not clearly distinguish a nominal period, measured period, environmental correction, and residual noise.
+
+**D. Incorrect finite-time solution of the thermal ODE.** The attachment gives:
+
+~~~text
+dΘ/dt = k1·P - k2·(Θ - Θa)
+~~~
+
+For constant heat input P, the solution with initial temperature Θ(0) is:
+
+~~~text
+Θ(t) = Θa
+     + (Θ(0) - Θa)·exp(-k2·t)
+     + (k1·P/k2)·(1 - exp(-k2·t))
+~~~
+
+The attachment's later expression omits the exponential transient and initial condition. Its expression resembles a limiting steady-state contribution, not the general finite-time solution.
+
+**E. EMI model is only phenomenological.** The proposed dEMI/dt = k3·P - k4·EMI is a possible first-order approximation, but the source does not establish that total CPU power is a sufficient predictor of EMI. Switching activity, package/board layout, voltage regulation, clocking, measurement location, and external interference may matter. The equation requires an explicitly defined EMI observable and calibration.
+
+**F. Energy label.** E = P·T has units of joules when P is watts and T seconds. It therefore represents energy consumed over one clock period (if power is treated as constant), not total CPU energy consumption. Total energy over an interval is ∫P(t)dt.
+
+**G. Frequency and time-counter distinction.** An operating-system-visible timestamp counter is not necessarily the live core clock. Intel documents constant-TSC behavior where timestamp ticks remain uniform even while core frequency changes; it recommends performance-monitoring logic to determine average core frequency. Therefore, a TSC delta must not automatically be interpreted as a direct measurement of instantaneous CPU clock frequency.
+
+## 3. Corrected candidate state model
+
+This is a research model for measurement and fitting, not a validated entropy model.
+
+Use distinct symbols:
+
+- τn: measured duration of clock interval n, in seconds.
+- τref: reference period under a documented operating condition.
+- Θ(t): CPU/package temperature, in kelvin or degrees Celsius (choose one consistently).
+- Θa: ambient/reference temperature.
+- Pheat(t): heat-generating power, in watts.
+- M(t): a defined EMI measurement, for example field strength in V/m at a specified sensor location.
+- V(t): supply voltage, in volts.
+- ηn: residual timing variation after the measurable deterministic effects have been modelled.
+
+### 3.1 Thermal state
+
+Retain the source's first-order structure, but define parameters and units:
+
+~~~text
+dΘ/dt = a·Pheat(t) - b·(Θ - Θa)
+~~~
+
+Here a has units K/(W·s), and b has units s⁻¹. For constant Pheat, use the solution in Section 2D. In a more physically explicit thermal RC model, heat capacity and thermal conductance should be measured or fitted rather than hidden in arbitrary constants.
+
+### 3.2 EMI state
+
+A candidate first-order model is:
+
+~~~text
+dM/dt = c·uEMI(t) - d·M(t)
+~~~
+
+The driving term uEMI must be defined from a measurable physical input, such as a specified switching-activity proxy or measured field. Do not assume it equals total CPU power without validation.
+
+### 3.3 Period and phase error
+
+A candidate environmental model is:
+
+~~~text
+τn = τref
+   + kΘ·(Θn - Θref)
+   + kV·(Vn - Vref)
+   + kM·Mn
+   + ηn
+~~~
+
+The coefficients must carry units that make every additive term seconds. This is a fitted model, not an assertion that all processors expose these variables to software.
+
+For period jitter, define the accumulated time error xn relative to an ideal reference clock:
+
+~~~text
+xn = tn - (t0 + n·τref)
+τn = τref + xn - x(n-1)
+fn = 1 / τn
+~~~
+
+This separates a period measurement from the accumulated phase/time error. Whether a platform exposes a sufficiently fine and trustworthy measurement of these quantities is hardware- and counter-dependent.
+
+The residual ηn is **not** automatically random or unpredictable. It may contain correlated deterministic effects, scheduler noise, interrupts, cache/memory effects, hypervisor behavior, or measurement artifacts. Entropy credit is permitted only after source-specific assessment.
+
+## 4. Cryptographic interpretation of CPU timing jitter
+
+A relevant existing design family already exists: Jitterentropy gathers execution-time variations measured with a high-resolution timestamp. The Linux kernel exposes a CPU Jitter Non-Deterministic RNG configuration. The Jitterentropy project explicitly warns that hypervisors can trap/emulate timestamp instructions and degrade entropy, and recommends health tests and use as a seed source for a deterministic RNG when higher throughput is needed.
+
+NIST SP 800-90B specifies design and validation requirements for entropy sources, including min-entropy estimation and health testing. Its purpose is to assess the source before its output is combined with a deterministic generator. It is not enough to pass generic randomness tests on a byte stream.
+
+A public SP 800-90B non-proprietary assessment document for Kernel CPU Time Jitter (JENT v2.2.0) reports platform-specific raw-data min-entropy estimates. For the listed Xeon/OS combinations, the reported values in its table are approximately 2.93, 4.08, and 3.24 bits per 8-bit raw sample. These values belong to the stated implementation, CPUs, OS versions, and test procedure; they are not transferable entropy claims for arbitrary CPUs or this ARAKR project.
+
+### Recommended architecture
+
+~~~text
+CPU execution-time jitter
+        |
+        v
+raw timestamp-delta samples
+        |
+        v
+SP 800-90B source assessment
+(non-IID / restart analysis as applicable)
+        |
+        v
+startup + continuous health tests
+        |
+        v
+approved / reviewed conditioner
+        |
+        v
+SP 800-90A DRBG
+        |
+        v
+cryptographic key material
+~~~
+
+Rules:
+
+- Do not use raw timestamp values or their low bits directly as keys.
+- Do not assume all bits of a timestamp delta contain entropy.
+- Do not infer entropy from a uniform histogram or NIST SP 800-22 results alone.
+- Estimate min-entropy for the actual source and operating envelope; repeat restart and health testing.
+- Treat virtual machines and timestamp emulation as separate operating conditions.
+- On health-test failure, inhibit entropy output or fail closed according to the source design.
+- Prefer an established, reviewed entropy-source implementation and standard DRBG over a bespoke clock-derived cipher.
+
+## 5. AI parameters: useful cryptographic role and limits
+
+### Useful role: model identity and integrity
+
+The Section 7 direction already recorded in the repository remains appropriate:
+
+~~~text
+model artifacts
+  -> format-aware parser
+  -> canonical manifest
+  -> canonical tensor byte stream
+  -> TupleHash256 (fixed output, L=1024)
+  -> model fingerprint
+  -> signed provenance record (when authenticity is required)
+~~~
+
+The fingerprint can identify an exact checkpoint/configuration artifact and bind it into a protocol or key-derivation context. Canonical serialization must include exact tensor names/order, shapes, dtype encodings, byte order, quantization data, and agreed rules for tokenizer/configuration/adapters/assets.
+
+A digest proves content identity relative to a trusted expected digest. It does not prove who published the model. Authenticate the manifest with a digital signature or another appropriate authentication mechanism.
+
+### Unsupported role: weights as entropy or as a key by themselves
+
+A large number of parameters does not imply a corresponding amount of min-entropy. Learned weights are produced by a training process and may be public, copied, fine-tuned, reconstructed in part, or otherwise exposed. A deterministic fingerprint of those weights remains deterministic. Hashing cannot manufacture entropy that was not present in the input.
+
+A recent 2026-11-09 arXiv preprint, *ML Models Are Not Ciphers*, specifically studies why trained neural-network weights and operations differ from conventional cipher structures under power-analysis assumptions. It is a preprint, not a cryptographic standard, but reinforces the need not to equate hidden model weights with cipher keys.
+
+AI may propose parameter sets or hypotheses for cryptographic research. It cannot certify their security. Proposed parameters still require a public specification, mathematical analysis, implementation review, known-answer tests, independent implementations, and attack evaluation.
+
+## 6. Hybrid ARAKR candidate
+
+The two tracks can be combined without confusing their security roles:
+
+~~~text
+Entropy side:
+  assessed jitter source -> conditioner -> standard DRBG
+
+Identity side:
+  canonical model/checkpoint manifest -> TupleHash fingerprint
+
+Binding side:
+  standard KDF(
+      DRBG-derived secret,
+      context = protocol_version || model_fingerprint || purpose
+  )
+~~~
+
+The model fingerprint is public context / domain separation. It binds a derived key to a model version or deployment profile but contributes **zero claimed entropy**. The secret input must still come from a cryptographically sound source.
+
+This is a candidate composition only. It is not a new cipher and is not implemented in the repository.
+
+## 7. Experimental plan and acceptance gates
+
+### Phase A — measurement validity
+
+Record, for every run:
+
+- CPU vendor, family/model/stepping, microcode, BIOS/UEFI, motherboard and memory.
+- OS/kernel, hypervisor/virtualization status, timer source, CPU affinity, thread migration policy.
+- TSC capability and invariance, available performance counters, effective core-frequency measurement method.
+- Governor/P-state policy, turbo, C-states, power profile, voltage controls, temperature and ambient conditions.
+- Idle/load profile, memory working set, background processes, interrupt load, and measurement-loop source revision.
+
+Do not infer core frequency from an invariant TSC. Where possible, compare timestamp deltas with hardware performance-monitoring counters.
+
+### Phase B — raw entropy collection
+
+- Preserve raw timing deltas before conditioning.
+- Collect long consecutive sequences and independent restart sequences.
+- Repeat on idle, load, thermal transitions, different CPU cores, and supported power states.
+- Test native execution and virtualization separately.
+- Assess non-IID behavior where applicable; estimate min-entropy conservatively.
+- Run startup and continuous health tests, including source-specific failure tests.
+
+A sample count, output bit length, Shannon entropy estimate, or statistical-test pass is not by itself a min-entropy claim.
+
+### Phase C — reference comparison
+
+Compare the ARAKR measurement harness against the established Jitterentropy implementation on the same host and conditions. The first target is reproducible raw-data collection and entropy assessment, not a custom RNG output.
+
+### Phase D — AI model identity
+
+Separately define and test the canonical model manifest. Compute the same fingerprint in two independent implementations. Confirm that:
+- identical model artifacts produce identical fingerprints;
+- a one-bit tensor or metadata change changes the fingerprint;
+- reordered source containers normalize only when the canonical schema says they are semantically identical;
+- signatures authenticate the publisher and manifest.
+
+### Acceptance gates
+
+Do not claim a CPU entropy source is usable until its measured min-entropy, operating envelope, health tests, failure behavior, and independent reproduction are archived. Do not claim model-bound cryptographic security until canonical serialization and key provenance are specified and tested.
+
+## 8. Verdict
+
+| Candidate | Current assessment | Appropriate role |
+|---|---|---|
+| CPU timing jitter | Established design family; device-specific entropy assessment required | Entropy input / DRBG seeding |
+| CPU nominal-frequency changes alone | Not established as an entropy source | Measured operating-state feature, not key material by default |
+| AI weight fingerprint | Strongly plausible with canonical serialization; no ARAKR checkpoint implementation yet | Integrity, identity, provenance binding |
+| AI weights as standalone cryptographic key | Unsupported by parameter count or learned status | Do not use without a separately proven key-generation construction |
+| AI + assessed jitter | Promising complementary architecture | Entropy from jitter; model hash as public context/domain separation |
+
+**Decision:** advance CPU timing-jitter as a distinct entropy-source research track; continue AI weights as an integrity/fingerprint track. Do not merge the two into a custom cipher and do not claim cryptographic security before source assessment and tests.
+
+No SHA-03 or ARAKR training lock is changed by this note.
+
+## 9. References
+
+1. User-supplied source: Gemini(1).docx, pages 1–7 (CPU-period, jitter, temperature, EMI, energy, and cosmological analogy proposals).
+2. NIST SP 800-90B, *Recommendation for the Entropy Sources Used for Random Bit Generation*: https://csrc.nist.gov/pubs/sp/800/90/b/final
+3. NIST SP 800-90B Non-Proprietary Public Use Document, *Kernel CPU Time Jitter*, v2.2.0 (2023-11-02): https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/entropy/E117_PublicUse.pdf
+4. Jitterentropy Library, design and operational considerations: https://github.com/smuellerDD/jitterentropy-library
+5. Linux kernel crypto/Kconfig, CPU Jitter RNG option: https://github.com/torvalds/linux/blob/master/crypto/Kconfig
+6. Intel, *64 and IA-32 Architectures Software Developer's Manual*, TSC frequency and constant-TSC behavior (October 2024): https://cdrdv2-public.intel.com/835781/325462-sdm-vol-1-2abcd-3abcd-4.pdf
+7. Qaiss et al., *ML Models Are Not Ciphers: Power Analysis for Weight Extraction Is Harder Than You Think*, arXiv:2611.12532, 2026-11-09 (preprint): https://arxiv.org/abs/2611.12532
