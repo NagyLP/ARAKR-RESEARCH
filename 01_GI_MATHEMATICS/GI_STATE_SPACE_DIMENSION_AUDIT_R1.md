@@ -329,12 +329,14 @@ R_{\mathrm{macro}}(t)=\alpha E_t+\beta I_t+\delta D_t.
 Assume, for every \(t\ge0\):
 
 \[
-E_t\ge0,\quad I_t\ge0,\quad D_t\ge0,
+E_t\ge0,\qquad D_t\ge0,
 \]
 \[
 \alpha\ge0,\quad \delta\ge0,\quad \beta>0,\quad \varepsilon_2>0,
 \]
 and \(I_0>0\).
+
+No separate assumption \(I_t\ge0\) is needed: the recurrence and these conditions imply that I remains strictly positive.
 
 Then:
 
@@ -352,15 +354,82 @@ I_{t+1}
 \ge(1+\varepsilon_2\beta)I_t.
 \]
 
-By induction:
+Let \(q:=1+\varepsilon_2\beta>1\) and \(g_t:=\alpha E_t+\delta D_t\ge0\). The base case is \(I_0=q^0I_0>0\). If \(I_t\ge q^tI_0>0\), then:
 
 \[
-I_t\ge(1+\varepsilon_2\beta)^tI_0.
+I_{t+1}=qI_t+\varepsilon_2g_t
+\ge q^{t+1}I_0>0.
 \]
 
-Since \(1+\varepsilon_2\beta>1\), the I component has an exponential lower bound and is unbounded on this admissible trajectory. This conclusion requires no discrete Luck-state closure, no assumption about O, no mathematical H9 operationalization, and no use of the proposed 4×4 matrix. It follows directly from the original I recurrence and the non-negative state/coefficient assumptions.
+Thus, by induction:
 
-The argument is stronger than the previously recorded partial-sum result for this parameter subset. It only requires \(\beta>0\), \(\alpha,\delta\ge0\), and non-negative E/I/D; strict positivity of all three macro coefficients is unnecessary. It does not apply when \(\beta=0\), when either other contribution can be negative, or when the state domain is not non-negative.
+\[
+I_t\ge(1+\varepsilon_2\beta)^tI_0>0.
+\]
+
+Since \(1+\varepsilon_2\beta>1\), the I component has an exponential lower bound and is unbounded on this admissible trajectory.
+
+
+### 7.1 Exact discrete solution with non-autonomous E/D inputs
+
+Define the current-step external contribution and self-feedback multiplier:
+
+\[
+g_t:=\alpha E_t+\delta D_t,\qquad
+q:=1+\varepsilon_2\beta.
+\]
+
+Then the original same-step I recurrence is the scalar non-autonomous linear recurrence:
+
+\[
+I_{t+1}=qI_t+\varepsilon_2g_t.
+\]
+
+For every integer \(t\ge0\), its exact variation-of-constants solution is:
+
+\[
+\boxed{
+I_t=q^tI_0+
+\varepsilon_2\sum_{k=0}^{t-1}q^{\,t-1-k}g_k
+}
+\]
+
+where the sum is empty at \(t=0\).
+
+**Proof by induction.** At \(t=0\), the expression gives \(I_0\). Suppose it holds at t. Then:
+
+\[
+\begin{aligned}
+I_{t+1}
+&=qI_t+\varepsilon_2g_t\\
+&=q\left(q^tI_0+
+\varepsilon_2\sum_{k=0}^{t-1}q^{\,t-1-k}g_k\right)
++\varepsilon_2g_t\\
+&=q^{t+1}I_0+
+\varepsilon_2\sum_{k=0}^{t}q^{\,t-k}g_k.
+\end{aligned}
+\]
+
+This is the same expression with t replaced by t+1, completing the induction.
+
+When \(\alpha,\delta\ge0\) and \(E_t,D_t\ge0\), each \(g_t\ge0\). If also \(\varepsilon_2>0\), \(\beta>0\), then \(q>1\), and the sum is non-negative. The exact solution therefore immediately yields \(I_t\ge q^tI_0\).
+
+If every \(g_k=0\) up to step \(t-1\), equality holds. If any \(g_k>0\) in that interval, the lower bound is strict.
+
+### 7.2 Boundary cases — limits of the growth conclusion
+
+- **\(\beta=0\):** \(q=1\), so
+  \[
+  I_t=I_0+\varepsilon_2\sum_{k=0}^{t-1}g_k.
+  \]
+  The I self-feedback no longer supplies an exponential multiplier. With \(g_k=0\) throughout, I is constant; with positive external inputs it may still increase.
+- **\(\beta<0\):** if \(0<q<1\) and \(g_k=0\), the I self-feedback contracts geometrically. With nonzero external forcing, the total trajectory depends on the forcing sequence; no universal decay claim is made.
+- **Sign-changing or negative \(g_k\):** the non-negative-sum argument fails, so the lower bound need not hold.
+
+The \(\beta>0\) assumption is therefore essential to the *self-feedback-driven exponential lower bound*, not a claim that all other parameter regimes are bounded.
+ This conclusion requires no discrete Luck-state closure, no assumption about O, no mathematical H9 operationalization, and no use of the proposed 4×4 matrix. It follows directly from the original I recurrence and the non-negative state/coefficient assumptions.
+
+The argument is stronger than the previously recorded partial-sum result for this parameter subset. It only requires \(\beta>0\), \(\alpha,\delta\ge0\), non-negative E/D, and \(I_0>0\); positivity of I at every later step follows from the recurrence. Strict positivity of all three macro coefficients is unnecessary. It does not apply when \(\beta=0\), when either other contribution can be negative, or when the state domain is not non-negative.
 
 This is a conditional divergence theorem for the I component of the transcribed original recurrence. It is not a universal result for all sign choices and is not, by itself, a full-system Jacobian or global stability analysis.
 
@@ -386,7 +455,8 @@ Only after these definitions are recovered should the project construct the defi
 ## 9. Review and validation status
 
 - **Source transcription:** read back from `research/GI/ORIGINAL_MODEL.md`; recurrence and M4/H9 semantics cross-checked against UPN-REPORT Section 4.5–4.6 and the 2026-11-01 reconstruction. Both Library records state/reflect partial Branch provenance, not a complete raw export.
-- **Original I-branch exponential bound:** mathematically derived in Section 7 under β>0, ε2>0, non-negative E/I/D and α,δ≥0, with I0>0.
+- **Original I-branch exponential bound:** mathematically derived in Sections 7–7.2 under β>0, ε2>0, non-negative E/D, α,δ≥0, and I0>0; I_t>0 follows by induction. Section 7.1 gives the exact closed form; Section 7.2 records β=0 and β<0 boundaries.
+- **Regression experiment ARAKR-GI-DYN-003:** exact-solution comparison and beta-boundary tests are IMPLEMENTED; awaiting CI execution on its dedicated PR.
 - **Dimensional constraints:** derived conditionally in Sections 3–4.
 - **Four-state closure:** candidate only, inherited from the separate coupled-feedback audit.
 - **Numerical eigenvalue cross-check:** the illustrative 4×4 matrix was recomputed in a local NumPy execution; eigenvalues were approximately \(0,\ 1.67416574,\ 0.92583426,\ 1\), with \(\rho(A)=1.6741657386773943\). This reproduces the illustrative value, not an empirical result.

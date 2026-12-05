@@ -27,7 +27,7 @@ class GIRawRecurrenceProbeTests(unittest.TestCase):
         values = iterate_d_constant_product(1.0, 2.0, 3.0, 0.25, 40)
         self.assertAlmostEqual(values[-1], 61.0)
 
-    def test_i_feedback_exponential_lower_bound_for_nonnegative_inputs(self):
+    def test_i_feedback_exponential_lower_bound_for_nonnegative_ed_inputs(self):
         cases = (
             {
                 "initial": 0.5,
@@ -68,6 +68,7 @@ class GIRawRecurrenceProbeTests(unittest.TestCase):
                     )
                     tolerance = 1e-12 * max(1.0, abs(lower_bound))
                     self.assertGreaterEqual(actual + tolerance, lower_bound)
+                    self.assertGreater(actual, 0.0)
 
     def test_i_feedback_equals_lower_bound_when_other_inputs_are_zero(self):
         initial = 0.75
@@ -85,6 +86,64 @@ class GIRawRecurrenceProbeTests(unittest.TestCase):
         )
         expected = initial * (1.0 + epsilon2 * beta) ** steps
         self.assertAlmostEqual(values[-1], expected, places=12)
+
+    def test_i_feedback_matches_discrete_closed_form_solution(self):
+        initial = 0.65
+        e_inputs = [0.1, 0.2, 0.05, 0.4, 0.3]
+        d_inputs = [0.2, 0.0, 0.1, 0.2, 0.05]
+        alpha = 0.3
+        beta = 0.25
+        delta = 0.4
+        epsilon2 = 0.12
+        q = 1.0 + epsilon2 * beta
+
+        values = iterate_i_macro_feedback(
+            initial, e_inputs, d_inputs, alpha, beta, delta, epsilon2
+        )
+
+        for step, actual in enumerate(values):
+            forcing_sum = sum(
+                q ** (step - 1 - k)
+                * (alpha * e_inputs[k] + delta * d_inputs[k])
+                for k in range(step)
+            )
+            expected = (q**step) * initial + epsilon2 * forcing_sum
+            self.assertAlmostEqual(actual, expected, places=12)
+
+    def test_i_feedback_beta_zero_has_no_self_amplification(self):
+        initial = 0.75
+        steps = 20
+        values = iterate_i_macro_feedback(
+            initial,
+            [0.0] * steps,
+            [0.0] * steps,
+            alpha=0.0,
+            beta=0.0,
+            delta=0.0,
+            epsilon2=0.1,
+        )
+        self.assertTrue(all(value == initial for value in values))
+
+    def test_i_feedback_negative_beta_can_contract_without_other_inputs(self):
+        initial = 0.8
+        beta = -0.5
+        epsilon2 = 0.1
+        steps = 20
+        q = 1.0 + epsilon2 * beta
+        self.assertGreater(q, 0.0)
+        self.assertLess(q, 1.0)
+
+        values = iterate_i_macro_feedback(
+            initial,
+            [0.0] * steps,
+            [0.0] * steps,
+            alpha=0.0,
+            beta=beta,
+            delta=0.0,
+            epsilon2=epsilon2,
+        )
+        self.assertAlmostEqual(values[-1], initial * (q**steps), places=12)
+        self.assertLess(values[-1], initial)
 
     def test_i_feedback_rejects_mismatched_input_lengths(self):
         with self.assertRaises(ValueError):
