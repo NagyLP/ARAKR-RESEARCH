@@ -167,11 +167,11 @@ A GitHub read-back comparison found an incorrect 16th Keccak round constant in a
 
 ## 2026-12-05 — PR #27–#30 merged and Ruleset audit
 
-- **Current master HEAD:** \`e103a0dcc7004cc4ec594506b8cb3fa797b71f54\` (PR #30 merge).
-- **PR #27** — GI state-space and dimensional audit: merged as \`96b7361572f1b7572bb1cbd237d51b9da3e1d202\`.
-- **PR #28** — source reconciliation and conditional original I-branch exponential lower bound: merged as \`ef6c11628f2ef583d3a06c94504dd95e1499658c\`.
-- **PR #29** — unique CI check contexts and Ruleset profile: merged as \`c6c9fd58f800ce6713b5cf6c2125728eefe6116d\`.
-- **PR #30** — Codex Connector bypass identification/remediation note: merged as \`e103a0dcc7004cc4ec594506b8cb3fa797b71f54\`.
+- **Current master HEAD:** `e103a0dcc7004cc4ec594506b8cb3fa797b71f54` (PR #30 merge).
+- **PR #27** — GI state-space and dimensional audit: merged as `96b7361572f1b7572bb1cbd237d51b9da3e1d202`.
+- **PR #28** — source reconciliation and conditional original I-branch exponential lower bound: merged as `ef6c11628f2ef583d3a06c94504dd95e1499658c`.
+- **PR #29** — unique CI check contexts and Ruleset profile: merged as `c6c9fd58f800ce6713b5cf6c2125728eefe6116d`.
+- **PR #30** — Codex Connector bypass identification/remediation note: merged as `e103a0dcc7004cc4ec594506b8cb3fa797b71f54`.
 
 ### CI evidence on those PR heads
 
@@ -194,14 +194,14 @@ Post-merge Python workflows also passed after PR #29 (#47567663824) and PR #30 (
 
 ### GI model status
 
-The original MASTER-R1 equations remain unchanged. The new state-space audit documents dimensions, source provenance and minimum closure requirements. The additional I-branch result is conditional on same-step \`R_macro(t)\`, non-negative E/I/D, \`alpha,delta>=0\`, \`beta>0\`, \`eps2>0\`, and \`I0>0\`. No original full-system Jacobian or global stability proof has been established. gamma(t) and H9 remain unresolved.
+The original MASTER-R1 equations remain unchanged. The new state-space audit documents dimensions, source provenance and minimum closure requirements. The additional I-branch result is conditional on same-step `R_macro(t)`, non-negative E/I/D, `alpha,delta>=0`, `beta>0`, `eps2>0`, and `I0>0`. No original full-system Jacobian or global stability proof has been established. gamma(t) and H9 remain unresolved.
 
-### Ruleset \`Elsőtiszt\` (ID 28832691)
+### Ruleset `Elsőtiszt` (ID 28832691)
 
 - Active and targets the default branch.
-- The latest API read-back contains only \`non_fast_forward\` (force-push block).
+- The latest API read-back contains only `non_fast_forward` (force-push block).
 - No required PR rule, required status-check rule, required conversation-resolution rule, or approval rule is present yet.
-- Bypass actor ID \`1144995\` is ChatGPT Codex Connector with \`always\` bypass. Removal is recommended; owner action remains pending.
-- Exact verified PR check contexts: \`python-tests-pull_request\`, \`python-reference\`, \`bitcoin-core-cpp\`, \`sha02-core-cblockheader-integration\`, \`sha02-192-round-trace\`, \`sha02-192-round-cpp-crosscheck\`, \`full-header-cblockheader-integration\`.
-- Keep \`python-tests-push\` separate from required PR checks.
+- Bypass actor ID `1144995` is ChatGPT Codex Connector with `always` bypass. Removal is recommended; owner action remains pending.
+- Exact verified PR check contexts: `python-tests-pull_request`, `python-reference`, `bitcoin-core-cpp`, `sha02-core-cblockheader-integration`, `sha02-192-round-trace`, `sha02-192-round-cpp-crosscheck`, `full-header-cblockheader-integration`.
+- Keep `python-tests-push` separate from required PR checks.
 - Ruleset still needs owner-side configuration and a test PR to verify enforcement. Repository Auto-merge availability does not prove a safe unattended merge policy.
