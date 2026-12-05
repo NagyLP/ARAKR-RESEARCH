@@ -1,95 +1,290 @@
 # ARAKR Research
 
-**Project:** Adaptív Rezonancia Alapú Komplex Rendszermodell
-**Repository:** NagyLP/ARAKR-RESEARCH
-**Governance baseline:** MASTER-R1 (2026-12-04)
-**Project lead:** Kapitány
-**Research assistant:** Elsőtiszt
+**Project:** Adaptív Rezonancia Alapú Komplex Rendszermodell  
+**Repository:** NagyLP/ARAKR-RESEARCH  
+**Governance baseline:** MASTER-R1 (2026-12-04)  
+**Project lead:** Kapitány  
+**Research assistant:** Elsőtiszt  
+**Status snapshot:** 2026-12-05  
+**Working branch:** `research/jitter-source-classification-r2`  
+**Current master baseline at snapshot:** `f8a137e52e772e418370e97774ed9c615a914685`  
+**Active PR:** #53 — [Instrument CPU timing jitter and separate AI-generated crypto parameters](https://github.com/NagyLP/ARAKR-RESEARCH/pull/53)
 
-## Purpose
+---
 
-This repository is the public, version-controlled research archive for ARAKR. It separates source-backed facts, mathematical derivations, executed tests, independently verified results, hypotheses, proposed architectures, and open questions.
+## 1. Purpose
 
-## Research areas
+This repository is the version-controlled research archive for ARAKR. It separates source-backed facts, mathematical derivations, executed tests, independently verified results, hypotheses, proposed architectures, and open questions.
 
-1. Gazdasági Intimitás (GI): dynamic mathematical model and stability analysis.
-2. Cryptography: SHA-256d, SHAKE256, TupleHash, proposed wide-pipe constructions, and CPU timing-jitter entropy research (not yet implemented for ARAKR).
-3. AI model parameters: canonical serialization, integrity fingerprints, and independently testable hypotheses.
-4. Engineering and validation: C++, Python, JavaScript, CPU/microarchitecture, ISA, benchmarks, reproducible experiments, and multi-agent review.
+The working method is:
 
-## Governance and phase locks
+**Data → Patterns → Model → Test → Critique → Refinement → New model**
 
-The following controls are reserved to the Kapitány:
+## 2. Research progress dashboard
+
+The percentages below are **approximate work-package completion estimates** against the currently scoped research objectives. They are not security scores, scientific confidence levels, probability of success, production-readiness measures, or percentages of the entire ARAKR vision.
+
+A work package is more complete when its source basis, specification, implementation, reproducible tests, and independent review are closed. The weights and scopes differ by workstream; do not average this table into a single project percentage.
+
+| Research direction | Estimated progress | Current state | Main remaining gate |
+|---|---:|---|---|
+| SHA-02 Bitcoin Core / SHA-256d / PoW | **80%** | Native source-path and PoW tests pass; Genesis reference and 192-round reconstruction archived | Independent source audit, historic R8 provenance, remaining C1/Core integration boundary |
+| SHAKE256 / TupleHash256 | **75%** | Python reference, NIST vectors, tuple-boundary tests, PyCryptodome 4.7.0 cross-check pass | Full Keccak-f audit, complete padding/suffix/XOF review, independent reviewer |
+| GI scalar I-branch | **80%** | Exact finite-sum solution and multiplier boundaries derived and regression-tested | Recover full source dependencies and validate the scalar assumptions against the original model |
+| GI candidate coupled closure | **65%** | Conditional 4×4 matrix and instability theorem derived; edge cases and proof limits documented | Independent mathematical review and source-backed closure |
+| Original GI full-system model | **30%** | Partial source reconciliation, dimensional/state-space audit, recurrence boundaries | Recover complete `gamma(t)`, H9, units, time indexing, state domains, and full-system closure |
+| CPU timing-jitter research | **30%** | Source classification corrected; RDTSCP probe, CSV validator, Linux/GCC and Windows/MSVC smoke checks | Run on target hardware; collect controlled samples; assess source-specific min-entropy and health tests |
+| Direct oscillator / PLL phase-noise research | **5%** | Identified as a separate physical-source hypothesis | Hardware access, calibrated reference instrumentation, phase-noise measurements and entropy assessment |
+| AI model-weight integrity fingerprint | **20%** | Architecture and canonical-serialization requirements documented; TupleHash primitive exists | Parser, frozen canonical schema, real checkpoint fingerprint, signed provenance and independent parser |
+| AI-generated cryptographic parameters | **10%** | Research direction and review criteria documented | Generate a fixed public candidate set; structural testing and independent cryptanalysis |
+| GI-WIDEPIPE / GI-ULTRAPIPE | **5%** | Conceptual targets only | Complete public construction, threat model, security proof/analysis and implementation |
+| Integrated AI–GI–CRYPTO architecture | **10%** | Layer responsibilities and independence principles documented | Versioned interfaces, data contracts, end-to-end implementation and independent review |
+| Shared engineering / CI / validation infrastructure | **80%** | Python, C++ and multi-workflow CI; reproducible vector and integration tests | Broader hardware matrix, external review, coverage of remaining open research claims |
+
+### How to read the percentages
+
+- **80% does not mean production-ready.** SHA-02 has a substantial executed validation path, but its independent source review and historical provenance remain open.
+- **75% does not mean a full cryptographic audit.** TupleHash has independent implementation agreement for the recorded vectors and boundaries; the complete Keccak implementation audit remains open.
+- **30% for CPU jitter means the research and instrumentation scaffolding exists.** It does not mean 30% of an entropy proof is established. No ARAKR min-entropy estimate exists yet.
+- **20% for AI fingerprinting means design requirements are documented.** No real AI checkpoint has yet been canonically serialized and fingerprinted.
+- The GI scalar and candidate-closure percentages do not transfer to the original GI system. The latter remains incompletely specified.
+
+These estimates should be revised when a gate is closed or a result is rejected.
+
+---
+
+## 3. What is actually completed
+
+### 3.1 SHA-02 — Bitcoin Core v27.0
+
+**Completed / executed:**
+
+- Pinned Bitcoin Core v27.0 source commit: `d82283950f5ff3b2116e705f931c6e89e5fdd0be`.
+- Traced Genesis header serialization, double-SHA256, displayed hash byte order and PoW integer interpretation.
+- Python reference reproduces the recorded C1, C2, C3 and displayed Genesis hash.
+- Native C++ integration invokes the pinned Core `CBlockHeader::GetHash()`, serialization, `HashWriter`, `CSHA256`, `SetCompact()`, `CheckProofOfWork()`, `UintToArith256()` and `ArithToUint256()` paths.
+- The PoW harness tests Genesis acceptance, equal/below/above target boundaries, invalid compact targets, overflow and byte/limb conversion.
+- A reconstructed 192-round trace is archived and has a C++ cross-check. This is not yet proof of the authentic provenance of the historic R8 record.
+
+**Still open:**
+
+- Independent source-level review requested in [Issue #7](https://github.com/NagyLP/ARAKR-RESEARCH/issues/7).
+- Authentic provenance/recovery of the original historic 192-round R8 record.
+- C1 is a Python compression-reference result, not a read-out from Bitcoin Core's private internal SHA-256 state.
+- The full Bitcoin Core node is not built or run; the selected pinned translation units and the actual header/PoW path are tested.
+
+Primary files:
+- `02_CRYPTOGRAPHY/SHA256d/SHA02_SOURCE_AUDIT_BTC_V27.md`
+- `05_VALIDATION/SHA02_POW_RUNTIME_EXECUTION_REPORT_2026-12-05.md`
+- `05_VALIDATION/SHA02_192_ROUND_TRACE_REPORT_2026-12-05.md`
+- `05_VALIDATION/SHA02_192_ROUND_CPP_CROSSCHECK_REPORT_R1.md`
+
+### 3.2 SHAKE256 / TupleHash256
+
+**Completed / executed:**
+
+- Transparent Python research implementation for Keccak-f[1600], SHAKE256 and fixed-output TupleHash256.
+- SHAKE256 known-answer checks include empty-message and `abc` vectors.
+- NIST SP 800-185 TupleHash256 Sample #4 reproduced.
+- Tuple boundaries such as `("abc","d")` and `("ab","cd")` tested distinctly.
+- Empty tuple, empty element, 135/136/137-byte boundary samples, customization and output length exercised.
+- Independent PyCryptodome 4.7.0 cross-check agrees for all recorded vectors and tested boundaries.
+- The bool-as-int API edge case was fixed and regression-tested.
+
+**Still open:**
+
+- Full independent review of all 24 Keccak round constants and Theta/Rho/Pi/Chi/Iota indexing.
+- Complete absorption, squeezing, suffix, padding and XOF review.
+- Historical 16th-round constant correction review.
+- Review requested in [Issue #4](https://github.com/NagyLP/ARAKR-RESEARCH/issues/4) remains open/unassigned.
+- Canonical GI/model serialization is a separate schema problem; TupleHash does not define it.
+- Python reference code is not constant-time or production-ready.
+
+Primary files:
+- `04_IMPLEMENTATIONS/Python/keccak_ref.py`
+- `05_VALIDATION/test_keccak_ref.py`
+- `05_VALIDATION/tuplehash_independent_crosscheck.py`
+- `08_AGENTS/REVIEWS/CRYPTO_INDEPENDENT_CROSSCHECK_2026-12-05.md`
+- `02_CRYPTOGRAPHY/TupleHash/TUPLEHASH_R1_RESEARCH_NOTE.md`
+
+**Security comparison retained:** a 1024-bit TupleHash256 output has a 256-bit generic security-strength ceiling; it is not 512-bit security. For a 256-bit output, SHA-256d retains approximately the 128-bit generic birthday collision bound. Output width and security strength must remain distinct.
+
+### 3.3 GI mathematical work
+
+**Completed / derived / tested:**
+
+- Exact I-branch recurrence reduction:
+  `I_(t+1) = q I_t + epsilon2 g_t`, where `q = 1 + epsilon2 beta`.
+- Exact finite-sum solution and homogeneous multiplier classification.
+- Boundary cases `q = -1.1, -1, -0.5, 0, 0.5, 1, 1.1` tested.
+- Constant-forcing fixed point and `beta = 0) linear-drift case recorded.
+- Candidate 4×4 coupled closure written as an explicit state matrix.
+- Conditional spectral-radius result `rho(A) > 1` derived under positive/non-negative closure assumptions.
+- `O=0`, negative `O`, non-positive H9 and negative-beta cases documented as outside the positive-matrix proof or requiring a new derivation.
+
+**Still open:**
+
+- The candidate 4×4 closure is not the original GI specification.
+- The complete `gamma(t)` law is not available in the handover extract.
+- H9 has a semantic description but no operational formula, scale, unit, domain, dependency or time law.
+- M4 is an analogy, not a calibrated mathematical variable.
+- Complete time indexing, units, parameter domains, admissible state space and the Luck integral state remain unresolved.
+- Full original-system stability and empirical predictive validity are not established.
+- Independent mathematical review requested in [Issue #5](https://github.com/NagyLP/ARAKR-RESEARCH/issues/5) remains open/unassigned.
+
+Primary files:
+- `01_GI_MATHEMATICS/GI_COUPLED_FEEDBACK_CONDITIONAL_AUDIT_R1.md`
+- `01_GI_MATHEMATICS/GI_STATE_SPACE_DIMENSION_AUDIT_R1.md`
+- `08_AGENTS/REVIEWS/GI_I_BRANCH_STABILITY_BOUNDARIES_2026-12-05.md`
+- `08_AGENTS/REVIEWS/GI_COUPLED_CLOSURE_PROOF_REVIEW_2026-12-05.md`
+- `04_IMPLEMENTATIONS/Python/gi_recurrence_probe.py`
+
+### 3.4 CPU timing-jitter and clock research
+
+**Completed / implemented:**
+
+- Corrected the distinction between Jitterentropy-style execution-time jitter and direct physical oscillator/PLL phase-noise measurement.
+- Documented Jitterentropy's NIST Non-Physical source classification and platform-specific certificates; the validated entropy values are not transferred to ARAKR or other hardware.
+- Documented the distinction between TSC ticks, actual core-frequency telemetry, and oscillator phase noise.
+- Added an x86/x64 C++ RDTSCP timing probe around a deterministic memory-access workload.
+- Added CSV schema/arithmetic validator and metadata sidecar.
+- Added Linux/GCC compile + smoke workflow and Windows/MSVC compile + CLI workflow.
+- On the tool's AMD EPYC 9V74 environment, a local five-sample smoke run compiled, executed and passed CSV structure validation.
+- GitHub Actions also compiled the probe with GCC and MSVC and completed its structural smoke checks.
+
+**Still open:**
+
+- No measurement has been collected from the Kapitány's own PC.
+- The current probe records TSC deltas; it does not read live core frequency, APERF/MPERF, or direct PLL phase noise.
+- APERF/MPERF and Linux `intel_pstate` tracepoints are documented as optional, separate telemetry paths, not integrated in the probe.
+- No ARAKR raw-source min-entropy estimate exists.
+- No SP 800-90B source assessment, source health tests, conditioner, DRBG or cryptographic key output has been implemented.
+- Direct oscillator/PLL phase-noise measurement remains a separate hardware-instrumentation hypothesis.
+
+Primary files:
+- `02_CRYPTOGRAPHY/CPU_CLOCK_JITTER_ENTROPY_RESEARCH_R1.md`
+- `04_IMPLEMENTATIONS/Cpp/cpu_timing_probe.cpp`
+- `04_IMPLEMENTATIONS/Cpp/CPU_TIMING_PROBE_README.md`
+- `05_VALIDATION/validate_cpu_timing_probe.py`
+- `.github/workflows/cpu-timing-probe-smoke.yml`
+
+### 3.5 AI parameters and model integrity
+
+**Completed / documented:**
+
+- MASTER-R1 Section 7 source-to-repository traceability audit.
+- Candidate pipeline: model artifacts → format-aware parser → canonical manifest → canonical tensor byte stream → TupleHash256/SHAKE256 fingerprint → authenticated provenance.
+- Exact-format issues documented: tensor order, names, shapes, dtype, endian, quantization metadata, NaN payloads, signed zero, sparse representation, tokenizer/configuration/adapters/assets and manifest versioning.
+- Explicit rule: model weights and their hashes are not cryptographic keys or entropy merely because the model has many numerical parameters.
+- AI-as-hypothesis-generator and AI–GI–CRYPTO responsibilities documented as research directions.
+
+**Still open:**
+
+- No canonical checkpoint format is frozen.
+- No real checkpoint parser or serializer is implemented.
+- No actual model-weight fingerprint has been generated.
+- No signed model manifest or verified provenance workflow exists.
+- No independent parser or second implementation has reproduced a model fingerprint.
+
+Primary files:
+- `03_AI_PARAMETERS/README.md`
+- `03_AI_PARAMETERS/MASTER_R1_SECTION_7_TRACEABILITY.md`
+
+### 3.6 AI-generated public cryptographic parameters
+
+This is a different direction from hashing AI model weights.
+
+**Completed:** the research note records that AI may search for candidate public parameter sets (for example S-boxes, permutations or round constants), and defines the need for deterministic generation, structural properties and independent cryptanalysis.
+
+**Not completed:** no accepted parameter set, generator, full cipher specification, cryptanalytic assessment or independent security review exists.
+
+### 3.7 WidePipe / UltraPipe
+
+- GI-WIDEPIPE-1024: theoretical target only (2048-bit internal state / 1024-bit output).
+- GI-ULTRAPIPE: longer-term target only (4096-bit internal state / 2048-bit output).
+- Neither has a complete public construction, security proof, tested implementation or independent review.
+- A wider internal state or output does not, by itself, prove a stronger security level.
+
+---
+
+## 4. Active branch and pull request status
+
+### PR #53
+
+[Open PR #53](https://github.com/NagyLP/ARAKR-RESEARCH/pull/53)
+
+Scope:
+- CPU timing probe implementation and Linux/Windows build workflows.
+- Jitterentropy classification correction and current NIST reference set.
+- APERF/MPERF and `intel_pstate` telemetry guidance.
+- Separation of execution-time jitter, physical oscillator/PLL noise and DVFS telemetry.
+- AI-generated public crypto parameters as a distinct workstream.
+
+At the previous checked head `98cf88f1b146be64b829eb1bcb39119e10e8a282`, all 13 CI checks had passed. README changes trigger another CI cycle; check the current PR head before treating that earlier result as the final check state.
+
+### Recently merged PRs
+
+- **#50** — MASTER-R1 Section 7 traceability and SHA-256d / TupleHash256 security comparison.
+- **#51** — CPU timing-jitter and AI parameter research note.
+- **#52** — Jitterentropy source classification correction and oscillator/PLL research distinction.
+
+The branch may be one merge commit behind `master`; GitHub currently reports PR #53 as mergeable. Do not silently force-push or rewrite history.
+
+---
+
+## 5. Independent review queue
+
+These three review issues remain **OPEN / UNASSIGNED**:
+
+| Issue | Review target | Status |
+|---|---|---|
+| [#4](https://github.com/NagyLP/ARAKR-RESEARCH/issues/4) | Keccak-f[1600], SHAKE256, TupleHash256 full implementation audit | OPEN / UNASSIGNED |
+| [#5](https://github.com/NagyLP/ARAKR-RESEARCH/issues/5) | Original GI recurrence, dimensions and conditional stability | OPEN / UNASSIGNED |
+| [#7](https://github.com/NagyLP/ARAKR-RESEARCH/issues/7) | Bitcoin Core v27.0 SHA-02 source and PoW path | OPEN / UNASSIGNED |
+
+The existence of a reviewer profile or issue template is not evidence that an agent session is running or that an independent review has occurred.
+
+---
+
+## 6. Governance and phase locks
+
+The following controls remain reserved to the Kapitány:
+
 - Opening or closing a research phase.
 - Authorizing SHA-03.
 - Authorizing ARAKR training.
 - Authorizing new agents.
 - Accepting a final architecture.
 
-**SHA-03: LOCKED.**
-**ARAKR training: LOCKED.**
+**SHA-03: LOCKED.**  
+**ARAKR training: LOCKED.**  
+**Final architecture acceptance: NOT GRANTED.**
 
-No document or test in this repository may imply that either lock has been lifted without an explicit decision by the Kapitány.
+No document, branch, CI result or test may imply that a lock has been lifted without an explicit decision by the Kapitány.
 
-## Evidence labels
+---
+
+## 7. Evidence labels
 
 Every substantive claim must be classified as one of:
+
 - SOURCE_FACT — supported directly by an identified source or source code.
 - DERIVATION — mathematical result with reproducible steps.
 - EXECUTED_TEST — actually run, with environment and output recorded.
-- INDEPENDENTLY_VERIFIED — checked by an independent implementation or reviewer.
+- INDEPENDENTLY_VERIFIED — checked by a separate implementation or independent reviewer.
 - HYPOTHESIS — proposed but not established.
 - PROPOSED_ARCHITECTURE — design proposal, not validated.
 - OPEN_QUESTION — not yet investigated or unresolved.
 
-Never report a test, commit, upload, or independent verification as completed unless its evidence is archived.
+Never report a test, commit, upload, measurement or independent verification as completed unless its evidence is archived.
 
-## Baseline references
-
-### SHA-02 Genesis
-
-- Bitcoin Core v27.0 commit: d82283950f5ff3b2116e705f931c6e89e5fdd0be
-- C1 MIDSTATE: bc909a336358bff090ccac7d1e59caa8c3c8d8e94f0103c896b187364719f91b
-- C2: af42031e805ff493a07341e2f74ff58149d22ab9ba19f61343e2c86c71c5d66d
-- C3: 6fe28c0ab6f1b372c1a6a246ae63f74f931e8365e15a089c68d6190000000000
-- Displayed genesis hash: 000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f
-
-These reference values are immutable baseline data. Any validation must preserve them exactly.
-
-### SHA-02 validation status at handover
-
-- Source audit: partially documented.
-- Mathematical model: documented.
-- Native C++ validation: pending.
-- Independent implementation: pending.
-- 192-round record: not yet archived.
-
-Previously reported JavaScript tests are historical reports, not a new SHA-02-R8 execution.
-
-## Initial GI model baseline
-
-- GI_original(t) = Y_discretionary(t) / Capital_total(t)
-- K(t) = 0.42E(t) + 0.31I(t) + 0.27D(t)
-- R(t) = K(t)^gamma(t) — the complete gamma definition is unresolved in the handover and must not be guessed.
-- R_macro(t) = alpha E(t) + beta I(t) + delta D(t)
-- Luck(t) = integral_0^t R_macro(tau) O(tau) d tau
-
-Stability is not established. Under positive parameters, the I/D branches may grow without bound. Later operationalizations must be kept distinct from this original model.
-
-## Cryptographic design notes
-
-- SHAKE256: 1600-bit Keccak state, 1088-bit rate, 512-bit capacity. A 1024-bit output is 128 bytes / 256 hexadecimal characters. Digest length is not equivalent to security strength; generic collision security is bounded by the 256-bit birthday limit.
-- TupleHash256 / cSHAKE (NIST SP 800-185) is a candidate for structured GI state hashing. Canonical binary serialization and the domain string ARAKR-GI-STATE-DIGEST-1024-V1 are part of the proposed design.
-- GI-WIDEPIPE-1024: theoretical target of a 2048-bit state and 1024-bit output; construction and security arguments are not yet specified.
-- GI-ULTRAPIPE: longer-term research concept targeting a 4096-bit state and 2048-bit output; not yet specified.
-- A larger internal state alone does not establish a corresponding collision-security level.
-
-## Experiment record requirements
+## 8. Experiment record requirements
 
 Each experiment must record:
+
 1. Experiment ID and timestamp.
 2. Source-code version / commit.
-3. Runtime environment, compiler, hardware, and relevant ISA.
+3. Runtime environment, compiler, hardware and relevant ISA.
 4. Parameters and exact input.
 5. Expected result and actual result.
 6. Deviations and anomalies.
@@ -97,12 +292,17 @@ Each experiment must record:
 8. Independent verification status.
 9. Archive location and reproducibility instructions.
 
-## Working principles
+## 9. Cryptographic design baseline
 
-Data → Patterns → Model → Test → Critique → Refinement → New model
+- SHA-256d output: 256 bits; generic birthday collision work is approximately 2^128.
+- SHAKE256 with a 1024-bit requested output: 128 bytes; generic security strength remains capped at the 256-bit level.
+- TupleHash256 with fixed `L=1024`: 128 bytes; generic collision/preimage strength is still bounded by the 256-bit TupleHash256 security-strength ceiling.
+- TupleHash protects tuple element boundaries but does not choose the canonical ARAKR state schema.
+- A digest alone does not authenticate the publisher; signed provenance is a separate requirement.
+- A custom construction must not be called secure without a complete specification, threat model, cryptanalytic analysis, implementation review and independent expert review.
 
-Prefer falsifiable claims, reproducible experiments, explicit uncertainty, and independent validation. Preserve original definitions and reference values; record revisions as new versions rather than silently overwriting the baseline.
+## 10. Working principles
 
-## Initial implementation status
+Prefer falsifiable claims, reproducible experiments, explicit uncertainty and independent validation. Preserve original definitions and reference values. Record revisions as new versions rather than silently overwriting the baseline.
 
-This README records the MASTER-R1 handover baseline. It does not claim that pending tests have been executed or that any cryptographic construction has been validated.
+**This README is a live research-status snapshot, not a claim that the ARAKR architecture is complete or production-ready.**
