@@ -148,3 +148,45 @@ jobs:
           path: build/sha02-192-round/
           if-no-files-found: error
           retention-days: 400
+
+  sha02-192-round-cpp-crosscheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ARAKR repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Generate the Python reference CSV
+        env:
+          PYTHONPATH: 04_IMPLEMENTATIONS/Python
+        run: python 04_IMPLEMENTATIONS/Python/sha02_192_round_trace.py --output-dir build/python-trace
+
+      - name: Compile independent C++ trace implementation
+        run: |
+          g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic \
+            04_IMPLEMENTATIONS/Cpp/sha02_192_round_trace.cpp \
+            -o build/sha02_192_round_trace_cpp
+
+      - name: Generate the C++ trace
+        run: ./build/sha02_192_round_trace_cpp build/cpp-trace.csv
+
+      - name: Compare all 192 C++ rounds byte-for-byte with Python
+        shell: bash
+        run: |
+          cmp build/python-trace/SHA02_GENESIS_192_ROUND_TRACE.csv build/cpp-trace.csv
+          sha256sum build/python-trace/SHA02_GENESIS_192_ROUND_TRACE.csv build/cpp-trace.csv
+          echo "CROSS_IMPLEMENTATION=PASS"
+
+      - name: Archive independent C++ cross-check
+        uses: actions/upload-artifact@v4
+        with:
+          name: SHA02-GENESIS-192-ROUND-CPP-CROSSCHECK
+          path: |
+            build/cpp-trace.csv
+            build/python-trace/SHA02_GENESIS_192_ROUND_TRACE_METADATA.json
+          if-no-files-found: error
+          retention-days: 400
