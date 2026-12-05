@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD at this snapshot: `7f3ff0d2e7ed9c3d91c3875cc0ed8153b560b969` (PR #34 merge; verified 2026-12-05)
+- Master HEAD at this snapshot: `d963f7b03c983bbc61f5bc52efcab2dac029657c` (PR #37 merge; verified 2026-12-05)
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -34,6 +34,8 @@
 | #32 | Canonical SHA-02 192-round JSONL trace and archive integrity checks | `7b3677a5314dafb5259a7adc2746647b12f333b7` | MERGED |
 | #33 | UPN source reconciliation for M4/H9 semantics and same-step recurrence notation | `0ac63e6d0dbdf3377cceb318b2806ee72e9cbded` | MERGED (owner merge) |
 | #34 | H9 operational-state clarification in GI audit | `7f3ff0d2e7ed9c3d91c3875cc0ed8153b560b969` | MERGED |
+| #36 | Conditional exponential I-branch recurrence probe and regression tests | `f2e4918a9d59a8e2ac443bc4961064fd4f8ec23b` | MERGED (owner merge) |
+| #37 | Record executed CI evidence for GI I-branch regression tests | `d963f7b03c983bbc61f5bc52efcab2dac029657c` | MERGED |
 
 ## Current research status
 
@@ -250,3 +252,24 @@ Open review packets:
 - Required PR check contexts have been verified by successful PR runs: `python-tests-pull_request`, `python-reference`, `bitcoin-core-cpp`, `sha02-core-cblockheader-integration`, `sha02-192-round-trace`, `sha02-192-round-cpp-crosscheck`, `full-header-cblockheader-integration`.
 - `python-tests-push` is the post-push/post-merge check, not a required PR check.
 - No native local `git pull` is claimed; repository operations were performed through the GitHub integration.
+
+
+## 2026-12-05 — Current snapshot after PR #37
+
+- **Observed master HEAD:** \`d963f7b03c983bbc61f5bc52efcab2dac029657c\`.
+- **PR #36:** added \`iterate_i_macro_feedback\` and three regression tests for the conditional original I-branch exponential lower bound. Merge commit: \`f2e4918a9d59a8e2ac443bc4961064fd4f8ec23b\` (repository owner merge).
+- **PR #37:** recorded execution evidence for the new GI regression tests. Merge commit: \`d963f7b03c983bbc61f5bc52efcab2dac029657c\`.
+- **PR #36 Python CI:** run #47570208590, 41 tests, SUCCESS.
+- **PR #36 SHA-02 CI:** run #47570208605, all five jobs SUCCESS.
+- **PR #36 full-header CI:** run #47570208617, SUCCESS.
+- **PR #36 post-merge Python CI:** run #47570230213, 41 tests, SUCCESS.
+- **PR #37 Python CI:** run #47570353975, SUCCESS.
+- **PR #37 SHA-02 CI:** run #47570353933, all five jobs SUCCESS.
+- **PR #37 full-header CI:** run #47570353950, SUCCESS.
+- **PR #37 post-merge Python CI:** run #47570396789, SUCCESS.
+- **New GI test coverage:** three tests verify the conditional I lower bound across multiple non-negative input/parameter sets, equality when E and D inputs are zero, and input-length validation.
+- **Mathematical boundary:** the result remains conditional on same-step \(R_{macro}(t)\), non-negative E/I/D, \(\alpha,\delta\ge0\), \(\beta>0\), \(\epsilon_2>0\), and \(I_0>0\). The tests do not establish that real data always satisfy those assumptions and are not an independent mathematical review.
+- **GI unresolved:** H9 is semantically described as a 9w1 stability/harmonization analogy, but no operational scalar/function, unit, domain, dependency or time law exists in the source material. M4 is a 4w5 creativity/whimsy analogy, also uncalibrated. Full \(\gamma(t)\) remains format-damaged.
+- **Independent review:** Issue #5 remains OPEN / UNASSIGNED; no Copilot agent session is verified active.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
+
