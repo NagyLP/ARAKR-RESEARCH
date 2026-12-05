@@ -10,109 +10,79 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD at this snapshot: `21c8e1eede078cef8a4ba66d478b0d26a552ffbf`
-- GitHub connector read/write permission: confirmed.
-- Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
+- Latest master HEAD audited: `265604a3b9a8ca1550179ef069c9339001db9dd2`
+- Active trace branch: `research/sha02-roundtrace-r1`
+- GitHub integration: read/write permissions confirmed.
+- Local native Git transport: BLOCKED by DNS resolution failure in the assistant runtime. GitHub API reads/writes, branch creation, PRs and GitHub Actions checkout work. Do not report a local native `git pull` as completed.
 
-## Merged project work
+## Merged work
 
-| PR | Workstream | Merge commit | Status |
-|---|---|---|---|
-| #1 | MASTER-R1 bootstrap, governance, directory indexes, GI source transcription | `e2fb0ee567d07c4bfd6436922bd96b75d0f8201b` | MERGED |
-| #2 | GI dimensional and conditional stability audit, synthetic recurrence probe | `10a774d28fd87f4dde929a56b9ed0d1cac22af72` | MERGED |
-| #3 | SHAKE256 / TupleHash256 reference, NIST test vectors, CI workflow | `ebebdcff01482f3707410f04fdd2070b3fb86692` | MERGED |
-| #6 | Status synchronization, test provenance, review queue | `c7793ce4eb0bf7e40ef847ae065e93ac242a66c4` | MERGED |
-| #8 | SHA-02 Genesis Python reference and seven tests | `43377657ca40c621421c562f82166197dc583851` | MERGED |
-| #9 | SHA-02 native C++ harness, source audit, execution report, Copilot profiles | `21c8e1eede078cef8a4ba66d478b0d26a552ffbf` | MERGED |
+| PR | Scope | Merge SHA |
+|---:|---|---|
+| #1 | MASTER-R1 bootstrap/governance/indexes | `e2fb0ee567d07c4bfd6436922bd96b75d0f8201b` |
+| #2 | GI dimensional/conditional stability and synthetic tests | `10a774d28fd87f4dde929a56b9ed0d1cac22af72` |
+| #3 | SHAKE256/TupleHash256 reference and NIST tests | `ebebdcff01482f3707410f04fdd2070b3fb86692` |
+| #6 | Status synchronization | `c7793ce4eb0bf7e40ef847ae065e93ac242a66c4` |
+| #8 | SHA-02 Python reference | `43377657ca40c621421c562f82166197dc583851` |
+| #9 | SHA-02 native CSHA256, source audit and Copilot profile definitions | `21c8e1eede078cef8a4ba66d478b0d26a552ffbf` |
+| #10 | Status sync after SHA-02 merge | `e0c0e3e2762559223c242e4d676d239f86309b8f` |
+| #11 | CBlockHeader / VectorWriter / GetHash C++ integration harness | `c457c79b2d0a4bf0e807bc6a24b400c4a50a9ed5` |
+| #12 | SHA-02 workflow integration job | `265604a3b9a8ca1550179ef069c9339001db9dd2` |
 
-## Current research status
+## Research status
 
 | Workstream | Status |
 |---|---|
-| SHA-02 Bitcoin Core v27.0 source audit | PINNED source traced at exact commit; source report prepared |
-| SHA-02 Python reference | EXECUTED; 7/7 tests passed locally and in GitHub Actions |
-| SHA-02 native C++ CSHA256 harness | EXECUTED; compile and run SUCCESS in GitHub Actions |
-| SHA-02 full CBlockHeader::GetHash integration | NOT YET EXECUTED; harness consumes manually serialized 80-byte header |
-| SHA-02 C1 from native Core internal state | NOT IMPLEMENTED; C1 remains from Python compression reference |
-| SHA-02 192-round archive | NOT ARCHIVED |
-| SHA-02 independent source/implementation review | OPEN / UNASSIGNED (Issue #7) |
-| Original GI recurrence transcription | RECORDED from MASTER-R1 |
+| SHA-02 Bitcoin Core v27.0 source | Pinned at exact commit `d82283950f5ff3b2116e705f931c6e89e5fdd0be` |
+| SHA-02 Python reference | EXECUTED; 7/7 tests passed |
+| SHA-02 Core CSHA256 harness | EXECUTED; Actions PASS |
+| SHA-02 full CBlockHeader::GetHash path | EXECUTED; Actions PASS using real header object and Core serialization |
+| SHA-02 C1 from Core internal state | NOT IMPLEMENTED; C1 remains from Python compression reference |
+| SHA-02 historic 192-round session record | NOT RECOVERED |
+| New SHA-02 192-round trace | EXECUTED_TEST on `research/sha02-roundtrace-r1`; 192 JSONL rows; Actions 30/30 PASS; not yet merged |
+| SHA-02 independent review | OPEN / UNASSIGNED; Issue #7 |
+| GI original recurrences | Transcribed from MASTER-R1; `gamma(t)`, H9, time-indexing and units unresolved |
 | GI dimensional analysis | PRELIMINARY / CONDITIONAL |
 | GI full-system stability | NOT PROVEN |
 | GI synthetic recurrence probes | 5 tests passed; not independent verification |
-| SHAKE256 / TupleHash256 Python reference | IMPLEMENTED as research/test code |
-| Crypto known-answer validation | 10 tests passed locally and in GitHub Actions |
+| SHAKE256/TupleHash256 | Reference implementation and NIST vectors archived; 10 tests passed |
 | AI parameter canonical serialization | NOT SPECIFIED |
 | GI-WIDEPIPE-1024 | HYPOTHESIS / NOT SPECIFIED |
 | GI-ULTRAPIPE | LONG-TERM CONCEPT / NOT SPECIFIED |
 | CPU benchmarks | NOT EXECUTED |
-| Independent external reviews | REQUESTED; Issues #4, #5 and #7 remain unassigned |
+| Independent external reviews | REQUESTED; Issues #4, #5, #7 and #13 unassigned |
 
-## SHA-02 native execution evidence
+## SHA-02 CI evidence
 
-GitHub Actions run [#47559633992](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47559633992) completed successfully.
+- Core primitive run [#47559633992](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47559633992): pinned Core SHA-256 primitive compiled and executed; C2/C3/display hash matched.
+- Full header run [#47560825243](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825243): actual CBlockHeader serialization and `GetHash()` returned expected values and `RESULT=PASS`.
+- Integrated workflow run [#47560825249](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825249): Core C++ primitive, full CBlockHeader integration and Python reference jobs all succeeded.
+- New trace suite [#47561716037](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47561716037): 30 tests passed, including trace generation and archive byte identity.
 
-- Bitcoin Core checkout was verified against `d82283950f5ff3b2116e705f931c6e89e5fdd0be`.
-- Core `src/crypto/sha256.cpp` was compiled into a C++ harness with `DISABLE_OPTIMIZED_SHA256`.
-- `SHA256AutoDetect()` invoked Core's internal SHA-256 self-test.
-- Native C++ output matched C2, C3 and the displayed Genesis hash.
-- Four-piece chunked `Write()` produced the same first digest as one-shot input.
-- Runner: Linux x86_64, kernel `7.0.0-1020-azure`.
-- Compiler: GCC 15.2.0.
-- Python reference job: Python 3.14.4, 7 tests passed.
-- Native C++ output ended with `RESULT=PASS`.
+## New SHA-02 192-round trace
 
-Limits: the harness hashes a manually serialized 80-byte header through Core `CSHA256`; it does not instantiate the full `CBlockHeader::GetHash()` / `HashWriter` serialization stack. C1 is obtained from the Python SHA-256 compression reference, not Core's private internal state. No 192-round archive or independent verification is claimed.
+- Branch: `research/sha02-roundtrace-r1`.
+- Issue: #13.
+- Trace path: `07_ARCHIVE/SHA02_192_ROUND_TRACE_2026-12-05.jsonl`.
+- 192 records: 64 rounds for first SHA-256 block 0, 64 rounds for first SHA-256 block 1, 64 rounds for second SHA-256 block 0.
+- Fields per round: block/stage/index, A–H state before/after, W[t], K[t], T1, T2.
+- Size: 61,666 bytes.
+- SHA-256: `74f2a74bbc4b00143f3b5c734596ddbafa6a248fe32df2baec21cdeda81f8739`.
+- C1/C2/C3/display hash match MASTER-R1.
+- C2 and C3 also match Python `hashlib.sha256`.
+- Scope: new instrumented trace; not historical-log recovery, not Core-internal instrumentation, and not independent third-party verification.
 
-## Crypto implementation correction
+## Multi-agent capability status
 
-The first uploaded Python Keccak revision contained an incorrect 16th round constant. This was detected by reading back the file and comparing it with the local source.
-
-- Corrected source commit: `d69b94b93f132eb40b96e6cd193c20e190e566ad`
-- Correct constant: `0x8000000000008003`
-- Incorrect earlier value: `0x8000000080008003`
-
-The corrected source and tests passed the NIST SHAKE/TupleHash checks. The correction history is preserved in the crypto test report.
-
-## GitHub Actions evidence
-
-- Crypto workflow run [#47558215188](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47558215188): 10 crypto tests passed.
-- Integrated master workflow run [#47558329217](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47558329217): 15 tests passed (10 crypto + 5 GI synthetic).
-- SHA-02 workflow run [#47559516998](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47559516998): native C++ and Python jobs succeeded.
-- SHA-02 detailed toolchain run [#47559633992](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47559633992): native C++ and Python jobs succeeded.
-- These are EXECUTED_TEST results, not independent third-party verification.
-
-## Parallel agent preparation
-
-Prepared GitHub Copilot custom profile files under `.github/agents/`:
-
-- `sha02-source-auditor`
-- `crypto-independent-verifier`
-- `gi-dynamics-mathematician`
-- `research-archive-auditor`
-
-Index: `08_AGENTS/COPILOT_AGENT_PROFILES.md`.
-
-These profile definitions were merged into `master` via PR #9 and should now be selectable in GitHub Copilot's issue assignment dialog. The GitHub API assignment attempt on Issue #7 did not persist; a subsequent issue read showed no assignee. No Copilot session is currently verified active. The Kapitány can activate them using the issue Assignees UI, selecting Copilot and then the intended custom profile, subject to Copilot plan and repository policy.
-
-Open review packets:
-- Issue #4: independent Keccak/SHAKE256/TupleHash review.
-- Issue #5: independent GI mathematical review.
-- Issue #7: SHA-02 Bitcoin Core v27 source audit.
+Custom Copilot profiles exist under `.github/agents/` and are merged into master. They are not active agent sessions. GitHub API assignment attempts returned 403; browser connector is disconnected in this session. Work is being separated into dedicated issues/branches with explicit validation. Do not claim external agents have started.
 
 ## Phase locks
 
 - SHA-03: LOCKED.
 - ARAKR training: LOCKED.
-- New agent activation: no additional agent sessions verified active; profile activation is subject to Kapitány authorization.
-- Final architecture: NOT ACCEPTED; acceptance reserved to Kapitány.
+- Agent activation: no additional sessions verified active.
+- Final architecture acceptance: NOT ACCEPTED; Kapitány only.
 
-## Next work
+## Operational rule
 
-1. Add full `CBlockHeader::GetHash()` integration test if build dependencies can be pinned reliably.
-2. Recover or reconstruct the 192-round record only from authoritative evidence and an explicit instrumentation protocol.
-3. Activate the specialist Copilot profiles through GitHub issue assignment, if the Kapitány authorizes their use and the plan/repository settings permit it.
-4. Obtain independent review results for issues #4, #5 and #7.
-5. Recover the authoritative `gamma(t)` definition and `H9` meaning.
-6. Close GI state/time/unit definitions before deriving a full Jacobian.
-7. Define canonical GI-state serialization before finalizing digest schema.
+Preserve master history. Make development changes on isolated branches, verify GitHub write/read-back, run tests, record commit/run identifiers, and submit pull requests. No direct unreviewed writes to master.
