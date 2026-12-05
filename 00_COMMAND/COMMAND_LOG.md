@@ -311,3 +311,16 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Native auto-merge:** not enabled; repository branch protection and required status checks cannot be inspected or configured through the connected GitHub actions currently available.
 - **Agent activation:** Copilot profiles remain prepared but inactive; no active session is claimed.
 - **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
+
+
+## 2026-12-05 — SHA-02 C++ 192-round cross-check passed in PR #21 CI
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/21
+- **SHA-02 workflow run:** https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47564120245 — SUCCESS.
+- **Jobs:** `python-reference`, `bitcoin-core-cpp`, `cblockheader-integration`, `sha02-192-round-trace`, `sha02-192-round-cpp-crosscheck` all SUCCESS.
+- **C++ cross-check job ID:** `145811887433`.
+- **Log inspection:** Python and C++ both generated 192 rounds; all four reference digests/hashes matched; `cmp` passed; `CROSS_IMPLEMENTATION=PASS`.
+- **CSV SHA-256:** both Python and C++ outputs `b2ff531dca58c1aa18213d2d1da4c670b1cb5ba8d4eaea3ffd3627a220ae2c3e`.
+- **Artifact:** ID `15951490426`, 9,224 bytes, artifact ZIP SHA-256 `d1e4469d11909e4b05555c05c3973c615ad73a837a6bb2e5ce4816fd4e70a398`.
+- **Retention caveat:** workflow requested 400 days; GitHub capped the artifact at 90 days under repository policy.
+- **Classification:** EXECUTED_TEST / CROSS_IMPLEMENTATION_PASS; not third-party independent verification.
