@@ -1,0 +1,70 @@
+name: SHA-02 Bitcoin Core v27 reference
+
+on:
+  push:
+    branches:
+      - "research/sha02-bitcoin-core-v27-r1"
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ARAKR repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Run SHA-02 Python reference tests
+        env:
+          PYTHONPATH: 04_IMPLEMENTATIONS/Python
+        run: python -m unittest discover -s 05_VALIDATION -p "test_sha02_genesis_reference.py" -v
+
+  bitcoin-core-cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ARAKR repository
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned Bitcoin Core source
+        uses: actions/checkout@v4
+        with:
+          repository: bitcoin/bitcoin
+          ref: d82283950f5ff3b2116e705f931c6e89e5fdd0be
+          path: bitcoin-core
+
+      - name: Verify Bitcoin Core source commit
+        shell: bash
+        run: |
+          actual="$(git -C bitcoin-core rev-parse HEAD)"
+          expected="d82283950f5ff3b2116e705f931c6e89e5fdd0be"
+          test "$actual" = "$expected"
+          echo "BITCOIN_CORE_COMMIT=$actual"
+
+      - name: Record native toolchain
+        run: |
+          uname -a
+          g++ --version | head -n 1
+          python --version
+
+      - name: Compile Bitcoin Core CSHA256 harness
+        shell: bash
+        run: |
+          mkdir -p build
+          g++ -std=c++20 -O2 -DDISABLE_OPTIMIZED_SHA256 -include algorithm \
+            -I bitcoin-core/src \
+            bitcoin-core/src/crypto/sha256.cpp \
+            04_IMPLEMENTATIONS/Cpp/sha02_genesis.cpp \
+            -o build/sha02_genesis
+
+      - name: Execute native Bitcoin Core CSHA256 test
+        run: ./build/sha02_genesis
