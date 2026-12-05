@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD at this snapshot: `21c8e1eede078cef8a4ba66d478b0d26a552ffbf`
+- Master HEAD at this snapshot: `265604a3b9a8ca1550179ef069c9339001db9dd2`
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -24,6 +24,9 @@
 | #6 | Status synchronization, test provenance, review queue | `c7793ce4eb0bf7e40ef847ae065e93ac242a66c4` | MERGED |
 | #8 | SHA-02 Genesis Python reference and seven tests | `43377657ca40c621421c562f82166197dc583851` | MERGED |
 | #9 | SHA-02 native C++ harness, source audit, execution report, Copilot profiles | `21c8e1eede078cef8a4ba66d478b0d26a552ffbf` | MERGED |
+| #10 | Post-PR9 project status and agent-profile synchronization | `e0c0e3e2762559223c242e4d676d239f86309b8f` | MERGED |
+| #11 | Full CBlockHeader integration harness and test design | `c457c79b2d0a4bf0e807bc6a24b400c4a50a9ed5` | MERGED |
+| #12 | SHA-02 full-header integration job enabled in active CI | `265604a3b9a8ca1550179ef069c9339001db9dd2` | MERGED |
 
 ## Current research status
 
@@ -32,7 +35,7 @@
 | SHA-02 Bitcoin Core v27.0 source audit | PINNED source traced at exact commit; source report prepared |
 | SHA-02 Python reference | EXECUTED; 7/7 tests passed locally and in GitHub Actions |
 | SHA-02 native C++ CSHA256 harness | EXECUTED; compile and run SUCCESS in GitHub Actions |
-| SHA-02 full CBlockHeader::GetHash integration | NOT YET EXECUTED; harness consumes manually serialized 80-byte header |
+| SHA-02 full CBlockHeader::GetHash integration | EXECUTED / PASS in Actions; actual CBlockHeader + Serialize/VectorWriter + HashWriter + CSHA256 path verified |
 | SHA-02 C1 from native Core internal state | NOT IMPLEMENTED; C1 remains from Python compression reference |
 | SHA-02 192-round archive | NOT ARCHIVED |
 | SHA-02 independent source/implementation review | OPEN / UNASSIGNED (Issue #7) |
@@ -50,7 +53,7 @@
 
 ## SHA-02 native execution evidence
 
-GitHub Actions run [#47559633992](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47559633992) completed successfully.
+GitHub Actions run [#47559633992](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47559633992) completed successfully for the Core CSHA256 primitive harness. The subsequent full-header integration runs [#47560825243](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825243) and [#47560825249](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825249) also completed successfully.
 
 - Bitcoin Core checkout was verified against `d82283950f5ff3b2116e705f931c6e89e5fdd0be`.
 - Core `src/crypto/sha256.cpp` was compiled into a C++ harness with `DISABLE_OPTIMIZED_SHA256`.
@@ -62,7 +65,7 @@ GitHub Actions run [#47559633992](https://github.com/NagyLP/ARAKR-RESEARCH/actio
 - Python reference job: Python 3.14.4, 7 tests passed.
 - Native C++ output ended with `RESULT=PASS`.
 
-Limits: the harness hashes a manually serialized 80-byte header through Core `CSHA256`; it does not instantiate the full `CBlockHeader::GetHash()` / `HashWriter` serialization stack. C1 is obtained from the Python SHA-256 compression reference, not Core's private internal state. No 192-round archive or independent verification is claimed.
+Full-header integration result: the actual `CBlockHeader` object was serialized with Core `VectorWriter` / `Serialize()`, compared byte-for-byte against the 80-byte Genesis header, then passed through the pinned `CBlockHeader::GetHash()` implementation, `HashWriter`, and Core `CSHA256`. Output: `serialized_header_bytes=80`, raw C3 and displayed Genesis hash matched, `RESULT=PASS`. Remaining limits: C1 is obtained from the Python SHA-256 compression reference, not Core's private internal state; no full node build or 192-round archive has been produced; no independent third-party verification is claimed.
 
 ## Crypto implementation correction
 
@@ -80,6 +83,9 @@ The corrected source and tests passed the NIST SHAKE/TupleHash checks. The corre
 - Integrated master workflow run [#47558329217](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47558329217): 15 tests passed (10 crypto + 5 GI synthetic).
 - SHA-02 workflow run [#47559516998](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47559516998): native C++ and Python jobs succeeded.
 - SHA-02 detailed toolchain run [#47559633992](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47559633992): native C++ and Python jobs succeeded.
+- Full CBlockHeader integration [#47560825243](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825243): actual header integration job SUCCESS.
+- Combined SHA-02 run [#47560825249](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825249): primitive C++, full-header C++, and 7-test Python reference jobs all SUCCESS.
+- Integrated Python suite [#47560825167](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825167): 22 tests passed.
 - These are EXECUTED_TEST results, not independent third-party verification.
 
 ## Parallel agent preparation
@@ -109,10 +115,16 @@ Open review packets:
 
 ## Next work
 
-1. Add full `CBlockHeader::GetHash()` integration test if build dependencies can be pinned reliably.
-2. Recover or reconstruct the 192-round record only from authoritative evidence and an explicit instrumentation protocol.
-3. Activate the specialist Copilot profiles through GitHub issue assignment, if the Kapitány authorizes their use and the plan/repository settings permit it.
-4. Obtain independent review results for issues #4, #5 and #7.
-5. Recover the authoritative `gamma(t)` definition and `H9` meaning.
-6. Close GI state/time/unit definitions before deriving a full Jacobian.
-7. Define canonical GI-state serialization before finalizing digest schema.
+1. Recover or reconstruct the 192-round record only from authoritative evidence and an explicit instrumentation protocol.
+2. Activate the specialist Copilot profiles through GitHub issue assignment, if the Kapitány authorizes their use and the plan/repository settings permit it.
+3. Obtain independent review results for issues #4, #5 and #7.
+4. Recover the authoritative `gamma(t)` definition and `H9` meaning.
+5. Close GI state/time/unit definitions before deriving a full Jacobian.
+6. Define canonical GI-state serialization before finalizing digest schema.
+
+
+## Post-PR10 / PR11 status
+
+- PR #10 status synchronization merged at `e0c0e3e2762559223c242e4d676d239f86309b8f`.
+- PR #11 full-header harness/test-design merged at `c457c79b2d0a4bf0e807bc6a24b400c4a50a9ed5`.
+- PR #12 (workflow integration job) merged at `265604a3b9a8ca1550179ef069c9339001db9` after its Actions checks passed.
