@@ -73,3 +73,8 @@ The full CBlockHeader integration job passed in GitHub Actions run #47560825243,
 ## 2026-12-05 — SHA-02 C++ cross-check status
 
 GitHub Actions run #47564120245 completed successfully. The `sha02-192-round-cpp-crosscheck` job passed, with exact CSV byte equality and matching SHA-256 checksums. Issue #7 remains open for independent source/consensus review; do not conflate CI cross-check with external audit.
+
+
+## 2026-12-05 — Repeated CI result on PR #21 head
+
+SHA-02 workflow run #47564294529 passed all five jobs, including the C++ trace cross-check. The Python research suite #47564294561 and separate full-header integration run #47564294535 also passed. Issue #7 remains open for external source/consensus review; CI cross-implementation is not third-party independent verification.
