@@ -1,0 +1,31 @@
+# AI Model Parameter Research
+
+## Research questions
+
+1. How are model tensors represented in source checkpoints and deployment formats?
+2. Which metadata is required to reconstruct a tensor exactly?
+3. How can tensor order, names, shapes, dtypes, byte order, quantization metadata, and container metadata be serialized canonically?
+4. How can a model fingerprint distinguish identical weights from merely similar or numerically close weights?
+5. How should tokenizer files, configuration, adapters, and external assets be included in a whole-model manifest?
+
+## Evidence and terminology
+
+Common representations may include FP32, FP16, BF16, FP8, INT8, and packed low-bit formats. Availability and exact encoding are model- and framework-dependent; do not infer a checkpoint's actual storage dtype from a model card or runtime behavior alone.
+
+AI weights are learned numerical parameters, not cryptographic constants and not secret cryptographic keys by default.
+
+## Proposed pipeline (not implemented)
+
+`Model artifacts -> format-aware parser -> canonical manifest -> canonical tensor byte stream -> SHAKE256/TupleHash digest`
+
+Before implementation, define:
+
+- Supported source formats and versions.
+- Tensor ordering and naming rules.
+- Endianness and exact byte representation.
+- Quantization scales, zero points, group sizes, and packing order.
+- Treatment of NaN payloads, signed zero, sparse tensors, and metadata.
+- Inclusion/exclusion rules for tokenizer, configuration, adapters, and external files.
+- Test vectors and at least one independent parser.
+
+No model fingerprint has been executed or independently verified in this repository yet.
