@@ -330,3 +330,50 @@ The tests are numerical regression checks for the conditional result; they do no
 - Issue #5 remains OPEN / UNASSIGNED.
 - Request independent verification of the same-step source premise (UPN §4.6), the inequality assumptions, floating-point implementation/tolerance, and boundary cases such as \(\beta=0\) or sign-changing states.
 - H9 remains mathematically unoperationalized despite its 9w1 semantic analogy; \(\gamma(t)\) remains format-damaged.
+
+
+## 2026-12-05 — PR #35–#37 merged; I-branch feedback tests executed
+
+- **Current master HEAD:** `d963f7b03c983bbc61f5bc52efcab2dac029657c` (PR #37 merge).
+- **PR #35:** synchronized the repository state after PR #34; merge commit `ff62f458d18d1b32df1b3f7cc12fbb0da8efb0a1`.
+- **PR #36:** added `iterate_i_macro_feedback` and three tests for the conditional same-step I-branch feedback lower bound; merge commit `f2e4918a9d59a8e2ac443bc4961064fd4f8ec23b`.
+- **PR #37:** recorded the completed execution evidence for PR #36; merge commit `d963f7b03c983bbc61f5bc52efcab2dac029657c`.
+
+### CI evidence
+
+| PR | Workflow | Result |
+|---|---|---|
+| #36 | Python PR run #47570208590 | SUCCESS; 41 tests |
+| #36 | SHA-02 run #47570208605 | 5/5 jobs SUCCESS |
+| #36 | Full CBlockHeader run #47570208617 | SUCCESS |
+| #36 | Post-merge Python run #47570230213 | SUCCESS; 41 tests |
+| #37 | Python PR run #47570353975 | SUCCESS |
+| #37 | SHA-02 run #47570353933 | 5/5 jobs SUCCESS |
+| #37 | Full CBlockHeader run #47570353950 | SUCCESS |
+| #37 | Post-merge Python push runs #47570396789 and #47570447624 | Both SUCCESS |
+
+These are GitHub Actions execution results, not independent mathematical or cryptographic reviews.
+
+### GI conditional I-branch result
+
+- Experiment `ARAKR-GI-DYN-002` is classified `EXECUTED_TEST / CI_PASS`.
+- Under the documented recurrence `R_macro(t)=alpha E_t + beta I_t + delta D_t`, with non-negative E/I/D, `alpha,delta>=0`, `beta>0`, `eps2>0`, and `I0>0`, the tests exercise the conditional lower bound `I_t >= I_0(1+eps2*beta)^t`.
+- The tests do not establish that the real model always lies in that parameter/state domain, do not operationalize H9 or `gamma(t)`, and do not prove full-system stability.
+- UPN Sections 4.5–4.6 remain a partial source record, not the complete raw original Branch.
+
+### Outstanding independent review
+
+- Issue #4: Keccak-f[1600], SHAKE256 and TupleHash256 — OPEN / UNASSIGNED.
+- Issue #5: GI recurrence, dimensions and conditional stability — OPEN / UNASSIGNED.
+- Issue #7: Bitcoin Core v27 SHA-02 and proof-of-work path — OPEN / UNASSIGNED.
+- No independent reviewer decision is recorded. Specialist Copilot profiles exist, but no running Copilot session is verified.
+- SHA-03 and ARAKR training remain LOCKED.
+
+### Ruleset and Auto-merge
+
+- Ruleset `Elsőtiszt`, ID 28832691, is ACTIVE on master.
+- Live rules: `non_fast_forward` and `deletion` only; no PR requirement or required CI statuses.
+- Integration ID 1144995 (ChatGPT Codex Connector) retains `always` bypass; `current_user_can_bypass=never`.
+- Repository `allow_auto_merge=true` only means the feature is available. It does not enable Auto-merge on each PR and does not provide missing branch rules.
+- Read-only Ruleset inspection is available through the connected GitHub integration; no Ruleset configuration/write action is exposed. Branch-protection read returned 403 under current integration permissions.
+- The current Ruleset is therefore not a safe unattended merge gate. PR #37 was merged explicitly after all three PR workflows succeeded.
