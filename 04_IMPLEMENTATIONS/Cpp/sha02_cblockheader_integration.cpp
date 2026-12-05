@@ -1,9 +1,12 @@
 #include <primitives/block.h>
 #include <streams.h>
 #include <crypto/sha256.h>
+#include <pow.h>
+#include <arith_uint256.h>
 
 #include <algorithm>
 #include <array>
+#include <cstdint>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -41,6 +44,12 @@ std::string Hex(const unsigned char* data, std::size_t size, bool reverse = fals
     return result;
 }
 
+bool Check(bool condition, const char* label)
+{
+    std::cout << (condition ? "PASS: " : "FAIL: ") << label << '\n';
+    return condition;
+}
+
 CBlockHeader MakeGenesisHeader()
 {
     CBlockHeader header;
@@ -54,12 +63,18 @@ CBlockHeader MakeGenesisHeader()
     return header;
 }
 
+bool RejectsCompactTarget(const uint256& zero_hash,
+                          unsigned int nBits,
+                          const Consensus::Params& params)
+{
+    return !CheckProofOfWork(zero_hash, nBits, params);
+}
+
 } // namespace
 
 int main()
 {
-    // Use the real CBlockHeader type and the pinned Bitcoin Core serializer.
-    // CBlockHeader::GetHash() itself is defined in src/primitives/block.cpp.
+    // Use the real CBlockHeader type and pinned Bitcoin Core serializer/hash path.
     const CBlockHeader header = MakeGenesisHeader();
 
     std::vector<unsigned char> serialized;
@@ -69,12 +84,10 @@ int main()
     std::cout << "implementation=" << SHA256AutoDetect() << '\n';
     std::cout << "serialized_header_bytes=" << serialized.size() << '\n';
 
-    if (serialized.size() != GENESIS_HEADER.size()) {
-        std::cerr << "FAIL: serialized header length mismatch\n";
-        return 1;
-    }
-    if (!std::equal(serialized.begin(), serialized.end(), GENESIS_HEADER.begin())) {
-        std::cerr << "FAIL: CBlockHeader serialization differs from expected 80 bytes\n";
+    if (!Check(serialized.size() == GENESIS_HEADER.size(),
+               "CBlockHeader serializes to 80 bytes")) return 1;
+    if (!Check(std::equal(serialized.begin(), serialized.end(), GENESIS_HEADER.begin()),
+               "serialized header equals canonical Genesis bytes")) {
         std::cerr << "actual_header=" << Hex(serialized.data(), serialized.size()) << '\n';
         return 1;
     }
@@ -87,15 +100,80 @@ int main()
     std::cout << "C3_RAW=" << raw_c3 << '\n';
     std::cout << "DISPLAYED_GENESIS_HASH=" << displayed << '\n';
 
-    if (raw_c3 != EXPECTED_C3) {
-        std::cerr << "FAIL: CBlockHeader::GetHash raw digest mismatch\n";
-        return 1;
-    }
-    if (displayed != EXPECTED_DISPLAY) {
-        std::cerr << "FAIL: displayed Genesis hash mismatch\n";
-        return 1;
+    if (!Check(raw_c3 == EXPECTED_C3, "CBlockHeader::GetHash raw C3")) return 1;
+    if (!Check(displayed == EXPECTED_DISPLAY, "displayed Genesis hash byte order")) return 1;
+
+    // Execute Bitcoin Core's actual compact-target decoder and PoW predicate.
+    bool negative = false;
+    bool overflow = false;
+    arith_uint256 genesis_target;
+    genesis_target.SetCompact(header.nBits, &negative, &overflow);
+
+    if (!Check(!negative && !overflow && genesis_target != 0,
+               "Genesis nBits decodes to a positive, non-overflowing target")) return 1;
+
+    Consensus::Params params{};
+    params.powLimit = ArithToUint256(genesis_target);
+
+    if (!Check(CheckProofOfWork(hash, header.nBits, params),
+               "Genesis block hash satisfies CheckProofOfWork")) return 1;
+
+    const uint256 hash_equal_target = ArithToUint256(genesis_target);
+    if (!Check(CheckProofOfWork(hash_equal_target, header.nBits, params),
+               "PoW accepts hash exactly equal to target")) return 1;
+
+    arith_uint256 target_minus_one = genesis_target;
+    target_minus_one -= 1;
+    if (!Check(CheckProofOfWork(ArithToUint256(target_minus_one), header.nBits, params),
+               "PoW accepts hash below target")) return 1;
+
+    arith_uint256 target_plus_one = genesis_target;
+    target_plus_one += 1;
+    if (!Check(!CheckProofOfWork(ArithToUint256(target_plus_one), header.nBits, params),
+               "PoW rejects hash above target")) return 1;
+
+    const uint256 zero_hash{};
+    if (!Check(RejectsCompactTarget(zero_hash, 0x1d80ffff, params),
+               "PoW rejects negative compact target")) return 1;
+    if (!Check(RejectsCompactTarget(zero_hash, 0x00000000, params),
+               "PoW rejects zero compact target")) return 1;
+
+    const std::array<unsigned int, 3> overflow_bits = {
+        0x23000001, // exponent > 34
+        0x22000100, // exponent > 33 with mantissa > 0xff
+        0x21010000  // exponent > 32 with mantissa > 0xffff
+    };
+    for (const unsigned int bits : overflow_bits) {
+        bool is_negative = false;
+        bool is_overflow = false;
+        arith_uint256 decoded;
+        decoded.SetCompact(bits, &is_negative, &is_overflow);
+        if (!Check(is_overflow && RejectsCompactTarget(zero_hash, bits, params),
+                   "PoW rejects compact-target overflow boundary")) return 1;
     }
 
-    std::cout << "RESULT=PASS\n";
+    if (!Check(RejectsCompactTarget(zero_hash, 0x1d010000, params),
+               "PoW rejects target above the configured powLimit")) return 1;
+
+    // Verify the exact little-endian byte-to-limb interpretation used by UintToArith256.
+    std::array<unsigned char, 32> raw_bytes{};
+    for (std::size_t i = 0; i < raw_bytes.size(); ++i) {
+        raw_bytes[i] = static_cast<unsigned char>(i);
+    }
+    uint256 raw_uint256;
+    std::copy(raw_bytes.begin(), raw_bytes.end(), raw_uint256.begin());
+
+    arith_uint256 expected_integer = 0;
+    for (int i = static_cast<int>(raw_bytes.size()) - 1; i >= 0; --i) {
+        expected_integer <<= 8;
+        expected_integer += raw_bytes[static_cast<std::size_t>(i)];
+    }
+
+    if (!Check(UintToArith256(raw_uint256) == expected_integer,
+               "UintToArith256 interprets internal bytes as little-endian limbs")) return 1;
+    if (!Check(ArithToUint256(expected_integer) == raw_uint256,
+               "ArithToUint256 reverses the limb conversion exactly")) return 1;
+
+    std::cout << "RESULT=PASS" << '\n';
     return 0;
 }
