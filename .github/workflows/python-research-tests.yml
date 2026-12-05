@@ -1,0 +1,31 @@
+name: Python research test suite
+
+on:
+  push:
+    branches:
+      - master
+      - "research/**"
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Run reproducible research tests
+        env:
+          PYTHONPATH: 04_IMPLEMENTATIONS/Python
+        run: python -m unittest discover -s 05_VALIDATION -p "test_*.py" -v
