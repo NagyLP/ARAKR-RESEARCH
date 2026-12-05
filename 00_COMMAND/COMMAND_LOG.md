@@ -69,3 +69,73 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Head commit at PR creation:** `8a068cf69cd6e6e3083afa758ca887bc5b15556e`
 - **Purpose:** Kapitány review of governance/index bootstrap and GI transcription correction.
 - **No direct write to master and no merge operation was performed.**
+
+
+## 2026-12-05 — PR #1 merge confirmed
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/1
+- **State:** CLOSED / MERGED.
+- **Merge commit:** `e2fb0ee567d07c4bfd6436922bd96b75d0f8201b`.
+- The earlier OPEN / DRAFT entry above records the state when the PR was created; this later entry records the subsequent merge.
+
+## 2026-12-05 — GI and cryptography research streams merged
+
+### PR #2 — GI stability audit
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/2
+- **State:** CLOSED / MERGED.
+- **Merge commit:** `10a774d28fd87f4dde929a56b9ed0d1cac22af72`.
+- **Merged scope:** preliminary GI dimensional/conditional-stability audit, synthetic recurrence probe, and test report.
+- **Evidence status:** theoretical conditional derivations plus five synthetic execution tests; not a full GI stability proof.
+
+### PR #3 — SHAKE256 / TupleHash256
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/3
+- **State:** CLOSED / MERGED.
+- **Merge commit:** `ebebdcff01482f3707410f04fdd2070b3fb86692`.
+- **Merged scope:** Python Keccak/SHAKE256/TupleHash256 reference, NIST sample test, design note, test report, and Python GitHub Actions workflow.
+
+## 2026-12-05 — Keccak round-constant discrepancy and correction
+
+- **Finding:** strict comparison of the GitHub-read-back file with the locally tested working copy showed a mismatch at the 16th Keccak-f[1600] round constant.
+- **Incorrect earlier uploaded value:** `0x8000000080008003`.
+- **Correct value:** `0x8000000000008003`.
+- **Failure reproduction:** the earlier GitHub version failed SHAKE256 known-answer, SHAKE256/hashlib, and NIST TupleHash sample #4 checks when materialized locally.
+- **Correction commit:** `d69b94b93f132eb40b96e6cd193c20e190e566ad`.
+- **Corrected source Git blob:** `5a10de99bdb34583fc826dc22f6516d0d95a39d2`.
+- **Test-file Git blob:** `04157125858efc81cb22d6dc04169eeed5e2e25c`.
+- The corrected source and test files were fetched back from GitHub and locally materialized byte-for-byte before the passing test execution.
+- The previous pre-correction report wording was inaccurate about the uploaded revision; the corrected report now preserves the defect and correction history.
+
+## 2026-12-05 — Verified test executions
+
+- **Crypto Actions run:** https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47558215188
+  - Commit: `d69b94b93f132eb40b96e6cd193c20e190e566ad`
+  - Result: SUCCESS; 10 tests passed on Python 3.13.18 / Ubuntu 26.04.
+- **Integrated master Actions run:** https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47558329217
+  - Commit: `ebebdcff01482f3707410f04fdd2070b3fb86692`
+  - Result: SUCCESS; 15 tests passed (10 crypto + 5 GI synthetic).
+- **Local integrated run:** 15 tests passed after all four implementation/test files were fetched from GitHub and their local Git blob identifiers matched the GitHub-returned blob identifiers.
+- **Classification:** EXECUTED_TEST. These results are not independent third-party verification.
+
+## 2026-12-05 — Independent review requests opened
+
+- **Issue #4:** https://github.com/NagyLP/ARAKR-RESEARCH/issues/4 — independent Keccak/SHAKE256/TupleHash256 review; OPEN / UNASSIGNED.
+- **Issue #5:** https://github.com/NagyLP/ARAKR-RESEARCH/issues/5 — independent GI mathematical review; OPEN / UNASSIGNED.
+- These are public review work packets. No external reviewer has been assigned or confirmed active.
+- No additional AI agent is represented as created or running. The connected toolset does not expose a sub-agent spawn operation.
+
+## 2026-12-05 — Current status synchronization
+
+- **Snapshot master HEAD:** `ebebdcff01482f3707410f04fdd2070b3fb86692`.
+- **Sync branch:** `research/status-sync-r1`, created from master.
+- **Files refreshed on the sync branch:** `00_COMMAND/PROJECT_STATE.md`, `docs/RESEARCH_STATUS.md`, and both test reports.
+- **Additional file:** `08_AGENTS/REVIEW_QUEUE.md` records unassigned independent review work packets.
+- **master:** not modified by this status synchronization.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
+
+## 2026-12-05 — Native Git network limitation
+
+- A direct `git ls-remote https://github.com/NagyLP/ARAKR-RESEARCH.git` attempt from the assistant's local execution container failed with DNS resolution failure.
+- GitHub MCP/API file reads, branch operations, pull requests, and GitHub Actions checkout succeeded.
+- Do not claim that a native `git pull` was completed in the assistant's local container.
