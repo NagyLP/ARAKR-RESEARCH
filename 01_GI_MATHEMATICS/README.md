@@ -23,3 +23,11 @@
 - `H9` appears in the D recurrence but has no definition in the available handover.
 - Units and time periods for discretionary income and total capital require an explicit convention.
 - Stability claims require stated assumptions and a proof; qualitative growth observations are not proofs.
+
+
+## Additional conditional coupled-feedback audit
+
+- `GI_COUPLED_FEEDBACK_CONDITIONAL_AUDIT_R1.md` derives a candidate discrete closure for the accumulated Luck term and demonstrates a conditional positive-feedback instability result.
+- This closure is explicitly proposed for analysis; it is not the original GI model.
+- The result is not transferable to the original model until time indexing, (O(t)), (H9), units, and parameter domains are recovered.
+- Independent mathematical review is required before promotion.
