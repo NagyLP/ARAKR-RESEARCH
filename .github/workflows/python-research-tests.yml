@@ -15,6 +15,7 @@ permissions:
 
 jobs:
   python-tests:
+    name: python-tests-${{ github.event_name }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
