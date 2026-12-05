@@ -79,3 +79,12 @@ The C++ code is a separately written implementation of SHA-256 padding, message 
 ## Evidence boundary
 
 This establishes a successful cross-implementation execution between the Python and C++ trace generators on GitHub Actions. It does not constitute a third-party cryptographic audit, formal proof, or independent reviewer sign-off.
+
+
+## Repeat validation on the updated PR head
+
+- PR #21 head workflow run: https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47564294529 — SUCCESS.
+- The five jobs `python-reference`, `bitcoin-core-cpp`, `cblockheader-integration`, `sha02-192-round-trace`, and `sha02-192-round-cpp-crosscheck` all completed successfully.
+- C++ cross-check job ID: `145812431598`.
+- Its final steps completed, including byte-for-byte `cmp` and artifact upload.
+- The exact SHA-256 equality and `CROSS_IMPLEMENTATION=PASS` were already confirmed in the earlier run #47564120245 job log; run #47564294529 confirms the same job passed again on the updated PR head.
