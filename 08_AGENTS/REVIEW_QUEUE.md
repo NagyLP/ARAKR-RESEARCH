@@ -54,3 +54,19 @@ This page records externally reviewable work packets. An issue is not an active 
 ## Governance
 
 All review tracks must respect `00_COMMAND/PHASE_LOCKS.md`. Agents cannot unlock SHA-03, begin ARAKR training, create further agents, or accept a final architecture.
+
+
+### SHA-02 — 192-round Genesis trace archive
+
+- Issue: https://github.com/NagyLP/ARAKR-RESEARCH/issues/13
+- Suggested custom agent: `research-archive-auditor` for artifact provenance/round-count/checksum review; `sha02-source-auditor` for algorithmic source review.
+- Profile files: `.github/agents/research-archive-auditor.agent.md`, `.github/agents/sha02-source-auditor.agent.md`.
+- Scope: review the new 192-row trace, its round-state transitions, W/K/T1/T2 values, SHA padding, C1/C2/C3 checkpoints and the JSONL checksum. Confirm that it is correctly described as a new trace, not historic session recovery or Core-internal instrumentation.
+- Current evidence: Actions run #47561716037 passed 30 tests. This is the author's execution evidence, not independent review.
+
+## 2026-12-05 — Activation status update
+
+- Copilot assignment API attempts returned 403 and did not add assignees.
+- Browser connector is currently unavailable.
+- The four custom profiles remain definitions only; no external agent has been confirmed active.
+- Parallel work continues through isolated issues and branches. Do not mark any work packet independently reviewed until a separate reviewer/session supplies evidence.
