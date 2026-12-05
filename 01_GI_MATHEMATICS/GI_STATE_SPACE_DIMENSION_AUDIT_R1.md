@@ -181,6 +181,13 @@ If \([Luck]=[D]=X\), this reduces to:
 This does not prove that H9 is dimensionless. Its unit depends on the unit convention for epsilon3 and must be fixed from the authoritative H9 definition.
 
 
+### 3.6 GI_original ratio
+
+The ratio is dimensionless only if numerator and denominator are measured as compatible monetary amounts on the same currency and valuation basis.
+
+If discretionary income is a flow with unit currency/time and total capital is a stock with unit currency, the ratio has unit \(T^{-1}\). It may then be interpreted as a rate, but the period/annualization convention must be explicit. The phrase “income” alone is not enough to decide which case applies.
+
+
 ### 3.7 Explicit normalized-state consistency check
 
 A useful special case is the common proposal that E, I, D, and R_macro are dimensionless normalized states and O is also dimensionless. Then:
@@ -199,11 +206,6 @@ At least one explicit convention is required, for example:
 Both are possible dimensional repairs, not original equations. The 2026-11-01 reconstruction independently calls out this specific mismatch in the dimensionless R_macro/O case.
 
 
-### 3.6 GI_original ratio
-
-The ratio is dimensionless only if numerator and denominator are measured as compatible monetary amounts on the same currency and valuation basis.
-
-If discretionary income is a flow with unit currency/time and total capital is a stock with unit currency, the ratio has unit \(T^{-1}\). It may then be interpreted as a rate, but the period/annualization convention must be explicit. The phrase “income” alone is not enough to decide which case applies.
 
 ## 4. Time-index and integration consistency
 
