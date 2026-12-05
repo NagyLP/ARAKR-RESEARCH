@@ -4,7 +4,7 @@
 **Audit snapshot:** 2026-12-05 (Europe/Budapest)  
 **Repository:** [NagyLP/ARAKR-RESEARCH](https://github.com/NagyLP/ARAKR-RESEARCH) — PUBLIC by Kapitány instruction  
 **Default branch:** `master`  
-**Master HEAD:** `8183e7b3ab05ba788fce4cd0e7daeb65e8161536` (PR #20 merge; observed 2026-12-05)
+**Master HEAD:** `2ea106dd46bc8378abd320a9c87859e4fde878bf` (PR #22 merge; observed 2026-12-05)
 
 ## Merged work
 
@@ -127,3 +127,14 @@ A GitHub read-back comparison found an incorrect 16th Keccak round constant in a
 - The C++ cross-check job log was inspected. Python and C++ each generated 192 rounds; `cmp` passed; both CSV SHA-256 values were `b2ff531dca58c1aa18213d2d1da4c670b1cb5ba8d4eaea3ffd3627a220ae2c3e`; `CROSS_IMPLEMENTATION=PASS`.
 - GitHub Actions artifact ID `15951490426`; actual retention capped at 90 days by repository policy, despite workflow requesting 400.
 - Classification: EXECUTED_TEST / CROSS_IMPLEMENTATION_PASS. Not independent third-party verification.
+
+
+## 2026-12-05 — PR #22 and repeated SHA-02 CI validation
+
+- **Latest observed master HEAD:** `2ea106dd46bc8378abd320a9c87859e4fde878bf`, merge commit for PR #22 (GI stability audit).
+- **PR #21:** documentation/automation PR remains open while its updated head is checked; its branch is based on PR #20 and is three commits behind the latest master because PR #22 merged concurrently. Its changed files do not overlap PR #22's changed paths.
+- **PR #21 SHA-02 workflow run:** [#47564294529](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47564294529) — all five jobs SUCCESS, including the C++ 192-round cross-check.
+- **Python suite:** [#47564294561](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47564294561) — SUCCESS.
+- **Full-header integration:** [#47564294535](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47564294535) — SUCCESS.
+- C++ and Python trace outputs are byte-identical; checksum equality is recorded in the C++ cross-check report.
+- Native auto-merge and master branch protection are still not confirmed configured.
