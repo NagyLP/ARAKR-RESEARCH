@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD at this snapshot: `265604a3b9a8ca1550179ef069c9339001db9dd2`
+- Master HEAD at this snapshot: `b6a250708872a04a46c1aeca73a0070c06b611eb`
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -27,6 +27,7 @@
 | #10 | Post-PR9 project status and agent-profile synchronization | `e0c0e3e2762559223c242e4d676d239f86309b8f` | MERGED |
 | #11 | Full CBlockHeader integration harness and test design | `c457c79b2d0a4bf0e807bc6a24b400c4a50a9ed5` | MERGED |
 | #12 | SHA-02 full-header integration job enabled in active CI | `265604a3b9a8ca1550179ef069c9339001db9dd2` | MERGED |
+| #14 | Full-header status synchronization, 192-round trace generator/archive, tests, and CI job | `b6a250708872a04a46c1aeca73a0070c06b611eb` | MERGED |
 
 ## Current research status
 
@@ -128,3 +129,8 @@ Open review packets:
 - PR #10 status synchronization merged at `e0c0e3e2762559223c242e4d676d239f86309b8f`.
 - PR #11 full-header harness/test-design merged at `c457c79b2d0a4bf0e807bc6a24b400c4a50a9ed5`.
 - PR #12 (workflow integration job) merged at `265604a3b9a8ca1550179ef069c9339001db9` after its Actions checks passed.
+
+
+## PR #14 merge
+
+PR #14 was merged on 2026-12-05 at `b6a250708872a04a46c1aeca73a0070c06b611eb`. The merge includes the new SHA-02 deterministic 192-round trace generator, tests, compressed archive, metadata, report, and CI job. The current status branch records the post-merge Actions results.
