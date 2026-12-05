@@ -64,7 +64,12 @@ The full CBlockHeader integration job passed in GitHub Actions run #47560825243,
 ## 2026-12-05 21:07 CET — Review queue refresh
 
 - SHA-02 trace task Issue #13 is CLOSED / COMPLETED; the generator, tests, report, metadata and compressed archive are in master.
-- SHA-02 C++ cross-implementation is committed through PR #19. The local byte-for-byte comparison is reported PASS, but the GitHub Actions C++ cross-check job is still unconfirmed; review must not treat the Python-only run #146 as proof of the C++ job.
+- SHA-02 C++ cross-implementation is committed through PR #19. GitHub Actions run #47564120245 passed the C++ cross-check job; the log confirms byte-for-byte Python/C++ CSV equality and matching SHA-256 checksums. This is cross-implementation evidence, not a third-party audit.
 - Issues #4 (Keccak/SHAKE/TupleHash), #5 (GI mathematics), and #7 (Bitcoin Core SHA-02 source audit) remain OPEN / UNASSIGNED.
 - Four specialist Copilot profile definitions exist. No assignment or running session has been verified. Activate from the GitHub issue Assignees UI: select Copilot, then the intended custom profile, subject to plan and repository policy.
 - Parallel work should use separate issues, branches, and PRs. Do not have multiple agents edit the same branch or files concurrently.
+
+
+## 2026-12-05 — SHA-02 C++ cross-check status
+
+GitHub Actions run #47564120245 completed successfully. The `sha02-192-round-cpp-crosscheck` job passed, with exact CSV byte equality and matching SHA-256 checksums. Issue #7 remains open for independent source/consensus review; do not conflate CI cross-check with external audit.
