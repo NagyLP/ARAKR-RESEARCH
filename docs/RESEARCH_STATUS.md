@@ -271,14 +271,14 @@ All are GitHub Actions execution results, not independent mathematical or crypto
 
 ## 2026-12-05 — PR #32–#34 validation and master state
 
-- **Current master HEAD:** \`7f3ff0d2e7ed9c3d91c3875cc0ed8153b560b969\`.
+- **Current master HEAD:** `7f3ff0d2e7ed9c3d91c3875cc0ed8153b560b969`.
 - PR #32 merged canonical JSONL round trace; PR #33 merged UPN source reconciliation (owner merge); PR #34 clarified H9 state-space semantics.
 - Python/SHA-02/full-header CI all passed on the three PR heads:
   - PR #32: #47569035748; #47569035648 (5/5); #47569035647.
   - PR #33: #47569407165; #47569407324 (5/5); #47569407174.
   - PR #34: #47569437338; #47569437303 (5/5); #47569437293.
 - Post-merge Python checks passed: #47569131639, #47569420253, #47569509712.
-- SHA-02 JSONL archive: 192 records, 61,666 bytes, SHA-256 \`74f2a74bbc4b00143f3b5c734596ddbafa6a248fe32df2baec21cdeda81f8739\`. This is newly generated author instrumentation, not historical log recovery or external audit.
+- SHA-02 JSONL archive: 192 records, 61,666 bytes, SHA-256 `74f2a74bbc4b00143f3b5c734596ddbafa6a248fe32df2baec21cdeda81f8739`. This is newly generated author instrumentation, not historical log recovery or external audit.
 
 ### GI source and review boundary
 
@@ -290,8 +290,8 @@ All are GitHub Actions execution results, not independent mathematical or crypto
 
 ### Ruleset and Auto-merge boundary
 
-- Ruleset \`Elsőtiszt\` remains ACTIVE on the default branch.
-- Live rules: \`non_fast_forward\` and \`deletion\`; no PR or required-status-check rules.
-- ChatGPT Codex Connector ID 1144995 still has \`always\` bypass.
-- Repository Auto-merge feature is enabled, but per-PR Auto-merge is not automatic. PR #32's post-checks attempt returned \`Pull request is in clean status\`; explicit merge followed.
+- Ruleset `Elsőtiszt` remains ACTIVE on the default branch.
+- Live rules: `non_fast_forward` and `deletion`; no PR or required-status-check rules.
+- ChatGPT Codex Connector ID 1144995 still has `always` bypass.
+- Repository Auto-merge feature is enabled, but per-PR Auto-merge is not automatic. PR #32's post-checks attempt returned `Pull request is in clean status`; explicit merge followed.
 - Do not treat Auto-merge capability as a substitute for protected-branch conditions.
