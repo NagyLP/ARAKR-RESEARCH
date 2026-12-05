@@ -256,9 +256,9 @@ Open review packets:
 
 ## 2026-12-05 — Current snapshot after PR #37
 
-- **Observed master HEAD:** \`d963f7b03c983bbc61f5bc52efcab2dac029657c\`.
-- **PR #36:** added \`iterate_i_macro_feedback\` and three regression tests for the conditional original I-branch exponential lower bound. Merge commit: \`f2e4918a9d59a8e2ac443bc4961064fd4f8ec23b\` (repository owner merge).
-- **PR #37:** recorded execution evidence for the new GI regression tests. Merge commit: \`d963f7b03c983bbc61f5bc52efcab2dac029657c\`.
+- **Observed master HEAD:** `d963f7b03c983bbc61f5bc52efcab2dac029657c`.
+- **PR #36:** added `iterate_i_macro_feedback` and three regression tests for the conditional original I-branch exponential lower bound. Merge commit: `f2e4918a9d59a8e2ac443bc4961064fd4f8ec23b` (repository owner merge).
+- **PR #37:** recorded execution evidence for the new GI regression tests. Merge commit: `d963f7b03c983bbc61f5bc52efcab2dac029657c`.
 - **PR #36 Python CI:** run #47570208590, 41 tests, SUCCESS.
 - **PR #36 SHA-02 CI:** run #47570208605, all five jobs SUCCESS.
 - **PR #36 full-header CI:** run #47570208617, SUCCESS.
