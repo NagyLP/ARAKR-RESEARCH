@@ -92,7 +92,7 @@ SHA-02 workflow run #47564294529 passed all five jobs, including the C++ trace c
 
 - **Current GI audit:** `01_GI_MATHEMATICS/GI_STATE_SPACE_DIMENSION_AUDIT_R1.md`, master HEAD as of PR #30.
 - **Source provenance:** MASTER-R1 handover uses recurrence shorthand without repeating RHS time arguments. The 2026-11-01 reconstruction explicitly uses `Luck(t)` / `R_macro(t)`, but comes from partial UPN material rather than the complete raw Branch.
-- **New conditional theorem:** with current-step `R_macro(t)\), non-negative E/I/D, `alpha,delta>=0`, `beta>0`, `eps2>0`, and `I0>0`, prove `I_t >= (1+eps2*beta)^t I0`. Reviewer must independently check the induction and assumptions, and separately assess whether same-step indexing is supported by primary source.
+- **New conditional theorem:** with current-step `R_macro(t)\), non-negative E/D inputs, `alpha,delta>=0`, `beta>0`, `eps2>0`, and `I0>0`; positivity of I follows by induction, prove `I_t >= (1+eps2*beta)^t I0`. Reviewer must independently check the induction and assumptions, and separately assess whether same-step indexing is supported by primary source.
 - **Dimensional point:** if `R_macro` and O are dimensionless, Luck has time units; `Luck-E` is not a valid subtraction when E is dimensionless.
 - **Outstanding unknowns:** gamma(t), H9, time-grid/update order, O/H9 dependencies, scales, state domain, and mapping from E/I/D to discretionary income and total capital.
 - **Boundary:** candidate 4-state forward-Euler closure is not the original model. No full original Jacobian/stability theorem is claimed.
