@@ -7,7 +7,7 @@ from sha02_genesis_reference import (
     EXPECTED_DISPLAY_HASH,
     arith_uint256_value_from_digest,
     calculate_genesis,
-    genesis_header(),
+    genesis_header,
     sha256_compress,
     SHA256_IV,
 )
@@ -49,6 +49,7 @@ class SHA02GenesisReferenceTests(unittest.TestCase):
             sha256_compress(SHA256_IV, bytes(63))
         with self.assertRaises(ValueError):
             sha256_compress(SHA256_IV[:-1], bytes(64))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
