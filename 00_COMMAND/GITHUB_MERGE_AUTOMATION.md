@@ -100,6 +100,14 @@ Do not use the immediate command when required CI/review gates are expected.
 
 - GitHub Actions workflows exist for Python research tests and SHA-02 native/reference checks.
 - Latest observed push run after PR #20: [#47563949726](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47563949726), run number 152, SUCCESS (`python-tests`). The subsequent PR #21 validation run [#47564120245](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47564120245) passed all five SHA-02 jobs, including the C++ cross-check.
-- The SHA-02 C++ 192-round cross-check job is confirmed SUCCESS in run #47564120245; its logs show matching Python/C++ CSV SHA-256 values and `CROSS_IMPLEMENTATION=PASS`.
+- The SHA-02 C++ 192-round cross-check job is confirmed SUCCESS in runs #47564120245 and #47564294529. Run #47564294529 also passed the full SHA-02 suite on the updated PR head.
 - Native auto-merge and `master` branch protection are NOT confirmed configured.
 - Until branch protection is confirmed, the Elsőtiszt will run CI, inspect its results, and merge explicitly after checks pass, rather than enabling potentially immediate auto-merge.
+
+
+## Latest PR #21 validation
+
+- SHA-02 workflow #47564294529: all five jobs SUCCESS, including the 192-round Python/C++ cross-check.
+- Python research suite #47564294561: SUCCESS.
+- Full CBlockHeader integration #47564294535: SUCCESS.
+- PR #22 merged concurrently; PR #21 is three commits behind latest master, with no overlapping changed file paths observed.
