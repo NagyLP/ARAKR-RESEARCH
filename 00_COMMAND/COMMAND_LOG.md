@@ -139,3 +139,80 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - A direct `git ls-remote https://github.com/NagyLP/ARAKR-RESEARCH.git` attempt from the assistant's local execution container failed with DNS resolution failure.
 - GitHub MCP/API file reads, branch operations, pull requests, and GitHub Actions checkout succeeded.
 - Do not claim that a native `git pull` was completed in the assistant's local container.
+
+
+## 2026-12-05 — PR #8 SHA-02 Python reference merged
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/8
+- **State:** CLOSED / MERGED.
+- **Merge commit:** `43377657ca40c621421c562f82166197dc583851`.
+- **Merged paths:** `04_IMPLEMENTATIONS/Python/sha02_genesis_reference.py`, `05_VALIDATION/test_sha02_genesis_reference.py`.
+- **Python test count:** 7, all passed in GitHub Actions on the SHA-02 branch.
+- **Scope limitation:** PR #8 did not include the C++ harness or source-audit report; those remained in a later development stream.
+
+## 2026-12-05 — SHA-02 native Bitcoin Core v27.0 execution
+
+- **Pinned upstream:** `bitcoin/bitcoin`, commit `d82283950f5ff3b2116e705f931c6e89e5fdd0be`.
+- **GitHub Actions run:** https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47559633992
+- **Result:** SUCCESS.
+- **Jobs:** `bitcoin-core-cpp` SUCCESS; `python-reference` SUCCESS.
+- **Source pin:** workflow checked the exact `git rev-parse HEAD` against the requested 40-character commit.
+- **Runner:** Linux x86_64, kernel `7.0.0-1020-azure`.
+- **Compiler:** GCC 15.2.0 (`g++ (Ubuntu 15.2.0-16ubuntu1)`).
+- **Python:** 3.14.4.
+- **Build:** Core `src/crypto/sha256.cpp` compiled with the ARAKR C++ harness, `-std=c++20 -O2 -DDISABLE_OPTIMIZED_SHA256`.
+- **Runtime:** Core `SHA256AutoDetect()` selected `standard`; 80-byte header; C2, C3 and displayed Genesis hash matched; chunked and one-shot C2 matched; `RESULT=PASS`.
+- **Python companion:** 7/7 SHA-02 reference tests passed.
+- **Scope limitation:** harness hashes a manually serialized 80-byte header through Core `CSHA256`; it does not instantiate the full `CBlockHeader::GetHash()` / `HashWriter` serialization stack. C1 is still from the Python SHA-256 compression reference. The 192-round archive remains absent.
+- **Classification:** EXECUTED_TEST, not INDEPENDENTLY_VERIFIED.
+
+## 2026-12-05 — SHA-02 source and native execution records
+
+- Added `02_CRYPTOGRAPHY/SHA256d/SHA02_SOURCE_AUDIT_BTC_V27.md`, pinned source links and line anchors.
+- Added `04_IMPLEMENTATIONS/Cpp/sha02_genesis.cpp`.
+- Added `05_VALIDATION/SHA02_NATIVE_CPP_EXECUTION_REPORT_2026-12-05.md`.
+- Added `05_VALIDATION/SHA02_PYTHON_REFERENCE_REPORT_2026-12-05.md`.
+- Added `.github/workflows/sha02-bitcoin-core-reference.yml`, including source commit verification, toolchain logging, compile, and run steps.
+- SHA-02 reference constants C1/C2/C3/display hash were not modified.
+
+## 2026-12-05 — Copilot specialist profiles prepared
+
+- Added four custom profile definitions under `.github/agents/`:
+  - `sha02-source-auditor.agent.md`
+  - `crypto-independent-verifier.agent.md`
+  - `gi-dynamics-mathematician.agent.md`
+  - `research-archive-auditor.agent.md`
+- Added `08_AGENTS/COPILOT_AGENT_PROFILES.md`.
+- Updated `08_AGENTS/Agent_Roles.md` and `08_AGENTS/REVIEW_QUEUE.md`.
+- Attempted to assign Copilot to Issue #7 using the GitHub API; the write did not persist. Issue read-back showed `assignees: null`.
+- No Copilot agent session or external reviewer is claimed active.
+- GitHub Copilot activation path: after profile files are merged into `master`, assign Copilot through the issue's Assignees UI and select the intended custom profile, subject to plan and repository policies.
+
+## 2026-12-05 — Clean SHA-02 review branch
+
+- **Branch:** `research/sha02-native-cpp-r1`.
+- **Base:** current `master` at `43377657ca40c621421c562f82166197dc583851`.
+- **Purpose:** avoid the prior development branch's one-commit divergence after PR #8 was merged.
+- **Changes:** SHA-02 audit, C++ harness, workflow, native/Python execution reports, four Copilot profile definitions, profile index, project status, review queue, and command log.
+- **Master:** not modified by this work.
+- **Branch comparison before final documentation sync:** 10 commits ahead, 0 behind. Re-check the final comparison after the command-log update.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
+
+
+## 2026-12-05 — PR #9 SHA-02 native C++ and specialist profiles merged
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/9
+- **State:** CLOSED / MERGED.
+- **Merge commit:** `21c8e1eede078cef8a4ba66d478b0d26a552ffbf`.
+- **Merged paths:** SHA-02 source audit, C++ `CSHA256` harness, Bitcoin Core pinned-source workflow, native/Python execution reports, four `.agent.md` specialist profiles, and profile index.
+- **Actions evidence:** run #47559633992 SUCCESS; the native Core C++ and Python jobs both passed.
+- **Agent profiles:** files now exist on `master`; this does not mean any Copilot agent has been assigned or started.
+- **Assignment attempt:** GitHub API assignment to Issue #7 did not persist; read-back showed no assignee.
+- **SHA-03 and ARAKR training:** remain LOCKED.
+
+## 2026-12-05 — Post-merge status synchronization
+
+- **Base:** PR #9 merge commit `21c8e1eede078cef8a4ba66d478b0d26a552ffbf`.
+- **Branch:** `research/status-sync-sha02-r1`.
+- **Purpose:** update project state, status, command log, agent role mapping, and independent review queue after PR #9 merged.
+- **No direct write to master.**
