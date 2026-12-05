@@ -2,24 +2,24 @@
 
 **Audit ID:** ARAKR-GI-STATE-SPACE-002  
 **Date:** 2026-12-05 (Europe/Budapest)  
-**Baseline:** MASTER-R1, transcribed in \`research/GI/ORIGINAL_MODEL.md\`  
+**Baseline:** MASTER-R1, transcribed in `research/GI/ORIGINAL_MODEL.md`  
 **Classification:** THEORETICAL / SPECIFICATION AUDIT  
 **Status:** PARTIAL — original model remains under-specified  
-**Branch:** \`research/gi-state-space-dimension-audit-r1\`  
-**Relation to prior work:** Supplements, but does not replace, \`GI_STABILITY_PRELIMINARY_AUDIT_R1.md\` and \`GI_COUPLED_FEEDBACK_CONDITIONAL_AUDIT_R1.md\`.
+**Branch:** `research/gi-state-space-dimension-audit-r1`  
+**Relation to prior work:** Supplements, but does not replace, `GI_STABILITY_PRELIMINARY_AUDIT_R1.md` and `GI_COUPLED_FEEDBACK_CONDITIONAL_AUDIT_R1.md`.
 
 ## 1. Executive finding
 
 The available MASTER-R1 transcription contains equations, but does not yet define a mathematically closed dynamical system.
 
-The unresolved items are not limited to \`gamma(t)\` and \`H9\`. The current transcription also leaves open:
+The unresolved items are not limited to `gamma(t)` and `H9`. The current transcription also leaves open:
 
 1. whether E, I, D and Luck use compatible physical units or normalized scales;
-2. whether \`t\` in the integral is physical time while \`t+1\` in the recurrences is a discrete step;
+2. whether `t` in the integral is physical time while `t+1` in the recurrences is a discrete step;
 3. whether the recurrence inputs are evaluated at step t, step t+1, or sequentially after another state has already been updated;
 4. whether O and H9 are exogenous sequences, functions of the current state, or additional dynamic states;
 5. whether the accumulated Luck integral is the complete memory variable;
-6. how \`GI_original = Y_discretionary / Capital_total\` is connected to E, I, D, K, R, or R_macro.
+6. how `GI_original = Y_discretionary / Capital_total` is connected to E, I, D, K, R, or R_macro.
 
 Consequently, a unique state vector, transition function, Jacobian, fixed-point set, or stability verdict for the original GI model cannot yet be derived. The 4-state construction in the coupled-feedback note is a useful candidate closure, but it is conditional and must not be relabelled as the original model.
 
@@ -64,6 +64,23 @@ D(t+1)=D(t)+\varepsilon_3Luck\,H9
 
 The missing time arguments are intentionally not silently repaired here. All later indexed forms are explicit analysis conventions, not corrections to the source transcription.
 
+
+### 2.1 Source reconciliation and notation provenance
+
+The repository baseline file \`research/GI/ORIGINAL_MODEL.md\` is explicitly marked as a partial transcription. Its recurrence shorthand omits time arguments on Luck, R_macro, and H9.
+
+A separate Library reconstruction, *GI_Adaptacios_Rendszer_Matematikai_Rekonstrukcio_v1_0* (version 1.0, dated 2026-11-01), writes the three recurrences with \`Luck(t)\` and \`R_macro(t)\`; the D update uses \`H_9\` but still does not establish a formal time-dependence rule for H9. That reconstruction states that it uses a partial UPN summary and does not contain the complete raw original Branch export. It is therefore corroborating reconstruction evidence, not primary-source authentication of every index.
+
+For this audit, the safest notation conclusion is:
+
+- \`R_macro(t)\` and \`Luck(t)\` are explicit in the mathematical reconstruction.
+- The intended same-step use in the recurrence is strongly suggested by that reconstruction, but must be checked against the complete original Branch before being treated as authenticated source syntax.
+- \`H_9\` is present but its definition, units, dependencies, and time-index remain unresolved.
+- The discrete index n used in the forward-Euler candidate remains an analysis convention, not a recovered source fact.
+
+The reconstruction also separates the original A-D model layer from later E-F operationalizations. The later GI index/output equations must not be substituted into the original E/I/D equations or treated as mathematically equivalent.
+
+
 ## 3. Dimensional consistency
 
 ### 3.1 Weighted state K
@@ -84,7 +101,7 @@ Under that condition, K is a convex combination and lies between the smallest an
 
 ### 3.2 Power law R = K^gamma
 
-For a real-valued, potentially time-varying \`gamma(t)\`, a clean dimensionless power law requires K to be dimensionless and, for a general real exponent, positive.
+For a real-valued, potentially time-varying `gamma(t)`, a clean dimensionless power law requires K to be dimensionless and, for a general real exponent, positive.
 
 If K carries a physical unit, the expression should not be treated as an ordinary dimensionless response without an explicit reference scale. A possible future normalized form is:
 
@@ -93,7 +110,7 @@ R(t)=\left(\frac{K(t)}{K_0}\right)^{\gamma(t)},
 \qquad K_0>0.
 \]
 
-This is a dimensional repair candidate only. It is not asserted to be part of MASTER-R1. The domain of K and the range/definition of \`gamma(t)\` remain unresolved.
+This is a dimensional repair candidate only. It is not asserted to be part of MASTER-R1. The domain of K and the range/definition of `gamma(t)` remain unresolved.
 
 ### 3.3 Macro-resonance sum
 
@@ -133,7 +150,7 @@ For the integral this implies:
 [O]=\frac{X}{QT}.
 \]
 
-The gain \`epsilon1\` is dimensionless because it multiplies a difference with the same unit as E. Without compatible Luck and E units, the subtraction is undefined.
+The gain `epsilon1` is dimensionless because it multiplies a difference with the same unit as E. Without compatible Luck and E units, the subtraction is undefined.
 
 ### 3.5 I and D recurrences
 
@@ -163,15 +180,36 @@ If \([Luck]=[D]=X\), this reduces to:
 
 This does not prove that H9 is dimensionless. Its unit depends on the unit convention for epsilon3 and must be fixed from the authoritative H9 definition.
 
+
 ### 3.6 GI_original ratio
 
 The ratio is dimensionless only if numerator and denominator are measured as compatible monetary amounts on the same currency and valuation basis.
 
 If discretionary income is a flow with unit currency/time and total capital is a stock with unit currency, the ratio has unit \(T^{-1}\). It may then be interpreted as a rate, but the period/annualization convention must be explicit. The phrase “income” alone is not enough to decide which case applies.
 
+
+### 3.7 Explicit normalized-state consistency check
+
+A useful special case is the common proposal that E, I, D, and R_macro are dimensionless normalized states and O is also dimensionless. Then:
+
+\[
+[Luck]=[R_{\mathrm{macro}}][O]T=T.
+\]
+
+But the E recurrence contains \`Luck(t)-E(t)\`; its two terms would have units T and 1, respectively. That subtraction is undefined. Because the mismatch occurs inside the parentheses, changing the numerical value of a dimensionless \`epsilon1\` cannot repair it.
+
+At least one explicit convention is required, for example:
+
+- define O with inverse-time units so the integral Luck is dimensionless; or
+- introduce a declared reference time \(T_0>0\) and use a normalized quantity \(Luck/T_0\) in the E update.
+
+Both are possible dimensional repairs, not original equations. The 2026-11-01 reconstruction independently calls out this specific mismatch in the dimensionless R_macro/O case.
+
+
+
 ## 4. Time-index and integration consistency
 
-The original source combines a continuous integral with recurrence notation \`t+1\`, but does not define the time grid. These are distinct interpretations:
+The repository's partial transcription combines a continuous integral with recurrence notation `t+1`. The 2026-11-01 reconstruction explicitly attaches `(t)` to `Luck` and `R_macro` in the recurrence inputs, but its provenance is a partial UPN summary rather than the complete raw original Branch. Thus same-step evaluation is supported by a later reconstruction, while the exact original indexing and update order are not yet authenticated. These are distinct interpretations:
 
 - **Continuous time:** t is physical time; the E/I/D equations need a differential or sampled-data interpretation.
 - **Discrete unit steps:** t is a step index; the integral's time unit and the meaning of a one-step interval must be specified.
@@ -213,9 +251,9 @@ It is Markovian only if all quantities needed at step n can be computed from the
 - If either quantity depends on unrepresented history, the state must be augmented or the system is not Markov in the proposed four coordinates.
 - L is sufficient for the integral memory only if the stated integral is the complete history dependence.
 
-The variable \`gamma(t)\` appears in the R equation but does not appear in the three transcribed E/I/D updates. It must not be inserted into the recurrence Jacobian unless an additional original equation establishes that coupling. If gamma is merely an exogenous output parameter, it need not be a state; if it is endogenous, its defining relation and any required state must be supplied.
+The variable `gamma(t)` appears in the R equation but does not appear in the three transcribed E/I/D updates. It must not be inserted into the recurrence Jacobian unless an additional original equation establishes that coupling. If gamma is merely an exogenous output parameter, it need not be a state; if it is endogenous, its defining relation and any required state must be supplied.
 
-There is also no provided mapping from \`Y_discretionary\` and \`Capital_total\` to E, I, D, K, R, or Luck. Thus the original GI ratio is currently a separately recorded observable/definition, not a closed output equation of the E/I/D recurrence system.
+There is also no provided mapping from `Y_discretionary` and `Capital_total` to E, I, D, K, R, or Luck. Thus the original GI ratio is currently a separately recorded observable/definition, not a closed output equation of the E/I/D recurrence system.
 
 ## 6. Candidate forward-Euler closure — explicitly not original
 
@@ -243,7 +281,7 @@ L_{n+1}=L_n+\Delta t\,OM_n.
 \]
 
 The state matrix is the one recorded in
-\`GI_COUPLED_FEEDBACK_CONDITIONAL_AUDIT_R1.md\`. Under its stated non-negativity conditions and non-trivial \((\alpha,\beta,\delta)\), that candidate matrix has spectral radius greater than one.
+`GI_COUPLED_FEEDBACK_CONDITIONAL_AUDIT_R1.md`. Under its stated non-negativity conditions and non-trivial \((\alpha,\beta,\delta)\), that candidate matrix has spectral radius greater than one.
 
 This audit does not broaden that theorem. In particular, it does not establish a result for negative, sign-changing, delayed, time-varying, or state-dependent O/H9; nor does it establish that this closure is the intended original GI model.
 
@@ -266,15 +304,65 @@ If all of \(\alpha,\beta,\delta\) are strictly positive and the state domain is 
 
 This is a necessary-condition calculation for the stated candidate closure. It is not a classification of fixed points of the original model.
 
-## 7. Required authoritative definitions before a full Jacobian
+
+## 7. Original I-branch conditional exponential lower bound (no Luck closure)
+
+The reconstructed source writes the I recurrence with explicit same-step macro input:
+
+\[
+I_{t+1}=I_t+\varepsilon_2R_{\mathrm{macro}}(t),
+\qquad
+R_{\mathrm{macro}}(t)=\alpha E_t+\beta I_t+\delta D_t.
+\]
+
+Assume, for every \(t\ge0\):
+
+\[
+E_t\ge0,\quad I_t\ge0,\quad D_t\ge0,
+\]
+\[
+\alpha\ge0,\quad \delta\ge0,\quad \beta>0,\quad \varepsilon_2>0,
+\]
+and \(I_0>0\).
+
+Then:
+
+\[
+R_{\mathrm{macro}}(t)
+=\alpha E_t+\beta I_t+\delta D_t
+\ge \beta I_t.
+\]
+
+Substitution gives:
+
+\[
+I_{t+1}
+=I_t+\varepsilon_2R_{\mathrm{macro}}(t)
+\ge(1+\varepsilon_2\beta)I_t.
+\]
+
+By induction:
+
+\[
+I_t\ge(1+\varepsilon_2\beta)^tI_0.
+\]
+
+Since \(1+\varepsilon_2\beta>1\), the I component has an exponential lower bound and is unbounded on this admissible trajectory. This conclusion requires no discrete Luck-state closure, no assumption about O, no H9 definition, and no use of the proposed 4×4 matrix. It follows directly from the original I recurrence and the non-negative state/coefficient assumptions.
+
+The argument is stronger than the previously recorded partial-sum result for this parameter subset. It only requires \(\beta>0\), \(\alpha,\delta\ge0\), and non-negative E/I/D; strict positivity of all three macro coefficients is unnecessary. It does not apply when \(\beta=0\), when either other contribution can be negative, or when the state domain is not non-negative.
+
+This is a conditional divergence theorem for the I component of the transcribed original recurrence. It is not a universal result for all sign choices and is not, by itself, a full-system Jacobian or global stability analysis.
+
+
+## 8. Required authoritative definitions before a full Jacobian
 
 The following source decisions are blocking, not optional refinements:
 
 | ID | Required definition | Why it is required |
 |---|---|---|
-| GI-S01 | Exact \`gamma(t)\` formula, domain and dependencies | Defines R; determines whether R is merely an output or affects dynamics elsewhere |
-| GI-S02 | Exact \`H9\` definition, units, domain and time index | Required for D update and its derivatives/sign |
-| GI-S03 | Meaning of t, \`t+1\`, and \(\Delta t\) | Fixes the actual discrete transition and integral approximation |
+| GI-S01 | Exact `gamma(t)` formula, domain and dependencies | Defines R; determines whether R is merely an output or affects dynamics elsewhere |
+| GI-S02 | Exact `H9` definition, units, domain and time index | Required for D update and its derivatives/sign |
+| GI-S03 | Meaning of t, `t+1`, and \(\Delta t\) | Fixes the actual discrete transition and integral approximation |
 | GI-S04 | Units/scales for E, I, D, K, R, R_macro, Luck, O and all coefficients | Makes every sum/product/subtraction meaningful |
 | GI-S05 | Whether updates are simultaneous or sequential | Fixes the transition function and Jacobian |
 | GI-S06 | Exogenous/endogenous status and dependencies of O and H9 | Determines the state dimension and Markov closure |
@@ -284,9 +372,10 @@ The following source decisions are blocking, not optional refinements:
 
 Only after these definitions are recovered should the project construct the definitive transition function \(x_{n+1}=F(x_n,u_n)\), derive its Jacobian, solve for fixed points, and test boundedness and local stability.
 
-## 8. Review and validation status
+## 9. Review and validation status
 
-- **Source transcription:** read back from \`research/GI/ORIGINAL_MODEL.md\`.
+- **Source transcription:** read back from `research/GI/ORIGINAL_MODEL.md`; notation cross-checked against the separate 2026-11-01 Library reconstruction. The latter is not a complete raw Branch export.
+- **Original I-branch exponential bound:** mathematically derived in Section 7 under β>0, ε2>0, non-negative E/I/D and α,δ≥0, with I0>0.
 - **Dimensional constraints:** derived conditionally in Sections 3–4.
 - **Four-state closure:** candidate only, inherited from the separate coupled-feedback audit.
 - **Numerical eigenvalue cross-check:** the illustrative 4×4 matrix was recomputed in a local NumPy execution; eigenvalues were approximately \(0,\ 1.67416574,\ 0.92583426,\ 1\), with \(\rho(A)=1.6741657386773943\). This reproduces the illustrative value, not an empirical result.
@@ -295,6 +384,6 @@ Only after these definitions are recovered should the project construct the defi
 - **Independent mathematical review:** NOT PERFORMED. Issue #5 remains an external-review request and this document is not a substitute for that review.
 - **Empirical validation / predictive performance:** NOT TESTED.
 
-## 9. Next research action
+## 10. Next research action
 
-Recover the authoritative source passages for \`gamma(t)\`, H9, time indexing and the intended units. Preserve the exact source extract and provenance. Do not repair the equations by assumption. Once those inputs are available, create a separately versioned formal specification and only then derive the original model's state transition and Jacobian.
+Recover the authoritative source passages for `gamma(t)` and H9, and obtain the complete raw Branch export to authenticate the reconstructed time indices and update order. Preserve the exact source extract and provenance. Do not repair the equations by assumption. Once those inputs are available, create a separately versioned formal specification and only then derive the original model's state transition and Jacobian.

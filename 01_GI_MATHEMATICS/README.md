@@ -38,3 +38,9 @@
 - It does not alter MASTER-R1 equations or claim a full-system Jacobian/stability result.
 - Its forward-Euler 4-state representation is explicitly a candidate closure, not the original specification.
 - Independent review remains required; Issue #5 is still the separate review workstream.
+
+## Source reconciliation and original I-branch result
+
+- A supplementary 2026-11-01 Library reconstruction records explicit `Luck(t)` and `R_macro(t)` recurrence inputs but is itself based on partial source material; it is supporting reconstruction evidence, not a substitute for the complete original Branch.
+- `GI_STATE_SPACE_DIMENSION_AUDIT_R1.md` now records the provenance distinction, normalized-state dimensional mismatch, and a direct conditional exponential lower bound for the original I recurrence when \(\beta>0\), \(\varepsilon_2>0\), E/I/D are non-negative, and \(\alpha,\delta\ge0\).
+- The conditional I-branch result does not require the proposed 4-state Luck closure. It does not establish full-system stability for all parameter/sign domains.
