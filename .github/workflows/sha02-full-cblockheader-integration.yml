@@ -1,0 +1,56 @@
+name: SHA-02 full CBlockHeader integration
+
+on:
+  push:
+    branches:
+      - "research/sha02-full-header-integration-r1"
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cblockheader-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ARAKR repository
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned Bitcoin Core source
+        uses: actions/checkout@v4
+        with:
+          repository: bitcoin/bitcoin
+          ref: d82283950f5ff3b2116e705f931c6e89e5fdd0be
+          path: bitcoin-core
+
+      - name: Verify Bitcoin Core source commit
+        shell: bash
+        run: |
+          actual="$(git -C bitcoin-core rev-parse HEAD)"
+          expected="d82283950f5ff3b2116e705f931c6e89e5fdd0be"
+          test "$actual" = "$expected"
+          echo "BITCOIN_CORE_COMMIT=$actual"
+
+      - name: Record native toolchain
+        run: |
+          uname -a
+          g++ --version | head -n 1
+
+      - name: Compile full CBlockHeader integration harness
+        shell: bash
+        run: |
+          mkdir -p build
+          g++ -std=c++20 -O2 -ffunction-sections -fdata-sections \
+            -DDISABLE_OPTIMIZED_SHA256 -include algorithm \
+            -I bitcoin-core/src \
+            bitcoin-core/src/crypto/sha256.cpp \
+            bitcoin-core/src/primitives/block.cpp \
+            04_IMPLEMENTATIONS/Cpp/sha02_cblockheader_integration.cpp \
+            -Wl,--gc-sections \
+            -o build/sha02_cblockheader_integration
+
+      - name: Execute full CBlockHeader integration
+        run: ./build/sha02_cblockheader_integration
