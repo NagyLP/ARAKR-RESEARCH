@@ -50,6 +50,12 @@ jobs:
           test "$actual" = "$expected"
           echo "BITCOIN_CORE_COMMIT=$actual"
 
+      - name: Record native toolchain
+        run: |
+          uname -a
+          g++ --version | head -n 1
+          python --version
+
       - name: Compile Bitcoin Core CSHA256 harness
         shell: bash
         run: |
