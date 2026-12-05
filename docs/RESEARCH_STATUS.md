@@ -194,7 +194,7 @@ Post-merge Python workflows also passed after PR #29 (#47567663824) and PR #30 (
 
 ### GI model status
 
-The original MASTER-R1 equations remain unchanged. The new state-space audit documents dimensions, source provenance and minimum closure requirements. The additional I-branch result is conditional on same-step `R_macro(t)`, non-negative E/I/D, `alpha,delta>=0`, `beta>0`, `eps2>0`, and `I0>0`. No original full-system Jacobian or global stability proof has been established. gamma(t) and H9 remain unresolved.
+The original MASTER-R1 equations remain unchanged. The new state-space audit documents dimensions, source provenance and minimum closure requirements. The additional I-branch result is conditional on same-step `R_macro(t)`, non-negative E/D inputs, `alpha,delta>=0`, `beta>0`, `eps2>0`, and `I0>0`; positivity of I follows by induction. No original full-system Jacobian or global stability proof has been established. gamma(t) and H9 remain unresolved.
 
 ### Ruleset `Elsőtiszt` (ID 28832691)
 
@@ -334,8 +334,8 @@ The tests are numerical regression checks for the conditional result; they do no
 
 ## 2026-12-05 — PR #42: exact I-branch recurrence solution and beta boundaries
 
-- **Current master HEAD:** \`06d48503296fdae3f3514f3bf3c386c965c8a799\`.
-- **PR #42 merged:** \`06d48503296fdae3f3514f3bf3c386c965c8a799\`.
+- **Current master HEAD:** `06d48503296fdae3f3514f3bf3c386c965c8a799`.
+- **PR #42 merged:** `06d48503296fdae3f3514f3bf3c386c965c8a799`.
 - **Mathematics:** exact non-autonomous solution \(I_t=q^tI_0+\epsilon_2\sum_{k=0}^{t-1}q^{t-1-k}(\alpha E_k+\delta D_k)\), \(q=1+\epsilon_2\beta\).
 - **Sufficient lower-bound assumptions:** E/D non-negative, alpha/delta non-negative, beta/epsilon2 positive, I0 positive. Positivity of I follows by induction.
 - **Boundary cases:** beta=0 with zero external forcing gives constant I; beta<0 and 0<q<1 with zero external forcing contracts; non-zero external forcing is not overgeneralized.
