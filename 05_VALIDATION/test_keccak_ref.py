@@ -85,5 +85,22 @@ class KeccakReferenceTests(unittest.TestCase):
             tuplehash256([b"x"], 257)
 
 
+    def test_integer_parameters_reject_booleans(self):
+        invalid_cases = (
+            ("left_encode", lambda: left_encode(True)),
+            ("right_encode", lambda: right_encode(True)),
+            ("bytepad width", lambda: bytepad(b"x", True)),
+            ("SHAKE256 output length", lambda: shake256(b"x", True)),
+            ("TupleHash output length False", lambda: tuplehash256([b"x"], False)),
+        )
+        for label, operation in invalid_cases:
+            with self.subTest(parameter=label):
+                with self.assertRaises(ValueError):
+                    operation()
+
+        # True must be rejected as a type, not merely as a non-byte-aligned int.
+        with self.assertRaisesRegex(ValueError, "output_bits must satisfy"):
+            tuplehash256([b"x"], True)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
