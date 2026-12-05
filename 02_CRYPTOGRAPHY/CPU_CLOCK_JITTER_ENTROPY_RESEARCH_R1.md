@@ -202,6 +202,22 @@ The fingerprint can identify an exact checkpoint/configuration artifact and bind
 
 A digest proves content identity relative to a trusted expected digest. It does not prove who published the model. Authenticate the manifest with a digital signature or another appropriate authentication mechanism.
 
+### Research direction: AI-synthesized cryptographic parameter sets
+
+This is distinct from fingerprinting model weights. An AI system may generate or search for a **public, versioned parameter set** for a separately specified cryptographic construction. Potential examples include candidate S-box tables, permutation parameters, round constants, or constrained parameters for a standardized construction where parameter selection is permitted.
+
+The model is only a candidate generator. The resulting parameter set must be frozen and tested independently of the model that generated it. At minimum:
+
+- Define the primitive and exact parameter schema before candidate generation.
+- Enforce required structural properties (for an S-box, for example: bijectivity, differential distribution, linear approximation bounds, algebraic degree, and relevant boomerang properties).
+- Evaluate diffusion, invertibility, symmetry, weak-key/weak-parameter classes, and known attack surfaces for the complete construction.
+- Run differential, linear, algebraic, related-key, implementation, and side-channel analyses as relevant to the primitive.
+- Compare against established standards and public cryptanalytic baselines.
+- Publish the parameter set and deterministic generation procedure; retain exact seeds and model/version provenance where appropriate.
+- Require independent implementations and review. AI-generated novelty is not evidence of security.
+
+A public parameter set does not become secret because an AI generated it. A model that changes cryptographic parameters dynamically per message or session introduces a larger, harder-to-audit attack surface unless the complete adaptive protocol is specified and independently analyzed. This route is researchable, but it does not justify replacing a standard cipher with a neural network.
+
 ### Unsupported role: weights as entropy or as a key by themselves
 
 A large number of parameters does not imply a corresponding amount of min-entropy. Learned weights are produced by a training process and may be public, copied, fine-tuned, reconstructed in part, or otherwise exposed. A deterministic fingerprint of those weights remains deterministic. Hashing cannot manufacture entropy that was not present in the input.
@@ -298,6 +314,5 @@ No SHA-03 or ARAKR training lock is changed by this note.
 7. NIST CMVP Entropy Certificate E354 (JENT v3.4.0, 2026-08-26): https://csrc.nist.gov/projects/cryptographic-module-validation-program/entropy-validations/certificate/354
 8. Linux kernel CPU Jitter RNG configuration: https://github.com/torvalds/linux/blob/master/crypto/Kconfig
 9. NIST SP 800-90B final and current errata note: https://csrc.nist.gov/pubs/sp/800/90/b/final
-5. Linux kernel crypto/Kconfig, CPU Jitter RNG option: https://github.com/torvalds/linux/blob/master/crypto/Kconfig
-6. Intel, *64 and IA-32 Architectures Software Developer's Manual*, TSC frequency and constant-TSC behavior (October 2024): https://cdrdv2-public.intel.com/835781/325462-sdm-vol-1-2abcd-3abcd-4.pdf
-7. Qaiss et al., *ML Models Are Not Ciphers: Power Analysis for Weight Extraction Is Harder Than You Think*, arXiv:2611.12532, 2026-11-09 (preprint): https://arxiv.org/abs/2611.12532
+10. Intel, *64 and IA-32 Architectures Software Developer's Manual*, TSC frequency and constant-TSC behavior (October 2024): https://cdrdv2-public.intel.com/835781/325462-sdm-vol-1-2abcd-3abcd-4.pdf
+11. Qaiss et al., *ML Models Are Not Ciphers: Power Analysis for Weight Extraction Is Harder Than You Think*, arXiv:2611.12532, 2026-11-09 (preprint): https://arxiv.org/abs/2611.12532
