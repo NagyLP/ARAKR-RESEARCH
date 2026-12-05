@@ -41,3 +41,24 @@ sha256sum SHA02_GENESIS_192_ROUND_TRACE.csv
 ```
 
 The generated trace is a fresh, reproducible Python reference record. It is not claimed to be a recovered historical SHA-02-R8 trace or a direct dump of Bitcoin Core's private compression state.
+
+
+## Committed compressed trace
+
+A compressed copy of the exact 192-row CSV is committed at:
+
+`SHA02_GENESIS_192_ROUND_TRACE.csv.gz.base64`
+
+It is base64 text containing a gzip stream. Restore it with:
+
+```bash
+base64 --decode SHA02_GENESIS_192_ROUND_TRACE.csv.gz.base64 > SHA02_GENESIS_192_ROUND_TRACE.csv.gz
+gzip -dc SHA02_GENESIS_192_ROUND_TRACE.csv.gz > SHA02_GENESIS_192_ROUND_TRACE.csv
+sha256sum SHA02_GENESIS_192_ROUND_TRACE.csv
+```
+
+Expected results:
+- CSV SHA-256: `b2ff531dca58c1aa18213d2d1da4c670b1cb5ba8d4eaea3ffd3627a220ae2c3e`
+- gzip SHA-256: `0684a86e098b7d6ace4f2c070137abd4b8874a3b2972a4c92f0042873b3383cf`
+
+The generation workflow also uploads the raw CSV, gzip, and metadata as a 400-day GitHub Actions artifact for convenient retrieval.
