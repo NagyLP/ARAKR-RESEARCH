@@ -10,7 +10,7 @@
 
 | Priority | Workstream | Current status |
 |---|---|---|
-| P0 | Repository infrastructure and reproducible archive | Existing five-commit history preserved; initial governance and directory index files added on the development branch; read-back audit pending |
+| P0 | Repository infrastructure and reproducible archive | Existing history preserved; governance and directory indexes committed; all 14 initial added/updated paths read back successfully; draft PR #1 open; external-agent access not yet verified |
 | P1 | GI original model and stability analysis | Original E/I/D recurrence transcribed from MASTER-R1 on the development branch; gamma(t), H9, units, and stability remain unresolved |
 | P2 | GI-SHA-1024 / SHA-02 validation | SHA-02 immutable baseline archived; native C++ and independent validation not executed |
 | P3 | AI model parameter integrity | Research requirements documented; no canonical serializer or fingerprint implementation |
@@ -47,3 +47,12 @@ See `00_COMMAND/PHASE_LOCKS.md`.
 ## Evidence discipline
 
 A specification is not an implementation. An implementation is not an executed test. An executed test is not independent verification. Every status change must have traceable evidence.
+
+
+## Bootstrap review record
+
+- Draft pull request: https://github.com/NagyLP/ARAKR-RESEARCH/pull/1
+- Current review branch: `research/bootstrap-r1`
+- The pull request is open and unmerged.
+- Read-back was confirmed for the 14 changed paths; the command log was also fetched again after its PR entry was appended.
+- Repository-level public visibility is confirmed. Access by other AI agents or external MCP clients remains unverified until each integration is tested independently.
