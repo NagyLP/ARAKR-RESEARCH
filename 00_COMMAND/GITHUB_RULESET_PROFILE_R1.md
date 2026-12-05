@@ -103,10 +103,10 @@ On PR #32, the connected integration attempted per-PR Auto-merge after all requi
 
 ## 7. Auto-merge clarification — repository feature vs per-PR state
 
-Repository \`allow_auto_merge=true\` means the feature is available. It does not automatically enable Auto-merge on every pull request.
+Repository `allow_auto_merge=true` means the feature is available. It does not automatically enable Auto-merge on every pull request.
 
-Per-PR Auto-merge must be enabled on an individual PR while it has outstanding merge requirements. If the PR is already in a clean/mergeable status, GitHub may reject the enable call with \`Pull request is in clean status\`; at that point the PR can be merged directly by an authorized actor.
+Per-PR Auto-merge must be enabled on an individual PR while it has outstanding merge requirements. If the PR is already in a clean/mergeable status, GitHub may reject the enable call with `Pull request is in clean status`; at that point the PR can be merged directly by an authorized actor.
 
-On PR #32, the connected integration attempted per-PR Auto-merge after all required CI jobs were already green. GitHub returned \`Pull request is in clean status\`. The PR was then merged explicitly using a merge commit after verifying all seven checks. This is not evidence that Auto-merge is unavailable; it reflects the clean status and the current Ruleset's absence of required checks.
+On PR #32, the connected integration attempted per-PR Auto-merge after all required CI jobs were already green. GitHub returned `Pull request is in clean status`. The PR was then merged explicitly using a merge commit after verifying all seven checks. This is not evidence that Auto-merge is unavailable; it reflects the clean status and the current Ruleset's absence of required checks.
 
 **Safety boundary:** do not rely on Auto-merge as a CI gate until the Ruleset requires a PR and the exact GitHub Actions status contexts. The current Ruleset still has no required-check rule and retains an unconditional Codex Connector bypass.
