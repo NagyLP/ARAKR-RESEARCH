@@ -3,7 +3,7 @@
 **Record ID:** ARAKR-GI-SOURCE-RECON-002  
 **Source:** *UPN-REPORT – BRANCH JELENTÉS*  
 **Investigation ID:** UPN-ARAKR-2026-001  
-**Located in:** ChatGPT Library, text file \`Beillesztett szöveg(1).txt\`  
+**Located in:** ChatGPT Library, text file `Beillesztett szöveg(1).txt`  
 **Relevant source sections:** 4.5–4.6  
 **Evidence class:** PARTIAL-SOURCE RECORD / NOT COMPLETE RAW BRANCH EXPORT
 
