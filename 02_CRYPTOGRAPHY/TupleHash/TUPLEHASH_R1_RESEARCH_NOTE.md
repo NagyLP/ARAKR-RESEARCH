@@ -95,3 +95,26 @@ The following local tests passed on 2026-12-05:
 - Encoding and input-validation checks.
 
 These results establish local reference-code consistency for the listed tests. They do not establish independent implementation verification or production security.
+
+
+## 8. Comparison with Bitcoin SHA-256d
+
+This comparison concerns generic security-strength bounds, not measured performance or a claim that one implementation is safer in every respect.
+
+| Construction | Output | Generic collision strength | Generic preimage strength |
+|---|---:|---:|---:|
+| Bitcoin SHA-256d | 256 bits | about 128 bits (256-bit birthday bound) | about 256 bits under the ideal-hash model |
+| SHAKE256 with d = 1024 | 1024 bits | 256 bits | up to 256 bits |
+| TupleHash256 with L = 1024 | 1024 bits | 256 bits | up to 256 bits |
+
+NIST FIPS 202 gives SHAKE256 collision strength as min(d/2, 256) and preimage strength at least min(d, 256). For d = 1024, both reach the 256-bit ceiling. NIST SP 800-185 defines TupleHash256 at 256-bit security strength and discusses the dependence of collision/preimage work on the output length. At L = 1024, the generic work factors reach the same 256-bit ceiling.
+
+NIST's hash-strength table lists SHA-256 (128-bit collision, 256-bit preimage); it does not separately list Bitcoin's SHA-256d composition. SHA-256d still returns 256 bits, so its generic birthday collision ceiling is about 128 bits. Applying SHA-256 twice does not double the digest length or the generic birthday bound.
+
+**Qualified conclusion:** TupleHash256-1024 has a higher standardized generic collision-security target than a 256-bit SHA-256d result (256 vs. about 128 bits). Its generic preimage ceiling remains 256 bits, so this is not a blanket improvement in every security property.
+
+TupleHash also hashes structured tuples without trivial boundary ambiguity. This is useful for model/GI records, but a canonical serialization schema is still required. A correctly defined canonical serialization can also be hashed by SHA-256d without tuple-boundary ambiguity.
+
+A digest by itself does not authenticate the publisher of a model or manifest. Where authenticity is required, bind the digest to a separately verified digital signature or keyed authentication mechanism.
+
+Official source equations and caveats are recorded in NIST FIPS 202, Appendix A / Table 4, and NIST SP 800-185, Sections 5 and 8. The 1024-bit output does not imply 512-bit security; TupleHash256 remains the 256-bit-strength variant.
