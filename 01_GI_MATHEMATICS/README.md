@@ -48,8 +48,8 @@
 
 ## UPN source refinement — H9 semantics and recurrence indexing
 
-- \`UPN_GI_SOURCE_RECONCILIATION_R1.md\` records UPN-REPORT Sections 4.5–4.6.
+- `UPN_GI_SOURCE_RECONCILIATION_R1.md` records UPN-REPORT Sections 4.5–4.6.
 - H9 is semantically described as a 9w1 analogy for stability/harmonization; its mathematical mapping, units, domain, dependencies and time law remain unprovided.
 - M4 is semantically described as a 4w5 analogy for creativity/whimsy; no calibrated mathematical mapping is provided.
-- UPN Section 4.6 explicitly writes the current-step \`Luck(t)\` and \`R_macro(t)\` recurrence inputs. This supports the same-step conditional I-branch bound, subject to the report's partial-Branch provenance limitation.
-- The full \`gamma(t)\` expression remains format-damaged; no reconstruction is made.
+- UPN Section 4.6 explicitly writes the current-step `Luck(t)` and `R_macro(t)` recurrence inputs. This supports the same-step conditional I-branch bound, subject to the report's partial-Branch provenance limitation.
+- The full `gamma(t)` expression remains format-damaged; no reconstruction is made.
