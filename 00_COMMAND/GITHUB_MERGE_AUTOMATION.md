@@ -25,7 +25,7 @@ Before enabling unattended auto-merge:
 6. Require the relevant GitHub Actions status checks. Select the actual job names emitted by the active workflows, including `sha02-192-round-cpp-crosscheck` when SHA-02 trace code changes.
 7. For research changes that require independent scientific review, require a human review or a separate reviewer decision. CI success is not independent verification.
 
-**Current limitation:** the connected GitHub integration does not expose a branch-protection/ruleset inspection or configuration action. The settings above must be confirmed in GitHub's web UI before relying on auto-merge as a gate.
+**Current connector boundary (live audit, 2026-12-05):** the connected GitHub integration can read repository Rulesets, including their rule arrays and bypass actors. It does not expose a Ruleset create/update/delete action. The branch-protection read endpoint returned 403 under the current integration permissions. Configure or correct live rules through GitHub's web UI, then read the Ruleset back and verify the actual rule array.
 
 ## 3. Per-PR automatic merge sequence
 
@@ -116,3 +116,14 @@ Do not use the immediate command when required CI/review gates are expected.
 ## 2026-12-05 — PR #21 merge outcome
 
 PR #21 was merged using a merge commit after the relevant PR-head validation passed. The repository-level auto-merge and `master` branch-protection settings are still unconfirmed. This manual merge is not evidence that unattended auto-merge has been configured.
+
+
+## 2026-12-05 — Live `Elsőtiszt` Ruleset read-back after PR #37
+
+- Repository-level `allow_auto_merge=true`; merge-commit, rebase and squash methods are enabled.
+- Ruleset ID `28832691`, name `Elsőtiszt`, `enforcement=active`, target `~DEFAULT_BRANCH`.
+- Actual live rules: `non_fast_forward` and `deletion` only. There is no PR-required rule, required status-check rule, required approval, or conversation-resolution requirement.
+- Bypass actor: Integration ID `1144995` (ChatGPT Codex Connector), `bypass_mode=always`. The current user's `current_user_can_bypass` field reads `never`.
+- Repository-level Auto-merge availability does not enable Auto-merge for each PR. Auto-merge must be enabled per PR while merge requirements remain outstanding.
+- **Operational decision:** do not rely on unattended Auto-merge as a validation gate under this Ruleset. First enable a PR-required rule and the exact GitHub Actions PR status contexts listed in the Ruleset profile; remove or explicitly redesign the unconditional integration bypass; then verify the enforcement using a test PR.
+- PR #37 was merged explicitly using a merge commit after Python, SHA-02 (5/5), and full-header PR workflows succeeded.
