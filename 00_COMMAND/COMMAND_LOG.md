@@ -363,3 +363,55 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Issue #5:** received the independent review questions and PR #24 merge reference; remains OPEN / UNASSIGNED.
 - **No agent session is claimed active.**
 - **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
+
+
+## 2026-12-05 — PR #27: GI state-space and dimensional audit
+
+- **Branch:** \`research/gi-state-space-dimension-audit-r1\`.
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/27 — MERGED.
+- **Merge commit:** \`96b7361572f1b7572bb1cbd237d51b9da3e1d202\`.
+- **Files:** \`01_GI_MATHEMATICS/GI_STATE_SPACE_DIMENSION_AUDIT_R1.md\`, \`01_GI_MATHEMATICS/README.md\`.
+- **Scope:** dimensional constraints, time/index ambiguities, candidate Markov closure, missing GI output mapping, explicit candidate-vs-original boundary.
+- **CI:** Python #47566922775 SUCCESS; SHA-02 #47566922760 all 5 jobs SUCCESS; CBlockHeader #47566922774 SUCCESS.
+- **Read-back:** PR state MERGED; master contained the audit and updated index.
+
+## 2026-12-05 — PR #28: GI source reconciliation and I-branch lower bound
+
+- **Branch:** \`research/gi-source-reconciliation-r1\`.
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/28 — MERGED by repository owner (observed).
+- **Merge commit:** \`ef6c11628f2ef583d3a06c94504dd95e1499658c\`.
+- **Files:** GI state-space audit and GI README index.
+- **Source:** Library reconstruction dated 2026-11-01 gives explicit \`Luck(t)\` and \`R_macro(t)\`, but is based on partial UPN material and is not the complete original Branch.
+- **Derivation:** conditional exponential lower bound \`I_t >= (1+eps2*beta)^t*I_0\` for current-step macro input, non-negative E/I/D, \`alpha,delta>=0\`, \`beta>0\`, \`eps2>0\`, \`I_0>0\`.
+- **Limit:** not a full-system stability theorem; time-index interpretation requires full raw-source authentication. gamma(t) damaged; H9 undefined.
+- **CI:** Python #47567296671 SUCCESS; SHA-02 #47567296690 5/5 SUCCESS; CBlockHeader #47567296628 SUCCESS.
+- **Issue #5:** reviewer request extended; remains OPEN / UNASSIGNED.
+
+## 2026-12-05 — PR #29: Ruleset CI contexts
+
+- **Branch:** \`research/github-ruleset-ci-contexts-r1\`.
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/29 — MERGED.
+- **Merge commit:** \`c6c9fd58f800ce6713b5cf6c2125728eefe6116d\`.
+- **Files:** three GitHub Actions workflow definitions; \`00_COMMAND/GITHUB_RULESET_PROFILE_R1.md\`.
+- **Change:** Python check name event-specific; SHA-02 and full-header CBlockHeader integration contexts disambiguated.
+- **Verified PR contexts:** \`python-tests-pull_request\`, \`python-reference\`, \`bitcoin-core-cpp\`, \`sha02-core-cblockheader-integration\`, \`sha02-192-round-trace\`, \`sha02-192-round-cpp-crosscheck\`, \`full-header-cblockheader-integration\`.
+- **CI:** Python #47567609145 SUCCESS; SHA-02 #47567609135 5/5 SUCCESS; full-header #47567609352 SUCCESS. Post-merge Python #47567663824 SUCCESS.
+
+## 2026-12-05 — PR #30: Codex Connector Ruleset bypass clarification
+
+- **Branch:** \`research/ruleset-bypass-clarification-r1\`.
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/30 — MERGED.
+- **Merge commit:** \`e103a0dcc7004cc4ec594506b8cb3fa797b71f54\`.
+- **File:** \`00_COMMAND/GITHUB_RULESET_PROFILE_R1.md\`.
+- **Finding:** bypass actor ID \`1144995\` maps to the ChatGPT Codex Connector GitHub App; Ruleset currently sets \`bypass_mode=always\`.
+- **Recommendation:** remove that bypass; PR-only bypass is still not equivalent to required checks because the actor can bypass protections at merge.
+- **CI:** Python #47567804616 SUCCESS; SHA-02 #47567804722 5/5 SUCCESS; full-header #47567804614 SUCCESS. Post-merge Python #47567880987 SUCCESS.
+- **Scope boundary:** the PR changed documentation only; it did not alter the Ruleset settings.
+
+## 2026-12-05 — Ruleset observation after owner UI changes
+
+- **Ruleset:** \`Elsőtiszt\`, ID \`28832691\`, active, target \`~DEFAULT_BRANCH\` (master).
+- **Latest observed rules:** \`non_fast_forward\` only. This blocks force pushes but does not require PRs, CI checks, reviews or conversation resolution.
+- **Bypass:** Integration ID \`1144995\` / ChatGPT Codex Connector remains with \`always\` mode.
+- **Outstanding:** owner-side Ruleset settings and bypass removal are not yet confirmed. Do not say the master branch is fully protected.
+- **Verified PR status checks:** all seven exact names are recorded in \`00_COMMAND/GITHUB_RULESET_PROFILE_R1.md\`.
