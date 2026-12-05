@@ -31,3 +31,10 @@
 - This closure is explicitly proposed for analysis; it is not the original GI model.
 - The result is not transferable to the original model until time indexing, (O(t)), (H9), units, and parameter domains are recovered.
 - Independent mathematical review is required before promotion.
+
+## State-space and dimensional audit
+
+- `GI_STATE_SPACE_DIMENSION_AUDIT_R1.md` records the dimensional constraints, missing time-index conventions, minimum state-closure requirements, and the missing linkage from the recurrence states to the original GI ratio.
+- It does not alter MASTER-R1 equations or claim a full-system Jacobian/stability result.
+- Its forward-Euler 4-state representation is explicitly a candidate closure, not the original specification.
+- Independent review remains required; Issue #5 is still the separate review workstream.
