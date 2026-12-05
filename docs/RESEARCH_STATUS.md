@@ -4,7 +4,7 @@
 **Audit snapshot:** 2026-12-05 (Europe/Budapest)  
 **Repository:** [NagyLP/ARAKR-RESEARCH](https://github.com/NagyLP/ARAKR-RESEARCH) — PUBLIC by Kapitány instruction  
 **Default branch:** `master`  
-**Master HEAD:** `7fa22b3e5661252217fafc02e446b7eb64e37809` (PR #21 merge; observed 2026-12-05)
+**Master HEAD:** `e103a0dcc7004cc4ec594506b8cb3fa797b71f54` (PR #30 merge; verified 2026-12-05)
 
 ## Merged work
 
