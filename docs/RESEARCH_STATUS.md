@@ -4,7 +4,7 @@
 **Audit snapshot:** 2026-12-05 (Europe/Budapest)  
 **Repository:** [NagyLP/ARAKR-RESEARCH](https://github.com/NagyLP/ARAKR-RESEARCH) — PUBLIC by Kapitány instruction  
 **Default branch:** `master`  
-**Master HEAD:** `6334cfdd5896f100ecceb0a2a45b9afd0b5005fd` (observed 2026-12-05 21:07 CET)
+**Master HEAD:** `8183e7b3ab05ba788fce4cd0e7daeb65e8161536` (PR #20 merge; observed 2026-12-05)
 
 ## Merged work
 
@@ -106,3 +106,15 @@ A GitHub read-back comparison found an incorrect 16th Keccak round constant in a
 - **Independent review:** Issues #4, #5 and #7 remain OPEN / UNASSIGNED. Copilot profiles are definitions; no agent session is confirmed active.
 - **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
 - **Pull/merge discipline:** the assistant's GitHub connector can manage branches, PRs and merges, but the assistant's local container previously failed native Git network access. Do not claim a native local `git pull` was executed.
+
+
+## 2026-12-05 — PR #20 merged; follow-on automation branch
+
+- **PR #20:** merged into `master`; merge commit `8183e7b3ab05ba788fce4cd0e7daeb65e8161536`.
+- **Merged content:** refreshed project state, research status, and review queue correcting the SHA-02 trace archive status and recording the pending C++ CI uncertainty.
+- **Issue #13:** CLOSED / COMPLETED.
+- **New follow-on branch:** `research/merge-automation-r3`, based on the observed PR #20 merge commit.
+- **Latest observed Actions run:** #47563949726, run number 152, SUCCESS; the observed job was Python research tests.
+- **Merge automation:** repository auto-merge and master branch protection are not confirmed configured. A policy document is being added; no unsafe automatic merge is enabled.
+- **Copilot specialist profiles:** remain available as definitions; Issues #4, #5 and #7 are still unassigned. No agent session is confirmed active.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
