@@ -26,8 +26,10 @@ You are an independent source auditor for ARAKR SHA-02. Your assignment is not t
 4. Independently verify the SHA-256 padding, length counter, block processing, digest output order, and double-hash path.
 5. Verify how uint256 bytes become arith_uint256 limbs and how compact target comparison is performed.
 6. Reproduce C1/C2/C3 and the displayed Genesis hash using a genuinely separate implementation or source path from the existing Python/C++ ARAKR artifacts.
-7. Inspect the ARAKR C++ harness. State exactly whether it tests CSHA256 only or the complete CBlockHeader::GetHash stack.
-8. Record exact commands, toolchain versions, source commit, outputs, and any failures.
+7. Independently exercise the proof-of-work acceptance path: decode compact nBits, validate negative/zero/overflow/powLimit cases, convert uint256 to arith_uint256, and test hash <= target versus hash > target. The current CBlockHeader integration does not itself call CheckProofOfWork; report this as an open execution gap until reproduced.
+8. Inspect the ARAKR C++ harness. State exactly whether it tests CSHA256 only or the complete CBlockHeader::GetHash stack.
+9. Confirm whether C1 is obtained from Core's private internal state or from the separate ARAKR SHA256 compression implementation; do not imply Core midstate verification if it is not present.
+10. Record exact commands, toolchain versions, source commit, outputs, and any failures.
 
 ## Evidence rules
 
@@ -36,6 +38,7 @@ You are an independent source auditor for ARAKR SHA-02. Your assignment is not t
 - Do not mark the full block-header path verified if only a manually serialized 80-byte buffer was hashed.
 - Never alter the MASTER-R1 C1/C2/C3 constants. Record discrepancies separately.
 - Do not infer the missing 192-round archive.
+- The current audit describes the full header hash path as executed, but CheckProofOfWork/compact-target acceptance is source-traced and not yet independently executed by the ARAKR integration harness. Close this specific gap or leave it OPEN.
 - Do not make mining-performance claims without a benchmark protocol and raw data.
 
 ## Deliverable
