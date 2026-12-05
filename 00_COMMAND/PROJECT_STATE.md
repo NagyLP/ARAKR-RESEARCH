@@ -1,71 +1,85 @@
 # ARAKR Project State
 
 **Snapshot date:** 2026-12-05 (Europe/Budapest)  
-**Governance baseline:** MASTER-R1, dated 2026-12-04  
+**Governance baseline:** MASTER-R1, 2026-12-04  
 **Project lead:** Kapitány  
 **Execution role:** Elsőtiszt
 
-## Repository audit
+## Repository
 
-- Repository: [NagyLP/ARAKR-RESEARCH](https://github.com/NagyLP/ARAKR-RESEARCH)
-- Visibility: PUBLIC — deliberately retained by the Kapitány so other authorized research agents can discover and read the shared archive.
+- Repository: https://github.com/NagyLP/ARAKR-RESEARCH
+- Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Working branch created for this bootstrap: `research/bootstrap-r1`
-- Connector-reported permissions: admin, maintain, push, pull.
-- Existing history at audit: five commits; do not reinitialize or rewrite this history.
+- Master HEAD at this snapshot: `ebebdcff01482f3707410f04fdd2070b3fb86692`
+- GitHub connector read/write permission: confirmed.
+- Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
-## Existing baseline files observed on master
+## Merged project work
 
-- `README.md`
-- `docs/RESEARCH_STATUS.md`
-- `docs/EXPERIMENT_TEMPLATE.md`
-- `research/GI/ORIGINAL_MODEL.md`
-- `research/cryptography/SHA02_GENESIS_BASELINE.md`
+| PR | Workstream | Merge commit | Status |
+|---|---|---|---|
+| #1 | MASTER-R1 bootstrap, governance, directory indexes, GI source transcription | `e2fb0ee567d07c4bfd6436922bd96b75d0f8201b` | MERGED |
+| #2 | GI dimensional and conditional stability audit, synthetic recurrence probe | `10a774d28fd87f4dde929a56b9ed0d1cac22af72` | MERGED |
+| #3 | SHAKE256 / TupleHash256 reference, NIST test vectors, CI workflow | `ebebdcff01482f3707410f04fdd2070b3fb86692` | MERGED |
 
-The five existing commits were inspected through GitHub commit search and commit diffs. The latest observed master commit at audit was:
-
-`188630213b6b25f3d7d84879f44cd6438b0a8772`
-
-The initial repository bootstrap commit was:
-
-`008befa9ed2c4d213c3631ad6a4a833a5915f537`
-
-## Research status inherited from MASTER-R1
+## Current research status
 
 | Workstream | Status |
 |---|---|
 | SHA-02 Bitcoin Core v27.0 source audit | PARTIALLY DOCUMENTED |
-| SHA-02 mathematical model | DOCUMENTED in handover; derivation audit remains open |
-| SHA-02 native C++ validation | PLANNED / NOT EXECUTED |
-| SHA-02 independent implementation | PLANNED / NOT EXECUTED |
-| SHA-02 192-round archive | MISSING |
-| Original GI equations | PARTIALLY TRANSCRIBED; E/I/D recurrence must be included; gamma(t) remains incomplete |
-| GI stability | NOT PROVEN |
-| SHAKE256 / TupleHash prototype | NOT IMPLEMENTED in this archive |
-| GI-WIDEPIPE-1024 | HYPOTHESIS / UNSPECIFIED |
-| AI parameter serialization | PLANNED |
-| Benchmarks | NOT EXECUTED |
-| Independent verification | NOT ESTABLISHED |
+| SHA-02 native C++ validation | NOT EXECUTED |
+| SHA-02 independent implementation | NOT EXECUTED |
+| SHA-02 192-round archive | NOT ARCHIVED |
+| Original GI recurrence transcription | RECORDED from MASTER-R1 |
+| GI dimensional analysis | PRELIMINARY / CONDITIONAL |
+| GI full-system stability | NOT PROVEN |
+| GI synthetic recurrence probes | 5 local tests passed; not independent verification |
+| SHAKE256 / TupleHash256 Python reference | IMPLEMENTED as research/test code |
+| Crypto known-answer validation | 10 tests passed locally and in GitHub Actions |
+| Integrated Python CI | 15 tests passed on master commit `ebebdcf...` |
+| AI parameter canonical serialization | NOT SPECIFIED |
+| GI-WIDEPIPE-1024 | HYPOTHESIS / NOT SPECIFIED |
+| GI-ULTRAPIPE | LONG-TERM CONCEPT / NOT SPECIFIED |
+| CPU benchmarks | NOT EXECUTED |
+| Independent external reviews | REQUESTED; no reviewers assigned yet |
+
+## Crypto implementation correction
+
+The first uploaded Python Keccak revision contained an incorrect 16th round constant. This was detected by fetching the GitHub file back and comparing it with the local source. The remote version failed the SHAKE256 known-answer test, the hashlib comparison, and NIST TupleHash sample #4.
+
+The constant was corrected before PR #3 was merged:
+- Corrected source commit: `d69b94b93f132eb40b96e6cd193c20e190e566ad`
+- Correct source constant: `0x8000000000008003`
+- Incorrect earlier value: `0x8000000080008003`
+
+The corrected GitHub source and tests were fetched back and locally materialized byte-for-byte, matching Git blob identifiers. The corrected source then passed all 10 crypto tests.
+
+## GitHub Actions evidence
+
+- Crypto workflow run: `47558215188` — SUCCESS, 10 tests, commit `d69b94b...`.
+- Integrated master workflow run: `47558329217` — SUCCESS, 15 tests, commit `ebebdcf...`.
+- The integrated master run executed 5 GI synthetic tests + 10 crypto tests.
+- These are executed tests, not independent cryptographic verification.
+
+## Independent review queue
+
+- Issue #4: Keccak-f[1600], SHAKE256, TupleHash256 independent audit — OPEN / UNASSIGNED.
+- Issue #5: GI recurrence and conditional stability mathematical review — OPEN / UNASSIGNED.
+
+No additional AI agents are claimed as created or active. The issues are public review work packets for external human or AI collaborators. Agent activation and reviewer identity must be recorded only after an actual connection/assignment is observed.
 
 ## Phase locks
 
 - SHA-03: LOCKED.
 - ARAKR training: LOCKED.
-- New agent creation: REQUIRES explicit Kapitány authorization.
-- Final architecture acceptance: RESERVED to Kapitány.
+- New agent activation: no additional agents activated in this snapshot.
+- Final architecture: NOT ACCEPTED; acceptance reserved to Kapitány.
 
-See [PHASE_LOCKS.md](PHASE_LOCKS.md).
+## Next work
 
-## Evidence discipline
-
-Repository presence is not proof of execution. A source file is not proof of a successful test. A connector permission is not proof that an external agent has connected. A public repository is not proof that every agent can access it; each external integration must be tested separately.
-
-## Immediate execution sequence
-
-1. Preserve existing master history.
-2. Maintain development on a non-main branch.
-3. Establish project governance and directory indexes.
-4. Correct incomplete transcription of the original GI recurrences without inventing gamma(t) or H9.
-5. Define canonical GI serialization before implementing a digest pipeline.
-6. Define and execute SHA-02 native validation only after source, inputs, and expected outputs are pinned.
-7. Require independent evidence before marking any result VERIFIED.
+1. Obtain independent review results for issues #4 and #5.
+2. Recover the authoritative `gamma(t)` definition and `H9` meaning.
+3. Close the GI model's state/time/unit definitions before deriving a full Jacobian.
+4. Define canonical GI-state serialization before finalizing digest schema.
+5. Start SHA-02 native C++ validation at the pinned Bitcoin Core commit.
+6. Build a genuinely independent crypto implementation path for SHAKE256/TupleHash validation.
