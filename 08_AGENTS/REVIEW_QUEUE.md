@@ -9,7 +9,7 @@ This page records externally reviewable work packets. An issue is not an active 
 - Issue: https://github.com/NagyLP/ARAKR-RESEARCH/issues/7
 - Suggested custom agent: `sha02-source-auditor`
 - Profile file: `.github/agents/sha02-source-auditor.agent.md`
-- Scope: independently review the exact pinned source, full CBlockHeader/Serialize/HashWriter/CSHA256 execution, C1/C2/C3 and byte order, PoW integer conversion; the 192-round archive remains missing.
+- Scope: independently review the exact pinned source, full CBlockHeader/Serialize/HashWriter/CSHA256 execution, C1/C2/C3 and byte order, PoW integer conversion; the 192-round deterministic trace is archived; review the trace provenance and C++ cross-implementation separately.
 
 ### Cryptography — Keccak-f[1600], SHAKE256, TupleHash256
 
@@ -59,3 +59,12 @@ All review tracks must respect `00_COMMAND/PHASE_LOCKS.md`. Agents cannot unlock
 ## Latest SHA-02 execution update
 
 The full CBlockHeader integration job passed in GitHub Actions run #47560825243, and the combined SHA-02 workflow #47560825249 passed all native and Python jobs. Issue #7 remains valuable for independent review of the source mapping, byte order, SHA-02 constants and remaining 192-round evidence. Full-header integration is no longer an untested item.
+
+
+## 2026-12-05 21:07 CET — Review queue refresh
+
+- SHA-02 trace task Issue #13 is CLOSED / COMPLETED; the generator, tests, report, metadata and compressed archive are in master.
+- SHA-02 C++ cross-implementation is committed through PR #19. The local byte-for-byte comparison is reported PASS, but the GitHub Actions C++ cross-check job is still unconfirmed; review must not treat the Python-only run #146 as proof of the C++ job.
+- Issues #4 (Keccak/SHAKE/TupleHash), #5 (GI mathematics), and #7 (Bitcoin Core SHA-02 source audit) remain OPEN / UNASSIGNED.
+- Four specialist Copilot profile definitions exist. No assignment or running session has been verified. Activate from the GitHub issue Assignees UI: select Copilot, then the intended custom profile, subject to plan and repository policy.
+- Parallel work should use separate issues, branches, and PRs. Do not have multiple agents edit the same branch or files concurrently.
