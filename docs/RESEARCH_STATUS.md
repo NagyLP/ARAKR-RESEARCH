@@ -4,7 +4,7 @@
 **Audit snapshot:** 2026-12-05 (Europe/Budapest)  
 **Repository:** [NagyLP/ARAKR-RESEARCH](https://github.com/NagyLP/ARAKR-RESEARCH) — PUBLIC by Kapitány instruction  
 **Default branch:** `master`  
-**Master HEAD:** `265604a3b9a8ca1550179ef069c9339001db9`
+**Master HEAD:** `6334cfdd5896f100ecceb0a2a45b9afd0b5005fd` (observed 2026-12-05 21:07 CET)
 
 ## Merged work
 
@@ -27,7 +27,7 @@
 | P1 | GI stability | Preliminary dimensional and conditional analysis documented. Full-system Jacobian and stability NOT established. Five synthetic tests passed locally and in CI. |
 | P2 | SHA-02 Bitcoin Core v27.0 | Exact source commit audited. Native Core CSHA256 and the full CBlockHeader::GetHash()/Serialize()/HashWriter path both executed successfully in Actions against the Genesis header. |
 | P2 | SHA-02 C1/C2/C3 | C1 from Python compression reference; C2/C3 and displayed hash reproduced by native Core CSHA256. All MASTER-R1 constants match. |
-| P2 | SHA-02 history | 192-round archive NOT ARCHIVED; independent review Issue #7 OPEN / UNASSIGNED. |
+| P2 | SHA-02 history | Deterministic 192-round trace committed and compressed archive present; Issue #13 closed as completed. This is a new trace, not recovery of historical SHA-02-R8. Independent review Issue #7 remains OPEN / UNASSIGNED. |
 | P2 | GI-SHA-1024 | SHAKE256 / TupleHash256 reference code and NIST sample test archived. Ten crypto tests passed; 1024-bit output length is not 512-bit collision security. |
 | P3 | AI model parameters | Research requirements documented; canonical tensor/metadata serialization not implemented. |
 | P4 | GI Wide-Pipe | 2048-bit-state / 1024-bit-output target remains a hypothesis; no full construction or security proof. |
@@ -44,7 +44,7 @@ GitHub Actions run [#47559633992](https://github.com/NagyLP/ARAKR-RESEARCH/actio
 - runner: Linux x86_64, GCC 15.2.0;
 - Python companion job: 7/7 tests passed.
 
-Runs [#47560825243](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825243) and [#47560825249](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825249) now execute the actual `CBlockHeader` type, Core `Serialize()`/`VectorWriter`, `CBlockHeader::GetHash()`, `HashWriter`, and `CSHA256` from the exact pinned source. The serialized header matches the 80-byte reference exactly and raw C3 / displayed hash match. C1 remains computed by the Python compression reference. The 192-round archive is missing.
+Runs [#47560825243](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825243) and [#47560825249](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47560825249) now execute the actual `CBlockHeader` type, Core `Serialize()`/`VectorWriter`, `CBlockHeader::GetHash()`, `HashWriter`, and `CSHA256` from the exact pinned source. The serialized header matches the 80-byte reference exactly and raw C3 / displayed hash match. C1 remains computed by the Python compression reference. The 192-round archive was subsequently added and is committed under `07_ARCHIVE/SHA-02-R1/`; see the 2026-12-05 trace report.
 
 ## Other test evidence
 
@@ -65,7 +65,7 @@ A GitHub read-back comparison found an incorrect 16th Keccak round constant in a
 - [Issue #5](https://github.com/NagyLP/ARAKR-RESEARCH/issues/5): independent GI mathematical review — OPEN / UNASSIGNED.
 - [Issue #7](https://github.com/NagyLP/ARAKR-RESEARCH/issues/7): SHA-02 source audit — OPEN / UNASSIGNED.
 - Four GitHub Copilot custom-agent profiles are merged into `master` through PR #9. They are profile definitions, not active sessions.
-- The API attempt to assign Copilot to Issue #7 did not persist. No agent is reported active.
+- The API attempt to assign Copilot to Issue #7 did not persist. No agent session is reported active; the profile files are prepared only.
 - The Kapitány can select Copilot and the corresponding profile via the issue's Assignees UI, subject to Copilot plan and repository policy.
 
 ## Phase locks
@@ -77,7 +77,7 @@ A GitHub read-back comparison found an incorrect 16th Keccak round constant in a
 
 ## Next technical priorities
 
-1. Recover the 192-round SHA-02 record from authoritative evidence or a defined instrumentation protocol.
+1. Obtain independent review of the committed 192-round trace and its C++ cross-implementation.
 2. Activate specialist Copilot profiles through issue assignment if explicitly authorized by the Kapitány.
 3. Obtain independent reviews for SHA-02, GI and SHAKE/TupleHash.
 4. Recover gamma(t) and H9 from the authoritative historical GI source.
@@ -90,3 +90,19 @@ A GitHub read-back comparison found an incorrect 16th Keccak round constant in a
 - PR #10 merged at `e0c0e3e2762559223c242e4d676d239f86309b8f`.
 - PR #11 merged at `c457c79b2d0a4bf0e807bc6a24b400c4a50a9ed5`.
 - PR #12 merged at `265604a3b9a8ca1550179ef069c9339001db9dd2`; its full-header CI job and companion SHA-02 checks passed.
+
+
+## 2026-12-05 21:07 CET — Fresh repository audit after Kapitány pull
+
+- **Observed master HEAD:** `6334cfdd5896f100ecceb0a2a45b9afd0b5005fd`.
+- **Latest merge commit observed:** PR #19, `Research/sha02 cpp round trace fix r1`.
+- **PR #1 bootstrap:** already MERGED; no second merge is required.
+- **Earlier bootstrap branch:** `research/bootstrap-r1` is an ancestor of current master (0 commits ahead, 76 behind at audit); it must not be merged again.
+- **SHA-02 192-round archive:** present in `07_ARCHIVE/SHA-02-R1/SHA02_GENESIS_192_ROUND_TRACE.csv.gz.base64`; source generator and 7-test suite are present.
+- **SHA-02 C++ trace:** corrected Genesis header byte sequence is committed by PR #19. Local C++20/Python byte-for-byte cross-check is reported PASS in the C++ report.
+- **C++ GitHub CI limitation:** the observed post-merge run #47563125431 was the Python research suite only. No successful GitHub Actions run for job `sha02-192-round-cpp-crosscheck` was found in the queried commit/event records. The C++ report's CI status remains PENDING until that exact job is observed passing.
+- **Current Python CI:** run [#47563125431](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47563125431), run number 146, SUCCESS; its only job was `python-tests`.
+- **Issue #13:** CLOSED / COMPLETED after confirming the trace generator, tests, archive and report are present in master.
+- **Independent review:** Issues #4, #5 and #7 remain OPEN / UNASSIGNED. Copilot profiles are definitions; no agent session is confirmed active.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
+- **Pull/merge discipline:** the assistant's GitHub connector can manage branches, PRs and merges, but the assistant's local container previously failed native Git network access. Do not claim a native local `git pull` was executed.
