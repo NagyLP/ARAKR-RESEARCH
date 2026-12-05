@@ -50,7 +50,7 @@ The tests match the conditional algebraic results documented in `GI_STABILITY_PR
 ## Supplementary test design — original I-branch feedback lower bound
 
 - **Experiment ID:** ARAKR-GI-DYN-002
-- **Status before CI:** IMPLEMENTED / AWAITING EXECUTION
+- **Status:** EXECUTED — PR #36 GitHub Actions SUCCESS
 - **Source premise:** UPN-REPORT Section 4.6 explicitly writes the same-step input (R_{macro}(t)) in the I recurrence. The report remains a partial Branch reconstruction, not the complete raw export.
 - **Test helper:** `iterate_i_macro_feedback` computes (R_{macro}(t)=\alpha E_t+\beta I_t+\delta D_t) from the current I state and the supplied current-step E/D inputs.
 - **Conditional test domain:** non-negative E/I/D, alpha and delta non-negative, beta and epsilon2 positive, and I0 positive.
@@ -58,3 +58,18 @@ The tests match the conditional algebraic results documented in `GI_STABILITY_PR
 - **Boundary test:** unequal E/D input sequence lengths must raise `ValueError`.
 
 These synthetic checks exercise the algebraic lower bound over selected inputs. They do not establish that the real model's state variables or coefficients always lie in the test domain, and they do not prove full-system stability.
+
+
+### Execution evidence — PR #36
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/36
+- **PR head:** `8c22cbef5801cac1d52ca0449106f2e19eb2c4c3`
+- **Merge commit:** `f2e4918a9d59a8e2ac443bc4961064fd4f8ec23b`
+- **PR Python CI run:** #47570208590 — job `python-tests-pull_request`, SUCCESS.
+- **Post-merge Python CI run:** #47570230213 — job `python-tests-push`, SUCCESS.
+- Both logs report: `Ran 41 tests`, `OK`.
+- PR-wide validation:
+  - SHA-02 run #47570208605 — all five jobs SUCCESS.
+  - Full CBlockHeader run #47570208617 — SUCCESS.
+- **New tests:** three (multi-case lower-bound check, equality case when E/D inputs are zero, and input-length validation).
+- **Classification:** EXECUTED_TEST / CI_PASS. The mathematical bound remains conditional on its stated state/coefficient assumptions. This is not independent mathematical review and not a full-system stability proof.
