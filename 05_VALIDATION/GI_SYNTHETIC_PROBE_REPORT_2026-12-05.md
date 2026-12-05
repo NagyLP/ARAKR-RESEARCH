@@ -46,3 +46,15 @@ The tests match the conditional algebraic results documented in `GI_STABILITY_PR
 - Analysis: `01_GI_MATHEMATICS/GI_STABILITY_PRELIMINARY_AUDIT_R1.md`
 - Probe: `04_IMPLEMENTATIONS/Python/gi_recurrence_probe.py`
 - Tests: `05_VALIDATION/test_gi_recurrence_probe.py`
+
+## Supplementary test design — original I-branch feedback lower bound
+
+- **Experiment ID:** ARAKR-GI-DYN-002
+- **Status before CI:** IMPLEMENTED / AWAITING EXECUTION
+- **Source premise:** UPN-REPORT Section 4.6 explicitly writes the same-step input (R_{macro}(t)) in the I recurrence. The report remains a partial Branch reconstruction, not the complete raw export.
+- **Test helper:** `iterate_i_macro_feedback` computes (R_{macro}(t)=\alpha E_t+\beta I_t+\delta D_t) from the current I state and the supplied current-step E/D inputs.
+- **Conditional test domain:** non-negative E/I/D, alpha and delta non-negative, beta and epsilon2 positive, and I0 positive.
+- **Assertions:** for each step, the simulated I state must be at least (I_0(1+\epsilon_2\beta)^t). When E and D inputs are zero, equality is expected up to floating-point tolerance.
+- **Boundary test:** unequal E/D input sequence lengths must raise `ValueError`.
+
+These synthetic checks exercise the algebraic lower bound over selected inputs. They do not establish that the real model's state variables or coefficients always lie in the test domain, and they do not prove full-system stability.
