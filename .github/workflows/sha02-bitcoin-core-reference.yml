@@ -111,3 +111,40 @@ jobs:
 
       - name: Execute full CBlockHeader integration
         run: ./build/sha02_cblockheader_integration
+
+  sha02-192-round-trace:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ARAKR repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Run 192-round trace tests
+        env:
+          PYTHONPATH: 04_IMPLEMENTATIONS/Python
+        run: python -m unittest discover -s 05_VALIDATION -p "test_sha02_192_round_trace.py" -v
+
+      - name: Generate the deterministic 192-round trace
+        env:
+          PYTHONPATH: 04_IMPLEMENTATIONS/Python
+        run: python 04_IMPLEMENTATIONS/Python/sha02_192_round_trace.py --output-dir build/sha02-192-round
+
+      - name: Verify the generated record
+        shell: bash
+        run: |
+          test "$(wc -l < build/sha02-192-round/SHA02_GENESIS_192_ROUND_TRACE.csv)" -eq 193
+          sha256sum build/sha02-192-round/SHA02_GENESIS_192_ROUND_TRACE.csv
+          sha256sum build/sha02-192-round/SHA02_GENESIS_192_ROUND_TRACE.csv.gz
+          cat build/sha02-192-round/SHA02_GENESIS_192_ROUND_TRACE_METADATA.json
+
+      - name: Archive the CSV, compressed trace, and metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: SHA02-GENESIS-192-ROUND-R1
+          path: build/sha02-192-round/
+          if-no-files-found: error
+          retention-days: 400
