@@ -8,7 +8,8 @@
 |---|---|---|---|
 | SHA-03 | LOCKED | Kapitány only | No execution or phase opening without explicit authorization |
 | ARAKR training | LOCKED | Kapitány only | Research preparation may continue; training may not begin |
-| New agent creation | LOCKED / NOT AUTHORIZED | Kapitány only | Role descriptions are plans, not instantiated agents |
+| New agent profile creation | LOCKED / NOT AUTHORIZED | Kapitány only | No additional custom-agent profiles may be created under this scoped authorization |
+| Existing Copilot review assignments | AUTHORIZED — scoped (2026-12-05) | Kapitány authorization; Elsőtiszt may prepare task packets | Existing profiles only: GI mathematician → Issue #5; SHA-02 auditor → Issue #7; Crypto verifier → Issue #4. Separate branches and PRs only; no direct master writes or automatic acceptance |
 | Final architecture acceptance | NOT ACCEPTED | Kapitány only | Technical proposals do not constitute acceptance |
 | Research phase opening / closure | RESERVED | Kapitány only | Assistant may recommend; may not decide |
 
@@ -25,10 +26,25 @@
 
 - Opening SHA-03.
 - Starting ARAKR training.
-- Creating or activating additional agents.
+- Creating new agent profiles, or activating any agent outside the three specifically authorized existing profiles.
 - Declaring a final architecture accepted.
 - Treating a proposed design as an approved research phase.
 
 ## Change record
 
 A lock may be changed only by a dated, explicit Kapitány instruction. Record the exact instruction, affected lock, effective date, and resulting state in `COMMAND_LOG.md`. No inference from task completion, repository commits, or assistant recommendations may unlock a phase.
+
+
+## Scoped Copilot activation authorization — 2026-12-05
+
+**Exact Kapitány instruction:** “Copilot-ot, ügynököt bekapcsolhatsz.”
+
+**Operational interpretation:** authorization is granted to start the three existing specialist profiles already stored in `.github/agents/`, limited to these review issues:
+
+- `gi-dynamics-mathematician` → Issue #5.
+- `sha02-source-auditor` → Issue #7.
+- `crypto-independent-verifier` → Issue #4.
+
+This authorizes assignment/activation of those existing profiles only. It does not authorize creation of new profiles, additional agents, SHA-03, ARAKR training, phase opening, or final architecture acceptance. Each agent must work independently on its own branch and PR. The Kapitány retains final review and merge authority. No agent may merge its own work or another agent's work.
+
+**Activation dependency:** repository/account Cloud Agent access must be enabled by the Kapitány in GitHub settings, and each issue must be assigned to Copilot with the named custom profile selected. API assignment is not considered successful unless a subsequent read confirms the actual Copilot session/assignment.
