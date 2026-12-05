@@ -464,3 +464,27 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - Repository-level `allow_auto_merge=true` is feature availability only. It does not enable per-PR Auto-merge by itself.
 - Per-PR Auto-merge enable was rejected on PR #32 because GitHub already considered it clean; explicit merge was then performed after all seven checks passed.
 - A safe automated merge gate still requires the live Ruleset to require PRs and exact status contexts, and requires removal or explicit reconsideration of the unconditional bypass.
+
+
+## 2026-12-05 — PR #36: conditional I-branch feedback probe
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/36 — MERGED by repository owner.
+- **Merge commit:** \`f2e4918a9d59a8e2ac443bc4961064fd4f8ec23b\`.
+- **Branch:** \`research/gi-i-feedback-bound-tests-r1\`.
+- **Files:** \`04_IMPLEMENTATIONS/Python/gi_recurrence_probe.py\`, \`05_VALIDATION/test_gi_recurrence_probe.py\`, synthetic GI report.
+- **Implementation:** \`iterate_i_macro_feedback\` uses current-step \(R_{macro}(t)=\alpha E_t+\beta I_t+\delta D_t\).
+- **New regression tests:** three — non-negative multi-case lower-bound test, exact equality test for E=D=0, input-length rejection test.
+- **PR CI:** Python #47570208590 SUCCESS, log reports 41 tests; SHA-02 #47570208605 5/5 SUCCESS; full-header #47570208617 SUCCESS.
+- **Post-merge Python:** #47570230213 SUCCESS, log reports 41 tests.
+- **Limit:** numerical regression only. Conditional bound does not establish full GI system stability or verify empirical state/parameter constraints.
+
+## 2026-12-05 — PR #37: record GI regression test execution
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/37 — MERGED.
+- **Merge commit:** \`d963f7b03c983bbc61f5bc52efcab2dac029657c\`.
+- **File:** \`05_VALIDATION/GI_SYNTHETIC_PROBE_REPORT_2026-12-05.md\`.
+- **Status changed:** ARAKR-GI-DYN-002 changed from IMPLEMENTED / AWAITING EXECUTION to EXECUTED.
+- **PR CI:** Python #47570353975 SUCCESS; SHA-02 #47570353933 5/5 SUCCESS; full-header #47570353950 SUCCESS.
+- **Post-merge Python:** #47570396789 SUCCESS.
+- **Evidence classification:** EXECUTED_TEST / CI_PASS, not INDEPENDENTLY VERIFIED.
+
