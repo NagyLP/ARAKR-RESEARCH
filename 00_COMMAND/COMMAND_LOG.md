@@ -216,3 +216,47 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Branch:** `research/status-sync-sha02-r1`.
 - **Purpose:** update project state, status, command log, agent role mapping, and independent review queue after PR #9 merged.
 - **No direct write to master.**
+
+
+## 2026-12-05 — PR #11 full CBlockHeader integration merged
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/11
+- **State:** CLOSED / MERGED.
+- **Merge commit:** `c457c79b2d0a4bf0e807bc6a24b400c4a50a9ed5`.
+- **Harness:** actual `CBlockHeader` object, Core `VectorWriter` serialization, `Serialize()`, and `CBlockHeader::GetHash()`.
+- **Test design:** `05_VALIDATION/SHA02_CBLOCKHEADER_INTEGRATION_TEST_DESIGN_R1.md`.
+- **Merge alone did not demonstrate execution; the following PR #12 CI run supplied execution evidence.**
+
+## 2026-12-05 — PR #12 full CBlockHeader integration CI merged
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/12
+- **State:** CLOSED / MERGED.
+- **Merged:** 2026-12-05T19:40:33Z.
+- **Merge commit / master HEAD after merge:** `265604a3b9a8ca1550179ef069c9339001db9dd2`.
+- **Actions:** run #47560825243 full header job SUCCESS; run #47560825249 Core C++ primitive, full CBlockHeader integration and Python reference jobs all SUCCESS.
+- **Observed full integration output:** 80 serialized bytes; expected raw C3; expected displayed Genesis hash; `RESULT=PASS`.
+- **Scope limit:** C1 remains sourced from the Python SHA-256 compression reference; this does not expose Core's private internal SHA-256 state.
+
+## 2026-12-05 — SHA-02 192-round trace workstream
+
+- **Issue:** https://github.com/NagyLP/ARAKR-RESEARCH/issues/13.
+- **Branch:** `research/sha02-roundtrace-r1`, created from master after PR #12 merge.
+- **Files added:** `04_IMPLEMENTATIONS/Python/sha02_round_trace.py`, `05_VALIDATION/test_sha02_round_trace.py`, `05_VALIDATION/SHA02_192_ROUND_TRACE_REPORT_2026-12-05.md`, `07_ARCHIVE/SHA02_192_ROUND_TRACE_2026-12-05.jsonl`, `07_ARCHIVE/SHA02_192_ROUND_TRACE_SHA256SUMS.txt`.
+- **Trace:** 192 records, exactly three 64-round compression blocks.
+- **Archive size:** 61,666 bytes.
+- **Archive SHA-256:** `74f2a74bbc4b00143f3b5c734596ddbafa6a248fe32df2baec21cdeda81f8739`.
+- **Checkpoints:** C1/C2/C3 and displayed Genesis hash match the MASTER-R1 references; C2/C3 also match `hashlib.sha256`.
+- **Actions run:** https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47561716037.
+- **Observed result:** 30 tests, `OK`, including trace structure, per-round state continuity, digest checkpoints, padding, size/checksum, archived-byte equality, and command-line regeneration.
+- **Classification:** EXECUTED_TEST on this feature branch; not historical-log recovery, not Core-internal instrumentation, and not independent third-party verification.
+- **Master:** not modified by the trace branch.
+
+## 2026-12-05 — Specialist-agent activation limitation
+
+- The Kapitány explicitly requested multiple agents and parallel streams.
+- Four GitHub Copilot custom profile definitions already exist in `.github/agents/`.
+- An API attempt to assign Copilot to independent review issues returned 403; issue read-back did not confirm an assignee.
+- Opera browser connector returned UNAVAILABLE because browser connection was not established.
+- No Copilot or external agent session is claimed active.
+- Work continues in separate issue/branch streams with explicit scope and independent test paths where available. A profile file is not an active agent.
+- SHA-03 and ARAKR training remain LOCKED.
