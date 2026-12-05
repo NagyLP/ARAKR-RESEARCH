@@ -12,12 +12,12 @@
 
 The available MASTER-R1 transcription contains equations, but does not yet define a mathematically closed dynamical system.
 
-The unresolved items are not limited to `gamma(t)` and `H9`. The current transcription also leaves open:
+The unresolved items include the full `gamma(t)` formula and the mathematical operationalization of `H9`. The current transcription also leaves open:
 
 1. whether E, I, D and Luck use compatible physical units or normalized scales;
 2. whether `t` in the integral is physical time while `t+1` in the recurrences is a discrete step;
 3. whether the recurrence inputs are evaluated at step t, step t+1, or sequentially after another state has already been updated;
-4. whether O and H9 are exogenous sequences, functions of the current state, or additional dynamic states;
+4. whether O and the still-unmapped H9 input are exogenous sequences, functions of the current state, or additional dynamic states;
 5. whether the accumulated Luck integral is the complete memory variable;
 6. how `GI_original = Y_discretionary / Capital_total` is connected to E, I, D, K, R, or R_macro.
 
@@ -67,24 +67,24 @@ The missing time arguments are intentionally not silently repaired here. All lat
 
 ### 2.1 Source reconciliation and notation provenance
 
-The repository baseline file \`research/GI/ORIGINAL_MODEL.md\` is a partial transcription. Its recurrence shorthand omits time arguments on Luck and R_macro and does not fully specify H9.
+The repository baseline file `research/GI/ORIGINAL_MODEL.md` is a partial transcription. Its recurrence shorthand omits time arguments on Luck and R_macro and does not fully specify H9.
 
-A separate Library source, *UPN-REPORT – BRANCH JELENTÉS*, investigation ID \`UPN-ARAKR-2026-001\`, contains the relevant source-level statements in Sections 4.5–4.6. The report itself states that it is based on partial Branch material, does not have the full raw conversation export, and cannot authenticate all original server-side timestamps. It is therefore the strongest located source record for the present audit, but not a complete raw-Branch export.
+A separate Library source, *UPN-REPORT – BRANCH JELENTÉS*, investigation ID `UPN-ARAKR-2026-001`, contains the relevant source-level statements in Sections 4.5–4.6. The report itself states that it is based on partial Branch material, does not have the full raw conversation export, and cannot authenticate all original server-side timestamps. It is therefore the strongest located source record for the present audit, but not a complete raw-Branch export.
 
 The UPN report provides two material clarifications:
 
-1. **Semantic meaning of the dynamic-exponent components:** \`M_4\` is described as a 4w5 analogy (creativity/whimsy); \`H_9\` as a 9w1 analogy (stability/harmonization). These are descriptive analogies, not calibrated numeric parameters or mathematical functions.
-2. **Explicit recurrence indexing:** Section 4.6 writes the E, I, and D recurrences with current-step \`Luck(t)\` and \`R_macro(t)\` inputs. This is direct support in the UPN report for the same-step interpretation used in the conditional I-branch proof. The remaining limitation is source provenance: the UPN report is partial, not the complete raw Branch.
+1. **Semantic meaning of the dynamic-exponent components:** `M_4` is described as a 4w5 analogy (creativity/whimsy); `H_9` as a 9w1 analogy (stability/harmonization). These are descriptive analogies, not calibrated numeric parameters or mathematical functions.
+2. **Explicit recurrence indexing:** Section 4.6 writes the E, I, and D recurrences with current-step `Luck(t)` and `R_macro(t)` inputs. This is direct support in the UPN report for the same-step interpretation used in the conditional I-branch proof. The remaining limitation is source provenance: the UPN report is partial, not the complete raw Branch.
 
-The full \`gamma(t)\` expression is still identified as format-damaged in UPN Section 4.5. The report does not supply a recoverable formula.
+The full `gamma(t)` expression is still identified as format-damaged in UPN Section 4.5. The report does not supply a recoverable formula.
 
 The corrected source conclusion is:
 
-- \`Luck(t)\` and \`R_macro(t)\` are explicit in UPN Section 4.6.
+- `Luck(t)` and `R_macro(t)` are explicit in UPN Section 4.6.
 - The current-step interpretation for the recurrence is documented in that report, subject to its partial-source limitation.
-- \`H_9\` is **semantically described**, not wholly undefined: it is a 9w1 stability/harmonization analogy. Its mathematical operationalization remains missing: no scalar mapping, formula, scale, units, domain, dependencies, or time law are supplied.
-- \`M_4\` has the corresponding 4w5 creativity/whimsy analogy, but no calibrated mathematical mapping.
-- \`gamma(t)\` remains unrecoverable from the available sources.
+- `H_9` is **semantically described**, not wholly undefined: it is a 9w1 stability/harmonization analogy. Its mathematical operationalization remains missing: no scalar mapping, formula, scale, units, domain, dependencies, or time law are supplied.
+- `M_4` has the corresponding 4w5 creativity/whimsy analogy, but no calibrated mathematical mapping.
+- `gamma(t)` remains unrecoverable from the available sources.
 - The discrete index n and forward-Euler accumulator remain analysis conventions, not recovered original equations.
 
 The 2026-11-01 mathematical reconstruction independently repeats the same-step recurrence notation and also records its own partial-source limitation. It is corroborating material, not a substitute for the UPN report or the complete original Branch.
@@ -358,7 +358,7 @@ By induction:
 I_t\ge(1+\varepsilon_2\beta)^tI_0.
 \]
 
-Since \(1+\varepsilon_2\beta>1\), the I component has an exponential lower bound and is unbounded on this admissible trajectory. This conclusion requires no discrete Luck-state closure, no assumption about O, no H9 definition, and no use of the proposed 4×4 matrix. It follows directly from the original I recurrence and the non-negative state/coefficient assumptions.
+Since \(1+\varepsilon_2\beta>1\), the I component has an exponential lower bound and is unbounded on this admissible trajectory. This conclusion requires no discrete Luck-state closure, no assumption about O, no mathematical H9 operationalization, and no use of the proposed 4×4 matrix. It follows directly from the original I recurrence and the non-negative state/coefficient assumptions.
 
 The argument is stronger than the previously recorded partial-sum result for this parameter subset. It only requires \(\beta>0\), \(\alpha,\delta\ge0\), and non-negative E/I/D; strict positivity of all three macro coefficients is unnecessary. It does not apply when \(\beta=0\), when either other contribution can be negative, or when the state domain is not non-negative.
 
