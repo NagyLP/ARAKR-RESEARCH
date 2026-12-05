@@ -11,12 +11,12 @@ The repository API read-back reports:
 
 - Ruleset exists and `enforcement=active`.
 - Target is the default branch (`~DEFAULT_BRANCH`); this correctly resolves to `master`.
-- Current API read-back: `rules=[{"type":"non_fast_forward"}]`. The force-push block is enabled; PR, required status-check, conversation-resolution and approval rules are not enabled in the Ruleset.
+- Current API read-back: `rules=[{"type":"non_fast_forward"},{"type":"deletion"}]`. Force pushes and branch deletion are blocked; PR, required status-check, conversation-resolution and approval rules are not enabled in the Ruleset.
 - One bypass actor is present: type `Integration`, actor ID `1144995`, `bypass_mode=always`.
 - Actor ID `1144995` is the **ChatGPT Codex Connector** GitHub App. This identity is confirmed by the project's MASTER-R1 Library handover, which records the same app name, slug, and numeric app ID.
 - Repository-level `allow_auto_merge=true` is separate from the ruleset's protections. Auto-merge availability does not mean that required checks or PR rules are configured.
 
-The active Ruleset currently blocks non-fast-forward updates (force pushes), but is not yet a complete protected-branch policy. Only rules explicitly present in the Ruleset are enforced.
+The active Ruleset currently blocks non-fast-forward updates (force pushes) and branch deletion, but is not yet a complete protected-branch policy. Only rules explicitly present in the Ruleset are enforced.
 
 ## 2. Recommended baseline
 
@@ -88,3 +88,14 @@ After adding the remaining rules, read the Ruleset back through GitHub and confi
 - a successful test PR can merge using a merge commit.
 
 Do not infer that a protection works merely because the ruleset is named, saved, or active.
+
+
+## 7. Auto-merge clarification — repository feature vs per-PR state
+
+Repository \`allow_auto_merge=true\` means the feature is available. It does not automatically enable Auto-merge on every pull request.
+
+Per-PR Auto-merge must be enabled on an individual PR while it has outstanding merge requirements. If the PR is already in a clean/mergeable status, GitHub may reject the enable call with \`Pull request is in clean status\`; at that point the PR can be merged directly by an authorized actor.
+
+On PR #32, the connected integration attempted per-PR Auto-merge after all required CI jobs were already green. GitHub returned \`Pull request is in clean status\`. The PR was then merged explicitly using a merge commit after verifying all seven checks. This is not evidence that Auto-merge is unavailable; it reflects the clean status and the current Ruleset's absence of required checks.
+
+**Safety boundary:** do not rely on Auto-merge as a CI gate until the Ruleset requires a PR and the exact GitHub Actions status contexts. The current Ruleset still has no required-check rule and retains an unconditional Codex Connector bypass.
