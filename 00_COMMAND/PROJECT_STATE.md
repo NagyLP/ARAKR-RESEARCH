@@ -150,3 +150,11 @@ Open review packets:
 - Native auto-merge and master branch protection are not confirmed configured.
 - Specialist Copilot profiles exist, but Issues #4, #5 and #7 have no assignees; no Copilot agent session is confirmed active.
 - SHA-03 and ARAKR training remain LOCKED.
+
+
+## 2026-12-05 — SHA-02 C++ trace CI confirmed
+
+- GitHub Actions run #47564120245 passed all five SHA-02 jobs, including `sha02-192-round-cpp-crosscheck`.
+- Job log confirms Python/C++ CSV byte-for-byte equality; both SHA-256 checksums equal `b2ff531dca58c1aa18213d2d1da4c670b1cb5ba8d4eaea3ffd3627a220ae2c3e`.
+- Artifact ID `15951490426`; actual retention is 90 days due repository maximum.
+- This is cross-implementation execution evidence, not an external cryptographic audit.
