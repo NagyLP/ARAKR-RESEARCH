@@ -144,3 +144,13 @@ SHA-02 workflow run #47564294529 passed all five jobs, including the C++ trace c
 - **Review tasks:** independently check the induction, sign/domain assumptions, same-step source premise from UPN §4.6, numerical tolerance and edge cases \(\beta=0\), zero initial I, or negative/sign-changing inputs.
 - **Limit:** tests are synthetic and do not prove empirical sign constraints, full-system stability or independent verification.
 - **Issue #5:** remains OPEN / UNASSIGNED; no Copilot session is confirmed active.
+
+
+## 2026-12-05 — Issue #5: exact I recurrence solution and boundary tests
+
+- PR #42 merged the exact finite-sum solution and induction proof for the I recurrence.
+- With \(q=1+\epsilon_2\beta\), \(g_t=\alpha E_t+\delta D_t\), the exact solution is \(I_t=q^tI_0+\epsilon_2\sum_{k=0}^{t-1}q^{t-1-k}g_k\).
+- Sufficient lower-bound assumptions: E/D non-negative, alpha/delta non-negative, beta and epsilon2 positive, I0 positive; I positivity follows by induction and is not an independent assumption.
+- Regression tests compare the closed form to iterative output and check beta=0 constant-I and beta<0 contraction boundaries under zero external forcing.
+- CI: PR Python #47571097659 SUCCESS (44 tests); SHA-02 #47571097698 5/5 SUCCESS; full-header #47571097743 SUCCESS; post-merge Python #47571182193 SUCCESS (44 tests).
+- **Review status:** OPEN / UNASSIGNED. Independently check the recurrence algebra, assumption sufficiency, boundary interpretation and floating-point tests. No active Copilot session is verified.
