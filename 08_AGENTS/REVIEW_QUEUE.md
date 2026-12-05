@@ -127,10 +127,10 @@ SHA-02 workflow run #47564294529 passed all five jobs, including the C++ trace c
 
 ## 2026-12-05 — Issue #5 UPN source refinement
 
-- UPN-REPORT Sections 4.5–4.6 are now recorded in \`01_GI_MATHEMATICS/UPN_GI_SOURCE_RECONCILIATION_R1.md\`.
+- UPN-REPORT Sections 4.5–4.6 are now recorded in `01_GI_MATHEMATICS/UPN_GI_SOURCE_RECONCILIATION_R1.md`.
 - M4 is a documented 4w5 creativity/whimsy analogy; H9 is a documented 9w1 stability/harmonization analogy.
 - Neither M4 nor H9 has a calibrated mathematical mapping, formula, scale, unit, domain, dependencies or time law in the recovered record.
-- UPN §4.6 explicitly gives same-step \`Luck(t)\` and \`R_macro(t)\` inputs. The record is partial and does not replace the complete raw original Branch.
-- \`gamma(t)\` remains format-damaged.
+- UPN §4.6 explicitly gives same-step `Luck(t)` and `R_macro(t)` inputs. The record is partial and does not replace the complete raw original Branch.
+- `gamma(t)` remains format-damaged.
 - The conditional I-branch theorem should be reviewed under its explicit non-negative state/coefficient assumptions; the source premise is now explicitly documented, but no independent review result exists.
 - Issue #5 remains OPEN / UNASSIGNED; no Copilot session is verified active.
