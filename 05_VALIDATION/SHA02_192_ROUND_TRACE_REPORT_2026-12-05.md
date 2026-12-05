@@ -69,3 +69,27 @@ The generator records every 64-round block, applies feed-forward, compares C1/C2
 ## Limitations
 
 This is a new Python trace for the pinned Genesis input. It is not a recovered historical run, not a per-round trace from Bitcoin Core's own internals, and not independent third-party verification. It does not alter MASTER-R1 reference constants. The Python implementation is research instrumentation, not constant-time or production cryptography.
+
+
+## Execution record — GitHub Actions
+
+**Status:** EXECUTED_TEST  
+**Workflow run:** https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47561716037  
+**Run ID:** `47561716037`  
+**Job:** `python-tests` — SUCCESS  
+**Command:** `python -m unittest discover -s 05_VALIDATION -p "test_*.py" -v`  
+**Runner:** GitHub-hosted Ubuntu runner  
+**Python setup:** 3.13 (pinned by `.github/workflows/python-research-tests.yml`)  
+**Observed result:** `Ran 30 tests`; `OK`.
+
+The eight SHA-02 trace tests include:
+- all 192 round records and 3 × 64 grouping;
+- per-round state continuity;
+- C1/C2/C3 and displayed Genesis hash checks;
+- C2/C3 cross-checks against `hashlib`;
+- block lengths and padding bit-length fields;
+- canonical JSONL size and SHA-256;
+- byte-for-byte regeneration of the committed archive;
+- end-to-end CLI regeneration into a temporary file.
+
+The Actions log is the execution evidence. The test suite does not constitute an independent third-party review.
