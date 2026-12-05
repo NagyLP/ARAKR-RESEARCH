@@ -4,7 +4,7 @@
 **Audit snapshot:** 2026-12-05 (Europe/Budapest)  
 **Repository:** [NagyLP/ARAKR-RESEARCH](https://github.com/NagyLP/ARAKR-RESEARCH) — PUBLIC by Kapitány instruction  
 **Default branch:** `master`  
-**Master HEAD:** `2ea106dd46bc8378abd320a9c87859e4fde878bf` (PR #22 merge; observed 2026-12-05)
+**Master HEAD:** `7fa22b3e5661252217fafc02e446b7eb64e37809` (PR #21 merge; observed 2026-12-05)
 
 ## Merged work
 
@@ -138,3 +138,16 @@ A GitHub read-back comparison found an incorrect 16th Keccak round constant in a
 - **Full-header integration:** [#47564294535](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47564294535) — SUCCESS.
 - C++ and Python trace outputs are byte-identical; checksum equality is recorded in the C++ cross-check report.
 - Native auto-merge and master branch protection are still not confirmed configured.
+
+
+## 2026-12-05 — PR #21 merged: merge automation and SHA-02 CI evidence
+
+- **PR #21:** MERGED — https://github.com/NagyLP/ARAKR-RESEARCH/pull/21
+- **Merge commit:** `7fa22b3e5661252217fafc02e446b7eb64e37809`.
+- **Merged content:** `00_COMMAND/GITHUB_MERGE_AUTOMATION.md`, updated project state, command log, review queue, research status, and SHA-02 C++ cross-check report.
+- **Validation on the PR head:** SHA-02 workflow #47564294529 SUCCESS (all five jobs); Python research suite #47564294561 SUCCESS; full-header integration #47564294535 SUCCESS.
+- **C++ cross-check:** job `sha02-192-round-cpp-crosscheck` passed; Python and C++ CSVs compared byte-for-byte, same SHA-256 `b2ff531dca58c1aa18213d2d1da4c670b1cb5ba8d4eaea3ffd3627a220ae2c3e`.
+- **Merge method:** merge commit, preserving branch provenance.
+- **Automation status:** process documented; repository native auto-merge and `master` branch protection remain unconfirmed, so automatic unattended merge is not yet enabled.
+- **Agent status:** specialist Copilot profiles exist, but no sessions are confirmed active; Issues #4, #5 and #7 remain unassigned.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED.

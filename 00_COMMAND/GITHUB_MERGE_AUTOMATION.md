@@ -111,3 +111,8 @@ Do not use the immediate command when required CI/review gates are expected.
 - Python research suite #47564294561: SUCCESS.
 - Full CBlockHeader integration #47564294535: SUCCESS.
 - PR #22 merged concurrently; PR #21 is three commits behind latest master, with no overlapping changed file paths observed.
+
+
+## 2026-12-05 — PR #21 merge outcome
+
+PR #21 was merged using a merge commit after the relevant PR-head validation passed. The repository-level auto-merge and `master` branch-protection settings are still unconfirmed. This manual merge is not evidence that unattended auto-merge has been configured.

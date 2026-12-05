@@ -336,3 +336,15 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Full-header integration #47564294535:** SUCCESS.
 - **C++ cross-check job ID:** `145812431598`; Python and C++ outputs were generated and compared by `cmp`; job concluded SUCCESS.
 - **Classification:** EXECUTED_TEST / CROSS_IMPLEMENTATION_PASS; not external third-party audit.
+
+
+## 2026-12-05 — PR #21 merged
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/21
+- **State:** CLOSED / MERGED.
+- **Merge method:** merge commit.
+- **Merge commit:** `7fa22b3e5661252217fafc02e446b7eb64e37809`.
+- **Merged scope:** GitHub native pull/merge automation policy; synchronized project state, review queue, research status; SHA-02 C++ cross-check report updated with confirmed CI result.
+- **Validation:** SHA-02 workflow #47564294529 all five jobs SUCCESS; Python research suite #47564294561 SUCCESS; full-header integration #47564294535 SUCCESS.
+- **Cross-check evidence:** Python and C++ trace CSVs compared byte-for-byte; both SHA-256 values `b2ff531dca58c1aa18213d2d1da4c670b1cb5ba8d4eaea3ffd3627a220ae2c3e`; C++ job emitted `CROSS_IMPLEMENTATION=PASS`.
+- **Governance:** SHA-03 and ARAKR training remain LOCKED. No Copilot agent session is claimed active.
