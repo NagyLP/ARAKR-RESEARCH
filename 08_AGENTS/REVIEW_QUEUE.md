@@ -86,3 +86,22 @@ SHA-02 workflow run #47564294529 passed all five jobs, including the C++ trace c
 - Issue #5 now includes the new candidate closure, spectral-radius argument, and explicit questions for independent review.
 - Review remains OPEN / UNASSIGNED. No Copilot agent session is verified active.
 - Review boundary: the candidate closure is not the original GI specification; no full original-system stability claim is made.
+
+
+## 2026-12-05 — GI source reconciliation / Issue #5 review scope
+
+- **Current GI audit:** \`01_GI_MATHEMATICS/GI_STATE_SPACE_DIMENSION_AUDIT_R1.md\`, master HEAD as of PR #30.
+- **Source provenance:** MASTER-R1 handover uses recurrence shorthand without repeating RHS time arguments. The 2026-11-01 reconstruction explicitly uses \`Luck(t)\` / \`R_macro(t)\`, but comes from partial UPN material rather than the complete raw Branch.
+- **New conditional theorem:** with current-step \`R_macro(t)\), non-negative E/I/D, \`alpha,delta>=0\`, \`beta>0\`, \`eps2>0\`, and \`I0>0\`, prove \`I_t >= (1+eps2*beta)^t I0\`. Reviewer must independently check the induction and assumptions, and separately assess whether same-step indexing is supported by primary source.
+- **Dimensional point:** if \`R_macro\` and O are dimensionless, Luck has time units; \`Luck-E\` is not a valid subtraction when E is dimensionless.
+- **Outstanding unknowns:** gamma(t), H9, time-grid/update order, O/H9 dependencies, scales, state domain, and mapping from E/I/D to discretionary income and total capital.
+- **Boundary:** candidate 4-state forward-Euler closure is not the original model. No full original Jacobian/stability theorem is claimed.
+- **Review status:** Issue #5 remains OPEN / UNASSIGNED; no Copilot agent session has been verified active.
+- **Required decision:** ACCEPT / REQUEST CHANGES / REJECT / INCONCLUSIVE with separate derivation and source references.
+
+## 2026-12-05 — SHA-02 and cryptography review status after PR #30
+
+- Issue #7 remains OPEN / UNASSIGNED for independent Bitcoin Core v27 source/consensus audit. CI cross-implementation is not third-party independent verification.
+- Issue #4 remains OPEN / UNASSIGNED for independent Keccak/SHAKE256/TupleHash review.
+- Four Copilot profile definitions remain available, but no running session is confirmed.
+- SHA-03 and ARAKR training remain LOCKED.
