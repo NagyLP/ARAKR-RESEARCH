@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master baseline for this refresh: `b404cd59812246f8159900668a76063a59162151` (PR #58 merge; verified 2026-12-07 00:27 Europe/Budapest)
+- Master baseline before SHA-02 C1 PR #61: `8a1e1dea6349fe097aa23df12d3112cfac385138` (PR #59 merge; verified 2026-12-07). PR #61 is the active SHA-02 C1 verification branch at this snapshot.
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -46,7 +46,7 @@
 | SHA-02 Python reference | EXECUTED; 7/7 tests passed locally and in GitHub Actions |
 | SHA-02 native C++ CSHA256 harness | EXECUTED; compile and run SUCCESS in GitHub Actions |
 | SHA-02 full CBlockHeader::GetHash integration | EXECUTED / PASS in Actions; actual CBlockHeader + Serialize/VectorWriter + HashWriter + CSHA256 path verified |
-| SHA-02 C1 from native Core internal state | NOT IMPLEMENTED; C1 remains from Python compression reference |
+| SHA-02 C1 from native Core internal state | EXECUTED / PASS; pinned Core `CSHA256` internal state matches MASTER-R1 C1 (dedicated CI run #14) |
 | SHA-02 192-round archive | EXECUTED / ARCHIVED; deterministic CSV and compressed record committed; Issue #13 completed |
 | SHA-02 independent source/implementation review | OPEN / UNASSIGNED (Issue #7) |
 | Original GI recurrence transcription | RECORDED from MASTER-R1 |
@@ -78,7 +78,7 @@ GitHub Actions run [#47559633992](https://github.com/NagyLP/ARAKR-RESEARCH/actio
 - Python reference job: Python 3.14.4, 7 tests passed.
 - Native C++ output ended with `RESULT=PASS`.
 
-Full-header integration result: the actual `CBlockHeader` object was serialized with Core `VectorWriter` / `Serialize()`, compared byte-for-byte against the 80-byte Genesis header, then passed through the pinned `CBlockHeader::GetHash()` implementation, `HashWriter`, and Core `CSHA256`. Output: `serialized_header_bytes=80`, raw C3 and displayed Genesis hash matched, `RESULT=PASS`. Remaining limits: C1 is obtained from the Python SHA-256 compression reference, not Core's private internal state; no full node build is claimed; the deterministic 192-round trace is now archived separately; no independent third-party verification is claimed.
+Full-header integration result: the actual `CBlockHeader` object was serialized with Core `VectorWriter` / `Serialize()`, compared byte-for-byte against the 80-byte Genesis header, then passed through the pinned `CBlockHeader::GetHash()` implementation, `HashWriter`, and Core `CSHA256`. Output: `serialized_header_bytes=80`, raw C3 and displayed Genesis hash matched, `RESULT=PASS`. Remaining limits: no full Bitcoin Core node build is claimed; the deterministic 192-round trace is archived separately and is not the historical R8 record; independent third-party source review remains open.
 
 ## Crypto implementation correction
 
@@ -364,3 +364,15 @@ Open review packets:
 - **Independent review:** Issues #4, #5 and #7 remain OPEN / UNASSIGNED. No completed independent third-party audit is claimed.
 - **Governance:** SHA-03 LOCKED; ARAKR training LOCKED; final architecture NOT ACCEPTED. No lock or agent authorization changed as part of PR #58.
 - **Documentation correction:** the root dashboard and proposal index now explicitly cross-reference all five longer-horizon directions so they cannot be mistaken for deleted or completed work.
+
+
+## SHA-02 C1 native Core midstate result — 2026-12-07
+
+- **Status:** EXECUTED_TEST / CI_PASS in [dedicated Core C1 workflow #14](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47725518058).
+- **Pinned upstream:** Bitcoin Core v27.0, `d82283950f5ff3b2116e705f931c6e89e5fdd0be`.
+- **Runner/toolchain:** Ubuntu 26.04, Linux x86_64, GCC 15.2.0.
+- **Observed Core internal state:** one-shot and 13+51 buffered writes both returned `bc909a336358bff090ccac7d1e59caa8c3c8d8e94f0103c896b187364719f91b`, matching the immutable MASTER-R1 C1 value.
+- **Other PR #61 CI:** SHA-02 reference #99, full CBlockHeader integration #79, Python #508, TupleHash independent cross-check #29, CPU timing Linux/GCC + Windows/MSVC #105 — all SUCCESS.
+- **PR:** [#61 — SHA-02 C1 native Core midstate verification](https://github.com/NagyLP/ARAKR-RESEARCH/pull/61). At this project-state snapshot it is OPEN / MERGEABLE / not yet merged.
+- **Remaining:** independent source audit Issue #7 remains OPEN / UNASSIGNED; historic R8 provenance remains unresolved; complete node build is not claimed.
+- **Research estimate:** SHA-02 work-package progress updated from 80% to **82%**. This is a scoped engineering-completion estimate, not confidence, security strength or production readiness.

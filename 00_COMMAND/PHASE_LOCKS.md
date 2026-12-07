@@ -73,3 +73,8 @@ PR #57 merged the documentation baseline at `d3afbd712d79558a8db9eeae476dd495290
 ## PR #58 post-merge reconfirmation — 2026-12-07
 
 PR #58 merged as `b404cd59812246f8159900668a76063a59162151` and changed documentation only. It did not open SHA-03, start ARAKR training, create or activate an agent, or accept the final architecture. SHA-03 remains LOCKED; ARAKR training remains LOCKED; final architecture acceptance remains reserved to the Kapitány. The five longer-horizon research directions remain proposals under the existing governance controls.
+
+
+## SHA-02 C1 verification update — 2026-12-07
+
+PR #61 adds and verifies a test-only native readback of Bitcoin Core v27.0's internal C1 chaining state. This is permitted research/validation work under the current locks. No phase was opened, no agent profile was created, no Copilot session is claimed active, and final architecture acceptance remains reserved to the Kapitány. SHA-03 and ARAKR training remain LOCKED.

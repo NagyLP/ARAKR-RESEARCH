@@ -26,7 +26,7 @@ A work package is more complete when its source basis, specification, implementa
 
 | Research direction | Estimated progress | Current state | Main remaining gate |
 |---|---:|---|---|
-| SHA-02 Bitcoin Core / SHA-256d / PoW | **80%** | Native source-path and PoW tests pass; Genesis reference and 192-round reconstruction archived | Independent source audit, historic R8 provenance, remaining C1/Core integration boundary |
+| SHA-02 Bitcoin Core / SHA-256d / PoW | **82%** | Native source path, PoW boundaries and Core-internal C1 midstate pass; Genesis and 192-round CSV/JSONL trace archived | Independent source audit, historic R8 provenance; full Bitcoin Core node build remains outside current scope |
 | SHAKE256 / TupleHash256 | **75%** | Python reference, NIST vectors, tuple-boundary tests, PyCryptodome 4.7.0 cross-check pass | Full Keccak-f audit, complete padding/suffix/XOF review, independent reviewer |
 | GI scalar I-branch | **80%** | Exact finite-sum solution and multiplier boundaries derived and regression-tested | Recover full source dependencies and validate the scalar assumptions against the original model |
 | GI candidate coupled closure | **65%** | Conditional 4×4 matrix and instability theorem derived; edge cases and proof limits documented | Independent mathematical review and source-backed closure |
@@ -41,7 +41,7 @@ A work package is more complete when its source basis, specification, implementa
 
 ### How to read the percentages
 
-- **80% does not mean production-ready.** SHA-02 has a substantial executed validation path, but its independent source review and historical provenance remain open.
+- **82% does not mean production-ready.** SHA-02 now has a native Core-internal C1 readback and executed header/PoW path, but its independent source review and historical R8 provenance remain open.
 - **75% does not mean a full cryptographic audit.** TupleHash has independent implementation agreement for the recorded vectors and boundaries; the complete Keccak implementation audit remains open.
 - **30% for CPU jitter means the research and instrumentation scaffolding exists.** It does not mean 30% of an entropy proof is established. No ARAKR min-entropy estimate exists yet.
 - **20% for AI fingerprinting means design requirements are documented.** No real AI checkpoint has yet been canonically serialized and fingerprinted.
@@ -70,7 +70,7 @@ For the five longer-horizon directions—direct oscillator/PLL phase noise, AI m
 
 - Independent source-level review requested in [Issue #7](https://github.com/NagyLP/ARAKR-RESEARCH/issues/7).
 - Authentic provenance/recovery of the original historic 192-round R8 record.
-- C1 is a Python compression-reference result, not a read-out from Bitcoin Core's private internal SHA-256 state.
+- The Core-internal C1 readback is now executed and passed in the dedicated test-only workflow; see `05_VALIDATION/SHA02_CORE_C1_MIDSTATE_EXECUTION_REPORT_R1.md`.
 - The full Bitcoin Core node is not built or run; the selected pinned translation units and the actual header/PoW path are tested.
 
 Primary files:
@@ -78,6 +78,7 @@ Primary files:
 - `05_VALIDATION/SHA02_POW_RUNTIME_EXECUTION_REPORT_2026-12-05.md`
 - `05_VALIDATION/SHA02_192_ROUND_TRACE_REPORT_2026-12-05.md`
 - `05_VALIDATION/SHA02_192_ROUND_CPP_CROSSCHECK_REPORT_R1.md`
+- `05_VALIDATION/SHA02_CORE_C1_MIDSTATE_EXECUTION_REPORT_R1.md`
 
 ### 3.2 SHAKE256 / TupleHash256
 

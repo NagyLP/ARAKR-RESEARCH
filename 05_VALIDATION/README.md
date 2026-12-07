@@ -25,7 +25,7 @@
 
 ## Current repository evidence
 
-- **SHA-02:** Python Genesis reference and native Bitcoin Core v27.0 header/PoW integration are executed. The 192-round deterministic trace and C++ cross-check are archived. The independent source review remains open in [Issue #7](https://github.com/NagyLP/ARAKR-RESEARCH/issues/7).
+- **SHA-02:** Python Genesis reference, pinned Core `CBlockHeader::GetHash()` and PoW integration, and native Core-internal C1 midstate readback are executed. The 192-round CSV/JSONL trace and C++ cross-check are archived; this is not historic R8 provenance. Independent source review remains open in [Issue #7](https://github.com/NagyLP/ARAKR-RESEARCH/issues/7). See [C1 execution report](SHA02_CORE_C1_MIDSTATE_EXECUTION_REPORT_R1.md).
 - **SHAKE256 / TupleHash256:** NIST known-answer vectors, tuple-boundary and encoding edge cases are tested; the recorded PyCryptodome 4.7.0 independent implementation cross-check agrees. The full Keccak-f source/implementation audit remains open in [Issue #4](https://github.com/NagyLP/ARAKR-RESEARCH/issues/4).
 - **GI:** recurrence and boundary tests are executed. These are synthetic mathematical tests, not empirical validation of the original full GI model. Independent mathematical review remains open in [Issue #5](https://github.com/NagyLP/ARAKR-RESEARCH/issues/5).
 - **AI model fingerprint:** architecture and canonical-serialization requirements are documented; no real checkpoint fingerprint has been executed.
