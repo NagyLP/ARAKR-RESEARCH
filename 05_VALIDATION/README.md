@@ -41,9 +41,9 @@
 - Master Python research suite: [#47579690397](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47579690397), SUCCESS.
 - These checks confirm compilation, CLI behavior, CSV structure and existing test execution. They do not measure jitter quality or establish entropy.
 
-## CPU timing analysis R1 — current development branch
+## CPU timing analysis R1 — merged implementation (PR #54)
 
-Branch: `research/cpu-timing-analysis-r1` (based on master commit `7abafab2525dec9873071928687a59370c2f0a86`).
+Now on master after [PR #54](https://github.com/NagyLP/ARAKR-RESEARCH/pull/54), merged at `b0a6b6c1feaa80115b51187006e0e866410c1466`.
 
 New implementation:
 - `analyze_cpu_timing_probe.py` validates one probe CSV and emits a JSON summary.
@@ -51,7 +51,7 @@ New implementation:
 - Reports AUX-match/mismatch counts as diagnostics only.
 - Adds SHA-256 checksums for both the CSV and metadata sidecar.
 - Requires sample indices to be contiguous from zero and rejects mixed workload configurations within one file.
-- Seven targeted unit tests passed in the local development environment. The branch CI run is pending until the pull request is validated.
+- Seven targeted unit tests passed in PR #54's Python GitHub Actions run #47721243715. The analyzer-enabled Linux/GCC CPU smoke workflow passed in run #47721243467. The PR's SHA-02, full-header and TupleHash checks also passed.
 
 Usage:
 
@@ -62,3 +62,8 @@ python3 05_VALIDATION/analyze_cpu_timing_probe.py cpu_timing_probe.csv --output 
 
 **Interpretation boundary:** the analyzer provides descriptive sample statistics only. It is not a randomness test, not a min-entropy estimator, not an SP 800-90B assessment, and not an RNG. TSC ticks are not assumed to be core cycles or live core frequency. AUX equality does not prove CPU affinity or absence of interference. No ARAKR entropy estimate or cryptographic output is claimed.
 
+
+
+## Documentation PR #55
+
+PR #55 is a documentation-only update after PR #54. At the last status read, its Python, SHA-02, full-header and TupleHash workflows were successful; its Linux/GCC CPU smoke job had passed and its Windows/MSVC job was still running. No merge is claimed until the full required check set is complete and the Kapitány reviews the documentation change.
