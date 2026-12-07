@@ -6,7 +6,7 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt  
 **Status snapshot:** 2026-12-07 (Europe/Budapest)  
-**Master HEAD at snapshot:** `df82cd39c1e0ac61adbd4553e864e0855f95ee7d` (PR #63 merge; branch base for the ISR01 work recorded separately below).
+**Master HEAD at snapshot:** `0b9b1568f9bc7fd046d40489c0a2609b61bf4468` (PR #64 merge; 2026-12-07).
 
 ---
 
@@ -26,7 +26,7 @@ A work package is more complete when its source basis, specification, implementa
 
 | Research direction | Estimated progress | Current state | Main remaining gate |
 |---|---:|---|---|
-| SHA-02 Bitcoin Core / SHA-256d / PoW | **82%** | Native source path, PoW boundaries and Core-internal C1 midstate pass; Genesis and 192-round CSV/JSONL trace archived; ISR01 fixed-round inverse and trace schema implemented on a review branch | Independent source audit, historic R8 provenance, independent proof review; CL-007 compression-bijection question remains open |
+| SHA-02 Bitcoin Core / SHA-256d / PoW | **82%** | Native source path, PoW boundaries and Core-internal C1 midstate pass; legacy Genesis trace retained; ISR01 fixed-round inverse and trace schema merged in PR #64; CI trace bundle generated | Independent source audit, historic R8 provenance, independent proof review; CL-007 compression-bijection question remains open |
 | SHAKE256 / TupleHash256 | **75%** | Python reference, NIST vectors, tuple-boundary tests, PyCryptodome 4.7.0 cross-check pass | Full Keccak-f audit, complete padding/suffix/XOF review, independent reviewer |
 | GI scalar I-branch | **80%** | Exact finite-sum solution and multiplier boundaries derived and regression-tested | Recover full source dependencies and validate the scalar assumptions against the original model |
 | GI candidate coupled closure | **65%** | Conditional 4×4 matrix and instability theorem derived; edge cases and proof limits documented | Independent mathematical review and source-backed closure |
@@ -284,6 +284,7 @@ PR #55 was closed without merging after PR #57 established the new master baseli
 - **#61** — direct pinned Core C1 midstate PASS, corrected SHA-02 audit and 82% status update.
 - **#62** — post-SHA-02 documentation synchronization.
 - **#63** — extended field-theory specification and scalar-tensor probe (proposed research; not a validated physical theory).
+- **#64** — ISR01 fixed-round inverse proof, tests, claim register and trace schema; merged by repository owner.
 
 ## 5. Independent review queue
 
@@ -363,4 +364,4 @@ Prefer falsifiable claims, reproducible experiments, explicit uncertainty and in
 
 ## ISR01 branch update — 2026-12-07
 
-The review branch `research/isr01-round-inversion-trace-r1` adds the fixed-round inverse implementation, proof scope correction, 17-claim register and ISR01-1.0 trace generator/validator. Local test results are recorded in `05_VALIDATION/ISR01_EXECUTION_REPORT_R1.md`; GitHub Actions and independent review remain separate gates. This work has not been merged into master at the time of this snapshot.
+PR #64 was merged by the repository owner at `0b9b1568f9bc7fd046d40489c0a2609b61bf4468`. Its first Python CI attempt exposed a missing NumPy dependency; the follow-up push run passed 74 unittest tests and generated the ISR01 artifact. A follow-up branch adds pinned NumPy/pytest dependencies and explicitly runs the pytest-style scalar-tensor tests, which unittest discovery alone does not collect. Independent mathematical review remains pending.

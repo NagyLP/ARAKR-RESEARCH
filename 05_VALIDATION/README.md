@@ -1,7 +1,7 @@
 # Validation
 
 **Documentation snapshot:** 2026-12-07  
-**Master baseline for this refresh:** `df82cd39c1e0ac61adbd4553e864e0855f95ee7d` (PR #63 merge); ISR01 changes are on a review branch until merged.
+**Master baseline for this refresh:** `0b9b1568f9bc7fd046d40489c0a2609b61bf4468` (PR #64 merge). Follow-up CI correction is on a review branch.
 
 ## Evidence labels
 
@@ -36,7 +36,7 @@
 - `test_sha256_round_inverse.py`: **9 local tests passed**. Coverage: all 64 K constants, deterministic W values, edge states, 2,048 deterministic random round states, both inverse identities, fixed-schedule 64-round inverse, 64-word schedule, selected SHA-256 known-answer examples, padding-boundary parity against `hashlib`, and Genesis C1/C2/C3 references.
 - `test_sha02_isr01_trace.py`: **4 local tests passed**. The ISR01 validator checks exact Genesis input bytes, three 64-round compression files, message schedules, K, T1/T2, round transitions, feed-forward, manifest/checksum integrity and S64/feed-forward distinction.
 - Mathematical boundary: the round and fixed-schedule working-state maps are bijective for fixed W/K. Complete compression bijectivity in the initial chaining value is **not proven**; CL-007 remains OPEN_NOT_PROVEN.
-- These are local results at the branch baseline. PR-head GitHub Actions and independent proof review remain separate validation gates. See `ISR01_EXECUTION_REPORT_R1.md`.
+- GitHub Actions run [#47929012416](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47929012416) passed the full 74-test unittest-discovered suite, generated 192 ISR01 round records and uploaded artifact #16107323420 (90-day retention). The first PR #64 run failed because NumPy was not installed. An explicit pytest invocation for the seven pytest-style scalar-tensor test functions has been added on the follow-up branch; its PR-head CI is pending. Independent mathematical review remains a separate gate. See `ISR01_EXECUTION_REPORT_R1.md`.
 
 ## CPU timing probe — instrumentation status
 

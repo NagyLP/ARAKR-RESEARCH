@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD at this snapshot: `df82cd39c1e0ac61adbd4553e864e0855f95ee7d` (PR #63 merge; verified 2026-12-07).
+- Master HEAD at this snapshot: `0b9b1568f9bc7fd046d40489c0a2609b61bf4468` (PR #64 merge; verified 2026-12-07).
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -44,6 +44,7 @@
 | #61 | Native Core C1 midstate verification and SHA-02 audit/status correction | `7a5d7df7f710898b56000cf084efbde30723f9c1` | MERGED |
 | #62 | Post-SHA-02 documentation synchronization | `bdd67a06abc6be87acfc8daa83dcbba032637a4d` | MERGED |
 | #63 | Extended field-theory specification and scalar-tensor probe | `df82cd39c1e0ac61adbd4553e864e0855f95ee7d` | MERGED / PROPOSED RESEARCH ONLY |
+| #64 | ISR01 fixed-round inverse proof, tests, claim register and trace schema | `0b9b1568f9bc7fd046d40489c0a2609b61bf4468` | MERGED BY REPOSITORY OWNER |
 
 ## Current research status
 
@@ -59,7 +60,7 @@
 | ISR01 single SHA-256 round inversion | DERIVATION SPECIFIED; 9 local tests PASS; independent proof review pending |
 | ISR01 fixed 64-round working-state schedule | COMPOSITION OF BIJECTIONS; bidirectional tests PASS; independent proof review pending |
 | SHA-256 compression bijectivity in initial chaining state | OPEN / NOT PROVEN (CL-007); feed-forward operand depends on the initial state |
-| ISR01-1.0 trace bundle | IMPLEMENTED; 4 local schema/integrity tests PASS; CI validation pending PR |
+| ISR01-1.0 trace bundle | IMPLEMENTED; 4 local tests PASS; Actions run #47929012416 generated and uploaded 192-round ISR01 artifact; pytest-style scalar test invocation added in follow-up branch |
 | Original GI recurrence transcription | RECORDED from MASTER-R1 |
 | GI dimensional analysis | PRELIMINARY / CONDITIONAL |
 | GI full-system stability | NOT PROVEN |
@@ -409,3 +410,12 @@ Open review packets:
 - **192-round trace:** CSV and canonical JSONL archives exist and were regenerated/verified; historic R8 provenance remains unresolved.
 - **Independent review:** Issue #7 remains OPEN / UNASSIGNED. Two Copilot prompts were posted, but no active Copilot session or independent report was observed; assignment API returned 403.
 - **Governance:** SHA-03 LOCKED; ARAKR training LOCKED; final architecture NOT ACCEPTED.
+
+
+## Post-merge CI correction — 2026-12-07
+
+- PR #64 was merged by repository owner NagyLP at `0b9b1568f9bc7fd046d40489c0a2609b61bf4468`; no merge action was initiated by the assistant.
+- PR #64's initial Python Actions run failed because the suite lacked NumPy, which is imported by `test_scalar_tensor_probe.py` added in PR #63.
+- Follow-up branch commit `a315b5ad688db5017ab1c86cea3232376608fc2d` installed pinned `numpy==2.3.3` and `pytest==8.4.2`. Push workflow run [#47929012416](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47929012416) passed all 74 tests collected by unittest, generated 192 ISR01 round records and uploaded artifact #16107323420.
+- Audit nuance: `test_scalar_tensor_probe.py` contains pytest-style free test functions, which `unittest discover` imports but does not execute. The follow-up CI branch adds an explicit `pytest` command for those tests. Its PR-head result is the remaining workflow check.
+- CL-007 and independent proof review remain open; no mathematical acceptance status is upgraded by these CI runs.

@@ -618,3 +618,12 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Existing 192-round archive:** retained unchanged; it is not historical R8 recovery or a direct Bitcoin Core internal 192-round dump.
 - **C1 status correction:** the pinned Core internal C1 readback was already executed successfully in PR #61; the old cryptography index incorrectly still listed it as pending and is corrected here.
 - **Master:** unchanged. PR-head Actions and independent review remain pending. SHA-03 and ARAKR training locks remain unchanged; final architecture remains NOT ACCEPTED.
+
+
+## 2026-12-07 — PR #64 merge and Python CI dependency correction
+
+- PR #64 (`ISR01: add fixed-round inverse proof, tests and trace schema`) was merged by repository owner NagyLP; verified merge commit `0b9b1568f9bc7fd046d40489c0a2609b61bf4468`. The assistant did not invoke the merge endpoint.
+- Initial PR CI Python run `47928776876` failed at test-module import because `numpy` was missing for the pre-existing pytest-style scalar-tensor test module added in PR #63. The ISR01 unit tests passed.
+- Follow-up branch commit `a315b5ad688db5017ab1c86cea3232376608fc2d` pinned NumPy/pytest; push run `47929012416` passed 74 unittest-collected tests and generated/uploaded ISR01 artifact #16107323420 (192 round records; 90-day retention).
+- Additional test-discovery issue found: the scalar-tensor tests are pytest-style free functions, so unittest discovery imports but does not execute them. New follow-up branch `fix/python-ci-isr01-trace-artifact` adds explicit pytest execution and accurate documentation. Its PR-head CI remains pending.
+- No independent mathematical reviewer is claimed. CL-007 remains OPEN_NOT_PROVEN. SHA-03 and ARAKR training locks remain unchanged.

@@ -1,8 +1,8 @@
 # ISR01 Execution Report — R1
 
 **Date:** 2026-12-07 (Europe/Budapest)  
-**Classification:** EXECUTED_TEST / LOCAL  
-**Status:** Local tests PASS; GitHub Actions result pending PR validation
+**Classification:** EXECUTED_TEST / LOCAL + CI  
+**Status:** Local tests PASS; 74-test GitHub Actions unittest suite PASS; pytest-style scalar tests added to follow-up CI
 
 ## Scope
 
@@ -46,3 +46,12 @@ The ISR01 run is a new schema-compliant, deterministic Python artifact. It is no
 - a separate proof or counterexample before accepting CL-007.
 
 No cryptographic weakness, general preimage recovery, security-strength increase, or production readiness is claimed.
+
+
+## GitHub Actions execution — 2026-12-07
+
+- PR #64 initial PR workflow run `47928776876` failed during module import: `test_scalar_tensor_probe.py` imported NumPy, but the workflow did not install NumPy. The ISR01 test modules themselves all passed in that failed run.
+- The follow-up branch push workflow run [#47929012416](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47929012416) installed `numpy==2.3.3` and `pytest==8.4.2`, then passed all **74 tests discovered by unittest**. Its trace-generation and upload steps passed and emitted `compression_count=3`, `round_records=192`, `RESULT=PASS`.
+- Uploaded artifact: `isr01-genesis-trace-a315b5ad688db5017ab1c86cea3232376608fc2d`, artifact ID `16107323420`, ZIP size 15,752 bytes, created 2026-12-07 and expires 2027-03-07. The archive contains `input.bin`, three 64-record compression JSONL files, three 64-word schedules, summaries, manifest and integrity metadata.
+- `test_scalar_tensor_probe.py` consists of pytest-style functions, not `unittest.TestCase` methods. Thus, although unittest discovery imported the module successfully after NumPy installation, it did not execute those function tests. The follow-up CI branch adds `python -m pytest -q 05_VALIDATION/test_scalar_tensor_probe.py`; this is intentionally a separate CI gate until the new workflow run completes.
+- PR #64 was merged by the repository owner at `0b9b1568f9bc7fd046d40489c0a2609b61bf4468`. The follow-up dependency/test-discovery correction is maintained as a separate review change.
