@@ -1,34 +1,38 @@
 # Cryptography Research
 
-## Existing reference archive
+## Workstreams and current evidence
 
-- [SHA-02 Bitcoin Genesis baseline](../research/cryptography/SHA02_GENESIS_BASELINE.md)
+### SHA-02 — Bitcoin Core v27.0 / SHA-256d / Proof-of-Work
 
-## Workstreams
+Pinned Bitcoin Core source: `d82283950f5ff3b2116e705f931c6e89e5fdd0be`.
 
-### SHA-02: Bitcoin Core v27.0
+**Executed:**
+- Genesis header serialization, double-SHA256, displayed hash byte order and PoW integer interpretation traced against pinned source.
+- Python reference reproduces C1, C2, C3 and the displayed Genesis hash.
+- Native C++ integration executes the pinned `CBlockHeader::GetHash()`, `HashWriter`, `CSHA256`, compact target decoding and `CheckProofOfWork()` paths.
+- Deterministic 192-round reconstruction archived and cross-checked byte-for-byte with C++.
 
-Pinned source commit:
+**Open:** independent source audit [Issue #7](https://github.com/NagyLP/ARAKR-RESEARCH/issues/7), authentic provenance of the historic R8 record, and recovery of C1 from Bitcoin Core's private internal SHA-256 state. The full Bitcoin Core node is not built.
 
-`d82283950f5ff3b2116e705f931c6e89e5fdd0be`
-
-Primary source repository: https://github.com/bitcoin/bitcoin
-
-Required outcome: reproducible native C++ validation, independent implementation, and an archived 192-round record. The previously reported JavaScript tests are historical reports, not a new execution.
-
-### SHAKE256
+### SHAKE256 / Keccak-f[1600]
 
 Normative source: NIST FIPS 202 — https://csrc.nist.gov/pubs/fips/202/final
 
-Target use: variable-length digest output. A 1024-bit output is 128 bytes. Output length must not be described as 1024-bit collision security; generic collision search is bounded by the 256-bit birthday level for SHAKE256.
+The Python reference has tested known-answer vectors, including empty input and `abc`, and relevant rate/padding boundaries. Full independent source review of all 24 round constants, permutation steps, absorption, suffix, padding and XOF remains open in [Issue #4](https://github.com/NagyLP/ARAKR-RESEARCH/issues/4). The Python reference is research code, not constant-time or production-ready.
 
-### TupleHash / cSHAKE
+### TupleHash256 / cSHAKE
 
 Normative source: NIST SP 800-185 — https://csrc.nist.gov/pubs/sp/800/185/final
 
-Candidate domain string: `ARAKR-GI-STATE-DIGEST-1024-V1`.
+The reference reproduces the recorded NIST TupleHash256 sample and tests tuple boundaries, empty inputs, customization and selected rate boundaries. PyCryptodome 4.7.0 independently agrees for the recorded vectors and cases. Full Keccak-f and encoding audit remains open in Issue #4.
 
-Structured inputs require unambiguous tuple encoding and canonical binary serialization. The concrete library API must be pinned to a named implementation and version.
+A requested output length of 1024 bits is 128 bytes; it does not imply 512-bit security. TupleHash element boundaries do not replace a canonical application schema.
+
+### CPU timing-jitter research
+
+The RDTSCP probe measures TSC tick deltas around a deterministic memory-access workload. The merged descriptive analyzer reports distribution statistics, lag-1 correlation and AUX diagnostics, and hashes both the CSV and metadata sidecar. PR #56 added strict metadata validation and CSV/sidecar cross-checks; 12 analyzer-specific tests passed in GitHub Actions.
+
+This is not an entropy-source assessment. No ARAKR min-entropy estimate, SP 800-90B evaluation, RNG, conditioner, DRBG or key output exists. TSC ticks are not assumed to be core cycles or direct oscillator/PLL phase noise. See [CPU timing-jitter research](CPU_CLOCK_JITTER_ENTROPY_RESEARCH_R1.md) and [validation status](../05_VALIDATION/README.md).
 
 ### GI-WIDEPIPE-1024
 
@@ -40,4 +44,4 @@ Long-term concept only: 4096-bit state and 2048-bit output. Not a specified or i
 
 ## Security rule
 
-Do not call a custom construction secure without a complete specification, a threat model, cryptanalytic analysis, and independent expert review.
+Do not call a custom construction secure without a complete specification, a threat model, cryptanalytic analysis, implementation review and independent expert review.

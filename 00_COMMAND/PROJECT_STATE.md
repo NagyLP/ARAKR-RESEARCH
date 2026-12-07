@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD at this snapshot: `bf0bec043ee8b096ae785f27b6f88520150b7138` (PR #56 merge; verified 2026-12-07)
+- Master HEAD at this snapshot: `d3afbd712d79558a8db9eeae476dd4952907ee6b` (PR #57 merge; verified 2026-12-07)
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -334,3 +334,17 @@ Open review packets:
 - **Independent review queue:** Issues #4, #5 and #7 remain OPEN / UNASSIGNED; no independent external audit is claimed.
 - **Governance:** SHA-03 LOCKED; ARAKR training LOCKED; final architecture NOT ACCEPTED. Existing scoped Copilot authorization is unchanged; no active reviewer session is claimed.
 - **Repository operation:** GitHub integration was used; no native local `git pull` is claimed.
+
+
+## 2026-12-07 — Current verified state after PR #57
+
+- **Observed master HEAD:** `d3afbd712d79558a8db9eeae476dd4952907ee6b`, merge commit for PR #57.
+- **PR #57:** merged the documentation baseline update; Python #47722153429, CPU timing #47722153442, SHA-02 #47722153472, full-header #47722153540 and TupleHash #47722153512 all SUCCESS.
+- **PR #55:** closed without merging as superseded; its stale branch was not force-pushed or merged.
+- **PR #58:** new documentation-only continuation from the current master. It refreshes CPU timing-jitter, cryptography, implementation and validation indexes and corrects the root status from PR #57 to PR #58.
+- **CPU timing analyzer:** code remains on master from PR #54/#56. It provides descriptive statistics, raw-file SHA-256 checksums, strict metadata-schema checks, and CSV/sidecar consistency validation. Twelve analyzer-specific regression tests passed in PR #56's Python CI run #47721859201.
+- **CPU timing smoke:** PR #56 Linux/GCC and Windows/MSVC jobs passed in run #47721859131. These are build/CLI/smoke checks, not evidence of entropy quality.
+- **No hardware result:** no measurement from the Kapitány's own PC has been collected. No ARAKR min-entropy estimate or SP 800-90B assessment exists.
+- **Independent review queue:** Issues #4, #5 and #7 remain OPEN / UNASSIGNED; no independent external audit is claimed.
+- **Governance:** SHA-03 LOCKED; ARAKR training LOCKED; final architecture NOT ACCEPTED. Existing scoped Copilot authorization is unchanged; no active reviewer session is claimed.
+- **Repository operation:** all changes are made on dedicated branches through the GitHub integration; no native local `git pull` is claimed.
