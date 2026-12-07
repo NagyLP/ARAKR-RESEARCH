@@ -543,3 +543,15 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Documentation branch:** `research/docs-sync-r2`, created from current master `bf0bec043ee8b096ae785f27b6f88520150b7138`. The current documentation is being replayed onto this clean base without force-push or history rewrite.
 - **PR #57:** new documentation-only synchronization, based on the verified current master.
 - **Governance:** no phase locks or agent authorizations changed; SHA-03 and ARAKR training remain locked.
+
+
+## 2026-12-07 — PR #57 merged; documentation follow-up moved to PR #58
+
+- **Observed master:** `d3afbd712d79558a8db9eeae476dd4952907ee6b`.
+- **PR #57:** merged by the repository owner. It updated root README, project state, command log and phase-lock documentation after PR #56.
+- **PR #57 CI:** Python #47722153429, CPU timing #47722153442, SHA-02 #47722153472, full-header #47722153540, TupleHash #47722153512 — all SUCCESS.
+- **PR #55:** closed without merging as superseded; no stale branch history was forced into master.
+- **PR #58 branch:** `research/docs-sync-r3`, created from master `d3afbd712d79558a8db9eeae476dd4952907ee6b`.
+- **Documentation refreshed:** root README, project-state record, phase-lock record, command log, CPU-jitter research note, cryptography index, implementation index and validation README.
+- **Code status:** CPU analyzer and its 12 targeted tests remain on master from PR #54/#56. This PR changes documentation only.
+- **Governance:** SHA-03 and ARAKR training remain LOCKED; final architecture remains NOT ACCEPTED.
