@@ -637,3 +637,12 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - Issue #67 opened with the derivation questions and acceptance gates. No speculative scalar-tensor source/code change, clipping, test skip or threshold weakening has been made.
 - PR #66 converted to Draft / Blocked. Its non-Python checks succeeded: SHA-02 reference #47929456787, full-header integration #47929457015, TupleHash #47929456839, CPU smoke #47929456825.
 - Master remains `0b9b1568f9bc7fd046d40489c0a2609b61bf4468`. ISR01 implementation and trace archive remain merged via PR #64; CL-007 and independent proof review remain open.
+
+
+## 2026-12-07 — PR #66 merged; master Python CI failure recorded
+
+- PR #66 (`CI: install NumPy and execute pytest-style scalar tests`) is reported by GitHub as **merged by NagyLP** at `2026-12-07T22:07:06Z`; merge commit `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb`. The assistant did not invoke the merge endpoint. The exact trigger is not inferred from the available metadata.
+- Master push Python run [#47930512450](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47930512450) FAILED at the explicit pytest scalar-tensor test (same 6 passed / 1 failed as run #47930214472). Master CPU smoke [#47930512358](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47930512358) SUCCESS.
+- The full independent model-audit findings are in [Issue #67](https://github.com/NagyLP/ARAKR-RESEARCH/issues/67): `1/(8πG)` scalar-coupling normalization mismatch unless redefined; missing `(1+ξF²)Gμν` and derivative terms in metric field equation; Λ in field equation but not written action; incomplete Bianchi/conservation claim; metric signature ambiguity; Cauchy proxy mislabeled as Landau noise.
+- No scalar-tensor model/code/test change is merged; the failure is left visible. User/model decision and independent action variation remain required.
+- The ISR01 feature work and trace bundle remain merged. CL-007 remains OPEN_NOT_PROVEN and external proof review remains pending.

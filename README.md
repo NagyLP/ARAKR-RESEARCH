@@ -6,7 +6,7 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt  
 **Status snapshot:** 2026-12-07 (Europe/Budapest)  
-**Master HEAD at snapshot:** `0b9b1568f9bc7fd046d40489c0a2609b61bf4468` (PR #64 merge; 2026-12-07).
+**Master HEAD at snapshot:** `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb` (PR #66 merge; 2026-12-07).
 
 ---
 
@@ -364,4 +364,4 @@ Prefer falsifiable claims, reproducible experiments, explicit uncertainty and in
 
 ## ISR01 branch update — 2026-12-07
 
-PR #64 was merged by the repository owner at `0b9b1568f9bc7fd046d40489c0a2609b61bf4468`. The follow-up push run [#47929012416](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47929012416) passed 74 unittest-discovered tests and generated the 192-record ISR01 bundle (artifact #16107323420). PR #66 is a draft CI follow-up: its explicit pytest step correctly found a pre-existing scalar-tensor runaway failure (6 passed, 1 failed) in `test_evolve_field_no_nan_or_inf`; see [Issue #67](https://github.com/NagyLP/ARAKR-RESEARCH/issues/67). The field-equation sign convention is not specified sufficiently to authorize a code correction, so no numerical result was masked or changed. Independent review of the SHA-256 inverse proof remains pending; CL-007 remains OPEN_NOT_PROVEN.
+PR #64 (ISR01 implementation) and PR #66 (CI dependency/test-discovery correction) are merged. PR #66 was reported by GitHub as merged by repository owner NagyLP at `2026-12-07T22:07:06Z`, merge commit `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb`; the assistant did not call a merge action. The prior push run [#47929012416](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47929012416) passed 74 unittest-discovered tests and generated the 192-record ISR01 bundle (artifact #16107323420). Crucially, explicit pytest collection exposed a scalar-tensor numerical failure: 6 passed, 1 failed (`test_evolve_field_no_nan_or_inf`). The same failure is present on master in [run #47930512450](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47930512450); see [Issue #67](https://github.com/NagyLP/ARAKR-RESEARCH/issues/67) for the action-variation, normalization, metric-equation, Λ and conservation gaps. The scalar-tensor model was not patched or silently weakened. Independent SHA-256 proof review remains pending; CL-007 remains OPEN_NOT_PROVEN.
