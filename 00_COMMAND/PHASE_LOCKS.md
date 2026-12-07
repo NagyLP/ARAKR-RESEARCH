@@ -78,3 +78,8 @@ PR #58 merged as `b404cd59812246f8159900668a76063a59162151` and changed document
 ## SHA-02 C1 verification update — 2026-12-07
 
 PR #61 adds and verifies a test-only native readback of Bitcoin Core v27.0's internal C1 chaining state. This is permitted research/validation work under the current locks. No phase was opened, no agent profile was created, no Copilot session is claimed active, and final architecture acceptance remains reserved to the Kapitány. SHA-03 and ARAKR training remain LOCKED.
+
+
+## PR #61 merge reconfirmation — 2026-12-07
+
+PR #61 merged at `7a5d7df7f710898b56000cf084efbde30723f9c1`. Its test-only Core C1 instrumentation and audit updates do not open a new research phase. SHA-03 and ARAKR training remain LOCKED; final architecture acceptance remains reserved to the Kapitány. The Copilot review profile was requested in two waves, but no active agent session or independent review is claimed.
