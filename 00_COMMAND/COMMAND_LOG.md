@@ -555,3 +555,14 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Documentation refreshed:** root README, project-state record, phase-lock record, command log, CPU-jitter research note, cryptography index, implementation index and validation README.
 - **Code status:** CPU analyzer and its 12 targeted tests remain on master from PR #54/#56. This PR changes documentation only.
 - **Governance:** SHA-03 and ARAKR training remain LOCKED; final architecture remains NOT ACCEPTED.
+
+
+## 2026-12-07 — PR #58 merge verified; longer-horizon roadmap restored
+
+- **Verified master baseline:** `b404cd59812246f8159900668a76063a59162151`, merge commit for [PR #58](https://github.com/NagyLP/ARAKR-RESEARCH/pull/58), observed at 2026-12-07 00:27 Europe/Budapest.
+- **PR #58 scope:** documentation-only refresh of the root README, project-state/phase-lock/command records, CPU-jitter research note, cryptography index, implementation index and validation README.
+- **PR #58 workflow read-back:** Python research runs #475 and #476 SUCCESS; CPU timing run #72 SUCCESS; CPU timing run #73 IN_PROGRESS at the recorded snapshot. The in-progress check is not reported as passed.
+- **Documentation discrepancy identified:** the PR #58 merge left self-referential PR #58 status text and a PR #57 master baseline in status documents. The root dashboard retained all five longer-horizon rows, while the proposal index omitted direct oscillator/PLL, AI-generated public parameters and integrated AI–GI–CRYPTO architecture.
+- **Correction prepared on a separate branch:** `research/docs-sync-after-pr58-r1`. Scope: synchronize baseline/status, correct escaped Markdown in the validation index, restore the five workstreams to the proposal index, and add `09_RESEARCH_PROPOSALS/ARAKR_RESEARCH_ROADMAP_R1.md`.
+- **Research status boundary:** no new experiment or entropy assessment is claimed by this documentation work. Issues #4, #5 and #7 remain OPEN / UNASSIGNED.
+- **Governance:** SHA-03 LOCKED; ARAKR training LOCKED; final architecture NOT ACCEPTED. No lock or agent authorization changed.
