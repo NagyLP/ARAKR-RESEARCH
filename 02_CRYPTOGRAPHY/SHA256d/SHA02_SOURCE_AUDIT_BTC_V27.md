@@ -4,7 +4,8 @@
 **Classification:** SOURCE_FACT + DERIVATION + EXECUTED_TEST (Python and native Bitcoin Core C++ integration)  
 **Pinned repository:** https://github.com/bitcoin/bitcoin  
 **Pinned version / commit:** v27.0 / `d82283950f5ff3b2116e705f931c6e89e5fdd0be`  
-**Audit date:** 2026-12-05
+**Source audit date:** 2026-12-05  
+**Execution evidence updated:** 2026-12-07
 
 ## 1. Scope and evidence boundary
 
