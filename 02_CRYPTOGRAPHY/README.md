@@ -56,3 +56,8 @@ Long-term concept only: 4096-bit state and 2048-bit output. Not a specified or i
 ## Security rule
 
 Do not call a custom construction secure without a complete specification, a threat model, cryptanalytic analysis, implementation review and independent expert review.
+
+
+## SHA-256 normative reference status — 2026-12-07
+
+The SHA-256 implementation and fixed-round proof use **NIST FIPS PUB 180-4**, particularly §§3.2, 4.1.2 and 6.2 ([official publication](https://doi.org/10.6028/NIST.FIPS.180-4)). NIST's current [Hash Functions publications index](https://csrc.nist.gov/Projects/Hash-Functions/publications) lists FIPS 180-4 as **Final** and does not list an issued FIPS 180-5 replacement. NIST's [2023 revision decision](https://csrc.nist.gov/News/2023/decision-to-revise-fips-180-4) announced a planned revision (including removal of SHA-1), but that is not itself a published replacement standard. Do not label FIPS 180-5 as current or final without a newer NIST publication record.
