@@ -79,6 +79,7 @@ class CpuTimingAnalysisTests(unittest.TestCase):
         self.assertEqual(stats["p95_ticks"], 37.0)
         self.assertEqual(stats["unique_delta_count"], 3)
         self.assertEqual(stats["duplicate_sample_fraction"], 0.25)
+        self.assertEqual(report["validation"]["metadata_consistency"], "PASS")
         csv_path = Path(self.temp_dir.name) / "samples.csv"
         self.assertEqual(report["input"]["csv_sha256"], hashlib.sha256(csv_path.read_bytes()).hexdigest())
         self.assertEqual(len(report["input"]["metadata_sha256"]), 64)
