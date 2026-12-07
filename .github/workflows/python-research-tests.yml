@@ -26,6 +26,9 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Install numerical research test dependencies
+        run: python -m pip install --disable-pip-version-check numpy==2.3.3 pytest==8.4.2
+
       - name: Run reproducible research tests
         env:
           PYTHONPATH: 04_IMPLEMENTATIONS/Python
