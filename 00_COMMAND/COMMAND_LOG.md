@@ -504,3 +504,42 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Full-header CI:** #47571097743 SUCCESS.
 - **Post-merge Python:** #47571182193 SUCCESS; log reports 44 tests, OK.
 - **Evidence class:** EXECUTED_TEST / CI_PASS. Not independent mathematical review; not empirical validation; not a full-system stability theorem.
+
+
+## 2026-12-07 — Repository handover refresh and CPU timing analysis R1
+
+- **Instruction:** Kapitány requested continuation, synchronization of documentation to the current repository state, and further development.
+- **Repository:** `NagyLP/ARAKR-RESEARCH`.
+- **Observed master before work:** `7abafab2525dec9873071928687a59370c2f0a86` (PR #53 merge).
+- **Fresh status:** PR #53 MERGED; no open PRs; GitHub Actions Python research suite #47579690397 SUCCESS; CPU timing probe smoke run #47579690386 SUCCESS (Linux/GCC and Windows/MSVC).
+- **Working branch:** `research/cpu-timing-analysis-r1`, created from the observed master commit. Master was not modified directly.
+- **New files:** `05_VALIDATION/analyze_cpu_timing_probe.py`; `05_VALIDATION/test_analyze_cpu_timing_probe.py`.
+- **Analyzer behavior:** revalidates the probe CSV, requires contiguous sample indices and a single workload configuration, computes descriptive distribution/time-series statistics, records AUX mismatches as diagnostics, and includes SHA-256 checksums of the input CSV and metadata.
+- **Local test evidence:** seven targeted unit tests passed in the development container. This local run is not a GitHub Actions result or independent review.
+- **Workflow change:** `.github/workflows/cpu-timing-probe-smoke.yml` runs the analyzer and uploads the JSON report along with the CSV and sidecar.
+- **Documentation synchronized on the branch:** root README, `00_COMMAND/PROJECT_STATE.md`, `00_COMMAND/PHASE_LOCKS.md`, `02_CRYPTOGRAPHY/README.md`, `02_CRYPTOGRAPHY/CPU_CLOCK_JITTER_ENTROPY_RESEARCH_R1.md`, `04_IMPLEMENTATIONS/README.md`, and `05_VALIDATION/README.md`.
+- **No claims:** no ARAKR min-entropy estimate, randomness qualification, SP 800-90B assessment, user's-PC measurement, RNG, key generation, or cryptographic security claim.
+- **Governance:** SHA-03, ARAKR training and final architecture acceptance remain unchanged/locked as documented.
+
+
+## 2026-12-07 — PR #54 merged during documentation synchronization
+
+- **Observed event:** the Kapitány merged PR #54 while the assistant's documentation synchronization was in progress.
+- **PR #54:** `research/cpu-timing-analysis-r1`; merged to master at `b0a6b6c1feaa80115b51187006e0e866410c1466`.
+- **Merged content:** `analyze_cpu_timing_probe.py`, seven unit tests, and CPU smoke workflow execution/artifact upload.
+- **Validation:** PR Python #47721243715, CPU smoke #47721243467, SHA-02 #47721243554, full-header #47721243466, TupleHash #47721243506 all SUCCESS. Post-merge Python #47721259946 and CPU smoke #47721260086 SUCCESS.
+- **Documentation branch:** continued from the merged head's ancestry and retains only documentation modifications relative to current master.
+- **PR #55:** opened and retitled as a documentation-only synchronization; see https://github.com/NagyLP/ARAKR-RESEARCH/pull/55.
+- **PR #55 last observed CI:** Python #47721362265 SUCCESS; SHA-02 #47721362214 SUCCESS; full-header #47721362329 SUCCESS; TupleHash #47721362258 SUCCESS; Linux/GCC CPU smoke sub-job SUCCESS; Windows/MSVC sub-job still in progress at that read.
+- **No merge action taken on PR #55.**
+
+
+## 2026-12-07 — PR #56 merged and documentation synchronization restarted
+
+- **Observed master:** `bf0bec043ee8b096ae785f27b6f88520150b7138`.
+- **PR #56:** merged by the repository owner into master. Added strict CPU timing sidecar validation and CSV/metadata cross-checks, plus five regression cases (12 analyzer tests total).
+- **PR #56 CI:** Python #47721859201, CPU timing #47721859131 (Linux/GCC and Windows/MSVC), SHA-02 #47721859178, full-header #47721859093, TupleHash #47721859142 — all SUCCESS.
+- **PR #55:** superseded after master advanced; the branch did not include PR #56's merged analyzer hardening.
+- **Documentation branch:** `research/docs-sync-r2`, created from current master `bf0bec043ee8b096ae785f27b6f88520150b7138`. The current documentation is being replayed onto this clean base without force-push or history rewrite.
+- **PR #57:** new documentation-only synchronization, based on the verified current master.
+- **Governance:** no phase locks or agent authorizations changed; SHA-03 and ARAKR training remain locked.

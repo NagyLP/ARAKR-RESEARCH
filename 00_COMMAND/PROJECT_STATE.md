@@ -1,6 +1,6 @@
 # ARAKR Project State
 
-**Snapshot date:** 2026-12-05 (Europe/Budapest)  
+**Snapshot date:** 2026-12-07 (Europe/Budapest)  
 **Governance baseline:** MASTER-R1, 2026-12-04  
 **Project lead:** Kapitány  
 **Execution role:** Elsőtiszt
@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD at this snapshot: `06d48503296fdae3f3514f3bf3c386c965c8a799` (PR #42 merge; verified 2026-12-05)
+- Master HEAD at this snapshot: `bf0bec043ee8b096ae785f27b6f88520150b7138` (PR #56 merge; verified 2026-12-07)
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -290,3 +290,47 @@ Open review packets:
 - **GI DYN-003:** EXECUTED_TEST / CI_PASS. This is synthetic regression evidence, not empirical validation or independent mathematical review.
 - **Independent review:** Issue #5 remains OPEN / UNASSIGNED.
 - **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
+
+
+## 2026-12-07 — Current verified repository snapshot
+
+- **Observed master HEAD:** `7abafab2525dec9873071928687a59370c2f0a86`.
+- **PRs #50, #51, #52 and #53:** all observed MERGED. PR #53 merged CPU timing instrumentation, Linux/GCC and Windows/MSVC smoke workflows, corrected source classification, APERF/MPERF guidance, and the separate AI-generated public-parameter workstream.
+- **Post-merge Actions:** Python research suite run [#47579690397](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47579690397) SUCCESS; CPU timing probe run [#47579690386](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47579690386) SUCCESS, including Linux/GCC smoke and Windows/MSVC compile/CLI smoke.
+- **Open PRs at the time of this snapshot:** none.
+- **Independent review queue:** Issues #4 (Keccak/TupleHash), #5 (GI mathematics), and #7 (SHA-02) remain OPEN / UNASSIGNED. Existing Copilot profile authorization is not proof of an active session; no reviewer session or completed external audit is claimed.
+- **Current development branch:** `research/cpu-timing-analysis-r1`, created from the observed master HEAD above.
+- **New development:** `05_VALIDATION/analyze_cpu_timing_probe.py` adds descriptive sample statistics, lag-1 adjacent-sample correlation, AUX diagnostics, source-file SHA-256 checksums and JSON reporting. `05_VALIDATION/test_analyze_cpu_timing_probe.py` adds seven targeted tests. Seven tests passed locally in the development environment; branch CI is pending.
+- **Workflow extension:** `.github/workflows/cpu-timing-probe-smoke.yml` now runs the analyzer and includes its JSON report in the smoke artifact. This extension is on the development branch, not yet part of master.
+- **No new hardware result:** no measurement from the Kapitány's own PC has been collected. Existing smoke samples are software/build evidence only.
+- **Interpretation boundary:** the new analyzer is descriptive. It is not a randomness test, min-entropy estimator, SP 800-90B assessment, RNG, conditioner, DRBG or cryptographic key generator.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED; final architecture remains NOT ACCEPTED. Existing scoped Copilot authorization and the prohibition on creating new agent profiles remain unchanged.
+- **Git operation boundary:** changes are made through the GitHub integration. No native local `git pull` is claimed.
+
+
+## 2026-12-07 — Post-PR #54 synchronization
+
+- **Master HEAD:** `b0a6b6c1feaa80115b51187006e0e866410c1466`; this is the merge commit for PR #54.
+- **PR #54:** MERGED. The descriptive CPU timing analyzer, seven unit tests, and analyzer-enabled Linux/GCC smoke workflow are now part of master.
+- **PR #54 PR checks:** Python #47721243715, CPU timing smoke #47721243467, SHA-02 #47721243554, full-header integration #47721243466 and TupleHash #47721243506 all SUCCESS.
+- **Post-merge master checks:** Python #47721259946 and CPU timing smoke #47721260086 both SUCCESS.
+- **PR #55:** OPEN, documentation-only. It synchronizes the root README, project-state log, phase-lock record, cryptography and CPU-jitter documentation, and validation/implementation indexes. It does not duplicate PR #54's code changes.
+- **PR #55 checks:** Python #47721362265 SUCCESS; SHA-02 #47721362214 SUCCESS; full-header #47721362329 SUCCESS; TupleHash #47721362258 SUCCESS; CPU timing #47721362239 Linux/GCC job SUCCESS, Windows/MSVC job was still in progress at the last job read.
+- **Current branch:** `research/cpu-timing-analysis-r1`, one merge commit behind master because PR #54 merged during documentation work. GitHub reports PR #55 as mergeable; no force-push or history rewrite was performed.
+- **Review queue:** Issues #4, #5 and #7 remain OPEN / UNASSIGNED; no independent external review result is claimed.
+- **Phase locks:** SHA-03 LOCKED; ARAKR training LOCKED; final architecture NOT ACCEPTED.
+
+
+## 2026-12-07 — Current verified state after PR #56
+
+- **Observed master HEAD:** `bf0bec043ee8b096ae785f27b6f88520150b7138`, PR #56 merge commit.
+- **PR #54:** merged the descriptive timing analyzer, initial seven tests and analyzer-enabled smoke workflow.
+- **PR #56:** merged metadata-sidecar integrity hardening and five additional regression cases; total analyzer-specific tests: **12**.
+- **PR #56 CI:** Python #47721859201 SUCCESS; CPU timing smoke #47721859131 SUCCESS, including Linux/GCC analysis execution and Windows/MSVC compile/CLI; SHA-02 #47721859178 SUCCESS; full-header #47721859093 SUCCESS; TupleHash #47721859142 SUCCESS.
+- **PR #55:** superseded because its branch did not contain the concurrent PR #56 merge. Its eight documentation changes are being carried forward from fresh master on PR #57; no forced update or history rewrite was performed.
+- **PR #57:** documentation-only synchronization against the current master snapshot.
+- **CPU analyzer behavior:** validates the probe CSV, sample ordering/configuration, sidecar schema and required metadata; checks declared sample count, iterations and working-set size against actual CSV data; records source checksums and descriptive statistics. Malformed or mismatched sidecars are rejected.
+- **Interpretation boundary:** descriptive statistics and metadata agreement do not establish randomness, min-entropy, SP 800-90B conformance or cryptographic security. No measurement from the Kapitány's PC is claimed.
+- **Independent review queue:** Issues #4, #5 and #7 remain OPEN / UNASSIGNED; no independent external audit is claimed.
+- **Governance:** SHA-03 LOCKED; ARAKR training LOCKED; final architecture NOT ACCEPTED. Existing scoped Copilot authorization is unchanged; no active reviewer session is claimed.
+- **Repository operation:** GitHub integration was used; no native local `git pull` is claimed.
