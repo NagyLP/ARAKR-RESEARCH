@@ -1,0 +1,126 @@
+# ARAKR Research Roadmap R1
+
+**Status snapshot:** 2026-12-07 (Europe/Budapest)  
+**Baseline:** `b404cd59812246f8159900668a76063a59162151` — PR #58 merged  
+**Authority:** Kapitány retains all phase-opening and final-architecture decisions.
+
+## Purpose and status semantics
+
+This roadmap restores a single, durable index for five longer-horizon research directions that are easy to overlook when the repository dashboard focuses on the better-instrumented SHA-02, TupleHash, GI recurrence, and CPU timing work.
+
+**None of the five tracks below was deleted.** They remain distinct research directions. Their percentages are approximate scoped work-package estimates copied from the repository dashboard, not confidence scores, security levels, probability of success, or production-readiness measures.
+
+## Status overview
+
+| Research direction | Estimate | What exists now | Main missing gate |
+|---|---:|---|---|
+| Direct oscillator / PLL phase-noise research | **5%** | Explicitly separated from execution-time jitter and DVFS telemetry as a physical-source hypothesis | Hardware/instrument access, calibrated reference, measurement protocol, phase-noise data, source-specific entropy assessment |
+| AI model-weight integrity fingerprint | **20%** | Architecture and canonical-serialization requirements; tested TupleHash primitive available | Frozen canonical schema, format-aware parser, actual checkpoint fingerprint, signed provenance, independent parser |
+| AI-generated cryptographic parameters | **10%** | Research direction and review criteria; separated from model-weight fingerprinting | Defined construction target and threat model, fixed public candidate set, structural tests, independent cryptanalysis |
+| GI-WIDEPIPE / GI-ULTRAPIPE | **5%** | Conceptual targets only: GI-WIDEPIPE-1024 (2048-bit internal state / 1024-bit output) and GI-ULTRAPIPE (4096-bit state / 2048-bit output) | Complete public construction, security model, proof/analysis, reference implementation, independent review |
+| Integrated AI–GI–CRYPTO architecture | **10%** | Layer responsibilities and independence principles documented in MASTER-R1 traceability | Versioned interfaces, data contracts, canonical state representation, end-to-end integration, independent review |
+
+## Track definitions and next gates
+
+### 1. Direct oscillator / PLL phase-noise research — 5%
+
+This is **not the same experiment** as the current RDTSCP CPU timing probe.
+
+- RDTSCP records timestamp-counter deltas around a software workload.
+- CPU execution-time jitter records timing variability while operations execute.
+- Direct oscillator / PLL phase-noise research requires a measurement path that observes an oscillator or clock signal using calibrated external instrumentation.
+- DVFS, APERF/MPERF and operating-system frequency telemetry are explanatory measurements; they are not direct phase-noise measurements and are not entropy estimates.
+
+**Next gate:** write a hardware/instrument requirements note before buying or claiming any measurement. Identify the observable signal, reference clock, instrument calibration, bandwidth, sampling configuration, environmental variables, repeatability plan and uncertainty budget. Only after data exists should a source-specific entropy assessment be considered.
+
+**Current boundary:** no calibrated phase-noise measurement and no ARAKR entropy claim are recorded.
+
+### 2. AI model-weight integrity fingerprint — 20%
+
+The current design is:
+
+`model artifacts → format-aware parser → canonical manifest → canonical tensor byte stream → TupleHash/SHAKE digest → authenticated provenance`
+
+The TupleHash primitive exists and has tests, but it does not define the model serialization schema.
+
+**Next gates:**
+1. Select one supported checkpoint container and exact version as the first target.
+2. Freeze canonical rules for tensor ordering, names, shapes, dtypes, byte order, quantization, NaN payloads, signed zero, sparse layouts, tokenizer/configuration, adapters and external assets.
+3. Implement a format-aware parser and deterministic canonical byte stream.
+4. Fingerprint a real, legally available test checkpoint and preserve the input artifact digest.
+5. Reproduce the result with an independent parser or second implementation.
+6. Bind the fingerprint to signed provenance if publisher authenticity is required.
+
+**Current boundary:** no real checkpoint has been canonically serialized or fingerprinted. A digest identifies content; it does not, by itself, prove who published it.
+
+### 3. AI-generated cryptographic parameters — 10%
+
+This is distinct from hashing model weights. The AI system may propose public candidates such as S-boxes, permutations or round constants; the candidate is only a research input.
+
+**Next gates:**
+1. Define the target primitive and threat model before generating candidates.
+2. Publish the generator, version, constraints, deterministic seed and fixed candidate set.
+3. Run structural checks (for example bijectivity where required, algebraic degree, differential/linear properties, cycle structure and implementation constraints as applicable to the primitive).
+4. Submit surviving candidates to independent cryptanalysis.
+5. Preserve rejected candidates and attack results; do not silently select only favorable outcomes.
+
+**Current boundary:** no accepted parameter set, complete cipher specification or independent security result exists. AI-generated candidates must not control live cryptographic behavior.
+
+### 4. GI-WIDEPIPE / GI-ULTRAPIPE — 5%
+
+These are long-horizon custom-cryptography targets, not implemented algorithms.
+
+**Next gates:**
+1. Choose one construction target; do not develop both in parallel at this stage.
+2. Define the primitive type, state transition, padding/encoding, output function, domain separation and keying model (if any).
+3. State the attacker model and concrete security goals.
+4. Analyze generic attacks, differential/linear structure, internal-state recovery, indifferentiability or other relevant construction-specific properties.
+5. Implement a transparent reference version and fixed test vectors.
+6. Require external cryptanalytic review before any security claim.
+
+**Current boundary:** state width and output width alone do not establish collision resistance, preimage resistance or security strength. Neither target has a complete public specification or proof.
+
+### 5. Integrated AI–GI–CRYPTO architecture — 10%
+
+The architecture is currently a separation-of-responsibilities proposal:
+
+- **AI layer:** research assistance, pattern analysis and candidate/hypothesis generation.
+- **GI/mathematical layer:** explicit state definitions, units, recurrence laws, stability analysis and deterministic state representation.
+- **Cryptographic layer:** deterministic, publicly specified hash and integrity operations with canonical inputs.
+
+**Next gates:**
+1. Version each layer's input/output schema.
+2. Define trust boundaries, provenance, error handling and reproducibility requirements.
+3. Make the cryptographic layer deterministic and independent of AI runtime decisions.
+4. Do not treat model weights or public fingerprints as entropy or secret keys.
+5. Integrate only already-tested module interfaces; preserve separate evidence and validation for each layer.
+6. Run an end-to-end reproducibility test and an independent architecture review.
+
+**Current boundary:** there is no versioned interface, common data contract or end-to-end running system. The integrated architecture is not accepted as final.
+
+## Recommended execution order
+
+This is a technical recommendation, not an authorization to open a locked phase.
+
+| Priority | Work | Reason | Exit criterion |
+|---:|---|---|---|
+| 0 | Close or progress independent review issues #4, #5 and #7 | Existing crypto and GI claims need independent scrutiny before more features accumulate | Separate review reports with reproducible findings; issues remain open until accepted |
+| 1 | Build AI model-fingerprint MVP for one checkpoint format | Best near-term path to a concrete, testable integrity tool using an existing hash primitive | Frozen schema v0.1, real checkpoint report, repeatable independent parse |
+| 2 | Run controlled CPU timing experiments on target hardware | Converts instrumentation from smoke-tested scaffolding into actual measurement evidence | Raw CSV + metadata + repeated sessions + analysis; no entropy claim without source assessment |
+| 3 | Close the original GI source and dimensional specification | The current scalar/candidate results cannot substitute for the incomplete full model | Recovered source definitions, units, state domains, time indexing and a closed recurrence |
+| 4 | Run AI-parameter generation as a bounded experiment; select one WidePipe target only after a threat model exists | Avoids speculative custom-crypto implementation without a falsifiable security target | Fixed public candidate set or complete primitive specification, then independent cryptanalysis |
+| 5 | Integrate AI–GI–CRYPTO only after module contracts stabilize | Prevents architecture integration from hiding incomplete components | Versioned contracts, end-to-end reproducibility, independent review |
+| 6 | Pursue direct oscillator/PLL measurements only with suitable instrumentation | Requires a distinct physical measurement setup and calibration | Calibrated phase-noise dataset and documented uncertainty |
+
+## Dependencies and non-equivalences
+
+- TupleHash availability does not imply that model fingerprinting is implemented; canonical serialization is still a separate dependency.
+- AI-generated cryptographic parameters are not the same as AI model-weight fingerprints.
+- CPU execution-time jitter is not direct oscillator/PLL phase noise.
+- A timestamp counter is not automatically a live core-frequency or PLL-phase measurement.
+- GI-WIDEPIPE / GI-ULTRAPIPE output widths do not prove their security.
+- The integrated AI–GI–CRYPTO architecture cannot be called operational until independently defined module interfaces and an end-to-end test exist.
+
+## Governance
+
+All work described here remains research preparation under existing controls. SHA-03 remains LOCKED, ARAKR training remains LOCKED, and final architecture acceptance remains reserved to the Kapitány. This roadmap does not change any phase lock or authorize a new agent.
