@@ -391,3 +391,25 @@ No SHA-03 or ARAKR training lock is changed by this note.
 16. Linux kernel `intel_pstate` documentation, diagnostics and trace events: https://docs.kernel.org/admin-guide/pm/intel_pstate.html
 17. Intel, *64 and IA-32 Architectures Software Developer's Manual*, TSC frequency and constant-TSC behavior (October 2024): https://cdrdv2-public.intel.com/835781/325462-sdm-vol-1-2abcd-3abcd-4.pdf
 18. Qaiss et al., *ML Models Are Not Ciphers: Power Analysis for Weight Extraction Is Harder Than You Think*, arXiv:2611.12532, 2026-11-09 (preprint): https://arxiv.org/abs/2611.12532
+
+
+## 11. Analyzer implementation and metadata-integrity status — 2026-12-07
+
+The RDTSCP measurement chain now has three distinct, merged components:
+
+1. `04_IMPLEMENTATIONS/Cpp/cpu_timing_probe.cpp` — records timestamp-counter deltas around a deterministic memory-access workload.
+2. `05_VALIDATION/validate_cpu_timing_probe.py` — checks the CSV schema and basic arithmetic consistency.
+3. `05_VALIDATION/analyze_cpu_timing_probe.py` — emits descriptive statistics and a JSON report, with SHA-256 checksums for both CSV and metadata sidecar.
+
+PR #56 added strict sidecar checks:
+- expected metadata schema;
+- RDTSCP support and valid invariant-TSC flag;
+- non-empty CPU brand and UTC timestamp;
+- integer and range checks for samples, warm-up, iterations per sample and working-set size;
+- sample count, iterations and working-set size must match the actual CSV;
+- malformed and duplicate metadata fields are rejected;
+- `metadata_consistency: PASS` is emitted only after these checks succeed.
+
+Twelve analyzer-specific regression tests passed in PR #56's Python Actions run #47721859201. The analyzer-enabled CPU smoke workflow #47721859131 passed on Linux/GCC and Windows/MSVC.
+
+**Interpretation boundary:** all of the above validates the measurement record and produces descriptive statistics only. It is not a randomness test, min-entropy estimate, SP 800-90B assessment, entropy conditioner, DRBG or cryptographic key generator. No measurement from the Kapitány's PC and no ARAKR entropy claim is recorded.
