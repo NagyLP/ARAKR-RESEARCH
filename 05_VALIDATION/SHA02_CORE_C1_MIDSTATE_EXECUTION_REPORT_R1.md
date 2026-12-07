@@ -48,3 +48,8 @@ The accessor patch is test-only instrumentation. It is not a Bitcoin Core API an
 ## Reproduction
 
 The dedicated GitHub Actions workflow is `.github/workflows/sha02-core-midstate.yml`. It verifies the upstream commit, applies a deterministic exact-anchor Python overlay to an ephemeral checkout, compiles the pinned Core `sha256.cpp` with the test-only macro, and executes the C++ test harness. The overlay aborts unless each expected upstream source anchor is present exactly once.
+
+
+## Failed initial attempt and correction — 2026-12-07
+
+The first runtime attempt returned `0eeae40fad8a06860422b1a5ccc2d0535e892b037badb3f4f5e70536a57b5346`, not C1. Investigation found the test fixture supplied only 60 explicit bytes to a 64-byte `std::array`; C++ value-initialized the remaining four bytes to zero. This was a test-fixture error, not a Core result. The harness now uses the same canonical **80-byte Genesis header array** as the already-merged CBlockHeader/PoW integration and explicitly passes its first 64 bytes. CI must demonstrate the corrected C1 value before this report can be treated as PASS.
