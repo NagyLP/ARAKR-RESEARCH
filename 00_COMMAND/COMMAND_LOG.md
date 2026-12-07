@@ -590,3 +590,18 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Estimate:** SHA-02 work-package completion updated from 80% to 82%; not a security score or production-readiness claim.
 - **Agent attempts:** @copilot Wave 1 prompt posted to Issue #7 and Wave 2 review prompt posted to PR #61. No Copilot session/assignment was confirmed; the GitHub assignee API returned 403. No active agent is claimed.
 - **Governance:** SHA-03 remains LOCKED; ARAKR training remains LOCKED; final architecture remains NOT ACCEPTED. No new custom agent was created or activated.
+
+
+## 2026-12-07 — PR #61 merged; SHA-02 C1 evidence committed to master
+
+- **PR:** [#61 — SHA-02: verify C1 from pinned Bitcoin Core internal midstate](https://github.com/NagyLP/ARAKR-RESEARCH/pull/61).
+- **Merge commit:** `7a5d7df7f710898b56000cf084efbde30723f9c1`.
+- **Final PR head:** `98278bfadcfe8b1464eb04d96e75a12521c3145c`.
+- **Merge authorization:** Kapitány explicitly authorized Pull–Compare–MERGE; the PR received the requested `Comment => MERGE` status comment before merge.
+- **Pull / compare:** branch was reviewed against current master. GitHub reported the PR mergeable with no conflicts.
+- **C1:** pinned Bitcoin Core v27.0 internal chaining state passed in C1 workflow #25; both one-shot and 13+51 buffered writes matched MASTER-R1 C1 exactly.
+- **All PR checks:** C1 #25, SHA-02 Core #103, full CBlockHeader #83, Python #519, TupleHash #33 and CPU timing #116 all SUCCESS. Linux/GCC and Windows/MSVC CPU smoke both passed.
+- **Post-merge checks:** Python suite #520 SUCCESS and CPU timing smoke #117 SUCCESS.
+- **SHA-02 estimate:** 82% scoped work-package completion; independent source audit Issue #7 and historic R8 provenance remain open.
+- **Copilot waves:** Wave 1 prompt on Issue #7 and Wave 2 review prompt on PR #61 were posted. No agent session or independent review was confirmed; the assignee API returned 403. No active Copilot session is claimed.
+- **Governance unchanged:** SHA-03 LOCKED; ARAKR training LOCKED; final architecture NOT ACCEPTED; no new custom agent was created or activated.

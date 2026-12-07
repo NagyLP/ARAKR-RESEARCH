@@ -6,7 +6,7 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt  
 **Status snapshot:** 2026-12-07 (Europe/Budapest)  
-**Baseline for this refresh:** `master` at `b404cd59812246f8159900668a76063a59162151` (PR #58 merged).
+**Master HEAD at snapshot:** `7a5d7df7f710898b56000cf084efbde30723f9c1` (PR #61 merged 2026-12-07).
 
 ---
 
@@ -271,7 +271,13 @@ PR #55 was closed without merging after PR #57 established the new master baseli
 - **#52** — Jitterentropy source classification correction and oscillator/PLL research distinction.
 - **#53** — CPU timing probe implementation, NIST source classification correction and AI-generated public parameter research.
 - **#54** — Descriptive CPU timing sample analysis and initial tests.
-- **#56** — CPU timing metadata-integrity checks and expanded regression tests.\n- **#57** — post-PR #56 repository documentation synchronization.
+- **#45** — native Bitcoin Core v27.0 Proof-of-Work runtime integration.
+- **#56** — CPU timing metadata-integrity checks and expanded regression tests.
+- **#57** — post-PR #56 repository documentation synchronization.
+- **#58** — post-PR #57 documentation synchronization.
+- **#59** — restore long-horizon research roadmap and synchronize proposal indexes.
+- **#60** — initial SHA-02 Core C1 midstate test scaffold; its first overlay/fixture was corrected by PR #61.
+- **#61** — direct pinned Core C1 midstate PASS, corrected SHA-02 audit and 82% status update.
 
 ## 5. Independent review queue
 
