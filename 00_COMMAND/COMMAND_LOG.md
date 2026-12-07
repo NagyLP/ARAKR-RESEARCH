@@ -646,3 +646,14 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - The full independent model-audit findings are in [Issue #67](https://github.com/NagyLP/ARAKR-RESEARCH/issues/67): `1/(8πG)` scalar-coupling normalization mismatch unless redefined; missing `(1+ξF²)Gμν` and derivative terms in metric field equation; Λ in field equation but not written action; incomplete Bianchi/conservation claim; metric signature ambiguity; Cauchy proxy mislabeled as Landau noise.
 - No scalar-tensor model/code/test change is merged; the failure is left visible. User/model decision and independent action variation remain required.
 - The ISR01 feature work and trace bundle remain merged. CL-007 remains OPEN_NOT_PROVEN and external proof review remains pending.
+
+
+## 2026-12-07 — PR #68 documentation sync and post-merge CI
+
+- PR #68 synchronized the post-PR #66 state and recorded the NIST FIPS 180-4 publication-status check. It was merged by rebase at 2026-12-07T22:14:07Z; resulting master HEAD: 0d6c9a84d3db949f07f7934fcaea9779b6711f3a.
+- PR-head validation: Python #47931647444 FAILED on the known scalar-tensor runaway (6 passed / 1 failed); TupleHash #47931647458, SHA-02 Core reference #47931647492, full CBlockHeader #47931647481, and CPU smoke #47931647413 SUCCESS.
+- Post-merge master Python run #47931825055 FAILED at the explicit pytest scalar-tensor step; dependency installation and 74 unittest-discovered tests passed. The test produced non-finite Inf values; ISR01 trace-generation/upload steps were skipped.
+- Post-merge master CPU smoke #47931824865 SUCCESS on Linux/GCC and Windows/MSVC.
+- Previously uploaded ISR01 artifact #16107323420 remains the artifact from successful run #47929012416; run #47931825055 did not regenerate it.
+- Issue #67 remains OPEN; no scalar-tensor model/code/test change was made. CL-007 remains OPEN_NOT_PROVEN and independent SHA-256 inverse proof review remains pending.
+- NIST reference update: current checked NIST publications index lists FIPS 180-4 as Final and contains no published FIPS 180-5 replacement; the 2023 revision announcement is not an issued replacement.
