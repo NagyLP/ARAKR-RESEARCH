@@ -357,7 +357,7 @@ Open review packets:
 
 - **Master baseline:** `b404cd59812246f8159900668a76063a59162151`, the PR #58 merge commit.
 - **PR #58:** merged; documentation-only. Its scope was the CPU-jitter research note, cryptography/implementation/validation indexes, and status synchronization.
-- **PR #58 verification at the recorded snapshot:** Python research workflow runs #475 and #476 completed successfully; CPU timing smoke run #72 completed successfully and run #73 was still in progress at the time of this read-back. Do not describe the in-progress run as passed.
+- **PR #58 verification at the recorded snapshot:** Python research workflow runs #475 and #476 completed successfully; CPU timing smoke runs #72 and #73 also completed successfully. All four recorded PR #58 push workflow runs are now SUCCESS.
 - **CPU timing research:** RDTSCP probe and descriptive analyzer are implemented. The 12 analyzer-specific tests and PR #56 Linux/GCC + Windows/MSVC smoke checks passed. No measurement from the Kapitány's PC and no ARAKR min-entropy estimate are recorded.
 - **AI model fingerprint:** requirements are documented, but no canonical schema, parser, real checkpoint fingerprint, signed manifest or independent parser exists.
 - **Long-horizon directions:** direct oscillator/PLL phase noise (5%), AI model-weight fingerprint (20%), AI-generated public parameters (10%), GI-WIDEPIPE/GI-ULTRAPIPE (5%), and integrated AI–GI–CRYPTO architecture (10%) remain separate active research proposals. See `09_RESEARCH_PROPOSALS/ARAKR_RESEARCH_ROADMAP_R1.md`.
