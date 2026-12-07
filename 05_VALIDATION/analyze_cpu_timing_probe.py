@@ -177,6 +177,7 @@ def analyze(path: Path) -> dict[str, Any]:
             "structural_csv": "PASS",
             "sample_index_sequence": "PASS",
             "single_run_configuration": "PASS",
+            "metadata_consistency": "PASS",
             "sample_count": row_count,
         },
         "measurement": {
