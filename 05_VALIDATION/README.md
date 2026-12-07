@@ -90,5 +90,5 @@ python3 05_VALIDATION/analyze_cpu_timing_probe.py cpu_timing_probe.csv --output 
 
 ## Scalar–tensor action and reduced-dynamics diagnostic — Issue #67
 
-- \`../01_GI_MATHEMATICS/SCALAR_TENSOR_VARIATION_AUDIT_R1.md\` records a conditional action variation, metric equation, dimensional audit, and exploratory comparison between the current probe sign and the action-derived sign under an explicit \((-+++)\) convention.
+- `../01_GI_MATHEMATICS/SCALAR_TENSOR_VARIATION_AUDIT_R1.md` records a conditional action variation, metric equation, dimensional audit, and exploratory comparison between the current probe sign and the action-derived sign under an explicit ((-+++)) convention.
 - This is a derivation/diagnostic note only. It does not patch the scalar-tensor model or convert its failed test into a pass.
