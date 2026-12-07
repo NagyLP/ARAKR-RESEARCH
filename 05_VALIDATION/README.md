@@ -69,4 +69,4 @@ python3 05_VALIDATION/analyze_cpu_timing_probe.py cpu_timing_probe.csv --output 
 
 ## PR #58 — documentation synchronization merged
 
-[PR #58](https://github.com/NagyLP/ARAKR-RESEARCH/pull/58) merged at `b404cd59812246f8159900668a76063a59162151`. At the recorded read-back, the Python research workflows had completed successfully, CPU timing run #72 was successful, and CPU timing run #73 remained in progress. The in-progress run is not counted as a pass. See [the longer-horizon research roadmap](../09_RESEARCH_PROPOSALS/ARAKR_RESEARCH_ROADMAP_R1.md) for phase-noise, model-fingerprint, AI-parameter, WidePipe and integrated-architecture status.
+[PR #58](https://github.com/NagyLP/ARAKR-RESEARCH/pull/58) merged at `b404cd59812246f8159900668a76063a59162151`. The Python research workflows #475 and #476 completed successfully, and CPU timing smoke runs #72 and #73 also completed successfully. See [the longer-horizon research roadmap](../09_RESEARCH_PROPOSALS/ARAKR_RESEARCH_ROADMAP_R1.md) for phase-noise, model-fingerprint, AI-parameter, WidePipe and integrated-architecture status.
