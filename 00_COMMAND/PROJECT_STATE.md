@@ -1,6 +1,6 @@
 # ARAKR Project State
 
-**Snapshot date:** 2026-12-05 (Europe/Budapest)  
+**Snapshot date:** 2026-12-07 (Europe/Budapest)  
 **Governance baseline:** MASTER-R1, 2026-12-04  
 **Project lead:** Kapitány  
 **Execution role:** Elsőtiszt
@@ -290,3 +290,19 @@ Open review packets:
 - **GI DYN-003:** EXECUTED_TEST / CI_PASS. This is synthetic regression evidence, not empirical validation or independent mathematical review.
 - **Independent review:** Issue #5 remains OPEN / UNASSIGNED.
 - **Phase locks:** SHA-03 and ARAKR training remain LOCKED.
+
+
+## 2026-12-07 — Current verified repository snapshot
+
+- **Observed master HEAD:** `7abafab2525dec9873071928687a59370c2f0a86`.
+- **PRs #50, #51, #52 and #53:** all observed MERGED. PR #53 merged CPU timing instrumentation, Linux/GCC and Windows/MSVC smoke workflows, corrected source classification, APERF/MPERF guidance, and the separate AI-generated public-parameter workstream.
+- **Post-merge Actions:** Python research suite run [#47579690397](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47579690397) SUCCESS; CPU timing probe run [#47579690386](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47579690386) SUCCESS, including Linux/GCC smoke and Windows/MSVC compile/CLI smoke.
+- **Open PRs at the time of this snapshot:** none.
+- **Independent review queue:** Issues #4 (Keccak/TupleHash), #5 (GI mathematics), and #7 (SHA-02) remain OPEN / UNASSIGNED. Existing Copilot profile authorization is not proof of an active session; no reviewer session or completed external audit is claimed.
+- **Current development branch:** `research/cpu-timing-analysis-r1`, created from the observed master HEAD above.
+- **New development:** `05_VALIDATION/analyze_cpu_timing_probe.py` adds descriptive sample statistics, lag-1 adjacent-sample correlation, AUX diagnostics, source-file SHA-256 checksums and JSON reporting. `05_VALIDATION/test_analyze_cpu_timing_probe.py` adds seven targeted tests. Seven tests passed locally in the development environment; branch CI is pending.
+- **Workflow extension:** `.github/workflows/cpu-timing-probe-smoke.yml` now runs the analyzer and includes its JSON report in the smoke artifact. This extension is on the development branch, not yet part of master.
+- **No new hardware result:** no measurement from the Kapitány's own PC has been collected. Existing smoke samples are software/build evidence only.
+- **Interpretation boundary:** the new analyzer is descriptive. It is not a randomness test, min-entropy estimator, SP 800-90B assessment, RNG, conditioner, DRBG or cryptographic key generator.
+- **Phase locks:** SHA-03 and ARAKR training remain LOCKED; final architecture remains NOT ACCEPTED. Existing scoped Copilot authorization and the prohibition on creating new agent profiles remain unchanged.
+- **Git operation boundary:** changes are made through the GitHub integration. No native local `git pull` is claimed.
