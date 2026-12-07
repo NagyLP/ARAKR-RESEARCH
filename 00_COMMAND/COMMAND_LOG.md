@@ -520,3 +520,15 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Documentation synchronized on the branch:** root README, `00_COMMAND/PROJECT_STATE.md`, `00_COMMAND/PHASE_LOCKS.md`, `02_CRYPTOGRAPHY/README.md`, `02_CRYPTOGRAPHY/CPU_CLOCK_JITTER_ENTROPY_RESEARCH_R1.md`, `04_IMPLEMENTATIONS/README.md`, and `05_VALIDATION/README.md`.
 - **No claims:** no ARAKR min-entropy estimate, randomness qualification, SP 800-90B assessment, user's-PC measurement, RNG, key generation, or cryptographic security claim.
 - **Governance:** SHA-03, ARAKR training and final architecture acceptance remain unchanged/locked as documented.
+
+
+## 2026-12-07 — PR #54 merged during documentation synchronization
+
+- **Observed event:** the Kapitány merged PR #54 while the assistant's documentation synchronization was in progress.
+- **PR #54:** `research/cpu-timing-analysis-r1`; merged to master at `b0a6b6c1feaa80115b51187006e0e866410c1466`.
+- **Merged content:** `analyze_cpu_timing_probe.py`, seven unit tests, and CPU smoke workflow execution/artifact upload.
+- **Validation:** PR Python #47721243715, CPU smoke #47721243467, SHA-02 #47721243554, full-header #47721243466, TupleHash #47721243506 all SUCCESS. Post-merge Python #47721259946 and CPU smoke #47721260086 SUCCESS.
+- **Documentation branch:** continued from the merged head's ancestry and retains only documentation modifications relative to current master.
+- **PR #55:** opened and retitled as a documentation-only synchronization; see https://github.com/NagyLP/ARAKR-RESEARCH/pull/55.
+- **PR #55 last observed CI:** Python #47721362265 SUCCESS; SHA-02 #47721362214 SUCCESS; full-header #47721362329 SUCCESS; TupleHash #47721362258 SUCCESS; Linux/GCC CPU smoke sub-job SUCCESS; Windows/MSVC sub-job still in progress at that read.
+- **No merge action taken on PR #55.**
