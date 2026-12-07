@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD at this snapshot: `7a5d7df7f710898b56000cf084efbde30723f9c1` (PR #61 merge; verified 2026-12-07).
+- Master HEAD at this snapshot: `df82cd39c1e0ac61adbd4553e864e0855f95ee7d` (PR #63 merge; verified 2026-12-07).
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -42,6 +42,8 @@
 | #59 | Restore long-horizon research roadmap and synchronize proposal indexes | `8a251e393253bba616de40652e75af2cdcc4372a` | MERGED |
 | #60 | Initial SHA-02 Core C1 midstate scaffold (corrected by PR #61) | `8a1e1dea6349fe097aa23df12d3112cfac385138` | MERGED / SUPERSEDED BY #61 |
 | #61 | Native Core C1 midstate verification and SHA-02 audit/status correction | `7a5d7df7f710898b56000cf084efbde30723f9c1` | MERGED |
+| #62 | Post-SHA-02 documentation synchronization | `bdd67a06abc6be87acfc8daa83dcbba032637a4d` | MERGED |
+| #63 | Extended field-theory specification and scalar-tensor probe | `df82cd39c1e0ac61adbd4553e864e0855f95ee7d` | MERGED / PROPOSED RESEARCH ONLY |
 
 ## Current research status
 
@@ -54,6 +56,10 @@
 | SHA-02 C1 from native Core internal state | EXECUTED / PASS; pinned Core `CSHA256` internal state matches MASTER-R1 C1 (dedicated CI run #14) |
 | SHA-02 192-round archive | EXECUTED / ARCHIVED; deterministic CSV and compressed record committed; Issue #13 completed |
 | SHA-02 independent source/implementation review | OPEN / UNASSIGNED (Issue #7) |
+| ISR01 single SHA-256 round inversion | DERIVATION SPECIFIED; 9 local tests PASS; independent proof review pending |
+| ISR01 fixed 64-round working-state schedule | COMPOSITION OF BIJECTIONS; bidirectional tests PASS; independent proof review pending |
+| SHA-256 compression bijectivity in initial chaining state | OPEN / NOT PROVEN (CL-007); feed-forward operand depends on the initial state |
+| ISR01-1.0 trace bundle | IMPLEMENTED; 4 local schema/integrity tests PASS; CI validation pending PR |
 | Original GI recurrence transcription | RECORDED from MASTER-R1 |
 | GI dimensional analysis | PRELIMINARY / CONDITIONAL |
 | GI full-system stability | NOT PROVEN |
@@ -130,6 +136,16 @@ Open review packets:
 - ARAKR training: LOCKED.
 - New agent activation: no additional agent sessions verified active; profile activation is subject to Kapitány authorization.
 - Final architecture: NOT ACCEPTED; acceptance reserved to Kapitány.
+
+## ISR01 evidence update — 2026-12-07
+
+- Branch: `research/isr01-round-inversion-trace-r1`, created from master `df82cd39c1e0ac61adbd4553e864e0855f95ee7d`.
+- Added `ROUND_INVERSION_PROOF.md`, `TRACE_FORMAT.md`, and `ISR01_CLAIM_REGISTER.csv` under `02_CRYPTOGRAPHY/SHA256d/`.
+- Added Python fixed-round forward/inverse and fixed-schedule code; 9 local tests passed, including 2,048 deterministic random single-round states, both inverse identities, SHA-256 known-answer examples, padding boundaries and Genesis references.
+- Added ISR01-1.0 generator/validator; 4 local tests passed. It recomputes the Genesis input, message schedule, K, T1/T2, state transitions, feed-forward and integrity checks.
+- CL-007 remains OPEN_NOT_PROVEN. The proof does not establish compression bijectivity in the initial chaining value.
+- The 192-round legacy CSV/JSONL trace is preserved; it is not historical R8 recovery or a full Core internal-state dump.
+- GitHub Actions validation and independent mathematical review remain pending. No master merge or governance-lock change is performed by this branch.
 
 ## Next work
 

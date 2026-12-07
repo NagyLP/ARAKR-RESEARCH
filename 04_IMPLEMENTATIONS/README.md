@@ -9,7 +9,9 @@ This directory contains reference and experimental code. Experimental implementa
 - **CPU timing descriptive analyzer:** `../05_VALIDATION/analyze_cpu_timing_probe.py`; strict metadata/CSV consistency checks and JSON report; 12 analyzer regression tests.
 - **Keccak-f[1600], SHAKE256 and TupleHash256 reference:** `Python/keccak_ref.py`.
 - **GI recurrence probe:** `Python/gi_recurrence_probe.py`.
-- **SHA-02 Genesis and 192-round trace tooling:** Python/C++ sources indexed in the SHA-02 validation reports under `../05_VALIDATION/`.
+- **SHA-02 Genesis and 192-round trace tooling:** `Python/sha02_round_trace.py`, `Python/sha02_192_round_trace.py`, and the C++ cross-check source.
+- **SHA-256 fixed-round inverse:** `Python/sha256_round_inverse.py`; reversible only for fixed W/K at each round and for a fixed 64-word schedule. It does not invert the full feed-forward compression.
+- **ISR01-1.0 trace bundle:** `Python/sha02_isr01_trace.py`; generates/validates three per-compression JSONL files, schedule records, summaries, manifest and checksums.
 
 ## Language layout
 

@@ -6,7 +6,7 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt  
 **Status snapshot:** 2026-12-07 (Europe/Budapest)  
-**Master HEAD at snapshot:** `7a5d7df7f710898b56000cf084efbde30723f9c1` (PR #61 merged 2026-12-07).
+**Master HEAD at snapshot:** `df82cd39c1e0ac61adbd4553e864e0855f95ee7d` (PR #63 merge; branch base for the ISR01 work recorded separately below).
 
 ---
 
@@ -26,7 +26,7 @@ A work package is more complete when its source basis, specification, implementa
 
 | Research direction | Estimated progress | Current state | Main remaining gate |
 |---|---:|---|---|
-| SHA-02 Bitcoin Core / SHA-256d / PoW | **82%** | Native source path, PoW boundaries and Core-internal C1 midstate pass; Genesis and 192-round CSV/JSONL trace archived | Independent source audit, historic R8 provenance; full Bitcoin Core node build remains outside current scope |
+| SHA-02 Bitcoin Core / SHA-256d / PoW | **82%** | Native source path, PoW boundaries and Core-internal C1 midstate pass; Genesis and 192-round CSV/JSONL trace archived; ISR01 fixed-round inverse and trace schema implemented on a review branch | Independent source audit, historic R8 provenance, independent proof review; CL-007 compression-bijection question remains open |
 | SHAKE256 / TupleHash256 | **75%** | Python reference, NIST vectors, tuple-boundary tests, PyCryptodome 4.7.0 cross-check pass | Full Keccak-f audit, complete padding/suffix/XOF review, independent reviewer |
 | GI scalar I-branch | **80%** | Exact finite-sum solution and multiplier boundaries derived and regression-tested | Recover full source dependencies and validate the scalar assumptions against the original model |
 | GI candidate coupled closure | **65%** | Conditional 4×4 matrix and instability theorem derived; edge cases and proof limits documented | Independent mathematical review and source-backed closure |
@@ -70,10 +70,14 @@ For the five longer-horizon directions—direct oscillator/PLL phase noise, AI m
 
 - Independent source-level review requested in [Issue #7](https://github.com/NagyLP/ARAKR-RESEARCH/issues/7).
 - Authentic provenance/recovery of the original historic 192-round R8 record.
+- ISR01 proves only the fixed-W/K single-round and fixed-schedule 64-round working-state bijections. It does not prove complete compression bijectivity in the initial chaining state; CL-007 remains OPEN_NOT_PROVEN.
 - The Core-internal C1 readback is now executed and passed in the dedicated test-only workflow; see `05_VALIDATION/SHA02_CORE_C1_MIDSTATE_EXECUTION_REPORT_R1.md`.
 - The full Bitcoin Core node is not built or run; the selected pinned translation units and the actual header/PoW path are tested.
 
 Primary files:
+- `02_CRYPTOGRAPHY/SHA256d/ROUND_INVERSION_PROOF.md` — fixed-W/K round and schedule proof; CL-007 excluded.
+- `02_CRYPTOGRAPHY/SHA256d/TRACE_FORMAT.md` — ISR01-1.0 trace schema.
+- `02_CRYPTOGRAPHY/SHA256d/ISR01_CLAIM_REGISTER.csv` — 17-item evidence register.
 - `02_CRYPTOGRAPHY/SHA256d/SHA02_SOURCE_AUDIT_BTC_V27.md`
 - `05_VALIDATION/SHA02_POW_RUNTIME_EXECUTION_REPORT_2026-12-05.md`
 - `05_VALIDATION/SHA02_192_ROUND_TRACE_REPORT_2026-12-05.md`
@@ -278,6 +282,8 @@ PR #55 was closed without merging after PR #57 established the new master baseli
 - **#59** — restore long-horizon research roadmap and synchronize proposal indexes.
 - **#60** — initial SHA-02 Core C1 midstate test scaffold; its first overlay/fixture was corrected by PR #61.
 - **#61** — direct pinned Core C1 midstate PASS, corrected SHA-02 audit and 82% status update.
+- **#62** — post-SHA-02 documentation synchronization.
+- **#63** — extended field-theory specification and scalar-tensor probe (proposed research; not a validated physical theory).
 
 ## 5. Independent review queue
 
@@ -353,3 +359,8 @@ Each experiment must record:
 Prefer falsifiable claims, reproducible experiments, explicit uncertainty and independent validation. Preserve original definitions and reference values. Record revisions as new versions rather than silently overwriting the baseline.
 
 **This README is a live research-status snapshot, not a claim that the ARAKR architecture is complete or production-ready.**
+
+
+## ISR01 branch update — 2026-12-07
+
+The review branch `research/isr01-round-inversion-trace-r1` adds the fixed-round inverse implementation, proof scope correction, 17-claim register and ISR01-1.0 trace generator/validator. Local test results are recorded in `05_VALIDATION/ISR01_EXECUTION_REPORT_R1.md`; GitHub Actions and independent review remain separate gates. This work has not been merged into master at the time of this snapshot.
