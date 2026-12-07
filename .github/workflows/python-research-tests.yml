@@ -30,3 +30,19 @@ jobs:
         env:
           PYTHONPATH: 04_IMPLEMENTATIONS/Python
         run: python -m unittest discover -s 05_VALIDATION -p "test_*.py" -v
+
+      - name: Generate ISR01 Genesis SHA-256d trace bundle
+        env:
+          PYTHONPATH: 04_IMPLEMENTATIONS/Python
+        run: >-
+          python 04_IMPLEMENTATIONS/Python/sha02_isr01_trace.py
+          --output-dir build/isr01-genesis-trace
+          --source-revision "$GITHUB_SHA"
+
+      - name: Upload ISR01 trace bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: isr01-genesis-trace-${{ github.sha }}
+          path: build/isr01-genesis-trace/
+          if-no-files-found: error
+          retention-days: 90

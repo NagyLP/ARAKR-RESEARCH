@@ -1,0 +1,18 @@
+claim_id,claim,category,required_evidence,status,acceptance
+CL-001,"SHA-256 uses 32-bit modular arithmetic",SOURCE_FACT,"NIST FIPS 180-4 §§3.2, 6.2",REFERENCE_VERIFIED,REFERENCE_CHECKED
+CL-002,"SHA-256 has 64 compression rounds",SOURCE_FACT,"NIST FIPS 180-4 §6.2",REFERENCE_VERIFIED,64_ROUNDS_CONFIRMED
+CL-003,"The message schedule contains 64 words",DERIVATION,"FIPS 180-4 §6.2; tested message_schedule_words() implementation",EXECUTED_PASS,64_WORD_AGREEMENT
+CL-004,"Each round is bijective for fixed W and K",DERIVATION,"ROUND_INVERSION_PROOF.md; both inverse identities; edge and deterministic random-state tests",PROOF_SPECIFIED_TESTED,INDEPENDENT_PROOF_REVIEW_PENDING
+CL-005,"The 64-round working-state transformation is bijective for a fixed schedule",DERIVATION,"Composition of 64 round bijections; forward/inverse fixed-schedule tests",PROOF_SPECIFIED_TESTED,INDEPENDENT_PROOF_REVIEW_PENDING
+CL-006,"Feed-forward addition is bijective when one operand is independently fixed",DERIVATION,"Modular addition/subtraction proof; dependency limitation in ROUND_INVERSION_PROOF.md",DERIVED_SCOPE_LIMITED,FIXED_OTHER_OPERAND_ONLY
+CL-007,"Compression is bijective in its initial chaining state for a fixed block",DERIVATION,"Requires a proof or concrete counterexample for H -> H + R_M(H); round bijection alone is insufficient",OPEN_NOT_PROVEN,DO_NOT_ACCEPT_FROM_CURRENT_PROOF
+CL-008,"Genesis C1 matches Bitcoin Core",EXECUTED_TEST,"SHA02_CORE_C1_MIDSTATE_EXECUTION_REPORT_R1.md; pinned Core internal C1 readback workflow",EXECUTED_PASS,EXACT_AGREEMENT
+CL-009,"All Genesis intermediate states match between Python and C++ trace generators",EXECUTED_TEST,"SHA02_192_ROUND_CPP_CROSSCHECK_REPORT_R1.md; 192 records compared byte-for-byte",EXECUTED_CROSSCHECK,EXTERNAL_SOURCE_REVIEW_STILL_PENDING
+CL-010,"Genesis SHA-256 matches the reference digest",EXECUTED_TEST,"sha256_digest(); hashlib comparison; Genesis C2 reference",EXECUTED_PASS,EXACT_AGREEMENT
+CL-011,"Genesis SHA-256d matches the reference digest",EXECUTED_TEST,"sha256_digest(); hashlib comparison; Genesis C3 and displayed hash",EXECUTED_PASS,EXACT_AGREEMENT
+CL-012,"Selected SHA-256 known-answer examples match",EXECUTED_TEST,"Empty, abc and multi-block examples; padding-boundary parity against hashlib",EXECUTED_PASS,ALL_SELECTED_VECTORS_PASS
+CL-013,"The avalanche distribution is consistent with the ideal reference model",HYPOTHESIS,"Preregistered statistical analysis",OPEN,STATISTICAL_REVIEW
+CL-014,"SHA-256 internally generates random numbers",HYPOTHESIS,"No such mechanism established",NOT_SUPPORTED,DO_NOT_ASSERT
+CL-015,"Arbitrary SHA-256d preimages can be recovered",OPEN_QUESTION,"Requires a general cryptanalytic breakthrough",OPEN,NO_EXISTING_PROOF
+CL-016,"Python and C++ traces agree as separate implementations",EXECUTED_TEST,"Separate Python/C++ implementations; exact CSV equality and SHA-256 checksum comparison",EXECUTED_CROSSCHECK,EXTERNAL_REVIEW_PENDING
+CL-017,"The trace artifacts are reproducible",EXECUTED_TEST,"Deterministic regeneration, committed trace comparison and integrity checks",EXECUTED_PASS,REPRODUCIBILITY_AUDIT

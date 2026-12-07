@@ -605,3 +605,16 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **SHA-02 estimate:** 82% scoped work-package completion; independent source audit Issue #7 and historic R8 provenance remain open.
 - **Copilot waves:** Wave 1 prompt on Issue #7 and Wave 2 review prompt on PR #61 were posted. No agent session or independent review was confirmed; the assignee API returned 403. No active Copilot session is claimed.
 - **Governance unchanged:** SHA-03 LOCKED; ARAKR training LOCKED; final architecture NOT ACCEPTED; no new custom agent was created or activated.
+
+
+## 2026-12-07 — ISR01 fixed-round inversion and trace-schema implementation
+
+- **Instruction:** Kapitány supplied `TRACE_FORMAT.md`, `ROUND_INVERSION_PROOF.md`, and a 17-claim register in the task message, and requested a deep audit and repository update.
+- **Verified master baseline:** `df82cd39c1e0ac61adbd4553e864e0855f95ee7d` (PR #63); branch `research/isr01-round-inversion-trace-r1`.
+- **Proof correction:** the inverse for one SHA-256 round is valid when W and K are fixed; composition proves the fixed-schedule 64-round working-state map is bijective. The prior inference from fixed-operand feed-forward addition to complete compression bijectivity was invalid because the final working state depends on the initial chaining state. CL-007 is OPEN_NOT_PROVEN.
+- **Code added:** fixed-W/K forward and inverse round functions, fixed-schedule inverse, reference SHA-256 compression/digest, ISR01-1.0 Genesis run generator and fail-fast validator.
+- **Tests:** 9 round/digest/Genesis tests and 4 ISR01 schema/integrity tests passed locally. This is not an independent mathematical review.
+- **Artifacts/documents added:** `ROUND_INVERSION_PROOF.md`, `TRACE_FORMAT.md`, `ISR01_CLAIM_REGISTER.csv`, Python implementation, tests and execution report.
+- **Existing 192-round archive:** retained unchanged; it is not historical R8 recovery or a direct Bitcoin Core internal 192-round dump.
+- **C1 status correction:** the pinned Core internal C1 readback was already executed successfully in PR #61; the old cryptography index incorrectly still listed it as pending and is corrected here.
+- **Master:** unchanged. PR-head Actions and independent review remain pending. SHA-03 and ARAKR training locks remain unchanged; final architecture remains NOT ACCEPTED.

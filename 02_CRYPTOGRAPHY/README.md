@@ -12,7 +12,16 @@ Pinned Bitcoin Core source: `d82283950f5ff3b2116e705f931c6e89e5fdd0be`.
 - Native C++ integration executes the pinned `CBlockHeader::GetHash()`, `HashWriter`, `CSHA256`, compact target decoding and `CheckProofOfWork()` paths.
 - Deterministic 192-round reconstruction archived and cross-checked byte-for-byte with C++.
 
-**Open:** independent source audit [Issue #7](https://github.com/NagyLP/ARAKR-RESEARCH/issues/7), authentic provenance of the historic R8 record, and recovery of C1 from Bitcoin Core's private internal SHA-256 state. The full Bitcoin Core node is not built.
+**Open:** independent source audit [Issue #7](https://github.com/NagyLP/ARAKR-RESEARCH/issues/7) and authentic provenance of the historic R8 record. Pinned Core `CSHA256` internal C1 readback has executed and passed; see `../05_VALIDATION/SHA02_CORE_C1_MIDSTATE_EXECUTION_REPORT_R1.md`. The full Bitcoin Core node is not built.
+
+### SHA-256 fixed-round inversion and ISR01
+
+- The fixed-W/K single-round transformation has an explicit inverse. Composition gives a bijective 64-round working-state transformation for a fixed schedule.
+- This does **not** prove complete SHA-256 compression bijectivity in the initial chaining state. The feed-forward second operand depends on that state; CL-007 remains OPEN_NOT_PROVEN.
+- Proof: `SHA256d/ROUND_INVERSION_PROOF.md`. Code: `../04_IMPLEMENTATIONS/Python/sha256_round_inverse.py`.
+- ISR01-1.0 schema and generator: `SHA256d/TRACE_FORMAT.md` and `../04_IMPLEMENTATIONS/Python/sha02_isr01_trace.py`.
+- Claim ledger: `SHA256d/ISR01_CLAIM_REGISTER.csv`.
+- The older 192-round CSV/JSONL archive remains a different format and does not establish historic R8 provenance or a direct Core-internal 192-round trace.
 
 ### SHAKE256 / Keccak-f[1600]
 

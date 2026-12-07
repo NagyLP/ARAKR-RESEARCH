@@ -154,3 +154,13 @@ SHA-02 workflow run #47564294529 passed all five jobs, including the C++ trace c
 - Regression tests compare the closed form to iterative output and check beta=0 constant-I and beta<0 contraction boundaries under zero external forcing.
 - CI: PR Python #47571097659 SUCCESS (44 tests); SHA-02 #47571097698 5/5 SUCCESS; full-header #47571097743 SUCCESS; post-merge Python #47571182193 SUCCESS (44 tests).
 - **Review status:** OPEN / UNASSIGNED. Independently check the recurrence algebra, assumption sufficiency, boundary interpretation and floating-point tests. No active Copilot session is verified.
+
+
+## ISR01 — SHA-256 round-inversion mathematics
+
+- **Target:** `02_CRYPTOGRAPHY/SHA256d/ROUND_INVERSION_PROOF.md`
+- **Claim scope:** CL-004 single round for fixed W/K and CL-005 fixed schedule composition.
+- **Explicit exclusion:** CL-007 complete compression bijectivity in the initial chaining state. The supplied proof does not establish this property.
+- **Required review:** independently rederive the inverse algebra; check both identities; assess modular arithmetic and dependencies; state whether any hidden assumptions remain.
+- **Acceptance evidence:** reviewer identity, independent derivation, exact tested commit, commands/results and a separate review note or PR.
+- **Status:** OPEN / UNASSIGNED. Local tests and GitHub CI are not independent mathematical review.

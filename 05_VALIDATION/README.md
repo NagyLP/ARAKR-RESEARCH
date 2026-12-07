@@ -1,7 +1,7 @@
 # Validation
 
 **Documentation snapshot:** 2026-12-07  
-**Baseline for this refresh:** `b404cd59812246f8159900668a76063a59162151` (PR #58 merge)
+**Master baseline for this refresh:** `df82cd39c1e0ac61adbd4553e864e0855f95ee7d` (PR #63 merge); ISR01 changes are on a review branch until merged.
 
 ## Evidence labels
 
@@ -30,6 +30,13 @@
 - **GI:** recurrence and boundary tests are executed. These are synthetic mathematical tests, not empirical validation of the original full GI model. Independent mathematical review remains open in [Issue #5](https://github.com/NagyLP/ARAKR-RESEARCH/issues/5).
 - **AI model fingerprint:** architecture and canonical-serialization requirements are documented; no real checkpoint fingerprint has been executed.
 - **Direct oscillator / PLL phase noise:** no calibrated physical measurement has been performed.
+
+## ISR01 — SHA-256 fixed-round inversion and trace format
+
+- `test_sha256_round_inverse.py`: **9 local tests passed**. Coverage: all 64 K constants, deterministic W values, edge states, 2,048 deterministic random round states, both inverse identities, fixed-schedule 64-round inverse, 64-word schedule, selected SHA-256 known-answer examples, padding-boundary parity against `hashlib`, and Genesis C1/C2/C3 references.
+- `test_sha02_isr01_trace.py`: **4 local tests passed**. The ISR01 validator checks exact Genesis input bytes, three 64-round compression files, message schedules, K, T1/T2, round transitions, feed-forward, manifest/checksum integrity and S64/feed-forward distinction.
+- Mathematical boundary: the round and fixed-schedule working-state maps are bijective for fixed W/K. Complete compression bijectivity in the initial chaining value is **not proven**; CL-007 remains OPEN_NOT_PROVEN.
+- These are local results at the branch baseline. PR-head GitHub Actions and independent proof review remain separate validation gates. See `ISR01_EXECUTION_REPORT_R1.md`.
 
 ## CPU timing probe — instrumentation status
 
