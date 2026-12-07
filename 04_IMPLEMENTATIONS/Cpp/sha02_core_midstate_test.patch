@@ -1,7 +1,10 @@
 diff --git a/src/crypto/sha256.h b/src/crypto/sha256.h
 --- a/src/crypto/sha256.h
 +++ b/src/crypto/sha256.h
-@@
+@@ -23,5 +23,9 @@
+     CSHA256();
+     CSHA256& Write(const unsigned char* data, size_t len);
+     void Finalize(unsigned char hash[OUTPUT_SIZE]);
      CSHA256& Reset();
 +#if defined(ARAKR_SHA256_TEST_ACCESSOR)
 +    /** Test-only: export the chaining state after complete input blocks. */
@@ -11,7 +14,7 @@ diff --git a/src/crypto/sha256.h b/src/crypto/sha256.h
 diff --git a/src/crypto/sha256.cpp b/src/crypto/sha256.cpp
 --- a/src/crypto/sha256.cpp
 +++ b/src/crypto/sha256.cpp
-@@
+@@ -745,7 +745,22 @@
  CSHA256& CSHA256::Reset()
  {
      bytes = 0;
