@@ -198,6 +198,25 @@ Parameters: $F_0=1$, $\dot F_0=0$, $m^2=0.1$, $\lambda=0.01$, reduced $\kappa=0.
 
 This is one seeded trajectory, not a stability proof. The coupling value is a reduced comparison coefficient, not a value derived from the action's $\xi$. The stochastic law is still a Cauchy proxy, not a Landau sampler.
 
+The following minimal recurrence reproduces the reported conditional path. It intentionally uses a reduced coefficient κ=0.5; it is not the physical action coefficient ξ unless the missing normalization is specified.
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(123)
+F, dF = 1.0, 0.0
+values = []
+for _ in range(500):
+    values.append(F)
+    eta = 0.01 * np.tan(rng.uniform(-np.pi / 2, np.pi / 2))
+    R = -F
+    acceleration = -(0.1 * F + 0.01 * F**3) + 0.5 * R * F - eta
+    F = F + dF * 0.01
+    dF = dF + acceleration * 0.01
+values = np.asarray(values)
+print(values.min(), values.max(), F, dF, np.isfinite(values).all())
+```
+
 A separate no-noise velocity-Verlet check of the conditional reduced equation used $F_0=1$, $\dot F_0=0$, $\kappa=0.5$, $m^2=0.1$, and $\lambda=0.01$. At $dt=0.01$ over 500 steps, $F$ stayed in approximately $[-3.0882,1]$ and the numerically computed energy ranged from 0.2191634 to 0.2194366. At $dt=0.005$, the range was approximately $[-3.1032,1]$ and energy ranged from 0.2191658 to 0.2192355. The smaller step reduced the observed energy drift. The opposite-sign no-noise trajectory ran away in the same comparison. These are exploratory integrator checks, not CI tests or physical validation.
 
 ## 8. Additional model/specification mismatches
