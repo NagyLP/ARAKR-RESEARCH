@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master baseline before SHA-02 C1 PR #61: `8a1e1dea6349fe097aa23df12d3112cfac385138` (PR #59 merge; verified 2026-12-07). PR #61 is the active SHA-02 C1 verification branch at this snapshot.
+- Master HEAD at this snapshot: `7a5d7df7f710898b56000cf084efbde30723f9c1` (PR #61 merge; verified 2026-12-07).
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -37,6 +37,11 @@
 | #36 | Conditional exponential I-branch recurrence probe and regression tests | `f2e4918a9d59a8e2ac443bc4961064fd4f8ec23b` | MERGED (owner merge) |
 | #37 | Record executed CI evidence for GI I-branch regression tests | `d963f7b03c983bbc61f5bc52efcab2dac029657c` | MERGED |
 | #42 | Exact I-branch recurrence solution, induction proof, and beta-boundary tests | `06d48503296fdae3f3514f3bf3c386c965c8a799` | MERGED |
+| #45 | SHA-02 native Bitcoin Core SetCompact / CheckProofOfWork runtime integration | `2fd6d2ae16185b2aca62655596608880c3d3a604` | MERGED |
+| #58 | Documentation synchronization after CPU timing analyzer hardening | `b404cd59812246f8159900668a76063a59162151` | MERGED |
+| #59 | Restore long-horizon research roadmap and synchronize proposal indexes | `8a251e393253bba616de40652e75af2cdcc4372a` | MERGED |
+| #60 | Initial SHA-02 Core C1 midstate scaffold (corrected by PR #61) | `8a1e1dea6349fe097aa23df12d3112cfac385138` | MERGED / SUPERSEDED BY #61 |
+| #61 | Native Core C1 midstate verification and SHA-02 audit/status correction | `7a5d7df7f710898b56000cf084efbde30723f9c1` | MERGED |
 
 ## Current research status
 
@@ -373,6 +378,18 @@ Open review packets:
 - **Runner/toolchain:** Ubuntu 26.04, Linux x86_64, GCC 15.2.0.
 - **Observed Core internal state:** one-shot and 13+51 buffered writes both returned `bc909a336358bff090ccac7d1e59caa8c3c8d8e94f0103c896b187364719f91b`, matching the immutable MASTER-R1 C1 value.
 - **Other PR #61 CI:** SHA-02 reference #99, full CBlockHeader integration #79, Python #508, TupleHash independent cross-check #29, CPU timing Linux/GCC + Windows/MSVC #105 — all SUCCESS.
-- **PR:** [#61 — SHA-02 C1 native Core midstate verification](https://github.com/NagyLP/ARAKR-RESEARCH/pull/61). At this project-state snapshot it is OPEN / MERGEABLE / not yet merged.
+- **PR:** [#61 — SHA-02 C1 native Core midstate verification](https://github.com/NagyLP/ARAKR-RESEARCH/pull/61). MERGED at `7a5d7df7f710898b56000cf084efbde30723f9c1`.
 - **Remaining:** independent source audit Issue #7 remains OPEN / UNASSIGNED; historic R8 provenance remains unresolved; complete node build is not claimed.
 - **Research estimate:** SHA-02 work-package progress updated from 80% to **82%**. This is a scoped engineering-completion estimate, not confidence, security strength or production readiness.
+
+
+## Current verified master state after PR #61 — 2026-12-07
+
+- **Master HEAD:** `7a5d7df7f710898b56000cf084efbde30723f9c1`, merge commit for PR #61.
+- **PR #61:** MERGED; current root README and SHA-02 audit record the 82% scoped estimate and native Core C1 result.
+- **Post-merge Actions:** Python suite #520 SUCCESS; CPU timing probe build/smoke #117 SUCCESS (Linux/GCC and Windows/MSVC).
+- **PR-required Actions on the merged head:** C1 #25, SHA-02 Core reference #103, full CBlockHeader #83, Python #519, TupleHash #33 and CPU timing #116 all SUCCESS.
+- **Native C1 result:** one-shot and 13+51 buffered Core `CSHA256::Write()` calls both read `bc909a336358bff090ccac7d1e59caa8c3c8d8e94f0103c896b187364719f91b`.
+- **192-round trace:** CSV and canonical JSONL archives exist and were regenerated/verified; historic R8 provenance remains unresolved.
+- **Independent review:** Issue #7 remains OPEN / UNASSIGNED. Two Copilot prompts were posted, but no active Copilot session or independent report was observed; assignment API returned 403.
+- **Governance:** SHA-03 LOCKED; ARAKR training LOCKED; final architecture NOT ACCEPTED.
