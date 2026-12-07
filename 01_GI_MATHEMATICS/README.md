@@ -23,6 +23,7 @@
 - `H9` appears in the D recurrence but has no definition in the available handover.
 - Units and time periods for discretionary income and total capital require an explicit convention.
 - Stability claims require stated assumptions and a proof; qualitative growth observations are not proofs.
+- [Scalar–tensor action-variation audit](SCALAR_TENSOR_VARIATION_AUDIT_R1.md) derives the conditional Euler–Lagrange equations, identifies a dimensional normalization gap, and compares reduced sign conventions for Issue #67. It is not an authorized model revision.
 
 
 ## Additional conditional coupled-feedback audit
