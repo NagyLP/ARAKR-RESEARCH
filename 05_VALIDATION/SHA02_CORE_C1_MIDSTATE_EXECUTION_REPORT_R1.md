@@ -14,7 +14,7 @@ This test closes that specific evidence gap without changing the Bitcoin Core pr
 
 ## Method
 
-The workflow checks out the exact pinned Bitcoin Core commit, then applies the reviewable patch `sha02_core_midstate_test.patch` only inside the ephemeral CI checkout.
+The workflow checks out the exact pinned Bitcoin Core commit, then applies the reviewable patch `05_VALIDATION/apply_sha02_core_midstate_overlay.py` only inside the ephemeral CI checkout.
 
 The patch adds a public `ExportMidstateForTest()` method to `CSHA256` only when `ARAKR_SHA256_TEST_ACCESSOR` is defined. The test binary is built with that macro. The method exports the eight internal 32-bit chaining words in SHA-256 big-endian digest order and asserts that the input length is a positive whole number of 64-byte blocks.
 
@@ -47,4 +47,4 @@ The accessor patch is test-only instrumentation. It is not a Bitcoin Core API an
 
 ## Reproduction
 
-The dedicated GitHub Actions workflow is `.github/workflows/sha02-core-midstate.yml`. It verifies the upstream commit, applies the patch to an ephemeral checkout, compiles the pinned Core `sha256.cpp` with the test-only macro, and executes the C++ test harness.
+The dedicated GitHub Actions workflow is `.github/workflows/sha02-core-midstate.yml`. It verifies the upstream commit, applies a deterministic exact-anchor Python overlay to an ephemeral checkout, compiles the pinned Core `sha256.cpp` with the test-only macro, and executes the C++ test harness. The overlay aborts unless each expected upstream source anchor is present exactly once.
