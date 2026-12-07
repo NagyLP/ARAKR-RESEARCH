@@ -627,3 +627,13 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - Follow-up branch commit `a315b5ad688db5017ab1c86cea3232376608fc2d` pinned NumPy/pytest; push run `47929012416` passed 74 unittest-collected tests and generated/uploaded ISR01 artifact #16107323420 (192 round records; 90-day retention).
 - Additional test-discovery issue found: the scalar-tensor tests are pytest-style free functions, so unittest discovery imports but does not execute them. New follow-up branch `fix/python-ci-isr01-trace-artifact` adds explicit pytest execution and accurate documentation. Its PR-head CI remains pending.
 - No independent mathematical reviewer is claimed. CL-007 remains OPEN_NOT_PROVEN. SHA-03 and ARAKR training locks remain unchanged.
+
+
+## 2026-12-07 — explicit pytest discovery exposes scalar-tensor numerical failure
+
+- PR #66 [#47929456813](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47929456813) installed NumPy and pytest and ran the seven pytest-style scalar-tensor test functions, which `unittest discover` had not executed.
+- Result: unittest portion 74/74 passed; pytest portion **6 passed, 1 failed**. Failing test `test_evolve_field_no_nan_or_inf` reaches Inf under its pinned seed/parameters.
+- Source/code audit: the spec field equation and homogeneous ODE's deterministic signs appear inconsistent under conventional metric signature (-+++), but no signature or full coupling normalization is declared. `landau_noise()` generates a symmetric Cauchy proxy, not an exact Landau variate.
+- Issue #67 opened with the derivation questions and acceptance gates. No speculative scalar-tensor source/code change, clipping, test skip or threshold weakening has been made.
+- PR #66 converted to Draft / Blocked. Its non-Python checks succeeded: SHA-02 reference #47929456787, full-header integration #47929457015, TupleHash #47929456839, CPU smoke #47929456825.
+- Master remains `0b9b1568f9bc7fd046d40489c0a2609b61bf4468`. ISR01 implementation and trace archive remain merged via PR #64; CL-007 and independent proof review remain open.

@@ -60,7 +60,8 @@
 | ISR01 single SHA-256 round inversion | DERIVATION SPECIFIED; 9 local tests PASS; independent proof review pending |
 | ISR01 fixed 64-round working-state schedule | COMPOSITION OF BIJECTIONS; bidirectional tests PASS; independent proof review pending |
 | SHA-256 compression bijectivity in initial chaining state | OPEN / NOT PROVEN (CL-007); feed-forward operand depends on the initial state |
-| ISR01-1.0 trace bundle | IMPLEMENTED; 4 local tests PASS; Actions run #47929012416 generated and uploaded 192-round ISR01 artifact; pytest-style scalar test invocation added in follow-up branch |
+| ISR01-1.0 trace bundle | IMPLEMENTED; 4 local tests PASS; Actions run #47929012416 generated and uploaded 192-record ISR01 artifact; PR #66 explicitly runs pytest-style scalar tests |
+| Scalar-tensor numerical probe from PR #63 | BLOCKED: explicit pytest run #47929456813 reports 6 passed / 1 failed (seeded runaway to Inf); Issue #67 open; no speculative source change |
 | Original GI recurrence transcription | RECORDED from MASTER-R1 |
 | GI dimensional analysis | PRELIMINARY / CONDITIONAL |
 | GI full-system stability | NOT PROVEN |
@@ -417,5 +418,15 @@ Open review packets:
 - PR #64 was merged by repository owner NagyLP at `0b9b1568f9bc7fd046d40489c0a2609b61bf4468`; no merge action was initiated by the assistant.
 - PR #64's initial Python Actions run failed because the suite lacked NumPy, which is imported by `test_scalar_tensor_probe.py` added in PR #63.
 - Follow-up branch commit `a315b5ad688db5017ab1c86cea3232376608fc2d` installed pinned `numpy==2.3.3` and `pytest==8.4.2`. Push workflow run [#47929012416](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47929012416) passed all 74 tests collected by unittest, generated 192 ISR01 round records and uploaded artifact #16107323420.
-- Audit nuance: `test_scalar_tensor_probe.py` contains pytest-style free test functions, which `unittest discover` imports but does not execute. The follow-up CI branch adds an explicit `pytest` command for those tests. Its PR-head result is the remaining workflow check.
+- Audit nuance: `test_scalar_tensor_probe.py` contains pytest-style free test functions, which `unittest discover` imports but does not execute. PR #66 adds an explicit pytest command; run [#47929456813](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47929456813) executed all seven and found 6 pass / 1 fail (`test_evolve_field_no_nan_or_inf`, deterministic runaway to Inf).
+- The action/field equation in `EXTENDED_FIELD_THEORY_SPEC.md` and the probe's homogeneous ODE have a plausible sign-convention mismatch under the common (-+++) metric, but the spec does not state signature or fully normalize the coupling. The probe also labels symmetric Cauchy proxy noise in relation to a Landau-noise proposal. Issue #67 records these blockers. No source equation, code, test threshold or output has been changed to force a pass.
+- PR #66 is DRAFT / BLOCKED; the other PR #66 checks completed successfully: SHA-02 Core reference #47929456787, full CBlockHeader integration #47929457015, TupleHash #47929456839, CPU smoke #47929456825.
 - CL-007 and independent proof review remain open; no mathematical acceptance status is upgraded by these CI runs.
+
+
+## Scalar-tensor probe blocker — 2026-12-07
+
+- Explicit pytest run [#47929456813](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47929456813): **6 passed, 1 failed**. The failing seeded 500-step test reaches non-finite values.
+- The source spec gives `□F - V'(F) + ξRF = η`; the numerical code uses `F¨ = +V'(F) - ξRF + noise` with `R=-F`. Under the conventional (-+++) signature, the homogeneous d'Alembertian is `□F=-F¨`, suggesting opposite deterministic signs; however, the source does not explicitly declare metric signature/coupling normalization. This remains a diagnosis, not an accepted correction.
+- `landau_noise()` samples a symmetric Cauchy proxy, not the Landau distribution. This naming/model distinction is also recorded in [Issue #67](https://github.com/NagyLP/ARAKR-RESEARCH/issues/67).
+- PR #66 remains DRAFT / BLOCKED. No scalar-tensor model/code/test change has been merged. Do not mask the instability by clipping, skipping the test or weakening its assertion.
