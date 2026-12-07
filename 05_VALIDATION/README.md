@@ -1,7 +1,7 @@
 # Validation
 
 **Documentation snapshot:** 2026-12-07  
-**Master baseline for this refresh:** `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb` (PR #66 merge).
+**Master baseline for this refresh (pre-PR #68):** `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb` (PR #66 merge; verified 2026-12-07).
 
 ## Evidence labels
 
