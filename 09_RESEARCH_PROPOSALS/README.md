@@ -4,12 +4,26 @@ This directory contains designs and hypotheses that have not yet been accepted a
 
 ## Proposal status
 
-- GI stabilized dynamics: PROPOSED; requires complete source equations, unit definitions, bounded state space, and stability analysis.
+### Mathematical / state-model proposals
+- GI stabilized dynamics: PROPOSED; requires complete source equations, unit definitions, bounded state space and stability analysis.
+- Original GI full-system closure: INCOMPLETE; recover `gamma(t)`, operational H9, units, time indexing and full state dependencies before claiming a closed model.
+
+### Cryptography proposals
 - GI-SHA-1024 using SHAKE256: PROPOSED; canonical serialization and test vectors required.
 - GI structured hashing using TupleHash256: PROPOSED; tuple schema and library/API version required.
-- GI-WIDEPIPE-1024: HYPOTHESIS; no complete primitive specification or security proof.
-- GI-ULTRAPIPE: LONG-TERM CONCEPT; not specified.
-- AI model parameter fingerprints: PROPOSED; format-aware canonicalization is unresolved.
+- GI-WIDEPIPE-1024: HYPOTHESIS; 2048-bit internal state / 1024-bit output target only; no complete primitive specification or security proof.
+- GI-ULTRAPIPE: LONG-TERM CONCEPT; 4096-bit state / 2048-bit output target only; not specified.
+- AI-generated public cryptographic parameters: RESEARCH DIRECTION; no fixed candidate set, accepted parameters or independent cryptanalysis.
+
+### Hardware-source proposals
+- CPU execution-time jitter: instrumentation and descriptive analysis implemented; no ARAKR entropy assessment.
+- Direct oscillator / PLL phase-noise research: separate physical-source hypothesis; no calibrated phase-noise measurement.
+
+### AI integrity and architecture proposals
+- AI model-weight integrity fingerprint: DESIGN ONLY; canonicalization requirements documented, but no frozen schema, parser or real checkpoint fingerprint.
+- Integrated AI–GI–CRYPTO architecture: PROPOSED; layer responsibilities documented, but no versioned interfaces or end-to-end implementation.
+
+Detailed status, dependencies and recommended sequence: [ARAKR Research Roadmap R1](ARAKR_RESEARCH_ROADMAP_R1.md).
 
 ## Acceptance
 
