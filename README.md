@@ -6,7 +6,7 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt  
 **Status snapshot:** 2026-12-07 (Europe/Budapest)  
-**Master HEAD at snapshot:** `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb` (PR #66 merge; 2026-12-07).
+**Master baseline before documentation PR #68:** `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb` (PR #66 merge; verified 2026-12-07).
 
 ---
 
