@@ -34,6 +34,8 @@ The RDTSCP probe measures TSC tick deltas around a deterministic memory-access w
 
 This is not an entropy-source assessment. No ARAKR min-entropy estimate, SP 800-90B evaluation, RNG, conditioner, DRBG or key output exists. TSC ticks are not assumed to be core cycles or direct oscillator/PLL phase noise. See [CPU timing-jitter research](CPU_CLOCK_JITTER_ENTROPY_RESEARCH_R1.md) and [validation status](../05_VALIDATION/README.md).
 
+**Direct oscillator / PLL phase-noise research** is a separate physical-source hypothesis (currently 5% on the project dashboard). The RDTSCP probe is not a phase-noise analyzer, and no calibrated phase-noise measurement is archived. AI-generated public parameters are a separate cryptographic research direction from AI model-weight fingerprinting. Both are tracked in the [ARAKR Research Roadmap R1](../09_RESEARCH_PROPOSALS/ARAKR_RESEARCH_ROADMAP_R1.md).
+
 ### GI-WIDEPIPE-1024
 
 Research target only: 2048-bit internal state and 1024-bit output. No complete construction or security proof is currently archived. The internal state width does not, by itself, establish 512-bit collision resistance.
