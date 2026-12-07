@@ -1,0 +1,69 @@
+name: SHA-02 Core C1 midstate verification
+
+on:
+  push:
+    branches:
+      - "research/sha02-core-midstate-r1"
+  pull_request:
+    branches:
+      - master
+    paths:
+      - "04_IMPLEMENTATIONS/Cpp/sha02_core_midstate_test.cpp"
+      - "04_IMPLEMENTATIONS/Cpp/sha02_core_midstate_test.patch"
+      - ".github/workflows/sha02-core-midstate.yml"
+      - "05_VALIDATION/SHA02_CORE_C1_MIDSTATE_EXECUTION_REPORT_R1.md"
+      - "02_CRYPTOGRAPHY/SHA256d/SHA02_SOURCE_AUDIT_BTC_V27.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bitcoin-core-c1-midstate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ARAKR repository
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned Bitcoin Core v27.0 source
+        uses: actions/checkout@v4
+        with:
+          repository: bitcoin/bitcoin
+          ref: d82283950f5ff3b2116e705f931c6e89e5fdd0be
+          path: bitcoin-core
+
+      - name: Verify exact upstream source commit
+        shell: bash
+        run: |
+          actual="$(git -C bitcoin-core rev-parse HEAD)"
+          expected="d82283950f5ff3b2116e705f931c6e89e5fdd0be"
+          test "$actual" = "$expected"
+          echo "BITCOIN_CORE_COMMIT=$actual"
+
+      - name: Record toolchain
+        run: |
+          uname -a
+          g++ --version | head -n 1
+
+      - name: Apply isolated test-only midstate accessor
+        shell: bash
+        run: |
+          patch --batch --forward -p1 -d bitcoin-core < 04_IMPLEMENTATIONS/Cpp/sha02_core_midstate_test.patch
+          grep -q "ExportMidstateForTest" bitcoin-core/src/crypto/sha256.h
+          grep -q "ExportMidstateForTest" bitcoin-core/src/crypto/sha256.cpp
+          git -C bitcoin-core diff --check
+          git -C bitcoin-core diff --stat
+
+      - name: Compile Core C1 midstate test harness
+        shell: bash
+        run: |
+          mkdir -p build
+          g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic \
+            -DDISABLE_OPTIMIZED_SHA256 -DARAKR_SHA256_TEST_ACCESSOR \
+            -include algorithm -I bitcoin-core/src \
+            bitcoin-core/src/crypto/sha256.cpp \
+            04_IMPLEMENTATIONS/Cpp/sha02_core_midstate_test.cpp \
+            -o build/sha02_core_midstate_test
+
+      - name: Execute Core internal C1 midstate check
+        run: ./build/sha02_core_midstate_test
