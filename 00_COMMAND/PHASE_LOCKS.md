@@ -2,7 +2,7 @@
 
 **Authority:** Kapitány  
 **Baseline:** MASTER-R1  
-**Last recorded:** 2026-12-05
+**Last recorded:** 2026-12-07
 
 | Controlled item | State | Who may change it | Rule |
 |---|---|---|---|
@@ -48,3 +48,18 @@ A lock may be changed only by a dated, explicit Kapitány instruction. Record th
 This authorizes assignment/activation of those existing profiles only. It does not authorize creation of new profiles, additional agents, SHA-03, ARAKR training, phase opening, or final architecture acceptance. Each agent must work independently on its own branch and PR. The Kapitány retains final review and merge authority. No agent may merge its own work or another agent's work.
 
 **Activation dependency:** repository/account Cloud Agent access must be enabled by the Kapitány in GitHub settings, and each issue must be assigned to Copilot with the named custom profile selected. API assignment is not considered successful unless a subsequent read confirms the actual Copilot session/assignment.
+
+
+## Status reconfirmation — 2026-12-07
+
+Repository status was reread at master commit `7abafab2525dec9873071928687a59370c2f0a86`. No phase lock was changed by the current documentation or CPU-timing analysis work. SHA-03 remains LOCKED; ARAKR training remains LOCKED; no additional agent profile was created; final architecture acceptance remains reserved to the Kapitány. Existing scoped authorization for the three named Copilot review profiles remains unchanged, but no active agent session is claimed.
+
+
+## Repository synchronization — 2026-12-07
+
+PR #54 was merged into master at `b0a6b6c1feaa80115b51187006e0e866410c1466`. The timing analyzer and associated tests are ordinary research/validation tooling and do not open a controlled project phase. No lock state, agent authorization or final-architecture decision changed. PR #55 is a documentation-only synchronization and remains subject to review.
+
+
+## Repository state reconfirmation — 2026-12-07 (PR #56)
+
+PR #56's CPU analyzer metadata-integrity changes are research/validation tooling only. The merge did not open SHA-03 or ARAKR training, did not create or activate new agent profiles, and did not accept the final architecture. All existing locks and the scoped reviewer-profile authorization remain unchanged. Documentation-only PR #57 preserves these controls.
