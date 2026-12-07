@@ -9,8 +9,8 @@ on:
       - master
     paths:
       - "04_IMPLEMENTATIONS/Cpp/sha02_core_midstate_test.cpp"
-      - "04_IMPLEMENTATIONS/Cpp/sha02_core_midstate_test.patch"
       - ".github/workflows/sha02-core-midstate.yml"
+      - "05_VALIDATION/apply_sha02_core_midstate_overlay.py"
       - "05_VALIDATION/SHA02_CORE_C1_MIDSTATE_EXECUTION_REPORT_R1.md"
       - "02_CRYPTOGRAPHY/SHA256d/SHA02_SOURCE_AUDIT_BTC_V27.md"
   workflow_dispatch:
@@ -48,7 +48,7 @@ jobs:
       - name: Apply isolated test-only midstate accessor
         shell: bash
         run: |
-          patch --batch --forward -p1 -d bitcoin-core < 04_IMPLEMENTATIONS/Cpp/sha02_core_midstate_test.patch
+          python 05_VALIDATION/apply_sha02_core_midstate_overlay.py --core-source bitcoin-core
           grep -q "ExportMidstateForTest" bitcoin-core/src/crypto/sha256.h
           grep -q "ExportMidstateForTest" bitcoin-core/src/crypto/sha256.cpp
           git -C bitcoin-core diff --check
