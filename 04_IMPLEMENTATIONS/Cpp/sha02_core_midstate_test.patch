@@ -14,7 +14,7 @@ diff --git a/src/crypto/sha256.h b/src/crypto/sha256.h
 diff --git a/src/crypto/sha256.cpp b/src/crypto/sha256.cpp
 --- a/src/crypto/sha256.cpp
 +++ b/src/crypto/sha256.cpp
-@@ -745,7 +745,22 @@
+@@ -745,7 +745,24 @@
  CSHA256& CSHA256::Reset()
  {
      bytes = 0;
