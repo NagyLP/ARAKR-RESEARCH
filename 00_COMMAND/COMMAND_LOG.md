@@ -576,3 +576,17 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **PR #58 final CI read-back:** Python runs #475/#476 SUCCESS; CPU timing runs #72/#73 SUCCESS.
 - **No code or research-result changes:** the correction is documentation/index/roadmap only. No new measurement, cryptographic result, or independent review is claimed.
 - **Governance unchanged:** SHA-03 LOCKED; ARAKR training LOCKED; final architecture NOT ACCEPTED.
+
+
+## 2026-12-07 — SHA-02 Core-internal C1 midstate verified; PR #61 ready for merge
+
+- **Kapitány authorization:** explicit Pull–Compare–MERGE for SHA-02.
+- **Pinned upstream:** Bitcoin Core v27.0 `d82283950f5ff3b2116e705f931c6e89e5fdd0be`.
+- **PR:** [#61](https://github.com/NagyLP/ARAKR-RESEARCH/pull/61), branch `research/sha02-core-midstate-r1`.
+- **C1 test:** dedicated workflow [#47725518058](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47725518058) SUCCESS. Pinned Core `CSHA256` internal state after the first 64 Genesis header bytes returned C1 exactly; the one-shot and 13+51 byte buffered paths matched.
+- **Full SHA-02 PR checks:** SHA-02 Bitcoin Core reference #99, full CBlockHeader integration #79, Python suite #508, TupleHash cross-check #29, CPU timing smoke #105 (Linux/GCC and Windows/MSVC) all SUCCESS.
+- **192-round trace:** existing deterministic CSV/JSONL archive and C++ cross-check reran successfully in #99. No claim is made that this generated trace is the separate historic R8 record.
+- **Documentation corrections:** the source audit now states that the 192-round archive exists and that C1 has a direct Core-internal test result; historical R8 provenance and independent Issue #7 review remain open.
+- **Estimate:** SHA-02 work-package completion updated from 80% to 82%; not a security score or production-readiness claim.
+- **Agent attempts:** @copilot Wave 1 prompt posted to Issue #7 and Wave 2 review prompt posted to PR #61. No Copilot session/assignment was confirmed; the GitHub assignee API returned 403. No active agent is claimed.
+- **Governance:** SHA-03 remains LOCKED; ARAKR training remains LOCKED; final architecture remains NOT ACCEPTED. No new custom agent was created or activated.
