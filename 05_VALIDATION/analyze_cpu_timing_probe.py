@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import statistics
@@ -102,7 +103,9 @@ def analyze(path: Path) -> dict[str, Any]:
         "schema": "ARAKR-CPU-TIMING-ANALYSIS-R1",
         "input": {
             "csv_file": path.name,
+            "csv_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             "metadata_file": metadata_path.name,
+            "metadata_sha256": hashlib.sha256(metadata_path.read_bytes()).hexdigest(),
         },
         "validation": {
             "structural_csv": "PASS",
