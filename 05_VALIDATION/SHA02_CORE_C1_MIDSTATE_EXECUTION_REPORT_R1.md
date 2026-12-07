@@ -3,7 +3,7 @@
 **Experiment ID:** ARAKR-SHA02-CORE-C1-R1  
 **Date:** 2026-12-07  
 **Pinned upstream:** Bitcoin Core v27.0, `d82283950f5ff3b2116e705f931c6e89e5fdd0be`  
-**Classification:** EXECUTED_TEST / PENDING CI at branch creation  
+**Classification:** EXECUTED_TEST / CI_PASS (dedicated C1 workflow run #14)  
 **Scope:** Test-only observability of the internal chaining state after the first 64-byte Genesis header block.
 
 ## Objective
@@ -33,9 +33,28 @@ No test-only accessor is present in ordinary builds, no upstream file is committ
 | Segmented write | Same state as one-shot 64-byte write |
 | Production boundary | Macro-gated accessor exists only in isolated test build |
 
-## Execution record
+## Execution record — CI PASS
 
-CI run and compiler output will be appended after the dedicated workflow completes. A branch commit alone is not evidence that the C1 check passed.
+- Dedicated workflow: [run #14](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47725518058).
+- Exact upstream commit verification: PASS.
+- Exact-anchor test-only overlay: PASS.
+- GCC 15.2.0 build of pinned `src/crypto/sha256.cpp` and the C1 harness: PASS.
+- Runtime C1 readback and buffered-write consistency: PASS.
+- Runner: Ubuntu 26.04, Linux x86_64.
+- CI output:
+
+```text
+CORE_C1_ONE_SHOT=bc909a336358bff090ccac7d1e59caa8c3c8d8e94f0103c896b187364719f91b
+PASS: Core CSHA256 internal chaining state after Genesis header block 0 equals C1
+CORE_C1_CHUNKED=bc909a336358bff090ccac7d1e59caa8c3c8d8e94f0103c896b187364719f91b
+PASS: Core CSHA256 buffered and one-shot full-block writes produce identical midstates
+PINNED_GENESIS_BLOCK_BYTES=64
+RESULT=PASS
+```
+
+The first corrected-overlay workflow attempt reached runtime but exposed a test-fixture error: the fixture provided 60 explicit bytes and C++ zero-initialized four remaining array bytes. The harness was corrected to use the canonical 80-byte Genesis header array from the existing full-header integration. That failed attempt is retained as a failed iteration and is not counted as evidence.
+
+The earlier raw patch-overlay attempt also failed before compilation; it was replaced with the exact-anchor script. The passing run above uses the corrected script and corrected 80-byte fixture.
 
 ## Interpretation and limitations
 
@@ -52,4 +71,4 @@ The dedicated GitHub Actions workflow is `.github/workflows/sha02-core-midstate.
 
 ## Failed initial attempt and correction — 2026-12-07
 
-The first runtime attempt returned `0eeae40fad8a06860422b1a5ccc2d0535e892b037badb3f4f5e70536a57b5346`, not C1. Investigation found the test fixture supplied only 60 explicit bytes to a 64-byte `std::array`; C++ value-initialized the remaining four bytes to zero. This was a test-fixture error, not a Core result. The harness now uses the same canonical **80-byte Genesis header array** as the already-merged CBlockHeader/PoW integration and explicitly passes its first 64 bytes. CI must demonstrate the corrected C1 value before this report can be treated as PASS.
+The first runtime attempt returned `0eeae40fad8a06860422b1a5ccc2d0535e892b037badb3f4f5e70536a57b5346`, not C1. Investigation found the test fixture supplied only 60 explicit bytes to a 64-byte `std::array`; C++ value-initialized the remaining four bytes to zero. This was a test-fixture error, not a Core result. The harness now uses the same canonical **80-byte Genesis header array** as the already-merged CBlockHeader/PoW integration and explicitly passes its first 64 bytes. Dedicated workflow run #14 subsequently demonstrated the corrected C1 value exactly; this report is now classified EXECUTED_TEST / CI_PASS.
