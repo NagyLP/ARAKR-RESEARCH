@@ -51,8 +51,10 @@ def _lag1_autocorrelation(values: list[int]) -> float | None:
 def _read_metadata(metadata_path: Path) -> dict[str, str]:
     metadata: dict[str, str] = {}
     for line_number, raw_line in enumerate(metadata_path.read_text(encoding="utf-8").splitlines(), start=1):
-        if not raw_line or "=" not in raw_line:
+        if not raw_line:
             continue
+        if "=" not in raw_line:
+            raise ValueError(f"Malformed metadata line {line_number}: expected key=value")
         key, value = raw_line.split("=", 1)
         if not key:
             raise ValueError(f"Empty metadata key on line {line_number}")
@@ -60,6 +62,61 @@ def _read_metadata(metadata_path: Path) -> dict[str, str]:
             raise ValueError(f"Duplicate metadata key {key!r} on line {line_number}")
         metadata[key] = value
     return metadata
+
+
+def _metadata_integer(metadata: dict[str, str], key: str, *, minimum: int = 0) -> int:
+    """Read a required integer sidecar field and enforce its lower bound."""
+    raw_value = metadata.get(key)
+    if raw_value is None:
+        raise ValueError(f"Missing metadata field: {key}")
+    try:
+        value = int(raw_value)
+    except ValueError as exc:
+        raise ValueError(f"Metadata field {key!r} must be an integer") from exc
+    if value < minimum:
+        raise ValueError(f"Metadata field {key!r} must be >= {minimum}")
+    return value
+
+
+def _validate_metadata_consistency(
+    metadata: dict[str, str],
+    *,
+    row_count: int,
+    iterations_per_sample: int,
+    working_set_bytes: int,
+) -> None:
+    """Verify that the sidecar describes the CSV that is actually being analyzed."""
+    if metadata.get("schema") != "ARAKR-CPU-TIMING-PROBE-R1":
+        raise ValueError("Unsupported or missing CPU timing metadata schema")
+    if metadata.get("rdtscp_supported") != "true":
+        raise ValueError("Metadata must confirm rdtscp_supported=true")
+    if metadata.get("invariant_tsc_reported") not in {"true", "false"}:
+        raise ValueError("Metadata invariant_tsc_reported must be true or false")
+    if not metadata.get("cpu_brand", "").strip():
+        raise ValueError("Metadata cpu_brand is missing or empty")
+    if not metadata.get("timestamp_utc", "").strip():
+        raise ValueError("Metadata timestamp_utc is missing or empty")
+
+    declared_samples = _metadata_integer(metadata, "samples", minimum=1)
+    declared_warmup = _metadata_integer(metadata, "warmup", minimum=0)
+    declared_iterations = _metadata_integer(metadata, "iterations_per_sample", minimum=1)
+    declared_working_set = _metadata_integer(metadata, "working_set_bytes", minimum=1)
+
+    if declared_samples != row_count:
+        raise ValueError(
+            f"Metadata samples={declared_samples} does not match CSV row count={row_count}"
+        )
+    if declared_iterations != iterations_per_sample:
+        raise ValueError(
+            "Metadata iterations_per_sample does not match CSV iterations"
+        )
+    if declared_working_set != working_set_bytes:
+        raise ValueError(
+            "Metadata working_set_bytes does not match CSV working_set_bytes"
+        )
+    # Read and validate warmup even though it is not repeated in each CSV row.
+    # This documents that the declared value is syntactically valid and non-negative.
+    _ = declared_warmup
 
 
 def analyze(path: Path) -> dict[str, Any]:
@@ -86,6 +143,15 @@ def analyze(path: Path) -> dict[str, Any]:
         raise ValueError("sample_index values must be unique, ordered, and contiguous from zero")
     if len(iterations_values) != 1 or len(working_set_values) != 1:
         raise ValueError("Mixed iterations or working_set_bytes detected; analyze one probe configuration per file")
+
+    iterations_per_sample = next(iter(iterations_values))
+    working_set_bytes = next(iter(working_set_values))
+    _validate_metadata_consistency(
+        metadata,
+        row_count=row_count,
+        iterations_per_sample=iterations_per_sample,
+        working_set_bytes=working_set_bytes,
+    )
 
     ordered = sorted(deltas)
     median = statistics.median(ordered)
@@ -116,8 +182,8 @@ def analyze(path: Path) -> dict[str, Any]:
         "measurement": {
             "timer": "RDTSCP TSC ticks",
             "quantity": "elapsed TSC ticks around a deterministic memory-access workload",
-            "iterations_per_sample": next(iter(iterations_values)),
-            "working_set_bytes": next(iter(working_set_values)),
+            "iterations_per_sample": iterations_per_sample,
+            "working_set_bytes": working_set_bytes,
         },
         "statistics": {
             "count": row_count,
