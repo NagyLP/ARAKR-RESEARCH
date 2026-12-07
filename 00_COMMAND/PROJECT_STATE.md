@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master baseline for this status refresh (before PR #68): `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb` (PR #66 merge; verified 2026-12-07).
+- Master baseline for this status refresh (before PR #69): `0d6c9a84d3db949f07f7934fcaea9779b6711f3a` (PR #68 rebase merge; verified 2026-12-07).
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -46,6 +46,7 @@
 | #63 | Extended field-theory specification and scalar-tensor probe | `df82cd39c1e0ac61adbd4553e864e0855f95ee7d` | MERGED / PROPOSED RESEARCH ONLY |
 | #64 | ISR01 fixed-round inverse proof, tests, claim register and trace schema | `0b9b1568f9bc7fd046d40489c0a2609b61bf4468` | MERGED BY REPOSITORY OWNER |
 | #66 | Pin Python CI dependencies; execute pytest-style scalar-tensor tests; generate ISR01 artifact | `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb` | MERGED BY REPOSITORY OWNER; PYTHON CHECK FAILS ON KNOWN ISSUE #67 |
+| #68 | Record PR #66 merge, master CI failure and FIPS 180-4 normative-reference status | `0d6c9a84d3db949f07f7934fcaea9779b6711f3a` | MERGED (REBASE); DOCUMENTATION ONLY |
 
 ## Current research status
 
@@ -435,7 +436,7 @@ Open review packets:
 - PR #66 was subsequently merged by repository owner NagyLP at `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb`; this merged only the CI dependency/test-discovery and documentation changes, not a scalar-tensor equation/code correction. Issue #67 remains OPEN. Do not mask the instability by clipping, skipping the test or weakening its assertion.
 
 
-## Current verified master state after PR #66 — 2026-12-07
+## Verified master state after PR #66, before PR #68 — 2026-12-07
 
 - **Master HEAD:** `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb`.
 - **PR #66:** GitHub reports merged by NagyLP at `2026-12-07T22:07:06Z`; merge commit #66. No merge endpoint was called by the assistant. The exact merge trigger is not inferred from the metadata.
@@ -445,3 +446,15 @@ Open review packets:
 - **Blocking physics audit:** Issue #67 now records the scalar equation's missing `1/(8πG)` normalization unless redefined, the metric variation's required `(1+ξF²)Gμν` and derivative terms, the unmatched cosmological constant, the overclaimed separate conservation statement, metric-signature ambiguity, and Cauchy-vs-Landau terminology.
 - **No model fix was made.** No scalar action, field equation, code, test threshold, or failure output was altered to force a green result. Issue #67 requires an explicit model decision and independent variation.
 - ISR01 tests remain locally 13/13 PASS; the earlier CI run #47929012416 generated the validated 192-record ISR01 artifact. CL-007 and independent proof review remain open.
+
+
+## Post-merge verification — PR #68 — 2026-12-07
+
+- **PR #68:** documentation-only synchronization; merged by rebase at 2026-12-07T22:14:07Z.
+- **Current master HEAD:** 0d6c9a84d3db949f07f7934fcaea9779b6711f3a.
+- **PR #68 checks:** Python research #47931647444 FAILED on the known Issue #67 scalar-tensor test (6 passed / 1 failed); TupleHash #47931647458 SUCCESS; SHA-02 Core reference #47931647492 SUCCESS; full CBlockHeader integration #47931647481 SUCCESS; CPU timing probe build/smoke #47931647413 SUCCESS.
+- **Post-merge master Python:** run [#47931825055](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47931825055) FAILED. Dependency installation and all 74 unittest-discovered tests passed; the explicit pytest step again failed test_evolve_field_no_nan_or_inf because the seeded trajectory contains Inf. The subsequent ISR01 trace-generation and upload steps were skipped on this run.
+- **Post-merge master CPU:** run [#47931824865](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47931824865) SUCCESS on Linux/GCC and Windows/MSVC.
+- The previously uploaded ISR01 artifact #16107323420 remains the prior successful artifact from run #47929012416; this failed master workflow did not regenerate it.
+- **Issue #67 remains OPEN.** No scalar-tensor action, equation, implementation, test threshold or output was modified. Do not mask the instability. CL-007 remains OPEN_NOT_PROVEN; independent SHA-256 inverse proof review remains outstanding.
+- PR #68 also added the checked NIST FIPS 180-4 publication-status note to the SHA-256 proof reference and cryptography index.
