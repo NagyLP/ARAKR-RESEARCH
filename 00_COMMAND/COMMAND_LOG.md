@@ -566,3 +566,13 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - **Correction prepared on a separate branch:** `research/docs-sync-after-pr58-r1`. Scope: synchronize baseline/status, correct escaped Markdown in the validation index, restore the five workstreams to the proposal index, and add `09_RESEARCH_PROPOSALS/ARAKR_RESEARCH_ROADMAP_R1.md`.
 - **Research status boundary:** no new experiment or entropy assessment is claimed by this documentation work. Issues #4, #5 and #7 remain OPEN / UNASSIGNED.
 - **Governance:** SHA-03 LOCKED; ARAKR training LOCKED; final architecture NOT ACCEPTED. No lock or agent authorization changed.
+
+
+## 2026-12-07 — Documentation correction branch read-back
+
+- **Branch:** `research/docs-sync-after-pr58-r1`, created from PR #58 merge baseline `b404cd59812246f8159900668a76063a59162151`.
+- **File commits:** roadmap `4ae98fd1a6d2beed653da3054d7092c89de07fef`; root README `afafacb43b02a95d4164a6945cd0fd65bb686243`; project state `7fc3cb398c8135b89a44eca2b043a16de1a7065a`; phase locks `ff23f3b9c0026f6c071294ef5bf03b6034a0ab27`; validation index `3306afa95e6c2cb4f857d87ed66f9dbfae233186`; proposal index `215bbb8d7cf754a2606135318849b29054ed0f1b`; AI parameter index `8e73ef8df453fb5b79ec3677cfec866252c2851b`; cryptography index `03413e3ad3f3804174e6b9d11af03a8ea18c09de`.
+- **Read-back:** all nine affected paths, including the new roadmap and command log, fetched successfully. The five long-horizon workstreams are present in both the root dashboard and proposal index.
+- **PR #58 final CI read-back:** Python runs #475/#476 SUCCESS; CPU timing runs #72/#73 SUCCESS.
+- **No code or research-result changes:** the correction is documentation/index/roadmap only. No new measurement, cryptographic result, or independent review is claimed.
+- **Governance unchanged:** SHA-03 LOCKED; ARAKR training LOCKED; final architecture NOT ACCEPTED.
