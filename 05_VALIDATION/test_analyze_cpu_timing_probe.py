@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import tempfile
 import unittest
@@ -68,6 +69,9 @@ class CpuTimingAnalysisTests(unittest.TestCase):
         self.assertEqual(stats["p95_ticks"], 37.0)
         self.assertEqual(stats["unique_delta_count"], 3)
         self.assertEqual(stats["duplicate_sample_fraction"], 0.25)
+        csv_path = Path(self.temp_dir.name) / "samples.csv"
+        self.assertEqual(report["input"]["csv_sha256"], hashlib.sha256(csv_path.read_bytes()).hexdigest())
+        self.assertEqual(len(report["input"]["metadata_sha256"]), 64)
         self.assertEqual(report["assessment"]["min_entropy"], "NOT_ESTIMATED")
         self.assertEqual(report["assessment"]["security_claim"], "NONE")
         json.dumps(report)
