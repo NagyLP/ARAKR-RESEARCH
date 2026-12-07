@@ -6,9 +6,10 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt  
 **Status snapshot:** 2026-12-07  
-**Working branch:** `research/cpu-timing-analysis-r1`  
-**Current master baseline at snapshot:** `7abafab2525dec9873071928687a59370c2f0a86`  
-**Latest merged PR:** #53 — [Instrument CPU timing jitter and separate AI-generated crypto parameters](https://github.com/NagyLP/ARAKR-RESEARCH/pull/53) — MERGED 2026-12-05.\n**Current work branch:** `research/cpu-timing-analysis-r1` (based on the master baseline above; PR validation pending).
+**Working branch:** `research/cpu-timing-analysis-r1`
+**Current master baseline at snapshot:** `b0a6b6c1feaa80115b51187006e0e866410c1466`
+**Latest merged PR:** #54 — [Research/cpu timing analysis r1](https://github.com/NagyLP/ARAKR-RESEARCH/pull/54) — MERGED 2026-12-07.
+**Active PR:** #55 — [Synchronize ARAKR documentation with the 2026-12-07 repository state](https://github.com/NagyLP/ARAKR-RESEARCH/pull/55) (documentation-only synchronization).
 
 ---
 
@@ -224,9 +225,18 @@ Post-merge checks on the master commit:
 - Python research suite [#47579690397](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47579690397): SUCCESS.
 - CPU timing probe [#47579690386](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47579690386): Linux/GCC smoke and Windows/MSVC compile/CLI checks SUCCESS.
 
-### Current development branch
+### PR #54 — CPU timing analysis merged
 
-`research/cpu-timing-analysis-r1` adds descriptive CPU timing sample analysis, targeted tests and analyzer execution in the smoke workflow. It is based on the master commit above. The new branch has not been merged; its PR validation remains pending.
+[PR #54](https://github.com/NagyLP/ARAKR-RESEARCH/pull/54) merged on 2026-12-07 at `b0a6b6c1feaa80115b51187006e0e866410c1466`.
+
+- Added the descriptive CPU timing JSON analyzer and seven targeted unit tests.
+- Extended the Linux/GCC smoke workflow to run the analyzer and upload its JSON output.
+- PR checks: Python research suite #47721243715, CPU timing smoke #47721243467, SHA-02 #47721243554, full-header integration #47721243466 and TupleHash independent cross-check #47721243506 — all SUCCESS.
+- Post-merge master Python suite #47721259946 and CPU timing smoke #47721260086 — SUCCESS.
+
+### PR #55 — documentation synchronization
+
+[PR #55](https://github.com/NagyLP/ARAKR-RESEARCH/pull/55) updates documentation to reflect the merged #54 implementation and the 2026-12-07 master state. Its diff is documentation-only; it does not duplicate the merged analyzer or tests.
 
 ### Recently merged PRs
 
@@ -234,7 +244,7 @@ Post-merge checks on the master commit:
 - **#51** — CPU timing-jitter and AI parameter research note.
 - **#52** — Jitterentropy source classification correction and oscillator/PLL research distinction.
 
-PR #53 is already merged. The current CPU timing analysis work is on a separate branch and must be reviewed and CI-validated before any merge.
+PR #54 is merged; PR #55 is a documentation-only synchronization and remains subject to review.
 
 ---
 
