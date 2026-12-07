@@ -1,14 +1,17 @@
 # Validation
 
+**Documentation snapshot:** 2026-12-07  
+**Master baseline:** \`d3afbd712d79558a8db9eeae476dd4952907ee6b\`
+
 ## Evidence labels
 
-- `PLANNED` — scheduled or specified, not implemented.
-- `THEORETICAL` — result derived mathematically, with derivation archived.
-- `IMPLEMENTED` — code exists; no execution implied.
-- `EXECUTED` — test or experiment actually ran and output is archived.
-- `VERIFIED` — result checked against an authoritative oracle or test vector.
-- `INDEPENDENTLY_VERIFIED` — separate implementation or independent reviewer reproduced the result.
-- `REJECTED` — claim or implementation failed defined acceptance criteria.
+- \`PLANNED\` — scheduled or specified, not implemented.
+- \`THEORETICAL\` — result derived mathematically, with derivation archived.
+- \`IMPLEMENTED\` — code exists; no execution implied.
+- \`EXECUTED\` — test or experiment actually ran and output is archived.
+- \`VERIFIED\` — result checked against an authoritative oracle or test vector.
+- \`INDEPENDENTLY_VERIFIED\` — separate implementation or independent reviewer reproduced the result.
+- \`REJECTED\` — claim or implementation failed defined acceptance criteria.
 
 ## Validation gates
 
@@ -20,22 +23,50 @@
 6. Independent implementation/reviewer used where required.
 7. Discrepancies recorded, never silently overwritten.
 
-## Current baseline
+## Current repository evidence
 
-SHA-02 native C++ validation: PLANNED / NOT EXECUTED.  
-SHA-02 independent implementation: PLANNED / NOT EXECUTED.  
-SHAKE256/ TupleHash test vectors: NOT ARCHIVED.  
-GI synthetic stability tests: NOT RUN.  
-AI model fingerprint tests: NOT RUN.
-## CPU timing probe
+- **SHA-02:** Python Genesis reference and native Bitcoin Core v27.0 header/PoW integration are executed. The 192-round deterministic trace and C++ cross-check are archived. The independent source review remains open in [Issue #7](https://github.com/NagyLP/ARAKR-RESEARCH/issues/7).
+- **SHAKE256 / TupleHash256:** NIST known-answer vectors, tuple-boundary and encoding edge cases are tested; the recorded PyCryptodome 4.7.0 independent implementation cross-check agrees. The full Keccak-f source/implementation audit remains open in [Issue #4](https://github.com/NagyLP/ARAKR-RESEARCH/issues/4).
+- **GI:** recurrence and boundary tests are executed. These are synthetic mathematical tests, not empirical validation of the original full GI model. Independent mathematical review remains open in [Issue #5](https://github.com/NagyLP/ARAKR-RESEARCH/issues/5).
+- **AI model fingerprint:** architecture and canonical-serialization requirements are documented; no real checkpoint fingerprint has been executed.
+- **Direct oscillator / PLL phase noise:** no calibrated physical measurement has been performed.
 
-- RDTSCP probe implementation: ADDED in `04_IMPLEMENTATIONS/Cpp/cpu_timing_probe.cpp`.
-- Build and CSV-structure smoke test: workflow added at `.github/workflows/cpu-timing-probe-smoke.yml`.
-- Local smoke test (container host, AMD EPYC 9V74): COMPILED / EXECUTED for 5 samples; CSV structure validated.
-- GitHub Actions Linux/GCC smoke test (run 47579192000): COMPILED / EXECUTED for 32 samples; CSV structure validation passed; artifact `cpu-timing-probe-smoke` uploaded.
-- GitHub Actions Windows/MSVC x64 check (run 47579192000): COMPILED; `--help` CLI smoke passed. No Windows hardware timing samples were collected.
-- CPU timing jitter entropy estimate: NOT PERFORMED.
-- NIST SP 800-90B source assessment: NOT PERFORMED for ARAKR.
-- Cryptographic RNG/key generation: NOT IMPLEMENTED.
+## CPU timing probe — instrumentation status
 
-The probe records raw RDTSCP timestamp deltas around a deterministic memory-access workload. It does not measure live core frequency, direct PLL phase noise, or cryptographic entropy. A successful smoke test verifies only compilation, execution, and output structure.
+- RDTSCP C++ probe: implemented in \`04_IMPLEMENTATIONS/Cpp/cpu_timing_probe.cpp\`.
+- CSV structural validator: implemented in \`05_VALIDATION/validate_cpu_timing_probe.py\`.
+- Sidecar metadata: records CPU identifier, invariant-TSC flag, workload settings and explicit non-entropy status.
+- Linux/GCC and Windows/MSVC compile/CLI smoke runs passed in PR #56 CPU workflow [#47721859131](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47721859131).
+- These checks confirm compilation, CLI behavior, CSV structure and analysis execution. They do not measure jitter quality or establish entropy.
+
+## CPU timing analysis R1 — merged implementation (PRs #54 and #56)
+
+The analyzer is on master after [PR #54](https://github.com/NagyLP/ARAKR-RESEARCH/pull/54) and [PR #56](https://github.com/NagyLP/ARAKR-RESEARCH/pull/56).
+
+Implemented behavior:
+- \`analyze_cpu_timing_probe.py\` validates one probe CSV and emits a JSON summary.
+- Reports count, min/max, mean, median, sample standard deviation, linearly interpolated p05/p25/p75/p95, IQR, median absolute deviation, distinct-value count, repeated-value fraction, zero-delta count and lag-1 adjacent-sample correlation.
+- Reports AUX-match/mismatch counts as diagnostics only.
+- Adds SHA-256 checksums for both the CSV and metadata sidecar.
+- Requires sample indices to be contiguous from zero and rejects mixed workload configurations within one file.
+- Requires expected metadata schema, RDTSCP support, valid invariant-TSC flag, CPU brand and UTC timestamp.
+- Checks that metadata sample count, iterations per sample and working-set size match the actual CSV values; rejects malformed key/value lines and inconsistent metadata.
+- Reports \`metadata_consistency: PASS\` only after all metadata checks succeed.
+
+Validation evidence:
+- Twelve analyzer-specific regression tests passed in PR #56 Python Actions run [#47721859201](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47721859201).
+- Analyzer-enabled Linux/GCC and Windows/MSVC CPU smoke passed in [#47721859131](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47721859131).
+- SHA-02 PR checks [#47721859178](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47721859178), full-header integration [#47721859093](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47721859093), and TupleHash cross-check [#47721859142](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47721859142) also passed.
+
+Usage:
+
+\`\`\`bash
+python3 05_VALIDATION/validate_cpu_timing_probe.py cpu_timing_probe.csv
+python3 05_VALIDATION/analyze_cpu_timing_probe.py cpu_timing_probe.csv --output cpu_timing_analysis.json
+\`\`\`
+
+**Interpretation boundary:** the analyzer provides descriptive sample statistics and metadata consistency checks only. It is not a randomness test, not a min-entropy estimator, not an SP 800-90B assessment, and not an RNG. TSC ticks are not assumed to be core cycles or live core frequency. AUX equality does not prove CPU affinity or absence of interference. No ARAKR entropy estimate or cryptographic output is claimed.
+
+## Documentation PR #58
+
+PR #58 is a documentation-only update after PR #57. It synchronizes the CPU-jitter research note, cryptography/implementation indexes and validation status with master commit \`d3afbd712d79558a8db9eeae476dd4952907ee6b\`. Its own required CI checks are the merge gate.
