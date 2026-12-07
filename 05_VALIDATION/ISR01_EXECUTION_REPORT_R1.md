@@ -54,7 +54,7 @@ No cryptographic weakness, general preimage recovery, security-strength increase
 - The follow-up branch push workflow run [#47929012416](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47929012416) installed `numpy==2.3.3` and `pytest==8.4.2`, then passed all **74 tests discovered by unittest**. Its trace-generation and upload steps passed and emitted `compression_count=3`, `round_records=192`, `RESULT=PASS`.
 - Uploaded artifact: `isr01-genesis-trace-a315b5ad688db5017ab1c86cea3232376608fc2d`, artifact ID `16107323420`, ZIP size 15,752 bytes, created 2026-12-07 and expires 2027-03-07. The archive contains `input.bin`, three 64-record compression JSONL files, three 64-word schedules, summaries, manifest and integrity metadata.
 - `test_scalar_tensor_probe.py` consists of pytest-style functions, not `unittest.TestCase` methods. Thus unittest discovery imported the module but did not execute those function tests.
-- PR #64 was merged by the repository owner at `0b9b1568f9bc7fd046d40489c0a2609b61bf4468`. The follow-up dependency/test-discovery correction is PR #66, which remains Draft / Blocked.
+- PR #64 was merged by the repository owner at `0b9b1568f9bc7fd046d40489c0a2609b61bf4468`. The follow-up dependency/test-discovery correction was PR #66; it was subsequently merged by repository owner NagyLP at `2026-12-07T22:07:06Z` (merge commit `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb`).
 
 ## Explicit pytest result and model blocker — 2026-12-07
 
@@ -62,7 +62,7 @@ No cryptographic weakness, general preimage recovery, security-strength increase
 - The failing test is `test_evolve_field_no_nan_or_inf` with seed 123, 500 steps, dt 0.01, xi 0.5, m2 0.1 and lambda 0.01. The field trajectory becomes non-finite. This is a real test failure, not a skipped test or infrastructure issue.
 - Source comparison: `EXTENDED_FIELD_THEORY_SPEC.md` states `□F - V'(F) + ξRF = η`, while the numerical probe advances `F¨ = +V'(F) - ξRF + noise` and its curvature proxy is `R=-F`. With conventional (-+++) signature, homogeneous `□F=-F¨`, suggesting opposite deterministic signs. The spec does not explicitly state the metric signature or fully normalize the coupling; this diagnosis does not authorize an automatic edit to the source equation.
 - Terminology: the function `landau_noise()` samples a symmetric Cauchy proxy (α=1, β=0), not the Landau distribution. The discrepancy needs a separate model decision.
-- [Issue #67](https://github.com/NagyLP/ARAKR-RESEARCH/issues/67) records the mathematical questions. No scalar-tensor source equation, code, test threshold or output has been altered to force a pass. PR #66 remains DRAFT / BLOCKED pending an authorized model decision and a correctly derived implementation.
+- [Issue #67](https://github.com/NagyLP/ARAKR-RESEARCH/issues/67) records the mathematical questions. No scalar-tensor source equation, code, test threshold or output has been altered to force a pass. At the time of this original PR-head result, PR #66 was DRAFT / BLOCKED; it was later merged as a CI/test-discovery correction only. The scalar-tensor probe itself remains blocked pending an authorized model decision and a correctly derived implementation.
 - Other PR #66 checks succeeded: SHA-02 Core reference #47929456787, full CBlockHeader integration #47929457015, TupleHash #47929456839 and CPU timing smoke #47929456825. The Python check remains red by design until the numerical issue is resolved.
 
 Independent review of the SHA-256 inverse proof remains pending. CL-007 remains OPEN_NOT_PROVEN.
@@ -76,3 +76,13 @@ Independent review of the SHA-256 inverse proof remains pending. CL-007 remains 
 - Master push Python run [#47930512450](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47930512450) reproduces the failure; master CPU smoke [#47930512358](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47930512358) passed. Thus current master Python CI is **FAILED**, not green.
 - Issue #67 has been expanded after direct variation audit: the stated scalar equation differs from the variation of the written action by a factor `1/(8πG)` unless ξ is defined with a different normalization; metric variation must include `(1+ξF²)Gμν` and consistent derivative terms; Λ is absent from the action but present in the field equation; the stated separate Bianchi conservation claim is not established; and `landau_noise()` currently returns a symmetric Cauchy proxy. Metric signature/curvature conventions remain unspecified.
 - No scalar-tensor equation, code, or test has been changed. The probe remains blocked pending a model decision and full independent derivation. The ISR01 local 13-test result and the artifact uploaded by run #47929012416 are separate successful evidence; they do not imply all repository CI is passing.
+
+
+## Post-merge verification — PR #68 — 2026-12-07
+
+- PR #68 added documentation-only synchronization and a NIST FIPS 180-4 publication-status note. It was merged by rebase at 2026-12-07T22:14:07Z; master HEAD after merge: 0d6c9a84d3db949f07f7934fcaea9779b6711f3a.
+- PR-head checks on #68: TupleHash #47931647458, SHA-02 Core reference #47931647492, full CBlockHeader integration #47931647481, and CPU smoke #47931647413 SUCCESS. Python run #47931647444 FAILED on the same scalar-tensor test (6 passed / 1 failed).
+- Post-merge master Python run [#47931825055](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47931825055) reproduced the failure. The 74 unittest-discovered tests passed; the explicit pytest test_evolve_field_no_nan_or_inf failed because the seeded trajectory contains Inf. The workflow skipped the later ISR01 trace-generation and upload steps.
+- Post-merge master CPU smoke [#47931824865](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47931824865) SUCCESS on Linux/GCC and Windows/MSVC.
+- Artifact #16107323420 remains the prior successful ISR01 trace bundle generated by run #47929012416; it was not regenerated by the failed post-PR #68 workflow.
+- Issue #67 remains OPEN. No scalar-tensor action, equation, implementation, test threshold or output was modified. CL-007 remains OPEN_NOT_PROVEN and independent SHA-256 inverse proof review remains pending.
