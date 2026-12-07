@@ -17,7 +17,7 @@ Three evidence classes are kept separate:
 3. **Native Core primitive validation:** the pinned `src/crypto/sha256.cpp` and `CSHA256` harness executed successfully in GitHub Actions.
 4. **Full header integration:** the actual `CBlockHeader` type, `Serialize()/VectorWriter`, `CBlockHeader::GetHash()`, `HashWriter`, and Core `CSHA256` implementation were compiled from the pinned source and executed successfully in GitHub Actions.
 
-The earlier primitive-only harness used a manually serialized 80-byte header. The later full-header harness closes that specific integration gap. The complete Bitcoin Core node is not built, and C1 is still obtained from the separate Python compression reference.
+The earlier primitive-only harness used a manually serialized 80-byte header. The later full-header harness closes that specific integration gap. The complete Bitcoin Core node is not built. C1 is now additionally verified by reading the internal chaining state of the pinned Core `CSHA256` implementation through an isolated, macro-gated test accessor; see §9 and the [C1 execution report](../../05_VALIDATION/SHA02_CORE_C1_MIDSTATE_EXECUTION_REPORT_R1.md).
 
 ## 2. Source trace
 
@@ -142,7 +142,7 @@ Observed native output:
 - displayed hash: `000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f`
 - chunked C2: identical to one-shot C2.
 
-This **primitive-only** harness from run #47559516998 does not compute C1 using Core's private internal state and does not instantiate the complete `CBlockHeader::GetHash()` serialization class. The later full-header integration is documented in §7; Core-internal C1 observability is being added as a separate test-only check and is not yet counted as passed here.
+This **primitive-only** harness from run #47559516998 did not compute C1 using Core's private internal state and did not instantiate the complete `CBlockHeader::GetHash()` serialization class. The later full-header integration is documented in §7. The separate test-only Core-internal C1 readout subsequently passed in [C1 workflow run #14](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47725518058), documented in §9.
 
 ## 7. Full CBlockHeader integration execution evidence
 
@@ -167,9 +167,36 @@ The run used Linux x86_64 and GCC 15.2.0. The exact serialized header matched th
 
 ## 8. Remaining work and limitations
 
-1. C1 is still obtained from the Python SHA-256 compression reference, not Core's private state.
+1. Core-internal C1 readback is now **EXECUTED / PASS** via an isolated test-only accessor; the Python reference remains a separate cross-check.
 2. The complete Bitcoin Core node is not built or executed; the selected pinned translation units and full header hashing/serialization path are.
 3. The deterministic 192-round CSV and JSONL archives exist and are verified by the SHA-02 workflow. What remains unverified is the provenance of the separate historic R8 record; do not relabel the generated trace as that historical artifact.
 4. Obtain the independent source/implementation review requested in [GitHub issue #7](https://github.com/NagyLP/ARAKR-RESEARCH/issues/7).
 5. Preserve complete Actions logs and toolchain details with the archived run IDs.
-6. Verify C1 directly from the pinned Core `CSHA256` internal chaining state using the isolated test-only accessor in [the C1 test report](../../05_VALIDATION/SHA02_CORE_C1_MIDSTATE_EXECUTION_REPORT_R1.md); its CI result remains pending until explicitly recorded.
+6. Retain the successful C1 workflow output and keep the independent source review separate; the test-only readout does not replace Issue #7's external audit.
+
+
+## 9. Native Core-internal C1 midstate verification — 2026-12-07
+
+**Status:** EXECUTED_TEST / CI_PASS  
+**Dedicated workflow:** [SHA-02 Core C1 midstate verification, run #14](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47725518058)  
+**Pinned source:** Bitcoin Core v27.0, `d82283950f5ff3b2116e705f931c6e89e5fdd0be`  
+**Toolchain:** GitHub Actions Ubuntu 26.04, Linux x86_64, GCC 15.2.0.
+
+A separate C++ harness passed the first 64 bytes of the exact 80-byte Genesis header to the pinned Core `CSHA256::Write()`. A macro-gated test-only accessor exported the private eight-word chaining state in SHA-256 big-endian word order before finalization or padding.
+
+Observed output:
+
+```text
+CORE_C1_ONE_SHOT=bc909a336358bff090ccac7d1e59caa8c3c8d8e94f0103c896b187364719f91b
+PASS: Core CSHA256 internal chaining state after Genesis header block 0 equals C1
+CORE_C1_CHUNKED=bc909a336358bff090ccac7d1e59caa8c3c8d8e94f0103c896b187364719f91b
+PASS: Core CSHA256 buffered and one-shot full-block writes produce identical midstates
+PINNED_GENESIS_BLOCK_BYTES=64
+RESULT=PASS
+```
+
+The test used both a one-shot 64-byte write and a 13-byte + 51-byte buffered-write sequence. Both returned the immutable MASTER-R1 C1 value exactly.
+
+The accessor was applied only to the ephemeral upstream checkout inside CI, behind `ARAKR_SHA256_TEST_ACCESSOR`. The workflow diff reported only `src/crypto/sha256.h` and `src/crypto/sha256.cpp` in that temporary checkout. No production Bitcoin Core source or ARAKR runtime code was changed.
+
+**Limitations retained:** this verifies the pinned Core implementation's internal C1 state for the Genesis first compression block. It does not recover the historic R8 artifact, build the complete Bitcoin Core node, or replace independent source-level review requested in Issue #7.
