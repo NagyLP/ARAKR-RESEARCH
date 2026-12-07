@@ -30,6 +30,7 @@ jobs:
         run: |
           ./cpu_timing_probe --samples 32 --iterations 64 --warmup 100 --working-set-kib 16 --output cpu_timing_probe.csv
           python3 05_VALIDATION/validate_cpu_timing_probe.py cpu_timing_probe.csv
+          python3 05_VALIDATION/analyze_cpu_timing_probe.py cpu_timing_probe.csv --output cpu_timing_analysis.json
 
       - name: Upload smoke-test output
         uses: actions/upload-artifact@v4
@@ -38,6 +39,7 @@ jobs:
           path: |
             cpu_timing_probe.csv
             cpu_timing_probe.csv.meta.txt
+            cpu_timing_analysis.json
 
   windows-msvc-build:
     runs-on: windows-latest
