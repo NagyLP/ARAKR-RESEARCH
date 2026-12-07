@@ -163,3 +163,17 @@ NIST, FIPS PUB 180-4, Secure Hash Standard:
 - §6.2: SHA-256 64-word message schedule and 64 rounds.
 
 Official publication: https://doi.org/10.6028/NIST.FIPS.180-4
+
+
+## 11. NIST publication-status check — 2026-12-07
+
+The SHA-256 definition used here remains referenced to **NIST FIPS PUB 180-4**, especially §§3.2, 4.1.2 and 6.2. The current NIST Hash Functions publications index lists FIPS 180-4 as **Final**. The official index checked for this note does not list a published or public-draft FIPS 180-5 replacement.
+
+NIST announced on 2023-03-07 that it had decided to revise FIPS 180-4. The announced scope included removing SHA-1, incorporating applicable material from SP 800-107, improving editorial quality and updating references. That announcement stated the revision effort had not yet begun and would follow the normal draft-for-public-comment process. The later publication index still identifies FIPS 180-4 as Final; do not cite FIPS 180-5 as an issued standard unless NIST subsequently publishes it.
+
+Status sources (checked 2026-12-07):
+- NIST FIPS 180-4 publication record: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+- NIST Hash Functions publications index: https://csrc.nist.gov/Projects/Hash-Functions/publications
+- NIST decision to revise FIPS 180-4 (2023-03-07): https://csrc.nist.gov/News/2023/decision-to-revise-fips-180-4
+
+This is a bibliographic status note only. It does not alter the SHA-256 algorithm, the proof assumptions, or the proof boundary stated above.
