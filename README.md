@@ -6,10 +6,10 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt  
 **Status snapshot:** 2026-12-07  
-**Working branch:** `research/docs-sync-r2`
-**Current master baseline at snapshot:** `bf0bec043ee8b096ae785f27b6f88520150b7138`
-**Latest merged PR:** #56 — [Research/cpu analysis metadata integrity r1](https://github.com/NagyLP/ARAKR-RESEARCH/pull/56) — MERGED 2026-12-07.
-**Active PR:** #57 — documentation synchronization after PR #56.
+**Working branch:** `research/docs-sync-r3`
+**Current master baseline at snapshot:** `d3afbd712d79558a8db9eeae476dd4952907ee6b`
+**Latest merged PR:** #57 — [Research/docs sync r2](https://github.com/NagyLP/ARAKR-RESEARCH/pull/57) — MERGED 2026-12-07.
+**Active PR:** #58 — documentation refresh after PR #57.
 
 ---
 
@@ -34,7 +34,7 @@ A work package is more complete when its source basis, specification, implementa
 | GI scalar I-branch | **80%** | Exact finite-sum solution and multiplier boundaries derived and regression-tested | Recover full source dependencies and validate the scalar assumptions against the original model |
 | GI candidate coupled closure | **65%** | Conditional 4×4 matrix and instability theorem derived; edge cases and proof limits documented | Independent mathematical review and source-backed closure |
 | Original GI full-system model | **30%** | Partial source reconciliation, dimensional/state-space audit, recurrence boundaries | Recover complete `gamma(t)`, H9, units, time indexing, state domains, and full-system closure |
-| CPU timing-jitter research | **35%** | Source classification corrected; RDTSCP probe, CSV validator, descriptive JSON analyzer and Linux/GCC + Windows/MSVC smoke path | Run on target hardware; collect controlled samples; assess source-specific min-entropy and health tests |
+| CPU timing-jitter research | **35%** | Source classification, RDTSCP probe, CSV validation, descriptive JSON analysis, metadata/CSV consistency checks and cross-platform smoke tests | Run on target hardware; collect controlled samples; assess source-specific min-entropy and health tests |
 - Added sidecar-to-CSV consistency checks for declared sample count, iterations, working-set size and RDTSCP capability.
 | Direct oscillator / PLL phase-noise research | **5%** | Identified as a separate physical-source hypothesis | Hardware access, calibrated reference instrumentation, phase-noise measurements and entropy assessment |
 | AI model-weight integrity fingerprint | **20%** | Architecture and canonical-serialization requirements documented; TupleHash primitive exists | Parser, frozen canonical schema, real checkpoint fingerprint, signed provenance and independent parser |
@@ -150,6 +150,7 @@ Primary files:
 - Documented the distinction between TSC ticks, actual core-frequency telemetry, and oscillator phase noise.
 - Added an x86/x64 C++ RDTSCP timing probe around a deterministic memory-access workload.
 - Added CSV schema/arithmetic validator, metadata sidecar and descriptive JSON analysis tool (on the current development branch).
+- Added metadata cross-checks: declared sample count, iterations per sample and working-set size must match the CSV; malformed sidecars are rejected.
 - Added Linux/GCC compile + smoke workflow and Windows/MSVC compile + CLI workflow.
 - On the tool's AMD EPYC 9V74 environment, a local five-sample smoke run compiled, executed and passed CSV structure validation.
 - GitHub Actions compiled the probe with GCC and MSVC and completed its structural smoke checks on master. The current development branch extends the smoke workflow to run the new analyzer; that branch's CI is pending.
@@ -243,11 +244,24 @@ Post-merge checks on the master commit:
 - Regression coverage increased from 7 to **12 targeted tests**.
 - PR checks: Python #47721859201, CPU timing smoke #47721859131 (Linux/GCC and Windows/MSVC), SHA-02 #47721859178, full-header integration #47721859093 and TupleHash #47721859142 — all SUCCESS.
 
-### Documentation synchronization
+### PR #57 — documentation synchronization merged
 
-The earlier documentation PR #55 was superseded after the master branch advanced with PR #56. Its documentation changes are being carried forward on a fresh branch based on the current master; no changes are being force-pushed or merged from the stale branch.
+[PR #57](https://github.com/NagyLP/ARAKR-RESEARCH/pull/57) merged on 2026-12-07 at `d3afbd712d79558a8db9eeae476dd4952907ee6b`.
 
-[Current documentation PR #57](https://github.com/NagyLP/ARAKR-RESEARCH/pull/57) carries the updated status snapshot. It is documentation-only.
+It synchronized the root README, project-state record, command log and phase-lock record to the post-PR #56 master baseline. Its required CI checks all passed:
+- Python research suite [#47722153429](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47722153429) — SUCCESS.
+- CPU timing smoke [#47722153442](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47722153442) — SUCCESS.
+- SHA-02 [#47722153472](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47722153472) — SUCCESS.
+- Full CBlockHeader integration [#47722153540](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47722153540) — SUCCESS.
+- TupleHash cross-check [#47722153512](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47722153512) — SUCCESS.
+
+### PR #55 — superseded
+
+PR #55 was closed without merging after PR #57 established the new master baseline. Its remaining documentation changes are being carried forward from the current master; no stale branch history is being force-pushed.
+
+### PR #58 — current documentation refresh
+
+PR #58 synchronizes the remaining CPU-jitter, cryptography, implementation and validation documentation to master `d3afbd712d79558a8db9eeae476dd4952907ee6b`. This is a documentation-only change. The 12-test CPU analyzer and its implementation remain on master from PR #56.
 
 ### Recently merged PRs
 
@@ -256,7 +270,7 @@ The earlier documentation PR #55 was superseded after the master branch advanced
 - **#52** — Jitterentropy source classification correction and oscillator/PLL research distinction.
 - **#53** — CPU timing probe implementation, NIST source classification correction and AI-generated public parameter research.
 - **#54** — Descriptive CPU timing sample analysis and initial tests.
-- **#56** — CPU timing metadata-integrity checks and expanded regression tests.
+- **#56** — CPU timing metadata-integrity checks and expanded regression tests.\n- **#57** — post-PR #56 repository documentation synchronization.
 
 ## 5. Independent review queue
 
