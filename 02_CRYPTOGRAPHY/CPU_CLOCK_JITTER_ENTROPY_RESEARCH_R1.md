@@ -403,3 +403,8 @@ The repository now has a reproducible measurement-instrumentation path and is ad
 - Seven targeted analyzer unit tests passed in the local development environment; GitHub CI validation of the branch is pending.
 
 The analyzer does **not** estimate min-entropy, test cryptographic randomness, perform an SP 800-90B assessment, condition samples, or generate random/key material. It does not convert TSC ticks into core cycles or direct oscillator phase-noise measurements. No sample from the Kapitány's own PC is recorded by this implementation update. No earlier NIST certificate or platform-specific entropy result is transferred to ARAKR.
+
+
+### PR #54 integration evidence
+
+PR #54 merged the analyzer implementation to master at `b0a6b6c1feaa80115b51187006e0e866410c1466`. Its Python research suite, analyzer-enabled CPU timing smoke, SHA-02, full-header and TupleHash PR workflows all completed successfully. The follow-up PR #55 changes documentation only; it does not alter the analyzer. Descriptive timing output still carries no entropy or cryptographic security claim.
