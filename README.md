@@ -5,10 +5,11 @@
 **Governance baseline:** MASTER-R1 (2026-12-04)  
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt  
-**Status snapshot:** 2026-12-05  
-**Working branch:** `research/jitter-source-classification-r2`  
-**Current master baseline at snapshot:** `f8a137e52e772e418370e97774ed9c615a914685`  
-**Active PR:** #53 — [Instrument CPU timing jitter and separate AI-generated crypto parameters](https://github.com/NagyLP/ARAKR-RESEARCH/pull/53)
+**Status snapshot:** 2026-12-07  
+**Working branch:** `research/docs-sync-r2`
+**Current master baseline at snapshot:** `bf0bec043ee8b096ae785f27b6f88520150b7138`
+**Latest merged PR:** #56 — [Research/cpu analysis metadata integrity r1](https://github.com/NagyLP/ARAKR-RESEARCH/pull/56) — MERGED 2026-12-07.
+**Active PR:** #57 — documentation synchronization after PR #56.
 
 ---
 
@@ -33,13 +34,14 @@ A work package is more complete when its source basis, specification, implementa
 | GI scalar I-branch | **80%** | Exact finite-sum solution and multiplier boundaries derived and regression-tested | Recover full source dependencies and validate the scalar assumptions against the original model |
 | GI candidate coupled closure | **65%** | Conditional 4×4 matrix and instability theorem derived; edge cases and proof limits documented | Independent mathematical review and source-backed closure |
 | Original GI full-system model | **30%** | Partial source reconciliation, dimensional/state-space audit, recurrence boundaries | Recover complete `gamma(t)`, H9, units, time indexing, state domains, and full-system closure |
-| CPU timing-jitter research | **30%** | Source classification corrected; RDTSCP probe, CSV validator, Linux/GCC and Windows/MSVC smoke checks | Run on target hardware; collect controlled samples; assess source-specific min-entropy and health tests |
+| CPU timing-jitter research | **35%** | Source classification corrected; RDTSCP probe, CSV validator, descriptive JSON analyzer and Linux/GCC + Windows/MSVC smoke path | Run on target hardware; collect controlled samples; assess source-specific min-entropy and health tests |
+- Added sidecar-to-CSV consistency checks for declared sample count, iterations, working-set size and RDTSCP capability.
 | Direct oscillator / PLL phase-noise research | **5%** | Identified as a separate physical-source hypothesis | Hardware access, calibrated reference instrumentation, phase-noise measurements and entropy assessment |
 | AI model-weight integrity fingerprint | **20%** | Architecture and canonical-serialization requirements documented; TupleHash primitive exists | Parser, frozen canonical schema, real checkpoint fingerprint, signed provenance and independent parser |
 | AI-generated cryptographic parameters | **10%** | Research direction and review criteria documented | Generate a fixed public candidate set; structural testing and independent cryptanalysis |
 | GI-WIDEPIPE / GI-ULTRAPIPE | **5%** | Conceptual targets only | Complete public construction, threat model, security proof/analysis and implementation |
 | Integrated AI–GI–CRYPTO architecture | **10%** | Layer responsibilities and independence principles documented | Versioned interfaces, data contracts, end-to-end implementation and independent review |
-| Shared engineering / CI / validation infrastructure | **80%** | Python, C++ and multi-workflow CI; reproducible vector and integration tests | Broader hardware matrix, external review, coverage of remaining open research claims |
+| Shared engineering / CI / validation infrastructure | **82%** | Python, C++ and multi-workflow CI; reproducible vector/integration tests and timing-sample analysis tooling | Broader hardware matrix, external review, coverage of remaining open research claims |
 
 ### How to read the percentages
 
@@ -147,10 +149,10 @@ Primary files:
 - Documented Jitterentropy's NIST Non-Physical source classification and platform-specific certificates; the validated entropy values are not transferred to ARAKR or other hardware.
 - Documented the distinction between TSC ticks, actual core-frequency telemetry, and oscillator phase noise.
 - Added an x86/x64 C++ RDTSCP timing probe around a deterministic memory-access workload.
-- Added CSV schema/arithmetic validator and metadata sidecar.
+- Added CSV schema/arithmetic validator, metadata sidecar and descriptive JSON analysis tool (on the current development branch).
 - Added Linux/GCC compile + smoke workflow and Windows/MSVC compile + CLI workflow.
 - On the tool's AMD EPYC 9V74 environment, a local five-sample smoke run compiled, executed and passed CSV structure validation.
-- GitHub Actions also compiled the probe with GCC and MSVC and completed its structural smoke checks.
+- GitHub Actions compiled the probe with GCC and MSVC and completed its structural smoke checks on master. The current development branch extends the smoke workflow to run the new analyzer; that branch's CI is pending.
 
 **Still open:**
 
@@ -165,7 +167,7 @@ Primary files:
 - `02_CRYPTOGRAPHY/CPU_CLOCK_JITTER_ENTROPY_RESEARCH_R1.md`
 - `04_IMPLEMENTATIONS/Cpp/cpu_timing_probe.cpp`
 - `04_IMPLEMENTATIONS/Cpp/CPU_TIMING_PROBE_README.md`
-- `05_VALIDATION/validate_cpu_timing_probe.py`
+- `05_VALIDATION/validate_cpu_timing_probe.py`\n- `05_VALIDATION/analyze_cpu_timing_probe.py`\n- `05_VALIDATION/test_analyze_cpu_timing_probe.py`
 - `.github/workflows/cpu-timing-probe-smoke.yml`
 
 ### 3.5 AI parameters and model integrity
@@ -209,9 +211,9 @@ This is a different direction from hashing AI model weights.
 
 ## 4. Active branch and pull request status
 
-### PR #53
+### PR #53 — merged
 
-[Open PR #53](https://github.com/NagyLP/ARAKR-RESEARCH/pull/53)
+[PR #53](https://github.com/NagyLP/ARAKR-RESEARCH/pull/53) merged into `master` on 2026-12-05 at `7abafab2525dec9873071928687a59370c2f0a86`.
 
 Scope:
 - CPU timing probe implementation and Linux/Windows build workflows.
@@ -220,17 +222,41 @@ Scope:
 - Separation of execution-time jitter, physical oscillator/PLL noise and DVFS telemetry.
 - AI-generated public crypto parameters as a distinct workstream.
 
-At the previous checked head `98cf88f1b146be64b829eb1bcb39119e10e8a282`, all 13 CI checks had passed. README changes trigger another CI cycle; check the current PR head before treating that earlier result as the final check state.
+Post-merge checks on the master commit:
+- Python research suite [#47579690397](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47579690397): SUCCESS.
+- CPU timing probe [#47579690386](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47579690386): Linux/GCC smoke and Windows/MSVC compile/CLI checks SUCCESS.
+
+### PR #54 — CPU timing analysis R1
+
+[PR #54](https://github.com/NagyLP/ARAKR-RESEARCH/pull/54) merged on 2026-12-07 at `b0a6b6c1feaa80115b51187006e0e866410c1466`.
+
+- Added the descriptive CPU timing JSON analyzer and its initial seven unit tests.
+- Extended the Linux/GCC smoke workflow to run the analyzer and upload its JSON output.
+- PR Python, CPU smoke, SHA-02, full-header and TupleHash checks all passed.
+
+### PR #56 — CPU timing metadata integrity hardening
+
+[PR #56](https://github.com/NagyLP/ARAKR-RESEARCH/pull/56) merged on 2026-12-07 at `bf0bec043ee8b096ae785f27b6f88520150b7138`.
+
+- The analyzer now validates required sidecar fields, rejects malformed metadata lines, and checks that declared sample count, iterations and working-set size match the CSV.
+- It checks RDTSCP capability and records `metadata_consistency: PASS` only after successful cross-validation.
+- Regression coverage increased from 7 to **12 targeted tests**.
+- PR checks: Python #47721859201, CPU timing smoke #47721859131 (Linux/GCC and Windows/MSVC), SHA-02 #47721859178, full-header integration #47721859093 and TupleHash #47721859142 — all SUCCESS.
+
+### Documentation synchronization
+
+The earlier documentation PR #55 was superseded after the master branch advanced with PR #56. Its documentation changes are being carried forward on a fresh branch based on the current master; no changes are being force-pushed or merged from the stale branch.
+
+[Current documentation PR #57](https://github.com/NagyLP/ARAKR-RESEARCH/pull/57) carries the updated status snapshot. It is documentation-only.
 
 ### Recently merged PRs
 
 - **#50** — MASTER-R1 Section 7 traceability and SHA-256d / TupleHash256 security comparison.
 - **#51** — CPU timing-jitter and AI parameter research note.
 - **#52** — Jitterentropy source classification correction and oscillator/PLL research distinction.
-
-The branch may be one merge commit behind `master`; GitHub currently reports PR #53 as mergeable. Do not silently force-push or rewrite history.
-
----
+- **#53** — CPU timing probe implementation, NIST source classification correction and AI-generated public parameter research.
+- **#54** — Descriptive CPU timing sample analysis and initial tests.
+- **#56** — CPU timing metadata-integrity checks and expanded regression tests.
 
 ## 5. Independent review queue
 
