@@ -67,3 +67,12 @@ No cryptographic weakness, general preimage recovery, security-strength increase
 
 Independent review of the SHA-256 inverse proof remains pending. CL-007 remains OPEN_NOT_PROVEN.
 
+
+
+## Post-merge verification — PR #66 — 2026-12-07
+
+- GitHub PR metadata reports PR #66 merged by repository owner `NagyLP` at `2026-12-07T22:07:06Z`; merge commit `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb`. The assistant did not invoke a merge action, and the precise trigger is not inferred.
+- Final PR-head Python run [#47930214472](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47930214472) failed at the explicit pytest step; unittest discovery passed, while the scalar-tensor test failed as described above. SHA-02 reference, full CBlockHeader, TupleHash and CPU PR checks succeeded on that head.
+- Master push Python run [#47930512450](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47930512450) reproduces the failure; master CPU smoke [#47930512358](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47930512358) passed. Thus current master Python CI is **FAILED**, not green.
+- Issue #67 has been expanded after direct variation audit: the stated scalar equation differs from the variation of the written action by a factor `1/(8πG)` unless ξ is defined with a different normalization; metric variation must include `(1+ξF²)Gμν` and consistent derivative terms; Λ is absent from the action but present in the field equation; the stated separate Bianchi conservation claim is not established; and `landau_noise()` currently returns a symmetric Cauchy proxy. Metric signature/curvature conventions remain unspecified.
+- No scalar-tensor equation, code, or test has been changed. The probe remains blocked pending a model decision and full independent derivation. The ISR01 local 13-test result and the artifact uploaded by run #47929012416 are separate successful evidence; they do not imply all repository CI is passing.

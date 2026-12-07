@@ -1,7 +1,7 @@
 # Validation
 
 **Documentation snapshot:** 2026-12-07  
-**Master baseline for this refresh:** `0b9b1568f9bc7fd046d40489c0a2609b61bf4468` (PR #64 merge). Follow-up CI correction is on a review branch.
+**Master baseline for this refresh:** `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb` (PR #66 merge).
 
 ## Evidence labels
 
@@ -36,7 +36,7 @@
 - `test_sha256_round_inverse.py`: **9 local tests passed**. Coverage: all 64 K constants, deterministic W values, edge states, 2,048 deterministic random round states, both inverse identities, fixed-schedule 64-round inverse, 64-word schedule, selected SHA-256 known-answer examples, padding-boundary parity against `hashlib`, and Genesis C1/C2/C3 references.
 - `test_sha02_isr01_trace.py`: **4 local tests passed**. The ISR01 validator checks exact Genesis input bytes, three 64-round compression files, message schedules, K, T1/T2, round transitions, feed-forward, manifest/checksum integrity and S64/feed-forward distinction.
 - Mathematical boundary: the round and fixed-schedule working-state maps are bijective for fixed W/K. Complete compression bijectivity in the initial chaining value is **not proven**; CL-007 remains OPEN_NOT_PROVEN.
-- GitHub Actions run [#47929012416](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47929012416) passed all 74 tests collected by unittest, generated 192 ISR01 round records and uploaded artifact #16107323420 (90-day retention). The first PR #64 run failed because NumPy was not installed. PR #66 adds pinned NumPy/pytest and explicitly runs the seven pytest-style scalar-tensor tests; run [#47929456813](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47929456813) found 6 pass / 1 fail. The failure is a deterministic non-finite runaway in `test_evolve_field_no_nan_or_inf`, tracked by [Issue #67](https://github.com/NagyLP/ARAKR-RESEARCH/issues/67). PR #66 remains DRAFT / BLOCKED. Independent SHA-256 proof review remains a separate gate. See `ISR01_EXECUTION_REPORT_R1.md`.
+- GitHub Actions run [#47929012416](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47929012416) passed all 74 tests collected by unittest, generated 192 ISR01 round records and uploaded artifact #16107323420 (90-day retention). PR #66 was subsequently merged by the repository owner; it installs pinned NumPy/pytest and explicitly runs the seven pytest-style scalar-tensor tests. PR run [#47929456813](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47929456813), final-head run [#47930214472](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47930214472) and master push run [#47930512450](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47930512450) each report 6 pass / 1 fail. The deterministic non-finite runaway in `test_evolve_field_no_nan_or_inf` is tracked by [Issue #67](https://github.com/NagyLP/ARAKR-RESEARCH/issues/67). Python CI is not green; no source-model correction has been applied. Independent SHA-256 proof review remains a separate gate. See `ISR01_EXECUTION_REPORT_R1.md`.
 
 ## CPU timing probe — instrumentation status
 

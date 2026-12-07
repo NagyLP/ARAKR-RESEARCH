@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD at this snapshot: `0b9b1568f9bc7fd046d40489c0a2609b61bf4468` (PR #64 merge; verified 2026-12-07).
+- Master HEAD at this snapshot: `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb` (PR #66 merge; verified 2026-12-07).
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -45,6 +45,7 @@
 | #62 | Post-SHA-02 documentation synchronization | `bdd67a06abc6be87acfc8daa83dcbba032637a4d` | MERGED |
 | #63 | Extended field-theory specification and scalar-tensor probe | `df82cd39c1e0ac61adbd4553e864e0855f95ee7d` | MERGED / PROPOSED RESEARCH ONLY |
 | #64 | ISR01 fixed-round inverse proof, tests, claim register and trace schema | `0b9b1568f9bc7fd046d40489c0a2609b61bf4468` | MERGED BY REPOSITORY OWNER |
+| #66 | Pin Python CI dependencies; execute pytest-style scalar-tensor tests; generate ISR01 artifact | `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb` | MERGED BY REPOSITORY OWNER; PYTHON CHECK FAILS ON KNOWN ISSUE #67 |
 
 ## Current research status
 
@@ -61,7 +62,7 @@
 | ISR01 fixed 64-round working-state schedule | COMPOSITION OF BIJECTIONS; bidirectional tests PASS; independent proof review pending |
 | SHA-256 compression bijectivity in initial chaining state | OPEN / NOT PROVEN (CL-007); feed-forward operand depends on the initial state |
 | ISR01-1.0 trace bundle | IMPLEMENTED; 4 local tests PASS; Actions run #47929012416 generated and uploaded 192-record ISR01 artifact; PR #66 explicitly runs pytest-style scalar tests |
-| Scalar-tensor numerical probe from PR #63 | BLOCKED: explicit pytest run #47929456813 reports 6 passed / 1 failed (seeded runaway to Inf); Issue #67 open; no speculative source change |
+| Scalar-tensor numerical probe from PR #63 | BLOCKED: explicit pytest run #47929456813 and master run #47930512450 each report 6 passed / 1 failed (seeded runaway to Inf); Issue #67 open; no source/model correction authorized |
 | Original GI recurrence transcription | RECORDED from MASTER-R1 |
 | GI dimensional analysis | PRELIMINARY / CONDITIONAL |
 | GI full-system stability | NOT PROVEN |
@@ -420,7 +421,9 @@ Open review packets:
 - Follow-up branch commit `a315b5ad688db5017ab1c86cea3232376608fc2d` installed pinned `numpy==2.3.3` and `pytest==8.4.2`. Push workflow run [#47929012416](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47929012416) passed all 74 tests collected by unittest, generated 192 ISR01 round records and uploaded artifact #16107323420.
 - Audit nuance: `test_scalar_tensor_probe.py` contains pytest-style free test functions, which `unittest discover` imports but does not execute. PR #66 adds an explicit pytest command; run [#47929456813](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47929456813) executed all seven and found 6 pass / 1 fail (`test_evolve_field_no_nan_or_inf`, deterministic runaway to Inf).
 - The action/field equation in `EXTENDED_FIELD_THEORY_SPEC.md` and the probe's homogeneous ODE have a plausible sign-convention mismatch under the common (-+++) metric, but the spec does not state signature or fully normalize the coupling. The probe also labels symmetric Cauchy proxy noise in relation to a Landau-noise proposal. Issue #67 records these blockers. No source equation, code, test threshold or output has been changed to force a pass.
-- PR #66 is DRAFT / BLOCKED; the other PR #66 checks completed successfully: SHA-02 Core reference #47929456787, full CBlockHeader integration #47929457015, TupleHash #47929456839, CPU smoke #47929456825.
+- At the time of this CI review PR #66 was DRAFT / BLOCKED; GitHub later reports it was merged by NagyLP at `2026-12-07T22:07:06Z`, merge commit `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb`. The exact trigger is not inferred; the assistant did not invoke the merge endpoint.
+- PR-head checks on the final PR #66 commit succeeded for SHA-02 Core reference #47930214478, full CBlockHeader integration #47930214644, TupleHash #47930214555 and CPU smoke #47930214618. Python run #47930214472 failed on the scalar-tensor test.
+- After merge, master Python run [#47930512450](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47930512450) failed at the same pytest step; master CPU smoke [#47930512358](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47930512358) passed. Current research CI is therefore NOT ALL GREEN.
 - CL-007 and independent proof review remain open; no mathematical acceptance status is upgraded by these CI runs.
 
 
@@ -429,4 +432,16 @@ Open review packets:
 - Explicit pytest run [#47929456813](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47929456813): **6 passed, 1 failed**. The failing seeded 500-step test reaches non-finite values.
 - The source spec gives `□F - V'(F) + ξRF = η`; the numerical code uses `F¨ = +V'(F) - ξRF + noise` with `R=-F`. Under the conventional (-+++) signature, the homogeneous d'Alembertian is `□F=-F¨`, suggesting opposite deterministic signs; however, the source does not explicitly declare metric signature/coupling normalization. This remains a diagnosis, not an accepted correction.
 - `landau_noise()` samples a symmetric Cauchy proxy, not the Landau distribution. This naming/model distinction is also recorded in [Issue #67](https://github.com/NagyLP/ARAKR-RESEARCH/issues/67).
-- PR #66 remains DRAFT / BLOCKED. No scalar-tensor model/code/test change has been merged. Do not mask the instability by clipping, skipping the test or weakening its assertion.
+- PR #66 was subsequently merged by repository owner NagyLP at `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb`; this merged only the CI dependency/test-discovery and documentation changes, not a scalar-tensor equation/code correction. Issue #67 remains OPEN. Do not mask the instability by clipping, skipping the test or weakening its assertion.
+
+
+## Current verified master state after PR #66 — 2026-12-07
+
+- **Master HEAD:** `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb`.
+- **PR #66:** GitHub reports merged by NagyLP at `2026-12-07T22:07:06Z`; merge commit #66. No merge endpoint was called by the assistant. The exact merge trigger is not inferred from the metadata.
+- **Master Python Actions:** [#47930512450](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47930512450) FAILED because the explicit pytest step reports 6 passed / 1 failed in `test_evolve_field_no_nan_or_inf`. This is a known scalar-tensor model issue, not an ISR01 round-inversion failure.
+- **Master CPU smoke:** [#47930512358](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/47930512358) SUCCESS.
+- **PR #66 final-head checks:** SHA-02 Core reference #47930214478, full CBlockHeader #47930214644, TupleHash #47930214555 and CPU timing #47930214618 SUCCESS; Python check #47930214472 FAILED on the same scalar-tensor test.
+- **Blocking physics audit:** Issue #67 now records the scalar equation's missing `1/(8πG)` normalization unless redefined, the metric variation's required `(1+ξF²)Gμν` and derivative terms, the unmatched cosmological constant, the overclaimed separate conservation statement, metric-signature ambiguity, and Cauchy-vs-Landau terminology.
+- **No model fix was made.** No scalar action, field equation, code, test threshold, or failure output was altered to force a green result. Issue #67 requires an explicit model decision and independent variation.
+- ISR01 tests remain locally 13/13 PASS; the earlier CI run #47929012416 generated the validated 192-record ISR01 artifact. CL-007 and independent proof review remain open.
