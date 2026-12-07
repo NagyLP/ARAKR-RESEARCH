@@ -2,7 +2,7 @@
 
 **Authority:** Kapitány  
 **Baseline:** MASTER-R1  
-**Last recorded:** 2026-12-05
+**Last recorded:** 2026-12-07
 
 | Controlled item | State | Who may change it | Rule |
 |---|---|---|---|
@@ -48,3 +48,8 @@ A lock may be changed only by a dated, explicit Kapitány instruction. Record th
 This authorizes assignment/activation of those existing profiles only. It does not authorize creation of new profiles, additional agents, SHA-03, ARAKR training, phase opening, or final architecture acceptance. Each agent must work independently on its own branch and PR. The Kapitány retains final review and merge authority. No agent may merge its own work or another agent's work.
 
 **Activation dependency:** repository/account Cloud Agent access must be enabled by the Kapitány in GitHub settings, and each issue must be assigned to Copilot with the named custom profile selected. API assignment is not considered successful unless a subsequent read confirms the actual Copilot session/assignment.
+
+
+## Status reconfirmation — 2026-12-07
+
+Repository status was reread at master commit `7abafab2525dec9873071928687a59370c2f0a86`. No phase lock was changed by the current documentation or CPU-timing analysis work. SHA-03 remains LOCKED; ARAKR training remains LOCKED; no additional agent profile was created; final architecture acceptance remains reserved to the Kapitány. Existing scoped authorization for the three named Copilot review profiles remains unchanged, but no active agent session is claimed.
