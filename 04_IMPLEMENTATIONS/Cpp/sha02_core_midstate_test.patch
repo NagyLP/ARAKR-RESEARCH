@@ -1,0 +1,39 @@
+diff --git a/src/crypto/sha256.h b/src/crypto/sha256.h
+--- a/src/crypto/sha256.h
++++ b/src/crypto/sha256.h
+@@
+     CSHA256& Reset();
++#if defined(ARAKR_SHA256_TEST_ACCESSOR)
++    /** Test-only: export the chaining state after complete input blocks. */
++    void ExportMidstateForTest(unsigned char hash[OUTPUT_SIZE]) const;
++#endif
+ };
+diff --git a/src/crypto/sha256.cpp b/src/crypto/sha256.cpp
+--- a/src/crypto/sha256.cpp
++++ b/src/crypto/sha256.cpp
+@@
+ CSHA256& CSHA256::Reset()
+ {
+     bytes = 0;
+     sha256::Initialize(s);
+     return *this;
+ }
+ 
++#if defined(ARAKR_SHA256_TEST_ACCESSOR)
++void CSHA256::ExportMidstateForTest(unsigned char hash[OUTPUT_SIZE]) const
++{
++    // This accessor is compiled only into the isolated ARAKR test binary.
++    // A SHA-256 chaining state is meaningful here only after complete blocks.
++    assert(bytes >= 64 && bytes % 64 == 0);
++    WriteBE32(hash, s[0]);
++    WriteBE32(hash + 4, s[1]);
++    WriteBE32(hash + 8, s[2]);
++    WriteBE32(hash + 12, s[3]);
++    WriteBE32(hash + 16, s[4]);
++    WriteBE32(hash + 20, s[5]);
++    WriteBE32(hash + 24, s[6]);
++    WriteBE32(hash + 28, s[7]);
++}
++#endif
++
+ void SHA256D64(unsigned char* out, const unsigned char* in, size_t blocks)
