@@ -391,3 +391,10 @@ No SHA-03 or ARAKR training lock is changed by this note.
 16. Linux kernel `intel_pstate` documentation, diagnostics and trace events: https://docs.kernel.org/admin-guide/pm/intel_pstate.html
 17. Intel, *64 and IA-32 Architectures Software Developer's Manual*, TSC frequency and constant-TSC behavior (October 2024): https://cdrdv2-public.intel.com/835781/325462-sdm-vol-1-2abcd-3abcd-4.pdf
 18. Qaiss et al., *ML Models Are Not Ciphers: Power Analysis for Weight Extraction Is Harder Than You Think*, arXiv:2611.12532, 2026-11-09 (preprint): https://arxiv.org/abs/2611.12532
+
+
+### PR #56 metadata-integrity evidence
+
+PR #56 merged to master at `bf0bec043ee8b096ae785f27b6f88520150b7138`. It extends the analyzer's input contract: sidecar schema and required platform fields are checked; the declared number of samples, iterations per sample and working-set size must match the CSV; malformed sidecar lines are rejected. The report now records `metadata_consistency: PASS` only after those checks succeed. Twelve targeted analyzer tests passed in the PR Python suite, and the Linux/GCC plus Windows/MSVC CPU smoke jobs passed.
+
+This remains descriptive measurement validation. It is not a randomness test, min-entropy estimate, SP 800-90B assessment, entropy conditioner or cryptographic key generator.
