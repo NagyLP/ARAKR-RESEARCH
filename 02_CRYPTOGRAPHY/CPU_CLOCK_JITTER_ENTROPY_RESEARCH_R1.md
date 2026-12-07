@@ -391,3 +391,15 @@ No SHA-03 or ARAKR training lock is changed by this note.
 16. Linux kernel `intel_pstate` documentation, diagnostics and trace events: https://docs.kernel.org/admin-guide/pm/intel_pstate.html
 17. Intel, *64 and IA-32 Architectures Software Developer's Manual*, TSC frequency and constant-TSC behavior (October 2024): https://cdrdv2-public.intel.com/835781/325462-sdm-vol-1-2abcd-3abcd-4.pdf
 18. Qaiss et al., *ML Models Are Not Ciphers: Power Analysis for Weight Extraction Is Harder Than You Think*, arXiv:2611.12532, 2026-11-09 (preprint): https://arxiv.org/abs/2611.12532
+
+
+## 10. Implementation status update — 2026-12-07
+
+The repository now has a reproducible measurement-instrumentation path and is adding a separate descriptive analysis layer:
+
+- `04_IMPLEMENTATIONS/Cpp/cpu_timing_probe.cpp` records RDTSCP TSC deltas around a deterministic memory-access workload.
+- `05_VALIDATION/validate_cpu_timing_probe.py` checks the CSV schema, timestamp arithmetic and metadata sidecar.
+- Development branch `research/cpu-timing-analysis-r1` adds `05_VALIDATION/analyze_cpu_timing_probe.py`, which emits descriptive statistics, AUX diagnostics and SHA-256 checksums for the raw CSV and metadata sidecar.
+- Seven targeted analyzer unit tests passed in the local development environment; GitHub CI validation of the branch is pending.
+
+The analyzer does **not** estimate min-entropy, test cryptographic randomness, perform an SP 800-90B assessment, condition samples, or generate random/key material. It does not convert TSC ticks into core cycles or direct oscillator phase-noise measurements. No sample from the Kapitány's own PC is recorded by this implementation update. No earlier NIST certificate or platform-specific entropy result is transferred to ARAKR.
