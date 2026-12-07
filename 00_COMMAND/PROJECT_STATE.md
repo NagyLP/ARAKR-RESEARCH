@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD at this snapshot: `d3afbd712d79558a8db9eeae476dd4952907ee6b` (PR #57 merge; verified 2026-12-07)
+- Master baseline for this refresh: `b404cd59812246f8159900668a76063a59162151` (PR #58 merge; verified 2026-12-07 00:27 Europe/Budapest)
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -55,10 +55,13 @@
 | GI synthetic recurrence probes | 5 tests passed; not independent verification |
 | SHAKE256 / TupleHash256 Python reference | IMPLEMENTED as research/test code |
 | Crypto known-answer validation | 10 tests passed locally and in GitHub Actions |
-| AI parameter canonical serialization | NOT SPECIFIED |
+| AI model-weight integrity fingerprint | DESIGN ONLY; canonicalization requirements documented; schema/parser/checkpoint fingerprint/signature not implemented |
+| AI-generated public cryptographic parameters | RESEARCH DIRECTION ONLY; no fixed candidate set or independent cryptanalysis |
+| Direct oscillator / PLL phase-noise research | HYPOTHESIS ONLY; no calibrated physical measurement |
 | GI-WIDEPIPE-1024 | HYPOTHESIS / NOT SPECIFIED |
 | GI-ULTRAPIPE | LONG-TERM CONCEPT / NOT SPECIFIED |
-| CPU benchmarks | NOT EXECUTED |
+| Integrated AI–GI–CRYPTO architecture | PROPOSED; no versioned interfaces or end-to-end implementation |
+| CPU timing probe / descriptive analysis | IMPLEMENTED and smoke-tested; no target-hardware campaign or entropy assessment |
 | Independent external reviews | REQUESTED; Issues #4, #5 and #7 remain unassigned |
 
 ## SHA-02 native execution evidence
@@ -336,7 +339,7 @@ Open review packets:
 - **Repository operation:** GitHub integration was used; no native local `git pull` is claimed.
 
 
-## 2026-12-07 — Current verified state after PR #57
+## Historical checkpoint — after PR #57 (superseded by PR #58)
 
 - **Observed master HEAD:** `d3afbd712d79558a8db9eeae476dd4952907ee6b`, merge commit for PR #57.
 - **PR #57:** merged the documentation baseline update; Python #47722153429, CPU timing #47722153442, SHA-02 #47722153472, full-header #47722153540 and TupleHash #47722153512 all SUCCESS.
@@ -348,3 +351,16 @@ Open review packets:
 - **Independent review queue:** Issues #4, #5 and #7 remain OPEN / UNASSIGNED; no independent external audit is claimed.
 - **Governance:** SHA-03 LOCKED; ARAKR training LOCKED; final architecture NOT ACCEPTED. Existing scoped Copilot authorization is unchanged; no active reviewer session is claimed.
 - **Repository operation:** all changes are made on dedicated branches through the GitHub integration; no native local `git pull` is claimed.
+
+
+## Current verified baseline after PR #58 — 2026-12-07
+
+- **Master baseline:** `b404cd59812246f8159900668a76063a59162151`, the PR #58 merge commit.
+- **PR #58:** merged; documentation-only. Its scope was the CPU-jitter research note, cryptography/implementation/validation indexes, and status synchronization.
+- **PR #58 verification at the recorded snapshot:** Python research workflow runs #475 and #476 completed successfully; CPU timing smoke runs #72 and #73 also completed successfully. All four recorded PR #58 push workflow runs are now SUCCESS.
+- **CPU timing research:** RDTSCP probe and descriptive analyzer are implemented. The 12 analyzer-specific tests and PR #56 Linux/GCC + Windows/MSVC smoke checks passed. No measurement from the Kapitány's PC and no ARAKR min-entropy estimate are recorded.
+- **AI model fingerprint:** requirements are documented, but no canonical schema, parser, real checkpoint fingerprint, signed manifest or independent parser exists.
+- **Long-horizon directions:** direct oscillator/PLL phase noise (5%), AI model-weight fingerprint (20%), AI-generated public parameters (10%), GI-WIDEPIPE/GI-ULTRAPIPE (5%), and integrated AI–GI–CRYPTO architecture (10%) remain separate active research proposals. See `09_RESEARCH_PROPOSALS/ARAKR_RESEARCH_ROADMAP_R1.md`.
+- **Independent review:** Issues #4, #5 and #7 remain OPEN / UNASSIGNED. No completed independent third-party audit is claimed.
+- **Governance:** SHA-03 LOCKED; ARAKR training LOCKED; final architecture NOT ACCEPTED. No lock or agent authorization changed as part of PR #58.
+- **Documentation correction:** the root dashboard and proposal index now explicitly cross-reference all five longer-horizon directions so they cannot be mistaken for deleted or completed work.

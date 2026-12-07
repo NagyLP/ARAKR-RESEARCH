@@ -68,3 +68,8 @@ PR #56's CPU analyzer metadata-integrity changes are research/validation tooling
 ## PR #57 merge status — 2026-12-07
 
 PR #57 merged the documentation baseline at `d3afbd712d79558a8db9eeae476dd4952907ee6b`. No phase lock, agent authorization or final-architecture decision changed. SHA-03 and ARAKR training remain LOCKED; no additional agent profiles were created or activated. PR #58 is documentation-only and does not change those controls.
+
+
+## PR #58 post-merge reconfirmation — 2026-12-07
+
+PR #58 merged as `b404cd59812246f8159900668a76063a59162151` and changed documentation only. It did not open SHA-03, start ARAKR training, create or activate an agent, or accept the final architecture. SHA-03 remains LOCKED; ARAKR training remains LOCKED; final architecture acceptance remains reserved to the Kapitány. The five longer-horizon research directions remain proposals under the existing governance controls.

@@ -43,3 +43,5 @@ See [AI-Parameter Integrity and CPU Timing-Jitter Entropy — R1](../02_CRYPTOGR
 - CPU execution-time jitter as a candidate NIST-classified non-physical entropy source; direct oscillator/PLL phase-noise measurement is a separate physical-source hypothesis. AI-generated public parameter sets are a third, distinct research direction and require independent cryptanalysis.
 
 The model fingerprint is public context or domain separation in the hybrid proposal. It is not counted as entropy and is not treated as a cryptographic key.
+
+The five longer-horizon workstreams are tracked separately in the [ARAKR Research Roadmap R1](../09_RESEARCH_PROPOSALS/ARAKR_RESEARCH_ROADMAP_R1.md). In particular, AI model-weight fingerprinting, AI-generated public cryptographic parameters and the integrated AI–GI–CRYPTO architecture are three distinct directions with different completion gates.
