@@ -657,3 +657,15 @@ Never fill missing results with assumptions. If a call fails, record FAILED or B
 - Previously uploaded ISR01 artifact #16107323420 remains the artifact from successful run #47929012416; run #47931825055 did not regenerate it.
 - Issue #67 remains OPEN; no scalar-tensor model/code/test change was made. CL-007 remains OPEN_NOT_PROVEN and independent SHA-256 inverse proof review remains pending.
 - NIST reference update: current checked NIST publications index lists FIPS 180-4 as Final and contains no published FIPS 180-5 replacement; the 2023 revision announcement is not an issued replacement.
+
+## 2026-12-08 — ARAKR-PROP-DIM-001 approved; NORMALIZED_VARIANT_R1 registered
+
+Exact Kapitány instruction: "Jóváhagyom az összes (5) pontot/lehetőséget a Master-re mehet mind."
+Recorded interpretation: all five decision points approved; H_stability ∈ [0,1]; R1.1 refinements
+(eps3 as dimensionless gain on Luck/T0; forward-Euler Luck with dt = T0 = 1 month, L(0)=0,
+simultaneous updates; K>0 guard; H_stability semantics clarified in text, equation form unchanged).
+Actions: proposal registered in 09_RESEARCH_PROPOSALS; GI_NORMALIZED_VARIANT_R1.md,
+docs/PHILOSOPHY.md, gi_dimensional_probe.py and 14 regression tests added.
+Sandbox execution: 14/14 PASS (Python 3.10.9, NumPy 2.2.6, pytest 7.4.4); CI re-run on PR.
+Locks unchanged: SHA-03 LOCKED; ARAKR training LOCKED; no new agent profiles; final architecture
+NOT accepted. Independent review: Issue #5 remains open; this record is not independent verification.
