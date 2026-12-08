@@ -458,3 +458,10 @@ Open review packets:
 - The previously uploaded ISR01 artifact #16107323420 remains the prior successful artifact from run #47929012416; this failed master workflow did not regenerate it.
 - **Issue #67 remains OPEN.** No scalar-tensor action, equation, implementation, test threshold or output was modified. Do not mask the instability. CL-007 remains OPEN_NOT_PROVEN; independent SHA-256 inverse proof review remains outstanding.
 - PR #68 also added the checked NIST FIPS 180-4 publication-status note to the SHA-256 proof reference and cryptography index.
+
+## 2026-12-08 — GI dimensional closure operationalized (ARAKR-PROP-DIM-001 / ARAKR-GI-NORM-001)
+
+Kapitány approved all five proposal points (H_stability ∈ [0,1]). NORMALIZED_VARIANT_R1 spec,
+PHILOSOPHY.md separation and dimensional probe (14 tests; sandbox 14/14 PASS) registered via PR.
+Original SOURCE_FACT untouched; gamma(t) recovery (GI-S01), GI ratio link (GI-S08) and
+stabilization (R2) remain open. No phase lock changed.
