@@ -16,3 +16,5 @@ CL-014,"SHA-256 internally generates random numbers",HYPOTHESIS,"No such mechani
 CL-015,"Arbitrary SHA-256d preimages can be recovered",OPEN_QUESTION,"Requires a general cryptanalytic breakthrough",OPEN,NO_EXISTING_PROOF
 CL-016,"Python and C++ traces agree as separate implementations",EXECUTED_TEST,"Separate Python/C++ implementations; exact CSV equality and SHA-256 checksum comparison",EXECUTED_CROSSCHECK,EXTERNAL_REVIEW_PENDING
 CL-017,"The trace artifacts are reproducible",EXECUTED_TEST,"Deterministic regeneration, committed trace comparison and integrity checks",EXECUTED_PASS,REPRODUCIBILITY_AUDIT
+CL-022,"One-round compression C(H)=H+R_{W,K}(H) is NOT injective for fixed (W,K)",DERIVATION,"CL007_ONE_ROUND_EXECUTION_REPORT_R1.md; verified 32-bit counterexample with real K0 and W0 of the abc block",EXECUTED_PASS,COUNTEREXAMPLE_VERIFIED_INDEPENDENT_REVIEW_PENDING
+CL-023,"A one-round compression collision difference is confined to (d,-d,d,-d,e,-e,e,-e)",DERIVATION,"Shift-word equations C2..C4 and C6..C8; verified on the CL-022 counterexample",DERIVED_TESTED,INDEPENDENT_PROOF_REVIEW_PENDING
