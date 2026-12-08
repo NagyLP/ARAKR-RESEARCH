@@ -28,3 +28,8 @@ Detailed status, dependencies and recommended sequence: [ARAKR Research Roadmap 
 ## Acceptance
 
 A proposal may be promoted only through a documented review. Final architecture acceptance remains the Kapitány's decision.
+
+- GI dimensional closure / NORMALIZED_VARIANT_R1 (ARAKR-PROP-DIM-001): APPROVED by Kapitány
+  2026-12-08; research operationalization registered (spec + probe + 14 tests); original-source
+  reconstruction, gamma(t) recovery and stabilization remain open.
+  
