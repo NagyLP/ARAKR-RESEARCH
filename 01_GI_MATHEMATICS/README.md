@@ -64,3 +64,12 @@
 
 - The exact solution gives \(I_t=q^tI_0+\varepsilon_2\sum_{k=0}^{t-1}q^{t-1-k}(\alpha E_k+\delta D_k)\), \(q=1+\varepsilon_2\beta\). The sufficient lower-bound assumptions require non-negative E/D and positive I0; I positivity follows from the recurrence.
 - ARAKR-GI-DYN-003 adds an exact-solution numerical comparison and \(\beta=0\)/\(\beta<0\) boundary tests; PR #42 and post-merge CI passed (44 tests each).
+
+## Normalized variant R1 (approved operationalization)
+
+- `GI_NORMALIZED_VARIANT_R1.md` records the Kapitány-approved (2026-12-08) dimensional closure:
+  K0/T0 reference scales, T0 = 1 month, discrete forward-Euler Luck accumulator, dimensionless
+  gains on Luck/T0, H_stability ∈ [0,1], K > 0 guard. It is a candidate operationalization, not
+  the original GI specification; the conditional rho(A) > 1 instability is inherited, not resolved.
+  Probe: `04_IMPLEMENTATIONS/Python/gi_dimensional_probe.py`;
+  tests: `05_VALIDATION/test_gi_dimensional_probe.py`.
