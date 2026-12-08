@@ -1,0 +1,86 @@
+
+{
+  "project": "ARAKR-RESEARCH",
+  "track": "SHA-02",
+  "claim": "CL007-T01",
+  "revision": "R1",
+  "classification": "EXECUTED_TEST_VECTORS",
+  "arithmetic": "unsigned 32-bit modular arithmetic",
+  "word_count": 8,
+  "round_count": 64,
+  "vectors": [
+    {
+      "id": "CL007-FP-001",
+      "description": "All-zero 512-bit message block",
+      "message_block_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "initial_state_fixed_point_words": [
+        "f8c9259f",
+        "a4f5d787",
+        "b570afa9",
+        "219166a6",
+        "3636fc5c",
+        "30ac2891",
+        "55d0cc4f",
+        "fcb4b03d"
+      ],
+      "initial_state_fixed_point_hex": "f8c9259fa4f5d787b570afa9219166a63636fc5c30ac289155d0cc4ffcb4b03d",
+      "expected_final_working_state": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "expected_compression_output_hex": "f8c9259fa4f5d787b570afa9219166a63636fc5c30ac289155d0cc4ffcb4b03d",
+      "expected_fixed_point": true,
+      "status": "COMPUTED_AND_VERIFIED"
+    },
+    {
+      "id": "CL007-FP-002",
+      "description": "All-one 512-bit message block",
+      "message_block_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "initial_state_fixed_point_words": [
+        "b417b44c",
+        "0054344c",
+        "24589201",
+        "d2bf7e87",
+        "ebe4f22f",
+        "b3f81074",
+        "457767a4",
+        "b2da1640"
+      ],
+      "initial_state_fixed_point_hex": "b417b44c0054344c24589201d2bf7e87ebe4f22fb3f81074457767a4b2da1640",
+      "expected_final_working_state": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      "expected_compression_output_hex": "b417b44c0054344c24589201d2bf7e87ebe4f22fb3f81074457767a4b2da1640",
+      "expected_fixed_point": true,
+      "status": "COMPUTED_AND_VERIFIED"
+    }
+  ],
+  "verification_requirements": [
+    "Recompute the SHA-256 message schedule",
+    "Invert all 64 rounds from the zero working state",
+    "Run all 64 rounds forward",
+    "Verify the final working state is zero",
+    "Verify componentwise feed-forward equality",
+    "Verify independent implementation agreement"
+  ],
+  "limitations": [
+    "These are compression-function test blocks, not padded complete messages",
+    "The vectors do not establish compression injectivity",
+    "The vectors do not establish collision resistance",
+    "The vectors are not independent third-party audit results"
+  ]
+}
+
