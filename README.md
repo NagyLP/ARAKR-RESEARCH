@@ -27,7 +27,7 @@ average them into a single project percentage.
 | Research direction | Estimate | Current state | Main remaining gate |
 |---|---:|---|---|
 | SHA-02 Bitcoin Core / SHA-256d / PoW | **82%** | Pinned Core source path, PoW boundaries, Core-internal C1 midstate PASS; 192-round forward trace archived with C++ cross-check | Independent source audit (#7); historic R8 provenance |
-| SHA-256 compression structure (CL-007 line) | **45%** | Round and fixed-schedule bijections proven; unique compression fixed point proven and vectorised; one-round and two-round non-injectivity disproven with verified counterexamples | Independent proof review; 64-round question still open |
+| SHA-256 compression structure (CL-007 line) | **45%** | Round and fixed-schedule bijections proven; unique compression fixed point proven and vectorised; one-round and two-round non-injectivity disproven with verified counterexamples | Independent proof review; 64-round question still open | Round/schedule bijections proven; unique fixed point proven for every r incl. 64; r=1 and r=2 non-injectivity disproven with verified counterexamples; closed-form structural theorems T1-T5 with the r=4 elimination barrier | Independent proof review; 64-round question still open; no counterexample for r >= 3 |
 | SHAKE256 / TupleHash256 | **75%** | Python reference, NIST vectors, tuple boundaries, PyCryptodome 4.7.0 cross-check | Full Keccak-f audit (#4) |
 | GI scalar I-branch | **80%** | Exact finite-sum solution, multiplier boundaries, regression tests | Source-dependency validation |
 | GI candidate coupled closure | **65%** | Conditional 4x4 matrix and rho(A) > 1 theorem; proof limits documented | Independent review (#5); source-backed closure |
@@ -68,6 +68,26 @@ Longer-horizon tracks are indexed in `09_RESEARCH_PROPOSALS/ARAKR_RESEARCH_ROADM
 Still open: independent source review (#7); authentic R8 provenance; no full Core node build.
 
 ### 3.2 SHA-256 compression structure — the CL-007 line
+
+**Multi-round structural theorems (T1-T5):**
+
+- `L(r) = 2*max(0, 4-r)` output equations are shift-linear with unit coefficients.
+- For r <= 3 the preimage problem reduces to a 32*r-bit residual map; at r >= 4 the
+  elimination cascade breaks because exact coefficient-2 terms appear in C5 and C8.
+- Collision differences lie in a `32*min(8, 2r)`-bit alternating subspace.
+- `C_r` has exactly one fixed point `H* = P_r^{-1}(0)` for every r, including 64.
+  A unique fixed point does not imply injectivity.
+- Work ladder: 2^16 (r=1), 2^32 (r=2), 2^48 (r=3, not attempted), 2^128 (r>=4).
+  The r=3 to r=4 break multiplies work by 2^80.
+
+Record: `02_CRYPTOGRAPHY/SHA256d/CL007_MULTIRC_STRUCTURAL_THEOREMS_R1.md`.
+Probe: `04_IMPLEMENTATIONS/Python/cl007_multirc_probe.py` (standard library only).
+Tests: `05_VALIDATION/test_cl007_multirc_probe.py` (unittest, executed by the existing
+discovery step; no workflow change required).
+
+No non-injectivity is proven for r >= 3. CL-007 (64 rounds) remains OPEN_NOT_PROVEN.
+The r=4 barrier excludes this elimination method only, not differential, MITM or SAT
+approaches. The ~49-day r=3 figure is an ESTIMATE, not a measurement.
 
 **Proven (DERIVATION, tests executed):**
 - One round is bijective for fixed (W, K); a fixed 64-round schedule is a composition of
