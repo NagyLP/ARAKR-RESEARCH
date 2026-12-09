@@ -49,6 +49,11 @@ jobs:
           PYTHONPATH: 04_IMPLEMENTATIONS/Python
         run: python -m pytest -q 05_VALIDATION/test_cl007_one_round_probe.py
 
+      - name: Run CL-007 two-round probe tests (pytest-style)
+        env:
+          PYTHONPATH: 04_IMPLEMENTATIONS/Python
+        run: python -m pytest -q 05_VALIDATION/test_cl007_two_round_probe.py
+
       - name: Generate ISR01 Genesis SHA-256d trace bundle
         env:
           PYTHONPATH: 04_IMPLEMENTATIONS/Python
