@@ -7,7 +7,8 @@
 **Research assistant:** Elsőtiszt / Navigátor
 **Status snapshot:** 2026-12-09 (Europe/Budapest)
 **Master baseline at snapshot:** `23062c3` — Python research suite #589 SUCCESS, CPU smoke #186 SUCCESS.
-
+**Status snapshot:** 2026-12-09 (Europe/Budapest)
+**Master baseline at snapshot:** the merge commit of the CL-007 multi-round theorems PR.
 ---
 
 ## 1. Purpose
