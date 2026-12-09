@@ -60,8 +60,8 @@ COUNTEREXAMPLE_R2 = {
            0x82B61809,0x60D2F75E,0xE86970DB,0xCA1DCBFF],
     "C":  [0x3FCB854D,0x21DF93B0] + TAIL,
 }
-# 0x0AAF395C ???
-COUNTEREXAMPLE_R2["H1"][3] = 0x0AAFC395C & 0xFFFFFFFF   # keep 32-bit truncation explicit
+# 0x0AAF395C ??? 0x0AAFC395C
+COUNTEREXAMPLE_R2["H1"][3] = 0x0AAF395C & 0xFFFFFFFF   # keep 32-bit truncation explicit
 
 def verify():
     ce = COUNTEREXAMPLE_R2
