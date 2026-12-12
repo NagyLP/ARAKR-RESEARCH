@@ -1,7 +1,7 @@
 # Validation
 
-**Documentation snapshot:** 2026-12-07  
-**Master baseline for this refresh (pre-PR #69):** `0d6c9a84d3db949f07f7934fcaea9779b6711f3a` (PR #68 rebase merge; verified 2026-12-07).
+**Documentation snapshot:** 2026-12-13  
+**Master baseline for this refresh (pre-PR #90):** `a1ac9bc4a80b26d393ce0bd4cd06fb3cb8ef2c7c` (CL-007 multi-round structural work merged through PR #89; verified 2026-12-09).
 
 ## Evidence labels
 
@@ -92,3 +92,18 @@ python3 05_VALIDATION/analyze_cpu_timing_probe.py cpu_timing_probe.csv --output 
 
 - `../01_GI_MATHEMATICS/SCALAR_TENSOR_VARIATION_AUDIT_R1.md` records a conditional action variation, metric equation, dimensional audit, and exploratory comparison between the current probe sign and the action-derived sign under an explicit $(-+++)$ convention.
 - This is a derivation/diagnostic note only. It does not patch the scalar-tensor model or convert its failed test into a pass.
+
+
+## CL-007 explicit elimination cascade — PR #90
+
+New implementation and validation modules:
+
+- 04_IMPLEMENTATIONS/Python/cl007_elimination.py
+- 05_VALIDATION/test_cl007_elimination_verification.py
+- 02_CRYPTOGRAPHY/SHA256d/CL007_MULTIRC_ELIMINATION_CASCADE_R1.md
+
+The verification suite covers 200 deterministic random states at each r=1,2,3 plus six edge states; compares all eight reconstructed input words; reruns compression and compares all eight output words; verifies the eliminated 8-r output coordinates for arbitrary target/free-word pairs; checks that G_r is exactly the first r output discrepancies; checks zero-residual/full-preimage equivalence; validates modulo-2^32 normalization; and tests both forward/inverse round-trip identities through 64 rounds.
+
+The module is discovered by the existing unittest-discovery step; the workflow is not modified. PR #90 Actions is the execution gate. Until its exact run and stdout are archived, the new CL-033..CL-037 test claims remain PENDING. CL-038 and CL-039 are IMPLEMENTED but CI confirmation is pending.
+
+**Interpretation boundary:** these tests validate reconstruction and residual-map identities. They do not search for two distinct zero-residual free tuples. No r=3 collision is claimed; CL-031 remains OPEN and full CL-007 remains OPEN_NOT_PROVEN.
