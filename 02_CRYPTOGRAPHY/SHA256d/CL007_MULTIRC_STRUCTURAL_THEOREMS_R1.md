@@ -61,7 +61,7 @@ coordinates and cardinality `2^(32 * min(8, 2*r))`. Equivalently, its log2-cardi
 - r=1: `(d,-d,d,-d, e,-e,e,-e)` — 2 free words
 - r=2: `(a,b,-a,-b, e,f,-e,-f)` — 4 free words
 - r=3: `(a,b,c,-a, e,f,g,-e)` — 6 free words
-- r>=4: unconstrained — 8 words
+- r>=4: these shift-linear equations add no pairwise constraints — 8 free coordinates at this stage only; this does not assert that every difference is realized by a collision
 
 **Proof.** Each shift-linear equation `C_m = H_m + H_j` forces `Delta_m = -Delta_j`.
 Chaining these relations across each half leaves `2r` free words for r <= 3. QED.
@@ -123,8 +123,8 @@ for 2^48 work is archived.
 3. CL-015 (arbitrary SHA-256d preimage recovery) remains OPEN.
 4. All statements are free-start: arbitrary chaining values with fixed (W_i, K_i).
    They are NOT SHA-256 collisions, NOT preimages, NOT a security break.
-5. The ~49-day figure is an ESTIMATE extrapolated from a measured rate; it is
-   hardware-dependent and excludes collision-detection memory overhead.
+5. No wall-clock estimate for the 2^48 r=3 heuristic is archived. The heuristic is not
+   a demonstrated collision-search cost and does not establish that a collision exists.
 
 ## Reproduction
 
