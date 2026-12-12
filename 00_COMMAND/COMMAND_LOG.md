@@ -669,3 +669,18 @@ docs/PHILOSOPHY.md, gi_dimensional_probe.py and 14 regression tests added.
 Sandbox execution: 14/14 PASS (Python 3.10.9, NumPy 2.2.6, pytest 7.4.4); CI re-run on PR.
 Locks unchanged: SHA-03 LOCKED; ARAKR training LOCKED; no new agent profiles; final architecture
 NOT accepted. Independent review: Issue #5 remains open; this record is not independent verification.
+
+
+## 2026-12-13 — CL-007 explicit r=1,2,3 elimination cascade
+
+- Added 04_IMPLEMENTATIONS/Python/cl007_elimination.py with reconstruct(), residual() and verify_candidate(); all arithmetic is word-wise modulo 2^32 and r>=4 is explicitly unsupported.
+- Added 05_VALIDATION/test_cl007_elimination_verification.py: 12 tests covering 200 random states at r=1,2,3; six edge states; full eight-word output recheck; arbitrary target/free-word tail constraints; residual identity and zero-residual equivalence; modulo-2^32 normalization; iterator schedules; malformed inputs; and forward/inverse round trips through 64 rounds.
+- Push workflow run #49042104414 on source/test SHA 3c70f65914f565bc143a8f7fe5e75832ac2d9e5f: 113 unittest tests in 0.702s, OK; all 12 new tests passed; scalar-tensor, GI dimensional, CL-007 one-round and CL-007 two-round explicit pytest groups passed; ISR01 generation/upload passed.
+- CPU smoke run #49042104427 passed both Windows x64/MSVC and Linux x86-64 jobs.
+- Artifact #16645950969 contains the regenerated ISR01 trace bundle (192 round records, 3 compressions), size 15,752 bytes, GitHub artifact digest sha256:21c9ea4ab370aea544c91063f1bf2545e4278344ece6744a309000f86e126f44.
+- The post-test branch commits up to a088bc51e1a41bde9ff939d4819c276e3da859a4 changed documentation/status only; implementation and test source files were unchanged.
+- Corrected T3: the collision-difference structure is an additive subgroup of (Z/(2^32 Z))^8, not an F2 vector subspace. Corrected T5 wording: multiplication by two annihilates input bit 31 (MSB), has kernel {0,2^31}, and image even residues; this is a method-specific elimination obstruction.
+- Removed the unsupported ~49-day wall-clock estimate for the 2^48 birthday heuristic. No reproducible throughput artifact was found.
+- Added CL-032..CL-039. CL-033..CL-035 and CL-037 now EXECUTED_PASS; CL-038/039 have CI execution evidence; independent proof review remains pending.
+- Added 10_RESEARCH_NEGATIVES with an empty register and a NOT_EXECUTED GI-NR-001 example. No hypothetical result is recorded as an experiment.
+- CL-031 remains OPEN; CL-007 (full 64-round compression injectivity) remains OPEN_NOT_PROVEN.
