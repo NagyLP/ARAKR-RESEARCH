@@ -61,3 +61,13 @@ Do not call a custom construction secure without a complete specification, a thr
 ## SHA-256 normative reference status — 2026-12-07
 
 The SHA-256 implementation and fixed-round proof use **NIST FIPS PUB 180-4**, particularly §§3.2, 4.1.2 and 6.2 ([official publication](https://doi.org/10.6028/NIST.FIPS.180-4)). NIST's current [Hash Functions publications index](https://csrc.nist.gov/Projects/Hash-Functions/publications) lists FIPS 180-4 as **Final** and does not list an issued FIPS 180-5 replacement. NIST's [2023 revision decision](https://csrc.nist.gov/News/2023/decision-to-revise-fips-180-4) announced a planned revision (including removal of SHA-1), but that is not itself a published replacement standard. Do not label FIPS 180-5 as current or final without a newer NIST publication record.
+
+
+## SHA-256 compression structure — CL-007 multi-round research
+
+- The existing T1–T5 record is in SHA256d/CL007_MULTIRC_STRUCTURAL_THEOREMS_R1.md.
+- T3 describes an additive subgroup of (Z/(2^32 Z))^8, not an F2 vector subspace. The quantity 32*min(8,2r) is log2-cardinality in bits, not vector-space dimension.
+- The explicit r=1,2,3 elimination cascade and residual maps G_r are in SHA256d/CL007_MULTIRC_ELIMINATION_CASCADE_R1.md and ../04_IMPLEMENTATIONS/Python/cl007_elimination.py.
+- Reconstruction from a known preimage and its free words is not collision discovery. For a fixed target C, a collision requires two distinct free tuples with zero residual. No r=3 collision is claimed.
+- CL-031 (r>=3 non-injectivity) and CL-007 (full 64-round compression injectivity) remain OPEN / OPEN_NOT_PROVEN respectively.
+- Generic birthday estimates are heuristics, not demonstrated attack costs. No elapsed-time estimate is recorded without reproducible throughput evidence.
