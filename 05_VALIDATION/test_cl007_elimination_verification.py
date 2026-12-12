@@ -154,6 +154,24 @@ class CL007EliminationVerification(unittest.TestCase):
                 Q = p.inverse_r(H, self.W, rounds)
                 self.assertEqual(p.forward_r(Q, self.W, rounds), H)
 
+    def test_schedule_iterator_is_consumed_once(self):
+        for rounds in (1, 2, 3):
+            H = self.states[rounds]
+            C = p.compress_r(H, self.W, rounds)
+            free_words = H[4:4 + rounds]
+
+            candidate = reconstruct(C, free_words, rounds, iter(self.W))
+            self.assertEqual(candidate, H)
+
+            residual_value = residual(C, free_words, rounds, iter(self.W))
+            self.assertEqual(residual_value, (0,) * rounds)
+
+            is_exact, checked = verify_candidate(
+                C, free_words, rounds, iter(self.W)
+            )
+            self.assertTrue(is_exact)
+            self.assertEqual(checked, H)
+
     def test_reconstruction_rejects_unsupported_depth_and_bad_lengths(self):
         C = (0,) * 8
         with self.assertRaises(ValueError):
