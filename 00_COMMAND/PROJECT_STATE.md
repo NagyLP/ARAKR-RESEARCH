@@ -1,6 +1,6 @@
 # ARAKR Project State
 
-**Snapshot date:** 2026-12-07 (Europe/Budapest)  
+**Snapshot date:** 2026-12-13 (Europe/Budapest)  
 **Governance baseline:** MASTER-R1, 2026-12-04  
 **Project lead:** Kapitány  
 **Execution role:** Elsőtiszt
@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master baseline for this status refresh (before PR #69): `0d6c9a84d3db949f07f7934fcaea9779b6711f3a` (PR #68 rebase merge; verified 2026-12-07).
+- Master baseline before PR #90: `a1ac9bc4a80b26d393ce0bd4cd06fb3cb8ef2c7c` (PR #89 merge; verified 2026-12-09).
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -47,6 +47,12 @@
 | #64 | ISR01 fixed-round inverse proof, tests, claim register and trace schema | `0b9b1568f9bc7fd046d40489c0a2609b61bf4468` | MERGED BY REPOSITORY OWNER |
 | #66 | Pin Python CI dependencies; execute pytest-style scalar-tensor tests; generate ISR01 artifact | `2e64901f185bb6ea024f10278e1ed5dd15c5d7cb` | MERGED BY REPOSITORY OWNER; PYTHON CHECK FAILS ON KNOWN ISSUE #67 |
 | #68 | Record PR #66 merge, master CI failure and FIPS 180-4 normative-reference status | `0d6c9a84d3db949f07f7934fcaea9779b6711f3a` | MERGED (REBASE); DOCUMENTATION ONLY |
+| #84 | CL-007 multi-round structural theorems T1–T5 and standard-library probe | `cff665cf32c57f61736c2f627c24cfedfb41f14c` | MERGED |
+| #85 | Extend ISR01 claim register with CL-026..CL-031 | `a7333f2f7bd32834449cc8a9ae4f42adf19ac84d` | MERGED |
+| #86 | Document CL-007 multi-round structural theorems | `e3a9d1142347355714b46f9b894183aec5fc0737` | MERGED |
+| #87 | Add CL-007 T1–T5 regression tests | `9a8ed5c868b57f7044766c6738d5bb209dc1a6a4` | MERGED |
+| #88 | Consolidate multi-round probe, tests and structural record | `d5022b56705e960b123bbdc132376e19c1d1e386` | MERGED |
+| #89 | Synchronize SHA-256 compression structure README | `a1ac9bc4a80b26d393ce0bd4cd06fb3cb8ef2c7c` | MERGED |
 
 ## Current research status
 
@@ -465,3 +471,32 @@ Kapitány approved all five proposal points (H_stability ∈ [0,1]). NORMALIZED_
 PHILOSOPHY.md separation and dimensional probe (14 tests; sandbox 14/14 PASS) registered via PR.
 Original SOURCE_FACT untouched; gamma(t) recovery (GI-S01), GI ratio link (GI-S08) and
 stabilization (R2) remain open. No phase lock changed.
+
+
+## CL-007 elimination verification extension — pre-PR #90 — 2026-12-13
+
+- Observed master baseline: a1ac9bc4a80b26d393ce0bd4cd06fb3cb8ef2c7c (PR #89).
+- New branch: research/cl007-elimination-and-negative-archive-r1.
+- Added cl007_elimination.py as a wrapper over the existing elim1/elim2/elim3 formulas. It normalizes target and free words modulo 2^32, reconstructs all eight state words, verifies all eight output words, and exposes the reduced first-r-coordinate residual map G_r.
+- Added test_cl007_elimination_verification.py. Planned/executable coverage: 200 deterministic random states at each r=1,2,3; six edge states; arbitrary target/free-word tail-equation checks; exact residual/full-output equivalence; modulo-2^32 normalization; and both forward/inverse round-trip identities through r=64.
+- Added CL-032..CL-039 claim rows. Test claims remain PENDING until the current PR head's actual GitHub Actions run and complete output are archived.
+- Archived the supplied preliminary review note with its original NOT INDEPENDENTLY CERTIFIED limitation. It is not accepted as independent mathematical review.
+- Added 10_RESEARCH_NEGATIVES with an empty register, a required record template and an explicitly unexecuted GI-NR-001 illustration. No hypothetical result is recorded as an actual experiment.
+- Corrected T3 terminology to additive subgroup (not F2 vector subspace), clarified the r=4 coefficient-2 non-invertibility scope, and removed the unsupported wall-clock estimate for the 2^48 heuristic.
+- Research boundary: r=3 reconstruction is not an r=3 collision. CL-031 remains OPEN; CL-007 remains OPEN_NOT_PROVEN.
+
+
+## CL-007 explicit elimination cascade — branch-push execution evidence — 2026-12-13
+
+- **Branch:** research/cl007-elimination-and-negative-archive-r1.
+- **Pre-PR master baseline:** a1ac9bc4a80b26d393ce0bd4cd06fb3cb8ef2c7c (PR #89).
+- **Implementation/test SHA executed:** 3c70f65914f565bc143a8f7fe5e75832ac2d9e5f.
+- **Current branch head at this record:** a088bc51e1a41bde9ff939d4819c276e3da859a4; the intervening commits after the test SHA changed documentation and claim-status records only. The new implementation/test files were unchanged.
+- **Python Actions run #49042104414:** SUCCESS; GitHub-hosted Ubuntu / Python 3.13.18; dependency installation of numpy==2.3.3 and pytest==8.4.2 succeeded; unittest discovery **113 tests in 0.702s, OK**. All 12 tests in test_cl007_elimination_verification.py reported ok.
+- **Explicit pytest groups:** scalar-tensor, GI dimensional probe, CL-007 one-round and CL-007 two-round all SUCCESS.
+- **ISR01 trace:** the same workflow generated 3 compression traces / 192 round records, RESULT=PASS, and uploaded artifact #16645950969 (15,752 bytes; GitHub artifact digest sha256:21c9ea4ab370aea544c91063f1bf2545e4278344ece6744a309000f86e126f44; expiry 2027-03-12).
+- **CPU smoke run #49042104427:** SUCCESS; Windows x64/MSVC build/CLI and Linux x86-64 build/structural smoke passed.
+- **CL-033..CL-035:** EXECUTED_PASS for the r=1,2,3 complete-state reconstruction tests. **CL-037:** EXECUTED_PASS for both forward/inverse composition orders on 100 test states at r=1,2,3,4,8,64. **CL-038/039:** implementation and residual-map behavior CI-executed; independent proof review remains pending.
+- **Negative-results archive:** 10_RESEARCH_NEGATIVES contains the classification policy, blank register, record template and an explicitly NOT_EXECUTED GI-NR-001 example. No fictitious GI outcome is registered.
+- **Review status:** the supplied mathematical review is archived as PRELIMINARY / NOT INDEPENDENTLY CERTIFIED. Independent CL-007 review remains unassigned.
+- **Non-claims:** r=3 reconstruction does not establish an r=3 collision. CL-031 remains OPEN; CL-007 full 64-round compression injectivity remains OPEN_NOT_PROVEN.

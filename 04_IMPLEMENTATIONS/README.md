@@ -11,6 +11,8 @@ This directory contains reference and experimental code. Experimental implementa
 - **GI recurrence probe:** `Python/gi_recurrence_probe.py`.
 - **SHA-02 Genesis and 192-round trace tooling:** `Python/sha02_round_trace.py`, `Python/sha02_192_round_trace.py`, and the C++ cross-check source.
 - **SHA-256 fixed-round inverse:** `Python/sha256_round_inverse.py`; reversible only for fixed W/K at each round and for a fixed 64-word schedule. It does not invert the full feed-forward compression.
+- **CL-007 multi-round structural probe:** `Python/cl007_multirc_probe.py` (T1–T5, fixed point and r=1/r=2 counterexamples; no r>=3 collision claim).
+- **CL-007 elimination wrapper:** `Python/cl007_elimination.py` (reconstruct, reduced residual and full eight-word preimage verification for r=1,2,3).
 - **ISR01-1.0 trace bundle:** `Python/sha02_isr01_trace.py`; generates/validates three per-compression JSONL files, schedule records, summaries, manifest and checksums.
 
 ## Language layout

@@ -48,15 +48,20 @@ cascade exists (see T5).
 Executed exact reconstruction: r=1 200/200, r=2 200/200, r=3 200/200.
 Free words: r=1 `(e)`; r=2 `(e,f)`; r=3 `(e,f,g)`.
 
-## T3 — Collision-difference subspace
+## T3 — Collision-difference additive subgroup
 
-For any collision, `Delta = H1 - H2` lies in a linear subspace of
-`32 * min(8, 2*r)` bits, with an alternating sign pattern:
+For any collision, `Delta = H1 - H2` lies in an additive subgroup of the ring module
+`(Z/(2^32 Z))^8`, with an alternating sign pattern. It is not a vector subspace over F2:
+the additive group of `Z/(2^32 Z)` is not an F2-vector space.
+
+For r<=3 the subgroup is isomorphic to `(Z/(2^32 Z))^(2*r)`: it has 2r free 32-bit
+coordinates and cardinality `2^(32 * min(8, 2*r))`. Equivalently, its log2-cardinality is
+`32 * min(8, 2*r)` bits. These are group-cardinality bits, not vector-space dimension bits.
 
 - r=1: `(d,-d,d,-d, e,-e,e,-e)` — 2 free words
 - r=2: `(a,b,-a,-b, e,f,-e,-f)` — 4 free words
 - r=3: `(a,b,c,-a, e,f,g,-e)` — 6 free words
-- r>=4: unconstrained — 8 words
+- r>=4: these shift-linear equations add no pairwise constraints — 8 free coordinates at this stage only; this does not assert that every difference is realized by a collision
 
 **Proof.** Each shift-linear equation `C_m = H_m + H_j` forces `Delta_m = -Delta_j`.
 Chaining these relations across each half leaves `2r` free words for r <= 3. QED.
@@ -87,8 +92,11 @@ C8 = 2h + d + Sigma1(e) + Ch(e,f,g) + K0 + W0
 C5 = 2e + a + Sigma1(e3) + Ch(e3,f3,g3) + K3 + W3
 ```
 
-Executed 200/200 for both identities. Since 2 is not invertible modulo 2^32, the low
-bit of that unknown is lost, so no explicit unit-coefficient elimination exists.
+Executed 200/200 for both identities. Multiplication by 2 modulo 2^32 has kernel
+`{0, 2^31}` and image consisting only of even residues. The most significant input bit
+(bit 31), not the least significant bit, is annihilated. Therefore the doubled variable
+cannot be recovered uniquely by direct modular division. This blocks the specified
+unit-coefficient elimination step only.
 
 **Scope of the barrier:** it excludes THIS elimination method at r >= 4. It is not a
 security argument and does not exclude differential, meet-in-the-middle or SAT approaches.
@@ -99,11 +107,13 @@ security argument and does not exclude differential, meet-in-the-middle or SAT a
 |---|---|---|---|
 | 1 | 32 bit | 2^16 | counterexample published |
 | 2 | 64 bit | 2^32 | counterexample published |
-| 3 | 96 bit | 2^48 | not attempted; ESTIMATE ~49 days at measured throughput |
-| >=4 | 256 bit | 2^128 | generic; structural barrier |
+| 3 | 96 bit | 2^48 | not attempted; generic birthday heuristic only; no wall-clock estimate |
+| >=4 | 256 bit | 2^128 | generic 256-bit birthday heuristic only; no cascade established |
 
-The r=3 to r=4 transition multiplies the work by 2^80. This is a structural break, not a
-gradual degradation.
+The heuristic scales 2^48 and 2^128 differ by 2^80, but they describe different residual
+domains and do not establish an actual attack cost or a proven discontinuity in collision
+difficulty. No reproducible throughput artifact supporting a fixed elapsed-time estimate
+for 2^48 work is archived.
 
 ## Binding non-claims
 
@@ -113,8 +123,8 @@ gradual degradation.
 3. CL-015 (arbitrary SHA-256d preimage recovery) remains OPEN.
 4. All statements are free-start: arbitrary chaining values with fixed (W_i, K_i).
    They are NOT SHA-256 collisions, NOT preimages, NOT a security break.
-5. The ~49-day figure is an ESTIMATE extrapolated from a measured rate; it is
-   hardware-dependent and excludes collision-detection memory overhead.
+5. No wall-clock estimate for the 2^48 r=3 heuristic is archived. The heuristic is not
+   a demonstrated collision-search cost and does not establish that a collision exists.
 
 ## Reproduction
 
@@ -132,3 +142,21 @@ Independent mathematical review of T1-T5 is required before any claim is upgrade
 INDEPENDENTLY_VERIFIED. The counterexamples are checkable by any third party from the
 published constants alone.
 
+
+
+## R1 elimination addendum — 2026-12-13
+
+The explicit r=1,2,3 reconstruction wrapper and reduced residual map are documented in
+[CL007_MULTIRC_ELIMINATION_CASCADE_R1.md](CL007_MULTIRC_ELIMINATION_CASCADE_R1.md).
+The wrapper is implemented in
+[cl007_elimination.py](../../04_IMPLEMENTATIONS/Python/cl007_elimination.py), with
+full-output tests in
+[test_cl007_elimination_verification.py](../../05_VALIDATION/test_cl007_elimination_verification.py).
+
+The validation distinction is mandatory: 200/200 reconstructions from known input states
+verify the elimination identities, not the existence of a second preimage. A fixed target C
+has a collision only if two distinct free tuples are both zeros of G_r. No r=3 collision
+is claimed; CL-031 remains OPEN and full CL-007 remains OPEN_NOT_PROVEN.
+
+T3 is an additive subgroup, not an F2 vector subspace. The r=4 coefficient-2 barrier is
+method-specific; it does not rule out other elimination or cryptanalytic methods.

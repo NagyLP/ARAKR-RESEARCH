@@ -70,9 +70,18 @@ class TestCL007MultiRound(unittest.TestCase):
         for r in range(4, 9):
             self.assertEqual(p.residual_bits(r), 256)
 
-    def test_T3_subspace_dimensions(self):
-        self.assertEqual([p.delta_subspace_bits(r) for r in (1, 2, 3, 4, 5)],
-                         [64, 128, 192, 256, 256])
+    def test_T3_additive_subgroup_cardinality_bits(self):
+        expected = [64, 128, 192, 256, 256]
+        self.assertEqual(
+            [p.delta_subgroup_cardinality_bits(r) for r in (1, 2, 3, 4, 5)],
+            expected,
+        )
+        # Backward-compatible function name; this is log2 cardinality,
+        # not a vector-space dimension.
+        self.assertEqual(
+            [p.delta_subspace_bits(r) for r in (1, 2, 3, 4, 5)],
+            expected,
+        )
 
     def test_T3_delta_pattern_r1(self):
         ce = p.COUNTEREXAMPLE_R1

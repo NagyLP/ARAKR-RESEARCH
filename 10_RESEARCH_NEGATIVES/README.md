@@ -1,0 +1,92 @@
+# Research Negative-Results Archive
+
+**Archive ID:** ARAKR-RESEARCH-NEGATIVES-R1  
+**Created:** 2026-12-13 (Europe/Budapest)  
+**Status:** REGISTER OPEN — no executed negative-result record has been registered yet.
+
+## 1. Purpose
+
+This archive preserves results that do not support, or contradict, a research hypothesis. It prevents failed experiments, code defects and infrastructure problems from being silently removed when a later implementation is corrected.
+
+A negative result is not automatically a failed test. The archive records what the evidence says, within the exact model, assumptions, parameter domain, initial conditions, measurement procedure and source revision that were actually examined.
+
+## 2. Result types
+
+| Code | Type | Meaning |
+|---|---|---|
+| NR-01 | Mathematical counterexample | A concrete case falsifies a stated mathematical claim under its declared assumptions. |
+| NR-02 | Numerical/model failure | A specified numerical model fails a preregistered condition in the tested domain; the implementation and method must first be checked. |
+| NR-03 | Reproducibility failure | A documented result cannot be reproduced under the declared procedure or a declared replication environment. This is not automatically evidence against the underlying scientific hypothesis. |
+| NR-04 | Empirical null result | The preregistered effect was not detected at the stated sensitivity, statistical power and measurement threshold. This does not prove that the effect is absent. |
+| NR-05 | Stability failure | The tested model is not stable under the stated parameter domain, initial conditions and stability definition. It does not imply instability for all domains. |
+| NR-06 | Security failure | A defined security requirement or threat-model acceptance criterion is violated by an evidenced attack or counterexample. Do not generalize beyond the tested claim. |
+| NR-07 | Hypothesis rejection | The original hypothesis is rejected within its preregistered scope because the acceptance criterion was not met or a valid counterexample was established. |
+
+A record may carry more than one type code, but it must name one primary result type and explain any secondary labels.
+
+## 3. Separate scientific outcomes from technical failures
+
+Every attempted experiment must receive one of these dispositions:
+
+- **SCIENTIFIC_RESULT:** the method and implementation passed quality controls and the observation bears on the stated hypothesis.
+- **TECHNICAL_FAILURE:** implementation defect, dependency/import error, invalid input, corrupted artifact, infrastructure outage, measurement setup failure or other execution problem prevented a valid test.
+- **INCONCLUSIVE:** the test executed, but the result cannot distinguish the hypothesis from alternatives because the model, data, method, power, precision or assumptions are insufficient.
+- **NOT_A_RESULT:** a planned, illustrative or abandoned example that was not executed.
+
+Examples:
+
+- A deterministic overflow caused by a code bug is TECHNICAL_FAILURE until the model is independently checked; it is not automatically a scientific instability result.
+- A correctly implemented model that diverges in a preregistered parameter range may support NR-02 and NR-05 for that range.
+- Failure to reproduce an output after changing the implementation, parameters or environment is not a like-for-like replication.
+- A nonsignificant empirical estimate is not an NR-04 result without the measurement sensitivity, power, uncertainty interval and preregistered decision threshold.
+
+Technical failures must still be logged in their ordinary CI/defect records. They must not be relabelled as scientific disproof.
+
+## 4. Registration requirements
+
+Before execution, record:
+
+1. Record ID, research line, hypothesis ID and exact hypothesis version.
+2. The claim being tested and the acceptance/rejection criterion fixed before observing the result.
+3. Model/specification version, assumptions, units and domain.
+4. Parameter ranges, initial conditions, boundary conditions and input data.
+5. Planned method, command, random seed, runtime environment and required dependencies.
+6. Source commit and implementation commit.
+7. Expected outputs, measurement resolution, statistical power or exact mathematical oracle as applicable.
+8. Stop conditions and rules for classifying technical failures.
+
+After execution, add:
+
+1. Run/workflow identifier and exact source commit actually tested.
+2. Complete stdout/stderr or exact result log, exit status and artifact paths/checksums.
+3. Observed result versus the preregistered criterion.
+4. Deviations, exclusions, failed runs and any changed conditions.
+5. Result type NR-01..NR-07 and disposition SCIENTIFIC_RESULT / TECHNICAL_FAILURE / INCONCLUSIVE / NOT_A_RESULT.
+6. Reproduction instructions and replication result.
+7. Reviewer identity, independence statement, review decision and limitations.
+8. Next action. A revised model must receive a new version and a new hypothesis/record; the original negative evidence is retained.
+
+No record may claim a universal theorem from a finite parameter sweep or a general security break from a reduced-round free-start result.
+
+## 5. Register and templates
+
+- Register: NEGATIVE_RESULTS_REGISTER.csv. It is intentionally header-only until an actual executed result satisfies the registration requirements.
+- Template: NEGATIVE_RESULT_TEMPLATE.md.
+- Illustrative sample: examples/EXAMPLE_GI-NR-001_NOT_EXECUTED.md. This file is explicitly not an executed GI experiment and is not included in the register.
+
+The illustrative sample must never be cited as evidence that GI R1 was tested or failed.
+
+## 6. Status discipline
+
+Use separate statuses:
+
+- DRAFT — incomplete record; no execution claim.
+- PREREGISTERED — claim, domain and acceptance criteria frozen before execution.
+- EXECUTED — run completed and output archived; interpretation not yet accepted.
+- REVIEW_PENDING — execution record complete, independent review outstanding.
+- ACCEPTED_IN_SCOPE — evidence supports the bounded negative-result statement.
+- REJECTED — record failed its own evidence/quality acceptance gate.
+- INCONCLUSIVE — executed but does not support a reliable positive or negative conclusion.
+- TECHNICAL_FAILURE — no scientific conclusion is drawn from the failed run.
+
+A later correction may supersede a defective implementation, but it must not delete the original log or retroactively turn a technical failure into a scientific result.
