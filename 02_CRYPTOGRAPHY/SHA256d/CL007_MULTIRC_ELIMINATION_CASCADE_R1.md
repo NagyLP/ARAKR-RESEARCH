@@ -3,7 +3,7 @@
 **Document ID:** ARAKR-CL007-ELIMINATION-R1  
 **Date:** 2026-12-13 (Europe/Budapest)  
 **Baseline:** master a1ac9bc4a80b26d393ce0bd4cd06fb3cb8ef2c7c  
-**Classification:** DERIVATION + IMPLEMENTATION; EXECUTED_TEST PENDING CI  
+**Classification:** DERIVATION + IMPLEMENTATION + EXECUTED_TEST  
 **Review status:** INDEPENDENT_REVIEW_PENDING  
 **Scope:** Free-start SHA-256 compression, fixed message schedule and constants, arithmetic modulo 2^32.
 
@@ -149,6 +149,12 @@ Reproduction commands:
     PYTHONPATH=04_IMPLEMENTATIONS/Python python -m unittest -v 05_VALIDATION.test_cl007_elimination_verification
 
 The existing Python workflow discovers this unittest module with its standard-library test discovery step; no workflow modification is required.
+
+GitHub Actions run #49042104414 executed source/test commit 3c70f65914f565bc143a8f7fe5e75832ac2d9e5f on a GitHub-hosted Ubuntu runner with Python 3.13.18. The unittest-discovery phase reported 113 tests in 0.702s, OK; all 12 tests in test_cl007_elimination_verification.py reported ok. The four explicit pytest groups passed. The same run generated the 192-record ISR01 trace and uploaded artifact #16645950969 (15,752 bytes; GitHub digest sha256:21c9ea4ab370aea544c91063f1bf2545e4278344ece6744a309000f86e126f44). CPU smoke run #49042104427 passed Linux/GCC and Windows/MSVC jobs.
+
+The current branch head later received a documentation-only Classification-header correction at commit 263fb11d9c710fca5b409cd34dbae0efc9998be7; comparing 3c70f659..263fb11d shows only this one Markdown file changed. The implementation and validation source blobs tested by run #49042104414 are therefore unchanged at the current PR head. A fresh PR-triggered run is still required as the final merge gate.
+
+Execution report: ../05_VALIDATION/CL007_ELIMINATION_EXECUTION_REPORT_R1.md.
 
 The local and GitHub Actions outputs, exact commit and environment must be archived before any EXECUTED_PASS status is assigned. Passing reconstruction tests do not constitute an independent symbolic proof.
 
