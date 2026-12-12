@@ -154,7 +154,7 @@ GitHub Actions run #49042104414 executed source/test commit 3c70f65914f565bc143a
 
 The current branch head later received a documentation-only Classification-header correction at commit 263fb11d9c710fca5b409cd34dbae0efc9998be7; comparing 3c70f659..263fb11d shows only this one Markdown file changed. The implementation and validation source blobs tested by run #49042104414 are therefore unchanged at the current PR head. A fresh PR-triggered run is still required as the final merge gate.
 
-Execution report: ../05_VALIDATION/CL007_ELIMINATION_EXECUTION_REPORT_R1.md.
+Execution report: ../../05_VALIDATION/CL007_ELIMINATION_EXECUTION_REPORT_R1.md.
 
 The local and GitHub Actions outputs, exact commit and environment must be archived before any EXECUTED_PASS status is assigned. Passing reconstruction tests do not constitute an independent symbolic proof.
 
