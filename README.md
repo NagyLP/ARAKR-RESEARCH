@@ -133,6 +133,7 @@ Primary files:
 - `05_VALIDATION/CL007_FIXED_POINT_VECTORS_R1.json`
 - `05_VALIDATION/test_cl007_fixed_point.py`
 - `02_CRYPTOGRAPHY/SHA256d/CL007_MULTIRC_ELIMINATION_CASCADE_R1.md`
+- `05_VALIDATION/CL007_ELIMINATION_EXECUTION_REPORT_R1.md` (Actions #49042104414: 113/113 unittest PASS; 12 elimination tests PASS; four explicit pytest groups PASS; 192-record ISR01 artifact uploaded).
 - `04_IMPLEMENTATIONS/Python/cl007_elimination.py`
 - `05_VALIDATION/test_cl007_elimination_verification.py`
 - `08_AGENTS/REVIEWS/CL007_MULTIRC_PRELIMINARY_REVIEW_R1.md` (preliminary only; not independent certification)
