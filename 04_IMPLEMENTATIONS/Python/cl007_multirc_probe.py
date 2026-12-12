@@ -8,7 +8,7 @@ mod 2^32, where P_r is the composition of r SHA-256 rounds with a fixed schedule
 
 T1  shift-linear output count      L(r) = 2*max(0, 4-r)
 T2  elimination cascade            residual 32*r bits for r <= 3; none for r >= 4
-T3  collision-difference subspace  32*min(8, 2*r) bits
+T3  collision-difference additive subgroup  log2-cardinality 32*min(8, 2*r) bits
 T4  unique fixed point             H* = P_r^{-1}(0), valid for EVERY r incl. 64
 T5  r=4 barrier                    coefficient-2 terms appear in C5 and C8
 
@@ -162,8 +162,22 @@ def elim3(C, e, f, g, W):
 
 # ---- T3: collision-difference subspace -------------------------------------
 
-def delta_subspace_bits(r):
+def delta_subgroup_cardinality_bits(r):
+    """Return log2 cardinality of the shift-constraint additive subgroup.
+
+    This is a cardinality measured in bits, not a vector-space dimension.
+    The subgroup is over the additive group of (Z/(2**32 Z))^8, not over F2.
+    """
     return 32 * min(8, 2 * r)
+
+
+def delta_subspace_bits(r):
+    """Backward-compatible name; returns subgroup log2-cardinality bits.
+
+    The historical name is retained for existing callers. The returned value
+    is not a vector-space dimension.
+    """
+    return delta_subgroup_cardinality_bits(r)
 
 
 # ---- T4: unique fixed point ------------------------------------------------
@@ -225,7 +239,7 @@ def audit(samples=200, seed=20261210):
             (2, lambda C, H: elim2(C, H[4], H[5], W)),
             (3, lambda C, H: elim3(C, H[4], H[5], H[6], W)))
     out["T2"] = {r: sum(fn(compress_r(H, W, r), H) == H for H in states) for r, fn in casc}
-    out["T3"] = {r: delta_subspace_bits(r) for r in range(1, 6)}
+    out["T3"] = {r: delta_subgroup_cardinality_bits(r) for r in range(1, 6)}
     out["T4"] = {}
     for r in (1, 2, 3, 4, 8, 64):
         Hs = fixed_point(W, r)
