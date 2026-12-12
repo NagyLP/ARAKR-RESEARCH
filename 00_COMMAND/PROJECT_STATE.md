@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master baseline before PR #90: `a1ac9bc4a80b26d393ce0bd4cd06fb3cb8ef2c7c` (PR #89 merge; verified 2026-12-09).
+- Current master HEAD after PR #90: `2dd4e2d1e48432319f76b8a34139cc4b305d5bfe` (verified 2026-12-13 Europe/Budapest).
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -53,6 +53,7 @@
 | #87 | Add CL-007 T1–T5 regression tests | `9a8ed5c868b57f7044766c6738d5bb209dc1a6a4` | MERGED |
 | #88 | Consolidate multi-round probe, tests and structural record | `d5022b56705e960b123bbdc132376e19c1d1e386` | MERGED |
 | #89 | Synchronize SHA-256 compression structure README | `a1ac9bc4a80b26d393ce0bd4cd06fb3cb8ef2c7c` | MERGED |
+| #90 | Explicit CL-007 r=1,2,3 elimination reconstruction/residual maps, full-output tests, claim-register extension and research negative-results archive | `2dd4e2d1e48432319f76b8a34139cc4b305d5bfe` | MERGED BY REPOSITORY OWNER |
 
 ## Current research status
 
@@ -500,3 +501,19 @@ stabilization (R2) remain open. No phase lock changed.
 - **Negative-results archive:** 10_RESEARCH_NEGATIVES contains the classification policy, blank register, record template and an explicitly NOT_EXECUTED GI-NR-001 example. No fictitious GI outcome is registered.
 - **Review status:** the supplied mathematical review is archived as PRELIMINARY / NOT INDEPENDENTLY CERTIFIED. Independent CL-007 review remains unassigned.
 - **Non-claims:** r=3 reconstruction does not establish an r=3 collision. CL-031 remains OPEN; CL-007 full 64-round compression injectivity remains OPEN_NOT_PROVEN.
+
+
+## Post-merge verification — PR #90 — 2026-12-13
+
+- **PR #90:** GitHub reports merged by repository owner NagyLP at 2026-12-12T23:51:24Z; merge commit 2dd4e2d1e48432319f76b8a34139cc4b305d5bfe. The assistant did not invoke the merge endpoint.
+- **Current master HEAD:** 2dd4e2d1e48432319f76b8a34139cc4b305d5bfe.
+- **PR Python check #49042426318:** SUCCESS; all 113 unittest tests and all four explicit pytest groups passed.
+- **PR SHA-02 Core reference #49042426273:** SUCCESS, all five jobs passed.
+- **PR full CBlockHeader integration #49042426239:** SUCCESS.
+- **PR TupleHash cross-check #49042426300:** SUCCESS.
+- **PR CPU smoke #49042426220:** SUCCESS, Linux and Windows jobs passed.
+- **Post-merge master Python #49042439485:** SUCCESS; 113 unittest tests in 0.680s, OK; all 12 elimination tests passed; scalar-tensor, GI-dimensional, CL-007 one-round and CL-007 two-round pytest groups passed; ISR01 192-record generation/upload passed.
+- **Post-merge master CPU smoke #49042439386:** SUCCESS, Linux x86-64 build/structural smoke and Windows x64/MSVC build/CLI passed.
+- **Post-merge artifact:** ID 16646200830, name isr01-genesis-trace-2dd4e2d1e48432319f76b8a34139cc4b305d5bfe, size 15,752 bytes, created 2026-12-12T23:51:43Z, expiry 2027-03-12T23:51:26Z, GitHub artifact digest sha256:754667c265effa7d4f51bdbf102c2f7d75d1778394ccaeb6d794e2c7329acd0a.
+- **Issue #7:** remains OPEN / UNASSIGNED. The review queue and issue comment now include T1–T5, the explicit elimination cascade, T3 additive subgroup wording, and the distinction between reconstruction and collision.
+- **CL-031:** remains OPEN; no r=3 collision is claimed. **CL-007:** full 64-round compression injectivity remains OPEN_NOT_PROVEN. Supplied review note is PRELIMINARY / NOT INDEPENDENTLY CERTIFIED.
