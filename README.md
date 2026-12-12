@@ -5,10 +5,8 @@
 **Governance baseline:** MASTER-R1 (2026-12-04)
 **Project lead:** Kapitány
 **Research assistant:** Elsőtiszt / Navigátor
-**Status snapshot:** 2026-12-09 (Europe/Budapest)
-**Master baseline at snapshot:** `23062c3` — Python research suite #589 SUCCESS, CPU smoke #186 SUCCESS.
-**Status snapshot:** 2026-12-09 (Europe/Budapest)
-**Master baseline at snapshot:** the merge commit of the CL-007 multi-round theorems PR.
+**Status snapshot:** 2026-12-13 (Europe/Budapest)
+**Master baseline before PR #90:** `a1ac9bc4a80b26d393ce0bd4cd06fb3cb8ef2c7c` — CL-007 T1–T5, cl007_multirc_probe.py and its 19-test suite are already merged.
 ---
 
 ## 1. Purpose
@@ -28,7 +26,7 @@ average them into a single project percentage.
 | Research direction | Estimate | Current state | Main remaining gate |
 |---|---:|---|---|
 | SHA-02 Bitcoin Core / SHA-256d / PoW | **82%** | Pinned Core source path, PoW boundaries, Core-internal C1 midstate PASS; 192-round forward trace archived with C++ cross-check | Independent source audit (#7); historic R8 provenance |
-| SHA-256 compression structure (CL-007 line) | **45%** | Round and fixed-schedule bijections proven; unique compression fixed point proven and vectorised; one-round and two-round non-injectivity disproven with verified counterexamples | Independent proof review; 64-round question still open | Round/schedule bijections proven; unique fixed point proven for every r incl. 64; r=1 and r=2 non-injectivity disproven with verified counterexamples; closed-form structural theorems T1-T5 with the r=4 elimination barrier | Independent proof review; 64-round question still open; no counterexample for r >= 3 |
+| SHA-256 compression structure (CL-007 line) | **45%** | Fixed-W/K round and schedule bijections; unique compression fixed point; verified r=1 and r=2 non-injectivity counterexamples; T1–T5 structural results; explicit r=1,2,3 reconstruction and residual maps | Independent mathematical review; r=3 collision question; full 64-round compression injectivity remains OPEN_NOT_PROVEN |
 | SHAKE256 / TupleHash256 | **75%** | Python reference, NIST vectors, tuple boundaries, PyCryptodome 4.7.0 cross-check | Full Keccak-f audit (#4) |
 | GI scalar I-branch | **80%** | Exact finite-sum solution, multiplier boundaries, regression tests | Source-dependency validation |
 | GI candidate coupled closure | **65%** | Conditional 4x4 matrix and rho(A) > 1 theorem; proof limits documented | Independent review (#5); source-backed closure |
@@ -75,16 +73,20 @@ Still open: independent source review (#7); authentic R8 provenance; no full Cor
 - `L(r) = 2*max(0, 4-r)` output equations are shift-linear with unit coefficients.
 - For r <= 3 the preimage problem reduces to a 32*r-bit residual map; at r >= 4 the
   elimination cascade breaks because exact coefficient-2 terms appear in C5 and C8.
-- Collision differences lie in a `32*min(8, 2r)`-bit alternating subspace.
+- Collision-difference constraints define an additive subgroup of `(Z/(2^32 Z))^8`, with `32*min(8, 2r)` log2-cardinality bits; this is not an F2 vector subspace.
 - `C_r` has exactly one fixed point `H* = P_r^{-1}(0)` for every r, including 64.
   A unique fixed point does not imply injectivity.
 - Work ladder: 2^16 (r=1), 2^32 (r=2), 2^48 (r=3, not attempted), 2^128 (r>=4).
-  The r=3 to r=4 break multiplies work by 2^80.
+  These are generic birthday heuristics, not demonstrated attack costs.
 
 Record: `02_CRYPTOGRAPHY/SHA256d/CL007_MULTIRC_STRUCTURAL_THEOREMS_R1.md`.
 Probe: `04_IMPLEMENTATIONS/Python/cl007_multirc_probe.py` (standard library only).
 Tests: `05_VALIDATION/test_cl007_multirc_probe.py` (unittest, executed by the existing
 discovery step; no workflow change required).
+
+**Explicit elimination cascade R1:** `04_IMPLEMENTATIONS/Python/cl007_elimination.py` exposes `reconstruct()`, `residual()` and `verify_candidate()` for r=1,2,3. The reduced map G_r has r 32-bit coordinates; the other 8-r output coordinates are satisfied by the elimination equations. `05_VALIDATION/test_cl007_elimination_verification.py` checks 200 random states per depth, edge states, arbitrary target/free-word tail constraints, exact residual equivalence, modulo-2^32 normalization, and forward/inverse round trips through 64 rounds.
+
+**Interpretation boundary:** reconstruction from a known preimage and its original free words is not collision discovery. A collision for fixed C requires two distinct free tuples that are both zeros of G_r. No r=3 collision is claimed; CL-031 and CL-007 remain open. See `02_CRYPTOGRAPHY/SHA256d/CL007_MULTIRC_ELIMINATION_CASCADE_R1.md`.
 
 No non-injectivity is proven for r >= 3. CL-007 (64 rounds) remains OPEN_NOT_PROVEN.
 The r=4 barrier excludes this elimination method only, not differential, MITM or SAT
@@ -118,12 +120,12 @@ elimination exists there.
 - A unique fixed point does not imply injectivity; the two results are consistent.
 - **CL-007 (64-round compression bijectivity in the chaining state) remains OPEN_NOT_PROVEN.**
 - CL-015 (arbitrary SHA-256d preimage recovery) remains OPEN.
-- Three-round search is estimated at ~49 days at measured throughput and was not attempted.
+- The r=3 residual search has the generic 2^48 birthday heuristic, but no r=3 collision search or reproducible wall-clock estimate is archived.
 - Independent mathematical review of all proofs is still pending.
 
 Primary files:
 - `02_CRYPTOGRAPHY/SHA256d/ROUND_INVERSION_PROOF.md`
-- `02_CRYPTOGRAPHY/SHA256d/ISR01_CLAIM_REGISTER.csv` (CL-001..CL-025)
+- `02_CRYPTOGRAPHY/SHA256d/ISR01_CLAIM_REGISTER.csv` (CL-001..CL-039, including the new elimination and subgroup claims)
 - `04_IMPLEMENTATIONS/Python/cl007_one_round_probe.py`
 - `04_IMPLEMENTATIONS/Python/cl007_two_round_probe.py`
 - `05_VALIDATION/CL007_ONE_ROUND_EXECUTION_REPORT_R1.md`
@@ -189,6 +191,12 @@ SP 800-90B assessment, health tests, conditioner or DRBG.
 - AI-generated public parameters: direction and review criteria only; no candidate set.
 - GI-WIDEPIPE-1024 / GI-ULTRAPIPE: conceptual targets; no construction, proof or review.
   State width alone does not establish security.
+
+
+
+### 3.8 Research negative-results archive
+
+The archive at 10_RESEARCH_NEGATIVES/ separates scientific counterexamples, stability failures and empirical null results from technical failures such as implementation defects, missing data or failed reproduction. The register is intentionally empty until an actual experiment has an immutable commit, preregistered scope, run identifier, output artifact and review status. EXAMPLE_GI-NR-001_NOT_EXECUTED.md is explicitly illustrative and is not a recorded GI experiment.
 
 ---
 
