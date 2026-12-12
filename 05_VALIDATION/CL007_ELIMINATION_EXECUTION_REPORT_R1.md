@@ -89,3 +89,37 @@ This execution establishes implementation consistency over the declared tested c
 A known H reconstructed using its original free words is reconstruction validation, not collision discovery. For a fixed target C, a collision requires two distinct free tuples x != y with G_r(x)=G_r(y)=0.
 
 CL-031 remains OPEN. CL-007 remains OPEN_NOT_PROVEN. Independent mathematical review remains pending.
+
+
+## 6. PR #90 and post-merge verification — current master
+
+PR #90 was merged by repository owner NagyLP at 2026-12-12T23:51:24Z. The resulting master HEAD is:
+
+2dd4e2d1e48432319f76b8a34139cc4b305d5bfe
+
+PR-specific checks on head 129fc0b59e13db3e970414ab4c34c84bda00de24:
+
+- Python research #49042426318: SUCCESS.
+- SHA-02 Bitcoin Core v27 reference #49042426273: SUCCESS, all five jobs.
+- Full CBlockHeader integration #49042426239: SUCCESS.
+- TupleHash independent cross-check #49042426300: SUCCESS.
+- CPU timing probe build/smoke #49042426220: SUCCESS, Linux and Windows jobs.
+
+Post-merge master runs:
+
+- Python research #49042439485: SUCCESS. The unittest phase repeated 113 tests in 0.680s, OK; all 12 new elimination tests passed; scalar-tensor, GI-dimensional, CL-007 one-round and CL-007 two-round explicit pytest groups passed; ISR01 trace generation and upload passed.
+- CPU timing smoke #49042439386: SUCCESS. Linux x86-64 build/structural smoke and Windows x64/MSVC build/CLI passed.
+
+Post-merge ISR01 artifact:
+
+- Artifact ID: 16646200830.
+- Name: isr01-genesis-trace-2dd4e2d1e48432319f76b8a34139cc4b305d5bfe.
+- Size: 15,752 bytes.
+- Created: 2026-12-12T23:51:43Z.
+- Expires: 2027-03-12T23:51:26Z.
+- GitHub artifact digest: sha256:754667c265effa7d4f51bdbf102c2f7d75d1778394ccaeb6d794e2c7329acd0a.
+
+The artifact digest above is the digest returned by GitHub; it is not represented as an independently recomputed checksum of extracted contents.
+
+The PR and post-merge CI evidence establish that the submitted implementation and its declared reconstruction/residual identities pass the archived tests. They do not establish an r=3 collision, r>=3 non-injectivity, a SHA-256 digest collision, or full 64-round compression injectivity. CL-031 remains OPEN; CL-007 remains OPEN_NOT_PROVEN; independent mathematical review remains pending.
+

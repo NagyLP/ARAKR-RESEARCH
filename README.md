@@ -6,7 +6,7 @@
 **Project lead:** Kapitány
 **Research assistant:** Elsőtiszt / Navigátor
 **Status snapshot:** 2026-12-13 (Europe/Budapest)
-**Master baseline before PR #90:** `a1ac9bc4a80b26d393ce0bd4cd06fb3cb8ef2c7c` — CL-007 T1–T5, cl007_multirc_probe.py and its 19-test suite are already merged.
+**Master HEAD at snapshot:** `2dd4e2d1e48432319f76b8a34139cc4b305d5bfe` — PR #90 merged; post-merge Python and CPU workflows both SUCCESS (2026-12-13 Europe/Budapest).
 ---
 
 ## 1. Purpose
@@ -134,6 +134,7 @@ Primary files:
 - `05_VALIDATION/test_cl007_fixed_point.py`
 - `02_CRYPTOGRAPHY/SHA256d/CL007_MULTIRC_ELIMINATION_CASCADE_R1.md`
 - `05_VALIDATION/CL007_ELIMINATION_EXECUTION_REPORT_R1.md` (Actions #49042104414: 113/113 unittest PASS; 12 elimination tests PASS; four explicit pytest groups PASS; 192-record ISR01 artifact uploaded).
+- **Post-merge verification:** master Python [#49042439485](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49042439485) and CPU [#49042439386](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49042439386) both SUCCESS on `2dd4e2d1e48432319f76b8a34139cc4b305d5bfe`; 113/113 unittest PASS; 192-record ISR01 artifact #16646200830 uploaded.
 - `04_IMPLEMENTATIONS/Python/cl007_elimination.py`
 - `05_VALIDATION/test_cl007_elimination_verification.py`
 - `08_AGENTS/REVIEWS/CL007_MULTIRC_PRELIMINARY_REVIEW_R1.md` (preliminary only; not independent certification)
@@ -219,6 +220,7 @@ so each such module needs its own explicit step.
 
 Recent merges:
 - **#84–#89** — CL-007 T1–T5 structural analysis, fixed-point theorem, r=1/r=2 counterexamples, standard-library probe, 19 regression tests, claim-register entries and README synchronization.
+- **#90** — explicit CL-007 r=1,2,3 elimination reconstruction/residual maps, full-output tests, claim-register extension and research negative-results archive.
 - **#73** (`6bbdfe6`) — scalar-tensor sign convention derived from the action; 10 checks passed.
 - **#76** (`53b91a8`) — two-round compression non-injectivity counterexample.
 - `23062c3` — counterexample constant corrected to `0x0AAF395C`; master suite #589 SUCCESS.
