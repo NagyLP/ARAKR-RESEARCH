@@ -1,13 +1,13 @@
 # ARAKR Research
 
-**Project:** Adaptív Rezonancia Alapú Komplex Rendszermodell
-**Repository:** NagyLP/ARAKR-RESEARCH
-**Governance baseline:** MASTER-R1 (2026-12-04)
-**Project lead:** Kapitány
-**Research assistant:** Elsőtiszt / Navigátor
-**Status snapshot:** 2026-12-13 (Europe/Budapest)
+**Project:** Adaptív Rezonancia Alapú Komplex Rendszermodell  
+**Repository:** NagyLP/ARAKR-RESEARCH  
+**Governance baseline:** MASTER-R1 (2026-12-04)  
+**Project lead:** Kapitány  
+**Research assistant:** Elsőtiszt / Navigátor  
+**Status snapshot:** 2026-12-13 (Europe/Budapest)  
 **Master HEAD at snapshot:** `2dd4e2d1e48432319f76b8a34139cc4b305d5bfe` — PR #90 merged; post-merge Python and CPU workflows both SUCCESS (2026-12-13 Europe/Budapest).
----
+
 
 ## 1. Purpose
 
