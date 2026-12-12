@@ -684,3 +684,14 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - Added CL-032..CL-039. CL-033..CL-035 and CL-037 now EXECUTED_PASS; CL-038/039 have CI execution evidence; independent proof review remains pending.
 - Added 10_RESEARCH_NEGATIVES with an empty register and a NOT_EXECUTED GI-NR-001 example. No hypothetical result is recorded as an experiment.
 - CL-031 remains OPEN; CL-007 (full 64-round compression injectivity) remains OPEN_NOT_PROVEN.
+
+
+## 2026-12-13 — PR #90 merge and post-merge verification
+
+- PR #90 (CL-007 elimination cascade and negative-results archive) was merged by repository owner NagyLP at 2026-12-12T23:51:24Z; merge commit / current master HEAD: 2dd4e2d1e48432319f76b8a34139cc4b305d5bfe. The assistant did not invoke the merge endpoint.
+- PR validation: Python #49042426318 SUCCESS; SHA-02 Core reference #49042426273 all five jobs SUCCESS; full CBlockHeader #49042426239 SUCCESS; TupleHash #49042426300 SUCCESS; CPU smoke #49042426220 both Linux/Windows jobs SUCCESS.
+- Post-merge master Python #49042439485 SUCCESS: 113 unittest tests in 0.680s, OK; all 12 new elimination tests passed; scalar-tensor, GI-dimensional, CL-007 one-round and CL-007 two-round explicit pytest groups passed; ISR01 192-record generation/upload passed.
+- Post-merge master CPU smoke #49042439386 SUCCESS: Linux x86-64 build/structural smoke and Windows x64/MSVC build/CLI passed.
+- New post-merge ISR01 artifact #16646200830: 15,752 bytes; GitHub digest sha256:754667c265effa7d4f51bdbf102c2f7d75d1778394ccaeb6d794e2c7329acd0a; expires 2027-03-12.
+- Issue #7 remains OPEN / UNASSIGNED; comment #7662319627 extends its independent-review scope to the r=1,2,3 elimination cascade and T3 subgroup correction.
+- No r=3 collision is claimed. CL-031 remains OPEN; full CL-007 64-round compression injectivity remains OPEN_NOT_PROVEN. Supplied review note is PRELIMINARY / NOT INDEPENDENTLY CERTIFIED.
