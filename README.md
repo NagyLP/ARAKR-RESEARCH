@@ -90,7 +90,8 @@ discovery step; no workflow change required).
 
 No non-injectivity is proven for r >= 3. CL-007 (64 rounds) remains OPEN_NOT_PROVEN.
 The r=4 barrier excludes this elimination method only, not differential, MITM or SAT
-approaches. The ~49-day r=3 figure is an ESTIMATE, not a measurement.
+approaches. No reproducible throughput artifact supports a fixed wall-clock estimate for
+the r=3 residual search; no such time estimate is asserted.
 
 **Proven (DERIVATION, tests executed):**
 - One round is bijective for fixed (W, K); a fixed 64-round schedule is a composition of
@@ -131,6 +132,10 @@ Primary files:
 - `05_VALIDATION/CL007_ONE_ROUND_EXECUTION_REPORT_R1.md`
 - `05_VALIDATION/CL007_FIXED_POINT_VECTORS_R1.json`
 - `05_VALIDATION/test_cl007_fixed_point.py`
+- `02_CRYPTOGRAPHY/SHA256d/CL007_MULTIRC_ELIMINATION_CASCADE_R1.md`
+- `04_IMPLEMENTATIONS/Python/cl007_elimination.py`
+- `05_VALIDATION/test_cl007_elimination_verification.py`
+- `08_AGENTS/REVIEWS/CL007_MULTIRC_PRELIMINARY_REVIEW_R1.md` (preliminary only; not independent certification)
 
 ### 3.3 SHAKE256 / TupleHash256
 
@@ -212,6 +217,7 @@ one-round probe). Unittest discovery imports but does not execute free pytest fu
 so each such module needs its own explicit step.
 
 Recent merges:
+- **#84–#89** — CL-007 T1–T5 structural analysis, fixed-point theorem, r=1/r=2 counterexamples, standard-library probe, 19 regression tests, claim-register entries and README synchronization.
 - **#73** (`6bbdfe6`) — scalar-tensor sign convention derived from the action; 10 checks passed.
 - **#76** (`53b91a8`) — two-round compression non-injectivity counterexample.
 - `23062c3` — counterexample constant corrected to `0x0AAF395C`; master suite #589 SUCCESS.
@@ -275,3 +281,6 @@ obtain a green run; preserve disproof evidence alongside the correction.
 **This README is a live research-status snapshot, not a claim that the ARAKR architecture is
 complete or production-ready.**
 
+
+
+The negative-results policy and empty register are in `10_RESEARCH_NEGATIVES/`; the GI-NR-001 file is an explicitly unexecuted illustration, not research evidence.
