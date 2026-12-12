@@ -3,7 +3,7 @@
 **Document ID:** ARAKR-CL007-ELIMINATION-R1  
 **Date:** 2026-12-13 (Europe/Budapest)  
 **Baseline:** master a1ac9bc4a80b26d393ce0bd4cd06fb3cb8ef2c7c  
-**Classification:** DERIVATION + EXECUTED_TEST (after recorded CI run)  
+**Classification:** DERIVATION + IMPLEMENTATION; EXECUTED_TEST PENDING CI  
 **Review status:** INDEPENDENT_REVIEW_PENDING  
 **Scope:** Free-start SHA-256 compression, fixed message schedule and constants, arithmetic modulo 2^32.
 
