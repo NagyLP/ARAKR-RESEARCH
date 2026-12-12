@@ -98,8 +98,9 @@ def residual(C, free_words, rounds: int, schedule) -> tuple[int, ...]:
         raise ValueError("Unit-coefficient elimination supports r=1,2,3 only")
 
     C32 = _normalize_words(C, 8, "C")
-    H = reconstruct(C32, free_words, rounds, schedule)
-    actual = compress_r(H, schedule, rounds)
+    W = _normalize_schedule(schedule, rounds)
+    H = reconstruct(C32, free_words, rounds, W)
+    actual = compress_r(H, W, rounds)
     return tuple((actual[i] - C32[i]) & MASK for i in range(rounds))
 
 
@@ -109,8 +110,9 @@ def verify_candidate(C, free_words, rounds: int, schedule):
         raise ValueError("Unit-coefficient elimination supports r=1,2,3 only")
 
     C32 = _normalize_words(C, 8, "C")
-    H = reconstruct(C32, free_words, rounds, schedule)
-    return compress_r(H, schedule, rounds) == C32, H
+    W = _normalize_schedule(schedule, rounds)
+    H = reconstruct(C32, free_words, rounds, W)
+    return compress_r(H, W, rounds) == C32, H
 
 
 def audit_reconstruction(samples: int = 200, seed: int = 20261210):
