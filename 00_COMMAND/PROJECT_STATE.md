@@ -484,3 +484,19 @@ stabilization (R2) remain open. No phase lock changed.
 - Added 10_RESEARCH_NEGATIVES with an empty register, a required record template and an explicitly unexecuted GI-NR-001 illustration. No hypothetical result is recorded as an actual experiment.
 - Corrected T3 terminology to additive subgroup (not F2 vector subspace), clarified the r=4 coefficient-2 non-invertibility scope, and removed the unsupported wall-clock estimate for the 2^48 heuristic.
 - Research boundary: r=3 reconstruction is not an r=3 collision. CL-031 remains OPEN; CL-007 remains OPEN_NOT_PROVEN.
+
+
+## CL-007 explicit elimination cascade — branch-push execution evidence — 2026-12-13
+
+- **Branch:** research/cl007-elimination-and-negative-archive-r1.
+- **Pre-PR master baseline:** a1ac9bc4a80b26d393ce0bd4cd06fb3cb8ef2c7c (PR #89).
+- **Implementation/test SHA executed:** 3c70f65914f565bc143a8f7fe5e75832ac2d9e5f.
+- **Current branch head at this record:** a088bc51e1a41bde9ff939d4819c276e3da859a4; the intervening commits after the test SHA changed documentation and claim-status records only. The new implementation/test files were unchanged.
+- **Python Actions run #49042104414:** SUCCESS; GitHub-hosted Ubuntu / Python 3.13.18; dependency installation of numpy==2.3.3 and pytest==8.4.2 succeeded; unittest discovery **113 tests in 0.702s, OK**. All 12 tests in test_cl007_elimination_verification.py reported ok.
+- **Explicit pytest groups:** scalar-tensor, GI dimensional probe, CL-007 one-round and CL-007 two-round all SUCCESS.
+- **ISR01 trace:** the same workflow generated 3 compression traces / 192 round records, RESULT=PASS, and uploaded artifact #16645950969 (15,752 bytes; GitHub artifact digest sha256:21c9ea4ab370aea544c91063f1bf2545e4278344ece6744a309000f86e126f44; expiry 2027-03-12).
+- **CPU smoke run #49042104427:** SUCCESS; Windows x64/MSVC build/CLI and Linux x86-64 build/structural smoke passed.
+- **CL-033..CL-035:** EXECUTED_PASS for the r=1,2,3 complete-state reconstruction tests. **CL-037:** EXECUTED_PASS for both forward/inverse composition orders on 100 test states at r=1,2,3,4,8,64. **CL-038/039:** implementation and residual-map behavior CI-executed; independent proof review remains pending.
+- **Negative-results archive:** 10_RESEARCH_NEGATIVES contains the classification policy, blank register, record template and an explicitly NOT_EXECUTED GI-NR-001 example. No fictitious GI outcome is registered.
+- **Review status:** the supplied mathematical review is archived as PRELIMINARY / NOT INDEPENDENTLY CERTIFIED. Independent CL-007 review remains unassigned.
+- **Non-claims:** r=3 reconstruction does not establish an r=3 collision. CL-031 remains OPEN; CL-007 full 64-round compression injectivity remains OPEN_NOT_PROVEN.
