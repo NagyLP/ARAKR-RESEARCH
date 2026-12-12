@@ -149,9 +149,9 @@ published constants alone.
 The explicit r=1,2,3 reconstruction wrapper and reduced residual map are documented in
 [CL007_MULTIRC_ELIMINATION_CASCADE_R1.md](CL007_MULTIRC_ELIMINATION_CASCADE_R1.md).
 The wrapper is implemented in
-[cl007_elimination.py](../../../04_IMPLEMENTATIONS/Python/cl007_elimination.py), with
+[cl007_elimination.py](../../04_IMPLEMENTATIONS/Python/cl007_elimination.py), with
 full-output tests in
-[test_cl007_elimination_verification.py](../../../05_VALIDATION/test_cl007_elimination_verification.py).
+[test_cl007_elimination_verification.py](../../05_VALIDATION/test_cl007_elimination_verification.py).
 
 The validation distinction is mandatory: 200/200 reconstructions from known input states
 verify the elimination identities, not the existence of a second preimage. A fixed target C
