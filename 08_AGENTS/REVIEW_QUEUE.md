@@ -164,3 +164,27 @@ SHA-02 workflow run #47564294529 passed all five jobs, including the C++ trace c
 - **Required review:** independently rederive the inverse algebra; check both identities; assess modular arithmetic and dependencies; state whether any hidden assumptions remain.
 - **Acceptance evidence:** reviewer identity, independent derivation, exact tested commit, commands/results and a separate review note or PR.
 - **Status:** OPEN / UNASSIGNED. Local tests and GitHub CI are not independent mathematical review.
+
+
+## CL-007 — multi-round compression structure and elimination cascade
+
+- Issue: https://github.com/NagyLP/ARAKR-RESEARCH/issues/7
+- Structural record: 02_CRYPTOGRAPHY/SHA256d/CL007_MULTIRC_STRUCTURAL_THEOREMS_R1.md
+- Explicit elimination record: 02_CRYPTOGRAPHY/SHA256d/CL007_MULTIRC_ELIMINATION_CASCADE_R1.md
+- Implementation: 04_IMPLEMENTATIONS/Python/cl007_multirc_probe.py and cl007_elimination.py
+- Validation: 05_VALIDATION/test_cl007_multirc_probe.py and test_cl007_elimination_verification.py
+- Preliminary note supplied for review: 08_AGENTS/REVIEWS/CL007_MULTIRC_PRELIMINARY_REVIEW_R1.md
+
+Required independent tasks:
+
+1. Re-derive T1 shift-linear index count and T2 elimination identities for r=1,2,3.
+2. Independently verify that each arbitrary target/free-word reconstruction satisfies the eliminated 8-r output coordinates, and that G_r=0 iff all eight output words match.
+3. Re-derive T3 as an additive subgroup of (Z/(2^32 Z))^8, not an F2 vector subspace; verify the alternating-sign parameterization and cardinality.
+4. Verify the fixed-point theorem T4 without inferring compression injectivity.
+5. Verify the two r=4 coefficient-2 identities and state precisely why multiplication by two is non-invertible; the obstruction is specific to the stated elimination method.
+6. Reproduce the r=1 and r=2 free-start counterexamples independently.
+7. Do not infer an r=3 collision from successful reconstruction tests. A collision requires two distinct zero-residual free tuples for the same target C.
+8. Keep CL-031 (r>=3 non-injectivity) OPEN and CL-007 (64-round compression injectivity) OPEN_NOT_PROVEN unless an actual proof or counterexample is independently established.
+
+Review status: OPEN / UNASSIGNED. The supplied preliminary note is explicitly NOT INDEPENDENTLY CERTIFIED and is not an acceptance review.
+
