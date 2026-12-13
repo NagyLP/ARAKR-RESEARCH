@@ -3,7 +3,7 @@
 **Proposal ID:** ARAKR-PROP-IDENT-001  
 **Revision:** R1  
 **Date:** 2026-12-13 (Europe/Budapest)  
-**Status:** EXPERIMENTAL PROTOTYPE — EXHAUSTIVE REFERENCE + Z3 FINITE-INTEGER TOY ADAPTER IMPLEMENTED; PR AND MASTER CI PASS; INDEPENDENT REVIEW PENDING; CL-007 EXACT 32-BIT BIT-VECTOR FORWARD MODEL IMPLEMENTED; PR/MASTER CI PASS; INDEPENDENT REVIEW PENDING  
+**Status:** EXPERIMENTAL PROTOTYPE — EXHAUSTIVE REFERENCE, Z3 FINITE-INTEGER TOY ADAPTER AND CL-007 EXACT 32-BIT BIT-VECTOR FORWARD MODEL IMPLEMENTED; PR/MASTER CI PASS; INDEPENDENT REVIEW PENDING  
 **Research basis:** CL-007 elimination/residual-map results and the general question of partial state recovery under information loss.  
 **Governance:** This document does not open a research phase, create an agent, authorize training, or accept a final architecture. Kapitány retains those decisions.
 
