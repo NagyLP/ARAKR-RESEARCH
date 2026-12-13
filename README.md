@@ -309,7 +309,7 @@ The negative-results policy and empty register are in `10_RESEARCH_NEGATIVES/`; 
 Research specification: `09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
 
 - Exact additive difference identity: (P_r(H+\Delta)-P_r(H)=-\Delta) is equivalent to a collision of (C_r(H)=H+P_r(H)).
-- T3-constrained Z3 BitVec model: `04_IMPLEMENTATIONS/Python/cl007_differential.py`.
+- T3-constrained Z3 BitVec model and one-bit Boolean derivative diagnostic: `04_IMPLEMENTATIONS/Python/cl007_differential.py`.
 - Exact bidirectional midpoint model: `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`.
 - Experiment runner: `04_IMPLEMENTATIONS/Python/cl007_differential_demo.py`.
 - Results: `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`; test protocol: `05_VALIDATION/CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`.
