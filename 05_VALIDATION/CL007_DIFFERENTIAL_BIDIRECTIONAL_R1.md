@@ -10,6 +10,7 @@
 
 This validation module covers:
 - modular and XOR difference distinction;
+- one-bit Boolean derivative compared against direct working-state and compression forward evaluation;
 - the exact identity between the differential residual and the compression-output difference;
 - T3 difference parameterization for r=1,2,3;
 - T3-constrained Z3 BitVec collision formula;
