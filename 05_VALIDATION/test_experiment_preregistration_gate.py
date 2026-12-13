@@ -136,28 +136,27 @@ VALID_NEGATIVE_ROW = (
 
 class NegativeResultsRegisterGateTests(unittest.TestCase):
     def test_valid_scientific_nr01_record_passes(self):
-        csv_text = NEGATIVE_HEADER + "\\n" + VALID_NEGATIVE_ROW + "\\n"
+        csv_text = NEGATIVE_HEADER + "\n" + VALID_NEGATIVE_ROW + "\n"
         self.assertEqual(validate_negative_results_register(csv_text), [])
 
     def test_duplicate_record_ids_fail(self):
-        csv_text = NEGATIVE_HEADER + "\\n" + VALID_NEGATIVE_ROW + "\\n" + VALID_NEGATIVE_ROW + "\\n"
+        csv_text = NEGATIVE_HEADER + "\n" + VALID_NEGATIVE_ROW + "\n" + VALID_NEGATIVE_ROW + "\n"
         self.assertTrue(any("duplicate negative-results record_id" in error
                             for error in validate_negative_results_register(csv_text)))
 
     def test_scientific_result_requires_nr_code(self):
-        bad = VALID_NEGATIVE_ROW.replace("NR-01", "INCONCLUSIVE_SOLVER_QUERY").replace(
-            "SCIENTIFIC_RESULT", "INCONCLUSIVE"
-        ).replace("INCONCLUSIVE,REVIEW_PENDING", "INCONCLUSIVE,REVIEW_PENDING")
-        csv_text = NEGATIVE_HEADER + "\\n" + bad + "\\n"
-        self.assertTrue(any("INCONCLUSIVE_SOLVER_QUERY" in error
+        bad = VALID_NEGATIVE_ROW.replace("NR-01", "INCONCLUSIVE_SOLVER_QUERY")
+        csv_text = NEGATIVE_HEADER + "\n" + bad + "\n"
+        self.assertTrue(any("SCIENTIFIC_RESULT requires NR-01..NR-07" in error
                             for error in validate_negative_results_register(csv_text)))
 
-    def test_inconclusive_query_cannot_be_scientific_result(self):
-        bad = VALID_NEGATIVE_ROW.replace("NR-01", "INCONCLUSIVE_SOLVER_QUERY")
-        csv_text = NEGATIVE_HEADER + "\\n" + bad + "\\n"
+    def test_inconclusive_query_requires_inconclusive_disposition(self):
+        bad = VALID_NEGATIVE_ROW.replace("NR-01", "INCONCLUSIVE_SOLVER_QUERY").replace(
+            "SCIENTIFIC_RESULT", "TECHNICAL_FAILURE"
+        )
+        csv_text = NEGATIVE_HEADER + "\n" + bad + "\n"
         self.assertTrue(any("requires INCONCLUSIVE disposition" in error
                             for error in validate_negative_results_register(csv_text)))
-
 
 if __name__ == "__main__":
     unittest.main()
