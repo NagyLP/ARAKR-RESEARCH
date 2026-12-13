@@ -6,8 +6,8 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Source baseline at PR #115 creation:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; post-merge Python #49060351343 and CPU #49060351320 SUCCESS).  
-**Last source-bearing revision:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; adds the global fixed-schedule 64-round model, runner, tests, preregistration and CI execution).
+**Master HEAD after PR #115:** `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a` (documentation-only merge; PR #115 CI 5/5 PASS).  
+**Last source-bearing revision:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; global fixed-schedule 64-round model, runner, tests and preregistration; master Python #49060351343 and CPU #49060351320 PASS).
 
 
 ## 1. Purpose
@@ -302,7 +302,7 @@ The negative-results policy and empty register are in `10_RESEARCH_NEGATIVES/`; 
 
 
 
-**Latest master runtime verification (PR #110 merge):** Python [#49056726171](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056726171) and CPU [#49056726160](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056726160) both SUCCESS on `86de7e20cd5323a086f5aa6daa9d2471b33f4968`. Python: 159 unittest tests; CL-007 BitVec audit and 10k-per-depth r=1/r=2/r=3 elimination stress PASS; pytest groups PASS (47 scalar-tensor, 14 GI dimensional, 12 CL-007 one-round, 6 CL-007 two-round). The bounded r=1/r=2 witness checks reproduced the already archived pairs; direct/midpoint fixed-target controls remained UNKNOWN at 10 s, not UNSAT. The last source-bearing revision is PR #109 `841a6e8c...`; PR #110 changed documentation only.
+**Latest source-bearing master runtime verification (PR #114):** Python [#49060351343](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343) and CPU [#49060351320](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351320) both SUCCESS on `fba7bb38c50394d6760ba5377a8fc0558107deca`. Python: 164 unittest tests; BitVec audit, 10k-per-depth r=1/r=2/r=3 elimination stress and pytest groups 47/14/12/6 PASS. The r=3 T3 query returned UNKNOWN/timeout (no witness, no UNSAT); the unrestricted 64-round fixed-abc two-state query also returned UNKNOWN/timeout with `complete_domain_query=true`. PR #115 is documentation-only on top of this source baseline.
 
 
 ## CL-007 differential and bidirectional research — PR #104 engine merged; PR #109 T3 convention aligned
@@ -317,7 +317,7 @@ Research specification: `09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_
 
 **Executed:** the unpinned global T3 differential query found a free-start compression collision at r=1 (30.428 ms) and r=2 (4,084.922 ms) for the fixed padded-`abc` W/K schedule. The r=1 and r=2 witness pairs passed the independent `sha256_round_inverse.py` round implementation and the `cl007_bitvector.py` Z3 BitVec forward model; the post-merge master run also found a second distinct r=2 pair. Canonical Python Actions run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237) passed 159 tests and contains the exact six-formula archive [#16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326).
 
-**Controls:** direct fixed-target and bidirectional midpoint queries returned UNKNOWN/timeouts at 10 s; this is not UNSAT. The midpoint identity is exact, but no meet-in-the-middle speedup is claimed. At the time of this PR #104 validation, no r=3 search or 64-round injectivity query had run; PR #114 subsequently attempted the r=3 T3 differential query and the full-domain fixed-schedule 64-round query, both of which returned UNKNOWN/timeouts. These are reduced-round free-start compression collisions, not SHA-256 message/digest collisions. Independent mathematical review remains pending.
+**Controls:** direct fixed-target and bidirectional midpoint queries returned UNKNOWN/timeouts at 10 s; this is not UNSAT. The midpoint identity is exact, but no meet-in-the-middle speedup is claimed. After PR #112 and PR #114, the r=3 T3 differential query and the full-domain fixed-schedule 64-round query were both executed; both returned UNKNOWN/timeouts. No collision witness or UNSAT result was obtained. These are reduced-round free-start compression collisions, not SHA-256 message/digest collisions. Independent mathematical review remains pending.
 
 Latest post-PR #109 master verification: Python Actions [#49056297347](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347) and CPU [#49056297379](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297379) both SUCCESS on `841a6e8cda7b53cd9124cbfa03a4710252d2c49a`. Python: 159 tests, BitVec audit, 10k r=1/r=2/r=3 elimination stress and all targeted pytest groups PASS. The run reproduced the already archived canonical r=1/r=2 witnesses (27.141 ms / 3,835.708 ms); it did not produce a third distinct r=2 pair. The distinct second r=2 pair from master run #49054641895 remains separately archived. Independent Python-round and Z3 BitVec forward checks PASS. Direct fixed-target and bidirectional midpoint controls remain UNKNOWN at 10 s, not UNSAT. CL-007 artifact [#16651881906](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347/artifacts/16651881906): 13 entries, ZIP SHA-256 `8329ccf530d4ae7b01bc6e9a62d20b284e8af0a5afd3d4dfe965e1c8ddb41932`; six formula hashes match JSON metadata. ISR01 artifact [#16651279198](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347/artifacts/16651279198): 192 records; ZIP SHA-256 `f9d30d7415c1249082b8a0ec5e7f15b928f3034f833b9c2773cee9bd042bab8e`; all nine internal file hashes match. Full vectors and integrity records: `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`.
 
@@ -333,3 +333,11 @@ Bitcoin terminology correction: `02_CRYPTOGRAPHY/BITCOIN_ECDLP_AND_POINCARE_DIST
 - CPU build/smoke run [#49060351320](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351320) succeeded on Linux/GCC and Windows/MSVC.
 - **Interpretation:** CI PASS means the tests/runner/archive steps completed, not that injectivity was proved. UNKNOWN is inconclusive. The fixed-schedule result does not generalize to all schedules, and CL-007 remains OPEN_NOT_PROVEN. Independent mathematical review remains pending.
 - Full execution record: [CL007_64R_GLOBAL_QUERY_EXECUTION_REPORT_R1.md](05_VALIDATION/CL007_64R_GLOBAL_QUERY_EXECUTION_REPORT_R1.md).
+
+
+## CL-007 r=3 and full 64-round outcome summary — PR #112 / PR #114
+
+- r=3 T3-constrained search: PR #112 head #49058242006 UNKNOWN at 60,008.455 ms; merge-master #49058607156 UNKNOWN at 60,011.828 ms. PR #114 head #49059829595 UNKNOWN at 60,175.362 ms; post-merge master #49060351343 UNKNOWN at 60,013.627 ms. No r=3 collision witness and no UNSAT result.
+- Full unrestricted 64-round two-state fixed padded-abc query: PR #114 and post-merge master both UNKNOWN/timeout at 60 s with `complete_domain_query=true`; exact formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`. Full report: `05_VALIDATION/CL007_64R_GLOBAL_QUERY_EXECUTION_REPORT_R1.md`.
+- The `GLOBAL INJECTIVITY: NONINJECTIVE` log emitted by the finite-fiber toy adapter refers to its own small finite domain, not the CL-007 64-round query.
+- CL-007 remains OPEN_NOT_PROVEN; independent external review of T1–T5 remains pending.
