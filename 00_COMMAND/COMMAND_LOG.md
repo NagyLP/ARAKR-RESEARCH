@@ -816,3 +816,16 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **Non-claims:** no unconstrained r=1/r=2 search; no r=3 collision search; no full 64-round injectivity query. R3_COLLISION_SEARCH and 64_ROUND_INJECTIVITY_QUERY printed NOT RUN.
 - **Independent review:** PENDING. CL-031 OPEN; full CL-007 64-round compression injectivity OPEN_NOT_PROVEN.
 - **Next gate:** independent review, then unconstrained r=1/r=2 fixed-target alternate-preimage queries. Only after these gates should the r=3 fixed-target two-state query proceed.
+
+
+## 2026-12-13 — Kapitány utasítás: CL-007 differenciális és kétirányú motor
+
+- **Base:** `e311899e13a2d9c2cc8234a02bf42f0eea0146fb`.
+- **Branch:** `research/cl007-differential-bidirectional-r1`.
+- **Branch commits:** bidirectional model `81f3b5c0bdd6444d16b96ca690d7d391935b2eb0`; differential model `bad37f805617c45c6b67e6332fb3073db29a5d8d`; initial tests `bd4557d35b7d66033af95f1de3d9194b6348cc17`; test import correction `408cb08e25fd843a2973fa06d6e0b9cbdf5338f3`; research proposal `ffa57b69ecdf350ad777b75fa5a6fc7f3f85862f`; Bitcoin ECDLP/Poincare reference `8dda75778eefa20e346e0a6e889e25e706218465`; validation protocol `7ae18fec7b39128978547f267d9c2ca4677c3997`.
+- **Mathematical result encoded:** (C_r(H+\Delta)-C_r(H)=\Delta+P_r(H+\Delta)-P_r(H)). Therefore collision is equivalent to (P_r(H+\Delta)-P_r(H)=-\Delta).
+- **Two-sided equation:** (P_{0:m}(H)=P_{m:r}^{-1}(C-H)), exact for fixed W/K; not a claimed classical MITM speedup.
+- **Bitcoin correction:** secp256k1 private-key recovery from a known public point is ECDLP; the Poincare theorem is a separate topology result.
+- **Validation state at log time:** CI pending; do not promote to EXECUTED_PASS until Actions jobs and logs are inspected.
+- **Negative results:** no new scientific negative result registered. Do not treat solver timeout or technical CI failure as a cryptographic negative.
+- **Governance:** SHA-03 and ARAKR training remain LOCKED; no agents activated; final architecture remains with Kapitány.
