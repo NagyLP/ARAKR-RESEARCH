@@ -63,6 +63,23 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+      - name: Run global fixed-abc 64-round two-state injectivity query
+        env:
+          PYTHONPATH: 04_IMPLEMENTATIONS/Python
+        run: >-
+          python 04_IMPLEMENTATIONS/Python/cl007_64r_injectivity_demo.py
+          --timeout-ms 60000
+          --output-dir build/cl007-64r-injectivity
+          --source-revision "$GITHUB_SHA"
+
+      - name: Upload global 64-round query formula and result archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: cl007-64r-global-two-state-${{ github.sha }}
+          path: build/cl007-64r-injectivity/
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Run extended CL-007 elimination stress audit (10,000 per round depth)
         env:
           PYTHONPATH: 04_IMPLEMENTATIONS/Python
