@@ -75,3 +75,15 @@ This is distinct from the 10,000-sample r=3 elimination reconstruction/stress te
 ## 7. Next research gate
 
 Preserve this R1 formula and result unchanged. Any next attempt must be a separately identified experiment that changes one documented factor at a time (for example, solver strategy, encoding, or timeout). Before increasing the timeout alone, measure the formula/build cost and define a stop condition. Do not relabel an inconclusive run as a negative or positive mathematical result.
+
+
+## 8. Post-PR #115 master push rerun
+
+The source-bearing baseline remained PR #114 commit `fba7bb38c50394d6760ba5377a8fc0558107deca`; the tested push was triggered from documentation commit `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a`. PR #116 subsequently reconciled documentation only, producing current docs HEAD `ce0a7f789d7ae6e3d106902fe176abbdaeb28634`.
+
+- Python [#49061454241](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241) SUCCESS (164 unittest tests; BitVec audit and all targeted suites PASS).
+- CPU [#49061453961](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061453961) SUCCESS (Linux/GCC and Windows/MSVC).
+- Dedicated full 64-round query: UNKNOWN/timeout 64,371.706 ms, `complete_domain_query=true`, Z3 5.5.0, formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
+- Related r=3 T3 query: UNKNOWN/timeout 60,012.554 ms, formula SHA-256 `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80`.
+- Global 64r artifact [#16653882382](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16653882382), ZIP SHA-256 `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`; downloaded ZIP SHA matched GitHub and formula hash matched JSON/manifest.
+- The same workflow's toy finite-state adapter reports a `GLOBAL INJECTIVITY: NONINJECTIVE` line for its own finite-domain demonstration. This is not the CL-007 64-round query; the dedicated global query is UNKNOWN as above.
