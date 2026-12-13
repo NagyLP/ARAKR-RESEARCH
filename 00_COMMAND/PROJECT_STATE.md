@@ -10,8 +10,8 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Current master/documentation snapshot: `f52f8aaaadf347accbe53578a5ba5ebe491761db` (PR #120 merge; governance/documentation/CI; post-merge Python and CPU workflows PASS).
-- Last source-bearing revision: `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; global fixed-schedule 64-round solver, runner, tests and preregistration). Latest post-PR #120 master CI: Python [#49142546438](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49142546438) and CPU [#49142546419](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49142546419) both SUCCESS.
+- Current master/documentation snapshot: `c7a65a60cdbafb72116694f86528eacc3d28a3e9` (PR #122 merge; mandatory evidence-continuity lifecycle, preregistration/testing rules, Evidence Graph, negative-results CI validation and README mathematics). PR #122's six checks passed; post-merge master Python/CPU runs #49151336830/#49151336868 were queued at this snapshot.
+- Last source-bearing revision: `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; global fixed-schedule 64-round solver, runner, tests and preregistration). PR #122's PR-head CI: Python [#49150532072](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532072), CPU [#49150532102](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532102), Research discipline [#49150532040](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532040), SHA-02 Core [#49150532100](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532100), CBlockHeader [#49150532047](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532047) and TupleHash [#49150532084](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532084) all SUCCESS.
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -83,6 +83,7 @@
 | #118 | Record PR115 post-merge CL-007 r3/64r master rerun and artifacts | `d75391906a11ea7a607f6fb690bbd10a53ca7436` | MERGED; 8 files changed; documentation-only; post-merge Python/CPU CI PASS |
 | #119 | Audit master ancestry, merge/rebase constraints and research-evidence state | `c376b6f327420306e6da6c3c1db6851db32f7eeb` | MERGED; documentation/audit baseline; no source or phase-lock change |
 | #120 | Add research-discipline standard, PR template, linear-history/base validator, tests and inconclusive-result register reconciliation | `f52f8aaaadf347accbe53578a5ba5ebe491761db` | MERGED; PR discipline check and post-merge Python/CPU CI PASS; host ruleset enforcement still needs administrator action |
+| #122 | Mandatory evidence-continuity research lifecycle, process mathematics, preregistration/test gates, central evidence graph, CL-022/024 NR-01 entries and CI validators | `c7a65a60cdbafb72116694f86528eacc3d28a3e9` | MERGED; 6/6 PR workflows SUCCESS; post-merge Python/CPU queued at this snapshot |
 
 ## Current research status
 
@@ -818,3 +819,17 @@ stabilization (R2) remain open. No phase lock changed.
 - **Artifact integrity independently checked in this execution:** differential ZIP, 17,382 bytes, SHA-256 `b0c0df721bb0744594fd6c93ac5b56debe7780b504b44a0720b8ec418759d35c`; global64 ZIP, 111,686 bytes, SHA-256 `66589c6ed7f76b3e5986f7531cfe283f7ffb85457fa2f2cc7cf6d50c8d5c23b6`; ISR01 ZIP, 15,751 bytes, SHA-256 `40cfd1204ce36ebe8826acd9f82a39ed71abd27780074b6eacccb4557538a2c5`. Each locally recomputed ZIP digest matches the GitHub Actions artifact API digest. The global64 formula digest matches its JSON/manifest; ISR01 manifest-listed file size/hash checks pass 8/8, and each of the three compression traces has 64 records.
 - **Scientific limits:** no full SHA-256 message/digest collision, SHA-256d collision, Bitcoin attack, ECDLP result or general SHA-256 injectivity conclusion follows. r=3 and 64-round outcomes remain INCONCLUSIVE; CL-007 remains OPEN_NOT_PROVEN. Independent mathematical review remains pending.
 - **Governance:** SHA-03 LOCKED; ARAKR training LOCKED; no agents activated; final architecture acceptance NOT GRANTED. The new Research discipline workflow passes as a PR check, but the repository ruleset still needs administrator configuration before it becomes a mandatory, non-bypassable host-level gate.
+
+
+## 2026-12-13 — PR #122 lifecycle governance snapshot
+
+- **Merge commit / master HEAD:** \`c7a65a60cdbafb72116694f86528eacc3d28a3e9\`.
+- **Full cycle:** Adat → Mintázat → Modell → Teszt → Kritika → Új Mintázat (újraértelmezés) → Finomítás → Újabb Teszt → Új modell — mandatory in the research discipline standard. Initial differential/reference tests are placed in the first Test stage where applicable; post-refinement tests are separate and use fresh holdout/external evidence where applicable.
+- **Process mathematics:** versioned pattern/model/test/critique/refinement operators and invariants are in root README section 1.1 and \`00_COMMAND/RESEARCH_LIFECYCLE_EVIDENCE_CONTINUITY_R1.md\`. This is a process model, not a modification of original GI dynamics.
+- **Preregistration and CI:** all new experiments, including exploratory ones, require the canonical template before execution. The CI validator enforces the required fields, graph references, graph edges and negative-results register schema/classifications; scientific truth and statistical independence remain human/research gates.
+- **Evidence graph:** \`11_EVIDENCE_GRAPH/\` now carries stable nodes/edges linking CL-022/024 to source/model/implementation/test/run records. Historical original search Run IDs and raw artifact SHA-256 values remain NOT_RECORDED.
+- **Negative results:** six old INCONCLUSIVE records preserved; CL-022 and CL-024 added as bounded NR-01 results with REVIEW_PENDING independent review. No full SHA-256/SHA-256d collision or security break is implied. Scalar-tensor R1 is classified as a technical/model-specification defect, not a mathematical negative.
+- **CI checks on PR head:** all six workflows SUCCESS. Python #49150532072: 187 unittest tests; targeted pytest groups 47/14/12/6; 10k-per-depth elimination stress PASS at r=1,2,3. Other successful checks: discipline #49150532040, CPU #49150532102, Core #49150532100, CBlockHeader #49150532047, TupleHash #49150532084.
+- **CL-007:** r=1/r=2 bounded differential witnesses passed forward checks. r=3 and full fixed-schedule 64-round queries remain UNKNOWN/timeouts; CL-007 OPEN_NOT_PROVEN. Independent mathematical reviews remain pending.
+- **Phase locks:** SHA-03 LOCKED; ARAKR training LOCKED; no agents activated; final architecture acceptance NOT GRANTED.
+- **Ruleset:** the CI workflow is active and passed as a check, but host-level mandatory/non-bypassable enforcement still requires repository-administrator configuration.
