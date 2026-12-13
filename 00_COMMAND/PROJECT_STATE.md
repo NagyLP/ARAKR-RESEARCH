@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD after PR #114: `fba7bb38c50394d6760ba5377a8fc0558107deca` (source-bearing PR merge; post-merge Python #49060351343 and CPU #49060351320 SUCCESS).
+- Master source baseline at PR #115 creation: `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; post-merge Python #49060351343 and CPU #49060351320 SUCCESS).
 - Last source-bearing revision: `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; adds the global fixed-schedule 64-round solver, runner, tests and preregistration). Latest master runtime verification: Python #49060351343 and CPU #49060351320 both SUCCESS.
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
