@@ -172,6 +172,56 @@ def validate_graph_edges(nodes_csv: str, edges_csv: str) -> list[str]:
     return errors
 
 
+
+NEGATIVE_RESULTS_REQUIRED_COLUMNS = (
+    "record_id", "research_line", "hypothesis_id", "hypothesis_version",
+    "primary_result_type", "disposition", "status", "preregistered_claim",
+    "acceptance_criterion", "rejection_criterion", "assumptions_and_scope",
+    "source_commit", "implementation_commit", "observed_result",
+    "artifact_paths", "limitations", "next_action", "created_utc",
+)
+ALLOWED_DISPOSITIONS = {"SCIENTIFIC_RESULT", "TECHNICAL_FAILURE", "INCONCLUSIVE", "NOT_A_RESULT"}
+ALLOWED_NEGATIVE_TYPES = {f"NR-{number:02d}" for number in range(1, 8)} | {"INCONCLUSIVE_SOLVER_QUERY"}
+
+
+def validate_negative_results_register(csv_text: str) -> list[str]:
+    """Validate canonical negative-result CSV shape and non-ambiguous classification."""
+    errors: list[str] = []
+    try:
+        reader = csv.DictReader(io.StringIO(csv_text))
+        columns = reader.fieldnames or []
+        missing = [column for column in NEGATIVE_RESULTS_REQUIRED_COLUMNS if column not in columns]
+        if missing:
+            return ["negative-results register missing required columns: " + ", ".join(missing)]
+        seen: set[str] = set()
+        for row_number, row in enumerate(reader, start=2):
+            record_id = (row.get("record_id") or "").strip()
+            if not record_id:
+                errors.append(f"negative-results row {row_number} has empty record_id")
+            elif record_id in seen:
+                errors.append(f"duplicate negative-results record_id: {record_id}")
+            else:
+                seen.add(record_id)
+            if None in row:
+                errors.append(f"negative-results row {row_number} has more fields than the header")
+            disposition = (row.get("disposition") or "").strip()
+            result_type = (row.get("primary_result_type") or "").strip()
+            if disposition not in ALLOWED_DISPOSITIONS:
+                errors.append(f"negative-results row {row_number} has invalid disposition: {disposition}")
+            if result_type not in ALLOWED_NEGATIVE_TYPES:
+                errors.append(f"negative-results row {row_number} has invalid primary_result_type: {result_type}")
+            if disposition == "SCIENTIFIC_RESULT" and result_type not in {f"NR-{n:02d}" for n in range(1, 8)}:
+                errors.append(f"negative-results row {row_number}: SCIENTIFIC_RESULT requires NR-01..NR-07 primary type")
+            if result_type == "INCONCLUSIVE_SOLVER_QUERY" and disposition != "INCONCLUSIVE":
+                errors.append(f"negative-results row {row_number}: INCONCLUSIVE_SOLVER_QUERY requires INCONCLUSIVE disposition")
+            for column in NEGATIVE_RESULTS_REQUIRED_COLUMNS:
+                if not (row.get(column) or "").strip():
+                    errors.append(f"negative-results row {row_number} has empty required field: {column}")
+    except csv.Error as exc:
+        errors.append(f"invalid negative-results register CSV: {exc}")
+    return errors
+
+
 def validate_preregistration_context(
     *,
     changed_paths: Iterable[str],
@@ -253,6 +303,15 @@ def main(argv: list[str] | None = None) -> int:
     graph_errors = validate_graph_edges(nodes_csv, edges_csv)
     if graph_errors:
         for error in graph_errors:
+            print("PREREG_GATE_FAIL: " + error)
+        return 1
+    negative_csv = git_show(args.head_sha, "10_RESEARCH_NEGATIVES/NEGATIVE_RESULTS_REGISTER.csv")
+    if negative_csv is None:
+        print("PREREG_GATE_FAIL: canonical negative-results register is missing from PR head")
+        return 1
+    negative_errors = validate_negative_results_register(negative_csv)
+    if negative_errors:
+        for error in negative_errors:
             print("PREREG_GATE_FAIL: " + error)
         return 1
 
