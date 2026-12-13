@@ -6,7 +6,7 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Base master revision for this update:** `4f7f2e9e8ed2adf628fcd26d21867abea60f4213` (post-PR #99 merge; Z3 adapter + mandatory negative-results rule).
+**Base master revision for this update:** `0b4f6bdc129f71ac23aa05570b72eed33ba77130` (post-PR #100 merge; Z3 dependency and CI demo validated).
 
 
 ## 1. Purpose
@@ -143,7 +143,7 @@ Primary files:
 
 ### 3.3 General reconstruction and identifiability — EXHAUSTIVE REFERENCE + Z3 TOY ADAPTER IMPLEMENTED; CL-007 BIT-VECTOR SOLVER OPEN
 
-`04_IMPLEMENTATIONS/Python/finite_fiber.py` is the exact exhaustive oracle for explicit finite domains. `04_IMPLEMENTATIONS/Python/finite_fiber_z3.py` adds Z3 model enumeration and two-state identifiability/global-injectivity queries for finite integer toy models; its results are checked against the exhaustive oracle and Python forward function. The adapter is **not** a SHA-256 bit-vector encoding. PR #99 master Python Actions #49048724111 failed before any Z3 query because CI lacked the `z3` package; this is preserved as `TECHNICAL_FAILURE`. The corrective dependency pin and demo step are in PR #100 and require fresh PR and master validation. No CL-007 solver result, r=3 collision or 64-round injectivity result is claimed; CL-031 and full CL-007 remain open.
+`04_IMPLEMENTATIONS/Python/finite_fiber.py` is the exact exhaustive oracle for explicit finite domains. `04_IMPLEMENTATIONS/Python/finite_fiber_z3.py` adds Z3 model enumeration and two-state identifiability/global-injectivity queries for finite integer toy models. PR #100 and post-merge master Python CI passed 138/138 tests; the full fibers for observations 0,1,2 and an empty-fiber target matched the exhaustive oracle, as did property-wise identifiability. The adapter is **not** a SHA-256 bit-vector encoding. The earlier PR #99 missing-dependency run #49048724111 remains recorded as `TECHNICAL_FAILURE`; it is not scientific evidence. Independent review remains pending. No CL-007 solver result, r=3 collision or 64-round injectivity result is claimed; CL-031 and full CL-007 remain open.
 
 ### 3.4 SHAKE256 / TupleHash256
 
