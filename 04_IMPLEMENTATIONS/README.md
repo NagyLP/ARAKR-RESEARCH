@@ -14,6 +14,7 @@ This directory contains reference and experimental code. Experimental implementa
 - **CL-007 multi-round structural probe:** `Python/cl007_multirc_probe.py` (T1–T5, fixed point and r=1/r=2 counterexamples; no r>=3 collision claim).
 - **CL-007 elimination wrapper:** `Python/cl007_elimination.py` (reconstruct, reduced residual and full eight-word preimage verification for r=1,2,3).
 - **Finite-state preimage-fiber reference backend:** `Python/finite_fiber.py`; exact exhaustive preimage sets, property identifiability, and finite-domain injectivity witnesses. Demo: `Python/finite_fiber_demo.py`; tests: `../05_VALIDATION/test_finite_fiber.py`.
+- **Z3 finite-integer solver adapter:** `Python/finite_fiber_z3.py`; full model enumeration, property ambiguity queries, global injectivity witness, SMT-LIB formula digest, and exhaustive-oracle comparison. Demo: `Python/finite_fiber_z3_demo.py`; tests: `../05_VALIDATION/test_finite_fiber_z3.py`; dependency: `z3-solver==5.5.0.0`.
 - **ISR01-1.0 trace bundle:** `Python/sha02_isr01_trace.py`; generates/validates three per-compression JSONL files, schedule records, summaries, manifest and checksums.
 
 ## Language layout

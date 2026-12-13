@@ -126,7 +126,7 @@ This is a technical recommendation, not an authorization to open a locked phase.
 All work described here remains research preparation under existing controls. SHA-03 remains LOCKED, ARAKR training remains LOCKED, and final architecture acceptance remains reserved to the Kapitány. This roadmap does not change any phase lock or authorize a new agent.
 
 
-## 6. General reconstruction and identifiability analysis — EXHAUSTIVE REFERENCE BACKEND IMPLEMENTED; CL-007 SOLVER PROPOSED
+## 6. General reconstruction and identifiability analysis — EXHAUSTIVE REFERENCE AND Z3 TOY ADAPTER IMPLEMENTED; CL-007 BIT-VECTOR SOLVER PROPOSED
 
 **Proposal:** [ARAKR-PROP-IDENT-001](ARAKR_IDENTIFIABILITY_ANALYZER_R1.md).
 
@@ -139,7 +139,7 @@ For a fixed observation y, a property phi is uniquely recoverable exactly when p
 
 **CL-007 application:** the current elimination parameterization gives H_C(x) and a reduced map G_(r,C)(x). The zero-residual set S_(r,C) defines the preimage fiber. Per-word recovery is decided by whether each coordinate's value is constant over S_(r,C). A fixed-target collision requires two distinct zero-residual tuples for the same C.
 
-**Current status:** an exact exhaustive finite-domain reference backend is implemented in `04_IMPLEMENTATIONS/Python/finite_fiber.py`, with a complete `Z_3 x Z_3` example and 13 unit tests. PR #97 and post-merge master Python CI each passed 126/126 unittest tests (runs #49047311795 and #49047389110). It classifies full fibers, property-wise uniqueness and finite-domain injectivity. This is not an SMT solver and does not model SHA-256. No CL-007 fiber is yet fully enumerated; the 10k stress audit remains an implementation-consistency test only.
+**Current status:** the exact exhaustive finite-domain reference backend is implemented in 04_IMPLEMENTATIONS/Python/finite_fiber.py. A Z3 integer-arithmetic adapter is implemented in 04_IMPLEMENTATIONS/Python/finite_fiber_z3.py, with a Z3 x Z3 comparison demo, property-wise ambiguity queries, global injectivity query and 12 solver tests. The adapter is explicitly not a SHA-256 bit-vector encoding. PR #99 master Python Actions #49048724111 failed at test import because the Z3 dependency was missing; no solver query ran. The run is preserved as TECHNICAL_FAILURE. The corrective workflow pin and demo step are under validation in PR #100. No CL-007 solver result exists yet.
 
-**Next gates:** (1) independent review of the CL-007 fiber parameterization; (2) implement a solver adapter for the same toy maps and compare its output against the exhaustive reference; (3) encode CL-007 r=1/r=2 fixed-target witnesses; (4) only then encode the CL-007 r=3 bit-vector formulas and subsequently assess the 64-round two-state injectivity query. No r=3 collision or 64-round injectivity result is implied.
+**Next gates:** (1) pass the corrected PR and post-merge master CI; (2) independent review of the Z3/Python toy-model correspondence and solver query semantics; (3) encode existing CL-007 r=1/r=2 fixed-target witnesses and compare against the existing independently checked Python states; (4) only then implement the CL-007 r=3 32-bit bit-vector formula; (5) after separately validating the 64-round forward encoding, assess the 64-round two-state injectivity query. No r=3 collision or 64-round injectivity result is implied.
 

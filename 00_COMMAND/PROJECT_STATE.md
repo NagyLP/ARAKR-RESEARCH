@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master baseline at this snapshot after PR #95: `b97d40a563cde27a4633c0679fc507d0765bb321` (verified 2026-12-13 Europe/Budapest).
+- Master baseline for this update after PR #99: `4f7f2e9e8ed2adf628fcd26d21867abea60f4213` (verified 2026-12-13 Europe/Budapest).
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -59,6 +59,10 @@
 | #93 | Post-PR #92 README, validation and evidence synchronization | `8b60a7c7e2639e966c4e19a30b6efc6dc62adc89` | MERGED BY REPOSITORY OWNER |
 | #94 | General reconstruction and identifiability analyzer R1 specification; proposal-only | `836fff1809b14b3f17e6345964ac426d68b86f09` | MERGED BY REPOSITORY OWNER; PROPOSED ONLY |
 | #95 | Post-PR #94 master status synchronization and CI evidence | `b97d40a563cde27a4633c0679fc507d0765bb321` | MERGED (SQUASH) |
+| #96 | Root README synchronization after PR #95 | `1c7576f7b81e6cab974d50cbaa64f9b87553cb9c` | MERGED (SQUASH) |
+| #97 | Exact exhaustive finite-state preimage-fiber reference backend, Z3xZ3 model and 13 tests | `39d64349b8908f541fa2722efe681e308b56b48e` | MERGED (SQUASH) |
+| #98 | Record finite-fiber PR/master CI evidence and roadmap update | `d8a2edf4d56d87c38c43658b47267385e8652d3c` | MERGED (SQUASH) |
+| #99 | Mandatory negative-results rule and Z3 finite-integer toy adapter | `4f7f2e9e8ed2adf628fcd26d21867abea60f4213` | MERGED; CI DEPENDENCY FAILURE RECORDED |
 
 ## Current research status
 
@@ -576,3 +580,18 @@ stabilization (R2) remain open. No phase lock changed.
 - ARAKR-PROP-IDENT-001 remains PROPOSED / NOT IMPLEMENTED; no phase was opened and no solver/API exists.
 - CL-031 remains OPEN; full CL-007 remains OPEN_NOT_PROVEN; independent mathematical review remains pending.
 
+
+
+## 2026-12-13 — Mandatory negative-results rule and Z3 toy adapter
+
+- **Kapitány instruction:** make the existing 10_RESEARCH_NEGATIVES/ the mandatory canonical archive for all research tracks.
+- **Rule:** 00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md; no second archive or parallel register is created.
+- **Canonical archive:** 10_RESEARCH_NEGATIVES/README.md, NEGATIVE_RESULTS_REGISTER.csv, NEGATIVE_RESULT_TEMPLATE.md, and the GI-NR-001 illustrative NOT_A_RESULT record.
+- **PR #99 merge commit:** 4f7f2e9e8ed2adf628fcd26d21867abea60f4213.
+- **Z3 adapter full paths:** 04_IMPLEMENTATIONS/Python/finite_fiber_z3.py, 04_IMPLEMENTATIONS/Python/finite_fiber_z3_demo.py, 05_VALIDATION/test_finite_fiber_z3.py.
+- **Z3 specification:** 05_VALIDATION/FINITE_FIBER_Z3_ADAPTER_R1.md.
+- **CI failure:** Python Actions #49048724111 failed during unittest import with ModuleNotFoundError: No module named z3; 127 tests attempted, one import error. No Z3 query ran.
+- **Classification:** TECHNICAL_FAILURE; not NR-01..NR-07, not a mathematical counterexample and not evidence for/against a hypothesis. Original run retained.
+- **Correction under PR #100:** pin z3-solver==5.5.0.0 and execute the adapter demo explicitly in .github/workflows/python-research-tests.yml. CI validation pending; do not mark the adapter EXECUTED_PASS before PR and post-merge master runs pass.
+- **Scope:** Z3 adapter uses finite bounded integer arithmetic for toy models; it is not the CL-007 32-bit bit-vector backend. No r=3 collision or 64-round injectivity result is claimed.
+- **Governance:** SHA-03 and ARAKR training remain LOCKED; no research phase opened; no new agent created/activated; final architecture not accepted.
