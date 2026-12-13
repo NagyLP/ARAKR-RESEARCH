@@ -170,3 +170,18 @@ The full preimage sets matched the exhaustive oracle for observations (0), (1), 
 - CI workflow update: one dedicated step runs 04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py after the finite-fiber Z3 demo. Test discovery includes test_cl007_bitvector.py.
 - State at branch creation: IMPLEMENTED; PR and master CI pending. No test execution or success is claimed until the actual Actions output is archived.
 - No message-schedule expansion is modeled; W is concrete and fixed. This is free-start compression, not a SHA-256 digest/message collision.
+
+
+## CL-007 exact 32-bit bit-vector forward model R1 — CI PENDING
+
+- Implementation: 04_IMPLEMENTATIONS/Python/cl007_bitvector.py.
+- Demo: 04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py.
+- Tests: 05_VALIDATION/test_cl007_bitvector.py.
+- Python reference: 04_IMPLEMENTATIONS/Python/cl007_multirc_probe.py.
+- Specification: 05_VALIDATION/CL007_BITVECTOR_MODEL_R1.md.
+- Exact model: fixed W and SHA-256 K; all chaining-state words, additions, Boolean operations, rotations and feed-forward use 32-bit Z3 bit-vectors. Round count supported: 1..64.
+- Tests compare all eight symbolic output words with the Python reference for deterministic states at r=1,2,3,64; they also check the archived r=1/r=2 collision pairs through both forward implementations.
+- The fixed-target query tests pin the already known alternate state. This confirms that the formula accepts the archived witness; it is not an unconstrained collision discovery.
+- The workflow has a dedicated step for 04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py; unittest discovery automatically includes test_cl007_bitvector.py.
+- State on this branch: IMPLEMENTED; PR and master CI not yet executed. No solver run or test result is claimed.
+- Scope boundary: W is concrete and fixed; no message-schedule expansion. This is free-start compression, not a SHA-256 digest/message collision. No r=3 search or 64-round injectivity query is performed.
