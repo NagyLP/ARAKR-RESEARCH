@@ -302,7 +302,7 @@ The negative-results policy and empty register are in `10_RESEARCH_NEGATIVES/`; 
 
 
 
-**Latest source-bearing master runtime verification (PR #114):** Python [#49060351343](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343) and CPU [#49060351320](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351320) both SUCCESS on `fba7bb38c50394d6760ba5377a8fc0558107deca`. Python: 164 unittest tests; BitVec audit, 10k-per-depth r=1/r=2/r=3 elimination stress and pytest groups 47/14/12/6 PASS. The r=3 T3 query returned UNKNOWN/timeout (no witness, no UNSAT); the unrestricted 64-round fixed-abc two-state query also returned UNKNOWN/timeout with `complete_domain_query=true`. PR #115 is documentation-only on top of this source baseline.
+**Latest master runtime verification (post-PR #115):** Python [#49061454241](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241) and CPU [#49061453961](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061453961) both SUCCESS on documentation HEAD `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a` (source code remains PR #114 commit `fba7bb38c50394d6760ba5377a8fc0558107deca`). Python: 164 tests; BitVec audit, 10k elimination stress r=1/2/3 and pytest groups 47/14/12/6 PASS. r=3 T3 query UNKNOWN/timeout at 60,012.554 ms. Full unrestricted 64-round fixed-abc query UNKNOWN/timeout at 64,371.706 ms with `complete_domain_query=true`; no collision witness or injectivity proof. The 64r formula SHA-256 remains `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
 
 
 ## CL-007 differential and bidirectional research — PR #104 engine merged; PR #109 T3 convention aligned
@@ -341,3 +341,6 @@ Bitcoin terminology correction: `02_CRYPTOGRAPHY/BITCOIN_ECDLP_AND_POINCARE_DIST
 - Full unrestricted 64-round two-state fixed padded-abc query: PR #114 and post-merge master both UNKNOWN/timeout at 60 s with `complete_domain_query=true`; exact formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`. Full report: `05_VALIDATION/CL007_64R_GLOBAL_QUERY_EXECUTION_REPORT_R1.md`.
 - The `GLOBAL INJECTIVITY: NONINJECTIVE` log emitted by the finite-fiber toy adapter refers to its own small finite domain, not the CL-007 64-round query.
 - CL-007 remains OPEN_NOT_PROVEN; independent external review of T1–T5 remains pending.
+
+
+**Latest post-PR #115 archive integrity:** differential [#16654266142](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16654266142) ZIP SHA-256 `991ad7e3410b578f45f035d5d0d67268e79e8c60763d2ae0db89ff9a73532196`; global 64r [#16653882382](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16653882382) ZIP SHA-256 `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`; ISR01 [#16653408637](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16653408637) ZIP SHA-256 `f6f6c49183694b9a64e322a4bd6fbb96c96acaec13dfdfb812bbfee5fff9a657`. The downloaded ZIP hashes matched the GitHub digests.
