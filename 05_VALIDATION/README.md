@@ -208,3 +208,11 @@ The full preimage sets matched the exhaustive oracle for observations (0), (1), 
 - PR #114 head #49059829595: UNKNOWN/timeout 60,175.362 ms; post-merge master #49060351343: UNKNOWN/timeout 60,013.627 ms.
 - No r=3 collision witness and no UNSAT result. The query is INCONCLUSIVE. Seven-formula master archive #16653129589 passed local formula-hash checks; ZIP SHA-256 `3cb8b94b2c74a3d7f26e8ddcd15bed2eaa50ace37df8a623527a7a7eb470ed4a`.
 - Internal T1–T5 re-derivation is not third-party verification; independent external review remains pending.
+
+
+## PR #115 post-merge master query reproduction
+
+- Master Python [#49061454241](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241) SUCCESS (164 unittest tests); CPU [#49061453961](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061453961) SUCCESS (Linux/GCC + Windows/MSVC).
+- r=3 T3 query: UNKNOWN/timeout 60,012.554 ms; formula SHA `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80`.
+- Full unrestricted 64-round query: UNKNOWN/timeout 64,371.706 ms; `complete_domain_query=true`; formula SHA `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
+- Master 64r archive #16653882382 ZIP SHA-256 `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`; downloaded digest and formula checksum matched. No injectivity conclusion.
