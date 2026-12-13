@@ -6,7 +6,7 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Master HEAD after PR #114:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (source-bearing merge; post-merge Python #49060351343 and CPU #49060351320 SUCCESS).  
+**Source baseline at PR #115 creation:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; post-merge Python #49060351343 and CPU #49060351320 SUCCESS).  
 **Last source-bearing revision:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; adds the global fixed-schedule 64-round model, runner, tests, preregistration and CI execution).
 
 
