@@ -1,7 +1,7 @@
 # Validation
 
 **Documentation snapshot:** 2026-12-13  
-**Base master revision for this validation update:** `1c7576f7b81e6cab974d50cbaa64f9b87553cb9c` (post-PR #96; branch base).
+**Base master revision for this validation update:** `624daaa934e04fd6dcfddabd9deb1fcdf84f9060` (post-PR #101; CL-007 bit-vector branch base).
 
 ## Evidence labels
 
@@ -155,3 +155,18 @@ Post-merge verification after PR #92: master Python [#49044085971](https://githu
 **Corrected validation — PASS:** PR #100 Python run [#49049104264](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49049104264) and post-merge master Python run [#49049108921](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49049108921) both passed 138/138 unittest tests, including all 12 Z3 adapter tests. The Z3 demo and CL-007 10k-per-depth audit passed in both runs. PR CPU #49049104245 and master CPU #49049108847 passed Linux/GCC and Windows/MSVC. PR SHA-02 #49049104205, CBlockHeader #49049104222 and TupleHash #49049104253 all passed.
 
 The full preimage sets matched the exhaustive oracle for observations (0), (1), (2) and the empty-fiber observation (9). For y=(1), the properties a and b were AMBIGUOUS and (a+b) mod 3 was UNIQUE. The toy map was NONINJECTIVE with a verified toy collision witness. These are finite toy-model results only, not CL-007 results. Independent review remains pending.
+
+
+## CL-007 exact 32-bit bit-vector forward model R1 — CI PENDING
+
+- Implementation: 04_IMPLEMENTATIONS/Python/cl007_bitvector.py.
+- Demo: 04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py.
+- Tests: 05_VALIDATION/test_cl007_bitvector.py.
+- Python reference: 04_IMPLEMENTATIONS/Python/cl007_multirc_probe.py.
+- Specification: 05_VALIDATION/CL007_BITVECTOR_MODEL_R1.md.
+- Exact model: fixed W and SHA-256 K; all state words, additions, Boolean operations, rotations and feed-forward use 32-bit Z3 bit-vectors. Round count supported: 1..64.
+- Test design: compare all eight symbolic output words with the Python reference for deterministic states at r=1,2,3,64; recheck archived r=1/r=2 collision pairs through both implementations; submit each archived pair as a pinned alternate-preimage witness to the fixed-target formula.
+- Important limit: the r=1/r=2 SAT tests pin the already known alternate state. They verify the formula accepts the witness; they are not unconstrained solver discoveries. No free r=3 search is run by this demo.
+- CI workflow update: one dedicated step runs 04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py after the finite-fiber Z3 demo. Test discovery includes test_cl007_bitvector.py.
+- State at branch creation: IMPLEMENTED; PR and master CI pending. No test execution or success is claimed until the actual Actions output is archived.
+- No message-schedule expansion is modeled; W is concrete and fixed. This is free-start compression, not a SHA-256 digest/message collision.
