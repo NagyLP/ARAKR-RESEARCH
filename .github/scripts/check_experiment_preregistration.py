@@ -83,17 +83,18 @@ def is_experiment_change(path: str) -> bool:
 
 
 def _field_value(document: str, label: str) -> str | None:
-    pattern = re.compile(
+    """Read one labelled value without allowing whitespace to cross a line boundary."""
+    bold = re.compile(
         rf"(?im)^[ \t]*(?:[-*][ \t]*)?\*\*{re.escape(label)}:\*\*[ \t]*(.*?)[ \t]*$"
     )
-    match = pattern.search(document)
+    match = bold.search(document)
     if match:
-    plain = re.compile(rf"(?im)^[ \t]*(?:[-*][ \t]*)?{re.escape(label)}:[ \t]*(.*?)[ \t]*$")
-    plain = re.compile(rf"(?im)^[ \\t]*(?:[-*][ \\t]*)?{re.escape(label)}:[ \\t]*(.*?)[ \\t]*$")
+        return match.group(1).strip()
+    plain = re.compile(
+        rf"(?im)^[ \t]*(?:[-*][ \t]*)?{re.escape(label)}:[ \t]*(.*?)[ \t]*$"
+    )
     match = plain.search(document)
     return match.group(1).strip() if match else None
-
-
 def validate_preregistration_document(document: str) -> list[str]:
     errors: list[str] = []
     for heading in REQUIRED_HEADINGS:
