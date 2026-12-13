@@ -178,4 +178,6 @@ New validation:
 - `05_VALIDATION/test_cl007_differential_bidirectional.py`
 - `05_VALIDATION/CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`
 
-Current status on branch: implementation committed, CI pending. Tests pin known r=1/r=2 examples as formula-acceptance controls; they do not discover new collisions. No r=3 collision or 64-round compression injectivity result is established. Independent review remains pending.
+**Executed status:** the unpinned T3 differential solver found a free-start compression collision at r=1 (27.076 ms) and r=2 (3,814.985 ms) for the fixed padded-`abc` schedule. Both witnesses passed the independent `sha256_round_inverse.py` Python round path and the `cl007_bitvector.py` Z3 BitVec forward model. See `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md` and Actions run [#49053406522](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053406522).
+
+Direct fixed-target and bidirectional midpoint queries returned UNKNOWN after 10-second limits; these are not UNSAT results. The bidirectional midpoint is an exact formula split, not a proven MITM speedup. PR #104 regression validation passed 158 tests at run [#49053641755](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053641755). No r=3 search or 64-round compression injectivity query was run. Independent review of T1-T5 and the new query semantics remains pending.
