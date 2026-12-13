@@ -1,7 +1,7 @@
 # Finite-State Preimage-Fiber Reference Model R1
 
 **ID:** ARAKR-FINITE-FIBER-MODEL-R1  
-**Status:** IMPLEMENTED — LOCAL TESTS PASS; CI AND INDEPENDENT REVIEW PENDING  
+**Status:** IMPLEMENTED — LOCAL, PR CI AND MASTER CI PASS; INDEPENDENT REVIEW PENDING  
 **Scope:** Exact exhaustive analysis of explicitly enumerated finite domains.  
 **Dependency:** Python standard library only.
 
@@ -87,7 +87,7 @@ Commands:
     PYTHONPATH=04_IMPLEMENTATIONS/Python python 04_IMPLEMENTATIONS/Python/finite_fiber_demo.py
 
 
-Local development execution: 13/13 tests passed. GitHub Actions validation and independent review remain separate evidence gates until recorded.
+Local development execution: 13/13 tests passed. PR #97 Python Actions run #49047311795 and post-merge master run #49047389110 both completed SUCCESS with 126/126 unittest tests, including these 13 tests; the CL-007 10k stress audit also passed at r=1,2,3 in both runs. CPU Linux/GCC and Windows/MSVC smoke jobs passed on PR run #49047311789 and master run #49047389160. Independent mathematical review remains pending.
 
 ## 7. Next gate
 
