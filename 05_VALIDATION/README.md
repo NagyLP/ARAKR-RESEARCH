@@ -1,7 +1,7 @@
 # Validation
 
 **Documentation snapshot:** 2026-12-13  
-**Base master revision for this validation update:** `624daaa934e04fd6dcfddabd9deb1fcdf84f9060` (post-PR #101; CL-007 bit-vector branch base).
+**Master revision covered by this validation snapshot:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (post-PR #114; includes executed r=3 and full 64-round query evidence).
 
 ## Evidence labels
 
