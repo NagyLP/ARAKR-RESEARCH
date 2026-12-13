@@ -6,7 +6,7 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Master base for PR #106:** `2602d362fe20e23ce280e2bbccd69a78c7f04ae6` (PR #105 merge commit; PR #106 archives the post-merge CL-007 witness and artifact verification).
+**Master snapshot after PR #109:** `841a6e8cda7b53cd9124cbfa03a4710252d2c49a` (T3 Delta convention normalized; post-merge Python and CPU CI PASS).
 
 
 ## 1. Purpose
@@ -301,10 +301,10 @@ The negative-results policy and empty register are in `10_RESEARCH_NEGATIVES/`; 
 
 
 
-**Latest master verification (PR #95):** master Python [#49044682475](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044682475) and CPU [#49044682938](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044682938) both SUCCESS on `b97d40a563cde27a4633c0679fc507d0765bb321`. The Python run reports 113 unittest tests and the 10k-per-depth CL-007 audit PASS at r=1,2,3. ISR01 artifact #16646850945 is recorded in PROJECT_STATE.
+**Latest master verification (PR #109 post-merge):** Python [#49056297347](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347) and CPU [#49056297379](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297379) both SUCCESS on `841a6e8cda7b53cd9124cbfa03a4710252d2c49a`. Python: 159 unittest tests; CL-007 BitVec audit and 10k-per-depth r=1/r=2/r=3 elimination stress PASS; pytest groups PASS (47 scalar-tensor, 14 GI dimensional, 12 CL-007 one-round, 6 CL-007 two-round).
 
 
-## CL-007 differential and bidirectional research — r=1/r=2 differential witnesses EXECUTED; PR #104 MERGED
+## CL-007 differential and bidirectional research — PR #104 engine merged; PR #109 T3 convention aligned
 
 Research specification: `09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
 
@@ -318,6 +318,6 @@ Research specification: `09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_
 
 **Controls:** direct fixed-target and bidirectional midpoint queries returned UNKNOWN/timeouts at 10 s; this is not UNSAT. The midpoint identity is exact, but no meet-in-the-middle speedup is claimed. No r=3 search or 64-round injectivity query was run. These are reduced-round free-start compression collisions, not SHA-256 message/digest collisions. Independent mathematical review remains pending.
 
-Post-merge master verification: Python Actions [#49054641895](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895) and final rerun [#49055583380](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380) each passed 159 tests, BitVec audit and 10k r=1/r=2/r=3 stress; CPU runs [#49054641750](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641750) and [#49055582962](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055582962) passed Linux/GCC and Windows/MSVC. The first master rerun found a second distinct r=2 T3 collision pair; the final rerun reproduced the canonical r=1/r=2 pairs. The exact final formula archive is [#16651900289](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380/artifacts/16651900289); full vectors and integrity records are in `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`.
+Latest post-PR #109 master verification: Python Actions [#49056297347](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347) and CPU [#49056297379](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297379) both SUCCESS on `841a6e8cda7b53cd9124cbfa03a4710252d2c49a`. Python: 159 tests, BitVec audit, 10k r=1/r=2/r=3 elimination stress and all targeted pytest groups PASS. The run reproduced the already archived canonical r=1/r=2 witnesses (27.141 ms / 3,835.708 ms); it did not produce a third distinct r=2 pair. The distinct second r=2 pair from master run #49054641895 remains separately archived. Independent Python-round and Z3 BitVec forward checks PASS. Direct fixed-target and bidirectional midpoint controls remain UNKNOWN at 10 s, not UNSAT. CL-007 artifact [#16651881906](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347/artifacts/16651881906): 13 entries, ZIP SHA-256 `8329ccf530d4ae7b01bc6e9a62d20b284e8af0a5afd3d4dfe965e1c8ddb41932`; six formula hashes match JSON metadata. ISR01 artifact [#16651279198](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347/artifacts/16651279198): 192 records; ZIP SHA-256 `f9d30d7415c1249082b8a0ec5e7f15b928f3034f833b9c2773cee9bd042bab8e`; all nine internal file hashes match. Full vectors and integrity records: `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`.
 
 Bitcoin terminology correction: `02_CRYPTOGRAPHY/BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md` separates address decoding, hash-preimage questions, secp256k1 ECDLP and the Poincare theorem. A balanced baby-step/giant-step search retains the generic 2^128 work scale with 2^128 stored points; Pollard rho retains the same expected group-operation scale with low memory. Two workers do not reduce the exponent.

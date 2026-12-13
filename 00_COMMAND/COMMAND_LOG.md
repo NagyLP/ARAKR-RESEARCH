@@ -875,3 +875,24 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - Master formula archive: https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380/artifacts/16651900289. 13 entries; all six SMT-LIB file hashes match the respective JSON metadata; ZIP SHA-256 1701cf77b1b884bad4a66f033b213294e0b49419f1697c30052856f416934c2c, matching the GitHub Actions digest.
 - Research limits: no r=3 search, no 64-round compression injectivity query, independent T1-T5/differential-model review remains pending.
 - Governance: SHA-03 and ARAKR training remain LOCKED; no agents activated; final architecture remains with Kapitány; 10_RESEARCH_NEGATIVES/ unchanged.
+
+
+## 2026-12-13 — PR #107 MERGED; Bitcoin ECDLP boundary clarified
+
+- **PR:** [#107 — Docs: clarify ECDLP two-sided search and final CL-007 master run](https://github.com/NagyLP/ARAKR-RESEARCH/pull/107).
+- **Merge commit:** `05a03e30e725105a004455b7eda314a08effef91`; base was PR #106 merge `fbc742ae1221d38ef6884c1e68219ab39ac4ab68`.
+- **Scope:** documentation only. `BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md`, crypto/root READMEs and CL-007 status/evidence documentation were updated.
+- **ECDLP result:** balanced BSGS retains ~2^128 generic group work and ~2^128 stored points; Pollard rho retains ~2^128 expected group work with low memory. Parallel workers distribute work; they do not reduce the generic exponent. No private-key recovery procedure or result is claimed.
+
+## 2026-12-13 — PR #108 superseded; PR #109 T3 convention correction MERGED
+
+- PR #108 was opened against pre-PR #107 master `fbc742ae...`. PR #107 advanced master and created a real merge conflict. PR #108 was closed without merge; its unique T3 notation correction was carried forward on the updated master.
+- **PR:** [#109 — Math docs: align CL-007 T3 delta sign convention](https://github.com/NagyLP/ARAKR-RESEARCH/pull/109).
+- **Merge commit / master:** `841a6e8cda7b53cd9124cbfa03a4710252d2c49a` (squash merge).
+- **Change:** T3 theorem now defines `Delta = H2 - H1 (mod 2^32)` for the ordered pair `(H1,H2)`, hence `H2 = H1 + Delta`, matching `modular_difference(left,right)`. Reversing the pair negates Delta; the additive subgroup is closed under inverses. This aligns notation and proof presentation; the underlying theorem and formulas are unchanged.
+- **PR-head CI:** Python #49056169332, CPU #49056169341, TupleHash #49056169357, SHA-02 #49056169255 and CBlockHeader #49056169310 all SUCCESS.
+- **Post-merge master CI:** Python #49056297347 SUCCESS (159 tests); CPU #49056297379 SUCCESS, Linux/GCC and Windows/MSVC.
+- **Post-merge Python checks:** BitVec audit PASS; r=1/r=2 differential witnesses independently recompressed with Python-round and Z3 BitVec checks; the same canonical witnesses from Sections 2–3 reappeared. Direct and midpoint fixed-target controls UNKNOWN at 10 s, not UNSAT. Elimination stress r=1/2/3 (10k each) PASS; pytest modules PASS (47,14,12,6).
+- **Master CL-007 artifact:** [#16651881906](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347/artifacts/16651881906), 13 files; ZIP SHA-256 `8329ccf530d4ae7b01bc6e9a62d20b284e8af0a5afd3d4dfe965e1c8ddb41932`; 6/6 SMT-LIB hashes match the JSON `formula_sha256` values.
+- **Master ISR01 artifact:** [#16651279198](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347/artifacts/16651279198), 10 files and 192 per-round trace records; ZIP SHA-256 `f9d30d7415c1249082b8a0ec5e7f15b928f3034f833b9c2773cee9bd042bab8e`; 9/9 internal checksums match.
+- **Research gates:** independent review of T1–T5 and differential/midpoint semantics remains pending; no r=3 collision search or 64-round injectivity query was run. SHA-03 and ARAKR training remain LOCKED; no agents activated; canonical negative-results archive unchanged.
