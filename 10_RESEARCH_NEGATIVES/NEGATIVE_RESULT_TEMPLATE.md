@@ -19,7 +19,14 @@
 **Was this criterion fixed before execution?** YES / NO  
 If NO, explain why this is exploratory rather than confirmatory.
 
-## 2. Model and scope
+## 2. Model, lineage and scope
+
+**Parent model ID/version:**  
+**New model ID/version (if refinement):**  
+**Original evidence IDs retained:**  
+**New pattern / reinterpretation record:**  
+**Development / validation / post-refinement holdout IDs and hashes, or NOT_APPLICABLE rationale:**  
+**Holdout leakage/consumption statement:**  
 
 **Model/specification version:**  
 **Assumptions and conventions:**  
@@ -29,6 +36,10 @@ If NO, explain why this is exploratory rather than confirmatory.
 **Inputs/data provenance:**
 
 ## 3. Reproduction definition
+
+**Initial Test phase differential/reference checks:**  
+**Post-refinement Newer Test and fresh-data/independent-control definition:**  
+**Central evidence graph node IDs and edge references:**  
 
 **Source commit:**  
 **Implementation commit:**  
