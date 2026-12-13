@@ -6,7 +6,7 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Base master revision for this update:** `863bbe47a2b6651a4136a01d15f48dde5461f1b7` (post-PR #102 merge; exact CL-007 32-bit BitVec forward model validated by PR and master CI).
+**Master base for PR #106:** `2602d362fe20e23ce280e2bbccd69a78c7f04ae6` (PR #105 merge commit; PR #106 archives the post-merge CL-007 witness and artifact verification).
 
 
 ## 1. Purpose
