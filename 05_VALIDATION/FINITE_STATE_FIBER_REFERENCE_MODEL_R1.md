@@ -82,8 +82,9 @@ Its role is to provide a ground-truth finite reference against which a future so
 From the repository root:
 
 Commands:
-PYTHONPATH=04_IMPLEMENTATIONS/Python python -m unittest -v 05_VALIDATION.test_finite_fiber
-PYTHONPATH=04_IMPLEMENTATIONS/Python python 04_IMPLEMENTATIONS/Python/finite_fiber_demo.py
+
+    PYTHONPATH=04_IMPLEMENTATIONS/Python python -m unittest -v 05_VALIDATION.test_finite_fiber
+    PYTHONPATH=04_IMPLEMENTATIONS/Python python 04_IMPLEMENTATIONS/Python/finite_fiber_demo.py
 
 
 Local development execution: 13/13 tests passed. GitHub Actions validation and independent review remain separate evidence gates until recorded.
