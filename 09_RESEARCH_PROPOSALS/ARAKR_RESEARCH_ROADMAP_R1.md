@@ -1,7 +1,7 @@
 # ARAKR Research Roadmap R1
 
-**Status snapshot:** 2026-12-07 (Europe/Budapest)  
-**Baseline:** `b404cd59812246f8159900668a76063a59162151` — PR #58 merged  
+**Status snapshot:** 2026-12-13 (Europe/Budapest)  
+**Baseline:** `836fff1809b14b3f17e6345964ac426d68b86f09` — current master after PR #94  
 **Authority:** Kapitány retains all phase-opening and final-architecture decisions.
 
 ## Purpose and status semantics

@@ -6,7 +6,7 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Current master HEAD:** `40c30a901a177448a9b78e2db9503090055baa8c` — PR #92 merged; post-merge Python and CPU workflows SUCCESS.
+**Current master HEAD:** `836fff1809b14b3f17e6345964ac426d68b86f09` — PR #94 merged; post-merge Python and CPU workflows SUCCESS.
 
 
 ## 1. Purpose
@@ -139,7 +139,11 @@ Primary files:
 - `05_VALIDATION/test_cl007_elimination_verification.py`
 - `08_AGENTS/REVIEWS/CL007_MULTIRC_PRELIMINARY_REVIEW_R1.md` (preliminary only; not independent certification)
 
-### 3.3 SHAKE256 / TupleHash256
+### 3.3 General reconstruction and identifiability — PROPOSAL ONLY
+
+`09_RESEARCH_PROPOSALS/ARAKR_IDENTIFIABILITY_ANALYZER_R1.md` defines a model-aware method to distinguish one-candidate reconstruction from unique recoverability over the complete preimage fiber. A property is uniquely recoverable only when it is constant across every state compatible with the observation. The proposal specifies an exact two-solution ambiguity query and SAT/UNSAT/UNKNOWN status discipline. No solver or API is implemented. The current CL-007 10k stress audit does not classify the full zero-residual solution set; CL-031 and full CL-007 remain open.
+
+### 3.4 SHAKE256 / TupleHash256
 
 Keccak-f[1600], SHAKE256 and fixed-output TupleHash256 reference implementation; NIST
 SP 800-185 Sample #4 reproduced; tuple-boundary, empty-element and 135/136/137-byte cases
@@ -220,6 +224,8 @@ Recent merges:
 - **#90** — explicit CL-007 r=1,2,3 elimination reconstruction/residual maps, full-output tests, claim-register extension and research negative-results archive.
 - **#91** — post-PR #90 project-state and validation-document synchronization.
 - **#92** — 10,000-iteration-per-depth CL-007 stress audit added to Python CI; CL-040 evidence and protocol archived.
+- **#93** — synchronize README, validation index, project state and execution report after PR #92.
+- **#94** — add the general reconstruction/identifiability analyzer specification as a PROPOSED, NOT IMPLEMENTED research direction.
 - **#73** (`6bbdfe6`) — scalar-tensor sign convention derived from the action; 10 checks passed.
 - **#76** (`53b91a8`) — two-round compression non-injectivity counterexample.
 - `23062c3` — counterexample constant corrected to `0x0AAF395C`; master suite #589 SUCCESS.
