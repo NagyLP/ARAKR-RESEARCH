@@ -123,3 +123,8 @@ The artifact digest above is the digest returned by GitHub; it is not represente
 
 The PR and post-merge CI evidence establish that the submitted implementation and its declared reconstruction/residual identities pass the archived tests. They do not establish an r=3 collision, r>=3 non-injectivity, a SHA-256 digest collision, or full 64-round compression injectivity. CL-031 remains OPEN; CL-007 remains OPEN_NOT_PROVEN; independent mathematical review remains pending.
 
+
+
+## 7. Extended 10,000-sample stress test — added after PR #90
+
+The original PR #90 unit-test suite remains at 200 random states per round depth for quick regression. No statistical sufficiency claim was made for 200. The new branch adds a separate Python workflow step using `cl007_elimination.py --samples 10000 --seed 20261210`. That runs 10,000 iterations at each of r=1,2,3 (30,000 known-preimage cases, 30,000 arbitrary-target/free-word cases and 60,000 residual checks). Protocol: [CL007_ELIMINATION_10K_STRESS_PROTOCOL_R1.md](CL007_ELIMINATION_10K_STRESS_PROTOCOL_R1.md). The new stress result remains pending until the CI step is observed. A passing result still does not prove a universal identity or establish an r=3 collision.
