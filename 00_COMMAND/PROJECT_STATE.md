@@ -67,7 +67,7 @@
 | #101 | Synchronize mandatory negative-results rule and Z3 solver-equivalence evidence | `624daaa934e04fd6dcfddabd9deb1fcdf84f9060` | MERGED (SQUASH) |
 | #102 | Exact CL-007 32-bit BitVec forward model, tests and CI demo | `863bbe47a2b6651a4136a01d15f48dde5461f1b7` | MERGED; PR/MASTER CI PASS |
 | #103 | Record CL-007 BitVec PR and master validation evidence | `e311899e13a2d9c2cc8234a02bf42f0eea0146fb` | MERGED |
-| #104 | CL-007 Boolean differential and bidirectional search engines | `6a860adf36af35b27a53adeea77a78c7f04ae6` | MERGED; reduced-round r=1/r=2 witnesses |
+| #104 | CL-007 Boolean differential and bidirectional search engines | `6a860adf36af35b27a53adeea77b1b0a10296577` | MERGED; reduced-round r=1/r=2 witnesses |
 | #105 | Post-PR #104 merge-state documentation synchronization | `2602d362fe20e23ce280e2bbccd69a78c7f04ae6` | MERGED |
 | #106 | Archive post-merge CL-007 master second r=2 witness; artifact verification and state synchronization | `fbc742ae1221d38ef6884c1e68219ab39ac4ab68` | MERGED; PR/master CI PASS |
 
