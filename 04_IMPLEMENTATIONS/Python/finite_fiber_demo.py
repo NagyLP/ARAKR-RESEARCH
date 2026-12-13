@@ -19,7 +19,8 @@ def main() -> int:
 
     for observation in range(3):
         report = index.analyze(observation, properties)
-        print()\n        print("y = %d: fiber size = %d" % (observation, len(report.preimages)))
+        print()
+        print("y = %d: fiber size = %d" % (observation, len(report.preimages)))
         print("preimages:", report.preimages)
         for name, result in report.properties.items():
             print("  %-10s %-11s values=%s" % (name, result.status, result.values))
