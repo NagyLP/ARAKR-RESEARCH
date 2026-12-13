@@ -183,7 +183,7 @@ The full preimage sets matched the exhaustive oracle for observations (0), (1), 
 - Implementations: `04_IMPLEMENTATIONS/Python/cl007_differential.py` and `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`.
 - Tests: `test_cl007_differential_bidirectional.py`, automatically selected by existing unittest discovery.
 - Protocol and limits: `CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`.
-- Executed result vectors, formula SHA-256 values, timings and direct/bidirectional UNKNOWN controls: `CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`.
+- Executed result vectors, formula SHA-256 values, timings and direct/bidirectional UNKNOWN controls: `CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`. Exact query formulae and JSON results are now preserved in a 90-day GitHub Actions artifact.
 - Checks cover modular versus XOR differences, the exact additive differential identity, T3 parameter recovery, symbolic fixed-schedule forward/inverse round trips and midpoint formula acceptance.
 - The unpinned r=1/r=2 T3 differential search produced collision witnesses for fixed padded-abc W/K; both passed an independent Python round implementation and the Z3 BitVec forward model. See run [#49053406522](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053406522).
 - The corrected PR Python run [#49053641755](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053641755) passed 158 tests, including the new witness regression. Direct fixed-target and bidirectional midpoint queries returned UNKNOWN/timeouts, not UNSAT. No r=3 or 64-round search is claimed; independent mathematical review remains pending.
