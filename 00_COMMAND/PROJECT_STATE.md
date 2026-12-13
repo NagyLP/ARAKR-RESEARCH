@@ -63,7 +63,6 @@
 | #97 | Exact exhaustive finite-state preimage-fiber reference backend, Z3xZ3 model and 13 tests | `39d64349b8908f541fa2722efe681e308b56b48e` | MERGED (SQUASH) |
 | #98 | Record finite-fiber PR/master CI evidence and roadmap update | `d8a2edf4d56d87c38c43658b47267385e8652d3c` | MERGED (SQUASH) |
 | #99 | Mandatory negative-results rule and Z3 finite-integer toy adapter | `4f7f2e9e8ed2adf628fcd26d21867abea60f4213` | MERGED; CI DEPENDENCY FAILURE RECORDED |
-| #100 | Pin Z3 dependency, run solver demo in CI, synchronize rule and adapter status | `0b4f6bdc129f71ac23aa05570b72eed33ba77130` | MERGED; PR/MASTER CI PASS |
 | #100 | Pin Z3 dependency, execute solver demo in CI, synchronize rule and adapter documentation | `0b4f6bdc129f71ac23aa05570b72eed33ba77130` | MERGED; PR AND MASTER CI PASS |
 
 ## Current research status
