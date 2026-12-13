@@ -223,6 +223,33 @@ This matches the digest reported by GitHub Actions for the uploaded artifact. Th
 
 The master run's direct fixed-target and bidirectional midpoint control queries remained `UNKNOWN` after 10-second timeouts. They remain UNKNOWN, not UNSAT.
 
+
+## 4.3 PR #106 merge — latest post-merge master reproduction
+
+**Master source / merge commit:** `fbc742ae1221d38ef6884c1e68219ab39ac4ab68`  
+**Python Actions:** [run #49055583380](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380) — SUCCESS, 159 unittest tests.  
+**CPU Actions:** [run #49055582962](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055582962) — SUCCESS.
+
+The latest master run repeated the bounded experiment on the same fixed padded-abc schedule:
+- r=1 T3 differential witness: **29.976 ms**, formula SHA-256 unchanged (`dc1061c3b4e4bfde7d909eae9243d01320300c4b96d9d7c98b008fcf925d1a66`); independent Python-round and BitVec forward checks PASS.
+- r=2 T3 differential witness: **4,090.011 ms**, formula SHA-256 unchanged (`bf3f9dbd4682bd6c39243b3dab3bc0a04471e02946db363212a2cb48c7eabbea`); independent Python-round and BitVec forward checks PASS.
+- This run reproduced the canonical r=1/r=2 witnesses. It did **not** produce another distinct r=2 pair; the additional distinct r=2 pair is the separate result in Section 4.2 / run #49054641895.
+- Direct fixed-target r=1/r=2 and bidirectional midpoint r=1/r=2 controls all returned UNKNOWN at their 10-second limits. No UNSAT conclusion or speedup claim.
+- CL-007 BitVec audit PASS; the r=1/r=2/r=3 elimination stress audit passed at 10,000 samples per depth, with 10,000 reconstructions, 10,000 eliminated-tail checks and 20,000 residual checks at each depth.
+- Additional pytest modules passed: scalar-tensor 47, GI dimensional 14, CL-007 one-round 12, CL-007 two-round 6. The ISR01 trace generator reported three compression blocks, 192 round records and RESULT=PASS.
+
+### Latest master artifact integrity
+
+The CL-007 artifact [#16651900289](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380/artifacts/16651900289) contains 13 entries: six SMT-LIB formulas, six JSON result records and one manifest. The downloaded ZIP SHA-256 was recomputed locally as:
+
+`1701cf77b1b884bad4a66f033b213294e0b49419f1697c30052856f416934c2c`
+
+This equals the GitHub Actions artifact digest. All six SMT-LIB files were re-hashed locally; each matched its paired JSON `formula_sha256`. The manifest source revision is the merge commit above.
+
+The separate ISR01 trace artifact is [#16650764720](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380/artifacts/16650764720), ZIP SHA-256 `c6e8a0a5025d81bf23dda6c54e2c2047c1785fa76169b13147e35ee6e69fe8a0`. This is a separate trace bundle, not the CL-007 formula archive.
+
+This latest run is an implementation/artefact reproduction check. It is not an independent mathematical proof of T1–T5 or the full 64-round compression map.
+
 ## 5. What the result establishes
 
 For the specific fixed abc schedule:
