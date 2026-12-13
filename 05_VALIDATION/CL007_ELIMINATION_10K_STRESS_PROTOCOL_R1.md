@@ -65,3 +65,21 @@ The samples are drawn from Python's deterministic Mersenne Twister PRNG. This is
 The audit does not search for two distinct free tuples x != y that both satisfy G_r(x)=G_r(y)=0 for the same fixed target C.
 
 Therefore a PASS result establishes neither r=3 collision existence nor non-injectivity. CL-031 remains OPEN; full CL-007 64-round compression injectivity remains OPEN_NOT_PROVEN.
+
+
+## 6. Executed CI evidence
+
+- Workflow: [Python research test suite #49043850408](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49043850408)
+- Executed commit: 6ab9c791bcdb793be6e0e8e90b162017fdd3eb55
+- Conclusion: SUCCESS.
+- Full unittest discovery: 113 tests in 0.405s, OK.
+- Extended 10k audit output:
+  - r=1: reconstruction 10,000/10,000; eliminated-tail 10,000/10,000; residual-check 20,000/20,000; PASS.
+  - r=2: reconstruction 10,000/10,000; eliminated-tail 10,000/10,000; residual-check 20,000/20,000; PASS.
+  - r=3: reconstruction 10,000/10,000; eliminated-tail 10,000/10,000; residual-check 20,000/20,000; PASS.
+  - Overall: AUDIT: PASS.
+- CPU timing probe build/smoke run #49043850437: SUCCESS; Linux and Windows jobs both passed.
+- ISR01 artifact #16645758188 uploaded; 15,753 bytes; GitHub digest sha256:fac28b0409f15738bb72a9135cb32b4978344e5152d7fe962d17f4e12a91e516.
+
+This is a finite deterministic implementation stress run. It is not a universal proof and does not search for two distinct zero-residual tuples for the same target.
+
