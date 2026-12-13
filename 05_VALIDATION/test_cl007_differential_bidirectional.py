@@ -5,6 +5,9 @@ import unittest
 
 import z3
 
+from sha256_round_inverse import MASK32, SHA256_K, forward_round
+from cl007_bitvector import verify_collision_pair
+
 from cl007_bidirectional import (
     build_bidirectional_fixed_target_alternate_preimage_query,
     forward_working_bv,
