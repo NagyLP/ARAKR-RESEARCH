@@ -44,6 +44,11 @@ jobs:
           PYTHONPATH: 04_IMPLEMENTATIONS/Python
         run: python 04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py
 
+      - name: Run bounded CL-007 differential and bidirectional controls
+        env:
+          PYTHONPATH: 04_IMPLEMENTATIONS/Python
+        run: python 04_IMPLEMENTATIONS/Python/cl007_differential_demo.py --timeout-ms 10000
+
       - name: Run extended CL-007 elimination stress audit (10,000 per round depth)
         env:
           PYTHONPATH: 04_IMPLEMENTATIONS/Python
