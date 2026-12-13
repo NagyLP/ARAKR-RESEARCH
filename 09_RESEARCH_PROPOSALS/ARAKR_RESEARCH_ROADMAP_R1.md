@@ -1,7 +1,7 @@
 # ARAKR Research Roadmap R1
 
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Base master revision for this update:** `624daaa934e04fd6dcfddabd9deb1fcdf84f9060` — post-PR #101  
+**Master revision covered by this update:** `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a` — post-PR #115; source baseline PR #114  
 **Authority:** Kapitány retains all phase-opening and final-architecture decisions.
 
 ## Purpose and status semantics
@@ -184,4 +184,13 @@ The experiment runner archives every SMT-LIB query, JSON result, exact schedule 
 
 **Executed status:** the unpinned T3 differential solver found a free-start compression collision at r=1 (30.428 ms) and r=2 (4,084.922 ms) for the fixed padded-`abc` schedule. Both witnesses passed the independent `sha256_round_inverse.py` Python round path and the `cl007_bitvector.py` Z3 BitVec forward model. See `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md` and Actions canonical run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237); exact formula archive [#16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326). The post-merge master run [#49054641895](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895) repeated the r=1 witness and produced a second distinct r=2 collision pair (4,805.499 ms), independently forward-verified; master CPU [#49054641750](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641750) passed. The master SMT artifact [#16650694181](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895/artifacts/16650694181) has verified formula hashes and ZIP digest.
 
-Direct fixed-target and bidirectional midpoint queries returned UNKNOWN after 10-second limits; these are not UNSAT results. The bidirectional midpoint is an exact formula split, not a proven MITM speedup. The canonical Boolean-derivative and collision-witness regression suite passed 159 tests at run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237). No r=3 search or 64-round compression injectivity query was run. Independent review of T1-T5 and the new query semantics remains pending.
+Direct fixed-target and bidirectional midpoint queries returned UNKNOWN after 10-second limits; these are not UNSAT results. The bidirectional midpoint is an exact formula split, not a proven MITM speedup. The canonical Boolean-derivative and collision-witness regression suite passed 159 tests at run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237). Later r=3 T3-constrained and complete 64-round global two-state queries were executed on PR #112/#114 and post-merge master; all returned UNKNOWN/timeout. No r=3 collision or 64-round injectivity result was established. Independent review of T1-T5 remains pending.
+
+
+## 7.2 CL-007 r=3 and full 64-round execution status — 2026-12-13
+
+The r=3 T3-constrained search ran with 60 s timeouts on PR #112 head/merge master and PR #114 head/merge master. Every run returned UNKNOWN/timeout; no collision witness or UNSAT result was obtained. The query uses T3 as a necessary restriction, not a sufficient collision construction.
+
+The complete 64-round two-state query for the fixed padded-abc W/K schedule uses 512 unrestricted symbolic bits (H1 and nonzero Delta), with H2=H1+Delta. No T3 restriction is imposed. PR #114 and post-merge master both returned UNKNOWN/timeout with `complete_domain_query=true` and the same exact formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
+
+The complete fixed-schedule injectivity question remains OPEN_NOT_PROVEN. No all-schedules theorem or message/digest collision follows. Internal T1–T5 re-derivation does not replace independent external mathematical review.
