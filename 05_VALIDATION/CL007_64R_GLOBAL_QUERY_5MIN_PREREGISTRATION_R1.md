@@ -54,7 +54,7 @@
 
 ## Reproducibility and environment
 
-**Exact command/procedure:** PYTHONPATH=04_IMPLEMENTATIONS/Python python 04_IMPLEMENTATIONS/Python/cl007_64r_injectivity_demo.py --timeout-ms 300000 --output-dir build/cl007-64r-5min --source-revision $GITHUB_SHA.  
+**Exact command/procedure:** PYTHONPATH=04_IMPLEMENTATIONS/Python python 04_IMPLEMENTATIONS/Python/cl007_64r_injectivity_demo.py --timeout-ms 300000 --output-dir build/cl007-64r-injectivity --source-revision $GITHUB_SHA.  
 **Random seed(s) or deterministic-input declaration:** Deterministic; no random seed.  
 **Runtime environment and hardware:** GitHub-hosted Ubuntu runner; CPython 3.13; record runner platform/CPU fields from the actual workflow environment where exposed; do not infer processor model.  
 **Compiler/interpreter and exact version:** CPython 3.13.x; exact patch version recorded in manifest.  
@@ -63,7 +63,7 @@
 **Intended implementation commit or NOT_YET_CREATED:** Existing query source: 04_IMPLEMENTATIONS/Python/cl007_global_injectivity.py at blob 17dae97e683ffc247adc40e315069714cd08dfcc; runner cl007_64r_injectivity_demo.py at blob da47280ab439df77718f7799bd76ed552e0dcecb. No query/model source change is planned.  
 **Expected outputs and oracle:** JSON result and manifest with status, elapsed time, timeout_ms=300000, solver version, exact schedule, formula digest and complete_domain_query=true; exact SMT-LIB formula. Any witness must be checked through the three forward paths.  
 **Complete log destination:** GitHub Actions Python research test suite log for this experiment branch.  
-**Artifact destination and SHA-256 plan:** build/cl007-64r-5min/; upload exact SMT-LIB, JSON and manifest; record GitHub artifact ID, size and SHA-256 digest; independently download and rehash if supported.  
+**Artifact destination and SHA-256 plan:** build/cl007-64r-injectivity/; upload exact SMT-LIB, JSON and manifest; record GitHub artifact ID, size and SHA-256 digest; independently download and rehash if supported.  
 **Artifact SHA-256 after execution or NOT_RECORDED before execution:** NOT_RECORDED — fill from actual workflow artifact after execution.  
 **Owner and authorization / phase-lock check:** Kapitány requested this bounded test; no locked phase is opened.
 
@@ -74,6 +74,6 @@
 **Claim register destination:** Existing CL-007 open claim in 02_CRYPTOGRAPHY/SHA256d/ISR01_CLAIM_REGISTER.csv; no claim status upgrade unless acceptance criteria and independent review are met.  
 **Negative-results disposition and archive destination:** 10_RESEARCH_NEGATIVES/NEGATIVE_RESULTS_REGISTER.csv; only if appropriate. UNKNOWN remains INCONCLUSIVE; do not add a false scientific negative.  
 **Model/version lineage destination:** Existing fixed 64-round global two-state query model R1; parent model linked above. No model revision.  
-**Output/log/artifact paths:** 05_VALIDATION/CL007_64R_GLOBAL_QUERY_5MIN_PREREGISTRATION_R1.md; build/cl007-64r-5min/; GitHub Actions run/artifact record.  
+**Output/log/artifact paths:** 05_VALIDATION/CL007_64R_GLOBAL_QUERY_5MIN_PREREGISTRATION_R1.md; build/cl007-64r-injectivity/; GitHub Actions run/artifact record.  
 **Artifact SHA-256 after execution or NOT_RECORDED before execution:** NOT_RECORDED — no artifact exists before execution.  
 **Independent reviewer / independence requirement:** NOT_PERFORMED at preregistration. Independent mathematical review remains required for any positive injectivity/collision claim.
