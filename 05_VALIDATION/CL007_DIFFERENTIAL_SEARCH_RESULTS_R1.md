@@ -352,6 +352,6 @@ The full unrestricted 64-round two-state query returned UNKNOWN/timeout after **
 Master artifacts from this push run:
 - Differential [#16654266142](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16654266142), ZIP SHA-256 `991ad7e3410b578f45f035d5d0d67268e79e8c60763d2ae0db89ff9a73532196`; 15 entries; SMT-LIB/JSON archive retained.
 - Global 64-round [#16653882382](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16653882382), ZIP SHA-256 `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`; downloaded hash and exact formula/JSON/manifest match verified locally.
-- ISR01 [#16653408637](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16653408637), ZIP SHA-256 `f6f6c49183694b9a64e322a4bd6fbb96c96acaec13dfdfb812bbfee5fff9a657`; 10 entries, nine manifest-listed files checked by size/SHA-256, three compression traces (192 records total).
+- ISR01 [#16653408637](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16653408637), ZIP SHA-256 `f6f6c49183694b9a64e322a4bd6fbb96c96acaec13dfdfb812bbfee5fff9a657`; 10 entries, eight manifest-listed files checked by size/SHA-256, three compression traces (192 records total).
 
 The Python run also logged `GLOBAL INJECTIVITY: NONINJECTIVE` from the separate finite-state preimage-fiber toy adapter demonstration. That message is not the CL-007 64-round SHA-256 query; the dedicated global query is the one returning UNKNOWN above.
