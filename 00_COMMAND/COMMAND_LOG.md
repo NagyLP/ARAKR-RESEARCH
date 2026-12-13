@@ -916,3 +916,34 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **CPU master Actions:** [#49056726160](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056726160) SUCCESS, Linux/GCC and Windows/MSVC.
 - **Bounded CL-007 controls:** r=1/r=2 canonical witnesses reproduced and independently passed Python-round and Z3 BitVec forward checks. Direct fixed-target and bidirectional midpoint controls remained UNKNOWN at 10-second limits; UNKNOWN is not UNSAT.
 - **Scope:** PR #110 changes were documentation-only; these post-merge workflows verify the resulting master snapshot. Last source-bearing revision remains PR #109 `841a6e8cda7b53cd9124cbfa03a4710252d2c49a`.
+
+
+## 2026-12-13 — PR #112 MERGED; bounded r=3 T3 search executed
+
+- **PR:** [#112 — Research: execute preregistered r=3 T3 collision query](https://github.com/NagyLP/ARAKR-RESEARCH/pull/112).
+- **Merge commit:** `9f0418146d72d7f92c582b21d6cd8f5152e607fc`.
+- **Experiment:** fixed padded-abc W/K schedule; free-start 3-round compression; T3 necessary difference restriction; solver Z3 5.5.0; timeout 60,000 ms.
+- **PR run:** UNKNOWN/timeout at 60,008.455 ms; master rerun #49058607156: UNKNOWN/timeout at 60,011.828 ms. The two runs do not establish an r=3 collision or rule out one.
+- **PR-head and master CI:** bounded differential workflow, BitVec audit, elimination stress, targeted tests and ISR01 trace generation/upload PASS; master Python #49058607156 and CPU #49058607204 SUCCESS.
+- **Result classification:** INCONCLUSIVE. UNKNOWN is not UNSAT; independent T1-T5 review remains pending.
+
+## 2026-12-13 — PR #113 closed without merge; clean PR #114 branch established
+
+- PR #113 was closed without merge after its branch base became stale during recovery. The intended 64-round source files were recreated on a clean branch from the latest master in PR #114.
+- During the initial PR #113 preparation, two files were briefly committed to the default branch by an incorrectly omitted branch parameter; the files were removed by explicit recovery commits `72fbace183f43265d3c62579fae4e30fe90aea22` and `59cb7411ea1fa54a59100ce26ef29098a24a48da`. The latest master tree was subsequently checked and the complete 64-round module, demo, tests and preregistration were present only through PR #114. PR #113 remains CLOSED / UNMERGED.
+
+## 2026-12-13 — PR #114 MERGED; complete 64-round global two-state query executed
+
+- **PR:** [#114 — Research: run complete 64-round fixed-schedule two-state query](https://github.com/NagyLP/ARAKR-RESEARCH/pull/114).
+- **Merge commit / master HEAD:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (squash merge).
+- **PR-head CI:** Python #49059829595 SUCCESS (164 unittest tests); CPU #49059829557, SHA-02 #49059829580, CBlockHeader #49059829590 and TupleHash #49059829537 SUCCESS.
+- **Post-merge master CI:** Python [#49060351343](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343) SUCCESS (164 unittest tests); CPU [#49060351320](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351320) SUCCESS.
+- **Validation:** BitVec audit PASS; CL-007 elimination stress r=1/2/3 with 10,000 samples per depth PASS; pytest groups PASS (47 scalar-tensor, 14 GI dimensional, 12 CL-007 one-round, 6 CL-007 two-round); ISR01 192-round trace generated and uploaded.
+- **r=3 result:** PR #114 run #49059829595 UNKNOWN/timeout at 60,175.362 ms, formula SHA `3313f92113876b19c1fbf2cf7eb758a06fe27be3b823c07897bd7036541c4108`; master run #49060351343 UNKNOWN/timeout at 60,013.627 ms, formula SHA `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80`. No r=3 witness or UNSAT claim.
+- **64-round full-domain question:** fixed full padded-abc W/K schedule, 8 unrestricted H1 words + 8 unrestricted nonzero Delta words (512 symbolic bits), H2=H1+Delta. No T3 restriction. PR #49059829595: UNKNOWN/timeout 64,885.156 ms; master #49060351343: UNKNOWN/timeout 65,063.122 ms. Both `complete_domain_query=true`, `reason_unknown=timeout`, Z3 5.5.0, formula SHA `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`. This gives no injectivity or non-injectivity result.
+- **PR 64-round archive:** [#16652489452](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49059829595/artifacts/16652489452), ZIP SHA `54a024d3d0fa7bdfffb2a3de6ca4e5d389c4d27fcf373cb645d1d1e2fdfe5b38`; formula file hash matches JSON and manifest.
+- **Master 64-round archive:** [#16653129787](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343/artifacts/16653129787), ZIP SHA `26d8774024587b30e0cd79243b96afa919b5c0c0bcc30382a88158a9a1920a16`; formula file SHA matches JSON/manifest; manifest source revision is the merge commit.
+- **Differential master archive:** [#16653129589](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343/artifacts/16653129589), ZIP SHA `3cb8b94b2c74a3d7f26e8ddcd15bed2eaa50ace37df8a623527a7a7eb470ed4a`; 7/7 SMT-LIB formula hashes match JSON metadata.
+- **ISR01 master archive:** [#16652874908](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343/artifacts/16652874908), ZIP SHA `9483e5aba7ade90a0a778943b5bd88befc35fd4710955534c6b57d539b0b26ed`; 9/9 internal files pass size/SHA-256 check; three 64-record traces (192 records total).
+- **Log disambiguation:** the preceding `GLOBAL INJECTIVITY: NONINJECTIVE` line is emitted by a separate finite-state preimage-fiber toy adapter demonstration with its own finite-domain witness; it is not the CL-007 full 64-round query. The dedicated global 64-round query printed UNKNOWN/timeout.
+- **Research boundary:** CL-007 remains OPEN_NOT_PROVEN; r=3 and full 64-round injectivity are not established. SHA-03 and ARAKR training remain LOCKED; no agents activated; independent mathematical review of T1–T5 remains pending.
