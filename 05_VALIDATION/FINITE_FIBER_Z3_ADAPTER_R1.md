@@ -221,3 +221,38 @@ The PR #99 failure #49048724111 remains preserved as TECHNICAL_FAILURE (missing 
 **CL-007 bit-vector backend:** NOT IMPLEMENTED in this revision.  
 **r=3 collision:** NOT ESTABLISHED.  
 **Full 64-round compression injectivity:** OPEN_NOT_PROVEN.
+
+
+## 10. Canonical full repository URLs
+
+The following full GitHub URLs identify the canonical current-master source files. The source commit actually used for the successful PR/master run is recorded separately above.
+
+- Exhaustive reference implementation: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/04_IMPLEMENTATIONS/Python/finite_fiber.py
+- Z3 adapter implementation: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/04_IMPLEMENTATIONS/Python/finite_fiber_z3.py
+- Exhaustive reference demonstration: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/04_IMPLEMENTATIONS/Python/finite_fiber_demo.py
+- Z3 solver demonstration: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/04_IMPLEMENTATIONS/Python/finite_fiber_z3_demo.py
+- Exhaustive reference tests: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/05_VALIDATION/test_finite_fiber.py
+- Z3 adapter tests: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/05_VALIDATION/test_finite_fiber_z3.py
+- Solver adapter specification: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/05_VALIDATION/FINITE_FIBER_Z3_ADAPTER_R1.md
+- Python CI workflow: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/.github/workflows/python-research-tests.yml
+- Mandatory project rule: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md
+- Canonical negative-results archive: https://github.com/NagyLP/ARAKR-RESEARCH/tree/master/10_RESEARCH_NEGATIVES
+- Project state: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/00_COMMAND/PROJECT_STATE.md
+- Command log: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/00_COMMAND/COMMAND_LOG.md
+- Phase locks: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/00_COMMAND/PHASE_LOCKS.md
+
+Execution provenance:
+
+- PR #99 merge: https://github.com/NagyLP/ARAKR-RESEARCH/commit/4f7f2e9e8ed2adf628fcd26d21867abea60f4213
+- PR #100 merge / current master at validation: https://github.com/NagyLP/ARAKR-RESEARCH/commit/0b4f6bdc129f71ac23aa05570b72eed33ba77130
+- PR #100 Python run: https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49049104264
+- Post-merge master Python run: https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49049108921
+- PR #100 CPU run: https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49049104245
+- Post-merge master CPU run: https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49049108847
+
+Reproduction from a fresh repository checkout:
+
+    python -m pip install --disable-pip-version-check numpy==2.3.3 pytest==8.4.2 z3-solver==5.5.0.0
+    PYTHONPATH=04_IMPLEMENTATIONS/Python python -m unittest discover -s 05_VALIDATION -p "test_*.py" -v
+    PYTHONPATH=04_IMPLEMENTATIONS/Python python 04_IMPLEMENTATIONS/Python/finite_fiber_z3_demo.py
+    PYTHONPATH=04_IMPLEMENTATIONS/Python python 04_IMPLEMENTATIONS/Python/cl007_elimination.py --samples 10000 --seed 20261210
