@@ -134,3 +134,20 @@ Post-merge verification after PR #92: master Python [#49044085971](https://githu
 - PR CPU run #49047311789 and post-merge master run #49047389160 passed both Linux/GCC and Windows/MSVC jobs. The PR SHA-02 #49047311770, full CBlockHeader #49047311753 and TupleHash #49047311778 checks also passed.
 - The CL-007 10k audit remained PASS for r=1,2,3 in PR and master Python runs. This is an exhaustive reference oracle for explicit finite domains, not an SMT solver, not a SHA-256 model, and not evidence for CL-007. The backend does not emit UNKNOWN because it does not truncate or time out; future incomplete solver runs must preserve UNKNOWN.
 - Full model contract and limitations: [FINITE_STATE_FIBER_REFERENCE_MODEL_R1.md](FINITE_STATE_FIBER_REFERENCE_MODEL_R1.md).
+
+
+## Z3 finite-fiber adapter R1 — CI dependency correction
+
+- Solver adapter: 04_IMPLEMENTATIONS/Python/finite_fiber_z3.py.
+- Demo: 04_IMPLEMENTATIONS/Python/finite_fiber_z3_demo.py.
+- Tests: 05_VALIDATION/test_finite_fiber_z3.py.
+- Exact reference comparison: 04_IMPLEMENTATIONS/Python/finite_fiber.py.
+- Model and reproducibility specification: 05_VALIDATION/FINITE_FIBER_Z3_ADAPTER_R1.md.
+- Solver package is pinned to z3-solver==5.5.0.0 in .github/workflows/python-research-tests.yml.
+- The adapter enumerates every satisfying model using blocking clauses; it returns complete SAT/UNSAT only after solver enumeration finishes. A timeout or solver UNKNOWN is preserved as UNKNOWN, with partial models marked incomplete.
+- Property uniqueness is a separate two-state query: feasibility SAT plus ambiguity-query UNSAT means UNIQUE; SAT produces a witness pair; UNKNOWN stays UNKNOWN.
+- Global injectivity is checked by searching for two distinct domain states with equal outputs. Every SAT witness is recomputed through the Python forward function.
+- The full solver fibers are compared to the full exhaustive oracle, with an explicit check that both use the same complete Cartesian-product domain.
+- This is integer arithmetic over the Z3 toy model, not a 32-bit SHA-256 bit-vector encoding. CL-007 remains outside this implementation.
+
+**Preserved technical failure:** PR #99 master Python Actions run [#49048724111](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49048724111) failed during unittest import with ModuleNotFoundError: No module named z3. 127 tests were discovered/attempted; no Z3 query ran. Classification: TECHNICAL_FAILURE, not a mathematical or cryptographic negative result. The workflow correction adds the pinned dependency and an explicit demo run. Do not mark the solver adapter EXECUTED_PASS until the corrected PR and post-merge master runs pass.
