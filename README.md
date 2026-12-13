@@ -6,9 +6,9 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Audited master baseline before this governance PR:** `c376b6f327420306e6da6c3c1db6851db32f7eeb` (PR #119 merge; 2026-12-13).  
+**Current master snapshot after PR #120:** `f52f8aaaadf347accbe53578a5ba5ebe491761db` (2026-12-13).  
 **Last source-bearing revision:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; global fixed-schedule 64-round model, runner, tests, preregistration and CI execution).  
-**Latest verified master CI before this PR:** Python #49064724649 and CPU #49064724577 — SUCCESS.
+**Latest verified post-merge master CI:** Python [#49142546438](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49142546438) and CPU [#49142546419](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49142546419) — SUCCESS.
 
 
 ## 1. Purpose
@@ -30,7 +30,7 @@ average them into a single project percentage.
 | Research direction | Estimate | Current state | Main remaining gate |
 |---|---:|---|---|
 | SHA-02 Bitcoin Core / SHA-256d / PoW | **82%** | Pinned Core source path, PoW boundaries, Core-internal C1 midstate PASS; 192-round forward trace archived with C++ cross-check | Independent source audit (#7); historic R8 provenance |
-| SHA-256 compression structure (CL-007 line) | **45%** | Fixed-W/K round and schedule bijections; unique compression fixed point; verified r=1/r=2 counterexamples; T1–T5; r=1,2,3 elimination; exact 32-bit Z3 BitVec forward model; full-domain fixed padded-abc 64-round two-state query executed, UNKNOWN/timeout and archived; r=3 T3 differential query also UNKNOWN/timeout | Independent proof review; further r=3 and 64-round solver work; full 64-round compression injectivity remains OPEN_NOT_PROVEN |
+| SHA-256 compression structure (CL-007 line) | **45%** | Fixed-W/K round and schedule bijections; unique compression fixed point; verified r=1/r=2 counterexamples; T1–T5; r=1,2,3 elimination; exact 32-bit Z3 BitVec forward model; full-domain fixed padded-abc 64-round two-state query executed, UNKNOWN/timeout and archived; post-PR #120 master run #49142546438 repeated this UNKNOWN result at 64,552.081 ms; r=3 T3 differential query also UNKNOWN/timeout at 60,012.367 ms | Independent proof review; further r=3 and 64-round solver work; full 64-round compression injectivity remains OPEN_NOT_PROVEN |
 | SHAKE256 / TupleHash256 | **75%** | Python reference, NIST vectors, tuple boundaries, PyCryptodome 4.7.0 cross-check | Full Keccak-f audit (#4) |
 | GI scalar I-branch | **80%** | Exact finite-sum solution, multiplier boundaries, regression tests | Source-dependency validation |
 | GI candidate coupled closure | **65%** | Conditional 4x4 matrix and rho(A) > 1 theorem; proof limits documented | Independent review (#5); source-backed closure |
@@ -212,7 +212,7 @@ SP 800-90B assessment, health tests, conditioner or DRBG.
 
 ### 3.8 Research negative-results archive
 
-The archive at 10_RESEARCH_NEGATIVES/ separates scientific counterexamples, stability failures and empirical null results from technical failures such as implementation defects, missing data or failed reproduction. The register now contains six INCONCLUSIVE solver-query records from master run #49064724649: four direct/bidirectional fixed-target controls, the r=3 T3-constrained query, and the complete fixed-schedule 64-round query. These are not accepted scientific negative results. The four control queries were not separately preregistered and are explicitly marked as an exploratory-process gap. EXAMPLE_GI-NR-001_NOT_EXECUTED.md remains illustrative and is not a recorded GI experiment.
+The archive at 10_RESEARCH_NEGATIVES/ separates scientific counterexamples, stability failures and empirical null results from technical failures such as implementation defects, missing data or failed reproduction. The canonical CSV retains six INCONCLUSIVE solver-query records from master run #49064724649; they are historical execution records, not accepted scientific negative results. The post-PR #120 master rerun #49142546438 repeated the four fixed-target UNKNOWN controls, the r=3 T3 UNKNOWN query and the full fixed-schedule 64-round UNKNOWN query; the repeated run is documented in the command log and CL-007 execution report without overwriting the original run records. The four controls were not separately preregistered and remain an explicit exploratory-process gap. EXAMPLE_GI-NR-001_NOT_EXECUTED.md remains illustrative and is not a recorded GI experiment.
 
 ---
 
@@ -380,7 +380,7 @@ the mathematical derivations and solver encoding remains pending. SHA-03 and ARA
 training remain LOCKED.
 
 
-## 9. Master evidence snapshot after PR #119 — discipline audit
+## 9. Historical master evidence snapshot after PR #119 — discipline audit (superseded by PR #120)
 
 - Audited master HEAD: c376b6f327420306e6da6c3c1db6851db32f7eeb; repository default-branch history: **641 commits** (6 pages × 100 plus 41).
 - PR #119 is merged; it changed documentation only. The merge commit has two parents (d753919... and 9abb8f8...), so the observed commit graph is a merge commit, not a squash commit.
@@ -392,3 +392,13 @@ training remain LOCKED.
 - The previous Issue #75 link is invalid: GitHub API returns HTTP 410, “This issue was deleted”. The associated EFT questions remain open, not solved.
 - Active ruleset Elsőtiszt currently restricts default-branch creation/deletion only; it does not require PRs or checks. Owner and GitHub App are listed as always bypass actors. The new workflow is a check, not yet a technically mandatory host gate. Repository administration must require the check and PRs and remove routine unrestricted bypass.
 - SHA-03 and ARAKR training remain LOCKED; no phase or final architecture acceptance is changed.
+
+
+## 10. Master evidence snapshot after PR #120 — post-merge verification
+
+- **Current master HEAD:** `f52f8aaaadf347accbe53578a5ba5ebe491761db`; PR [#120](https://github.com/NagyLP/ARAKR-RESEARCH/pull/120) merged. PR #120 changed governance, documentation, validation and CI; the last source-bearing CL-007 implementation remains PR #114 `fba7bb38c50394d6760ba5377a8fc0558107deca`.
+- **Post-merge CI:** Python [#49142546438](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49142546438) and CPU [#49142546419](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49142546419) both SUCCESS. Python ran 174 unittest tests; BitVec forward-equivalence checks r=1,2,3,64 passed; elimination stress and pytest groups 47/14/12/6 passed. Linux and Windows/MSVC smoke jobs passed.
+- **CL-007:** r=1/r=2 fixed-schedule free-start reduced-round collision witnesses reproduced and passed the independent Python-round and BitVec forward checks. Four fixed-target controls returned UNKNOWN/timeouts; r=3 T3 query UNKNOWN/timeout at 60,012.367 ms; complete fixed-schedule 64-round two-state query UNKNOWN/timeout at 64,552.081 ms. Neither UNKNOWN is UNSAT. CL-007 remains OPEN_NOT_PROVEN.
+- **Artifact integrity:** differential archive #16687618511 ZIP SHA-256 `b0c0df721bb0744594fd6c93ac5b56debe7780b504b44a0720b8ec418759d35c`; global64 archive #16688282042 ZIP SHA-256 `66589c6ed7f76b3e5986f7531cfe283f7ffb85457fa2f2cc7cf6d50c8d5c23b6`; ISR01 archive #16687943217 ZIP SHA-256 `40cfd1204ce36ebe8826acd9f82a39ed71abd27780074b6eacccb4557538a2c5`. All three were downloaded and locally rehashed; each matched the Actions artifact API. The global64 SMT-LIB member also matched its JSON/manifest digest; ISR01 manifest checks passed and contained 192 records.
+- **Open research gates:** independent review of T1–T5, the differential model and solver encoding remains pending; the r=3 and full 64-round questions remain inconclusive. The observed formula raw-hash/temporary-binder naming reproducibility issue is still a separate implementation task; this documentation-only PR does not alter it.
+- **Governance:** SHA-03 and ARAKR training remain LOCKED; no agents activated; final architecture acceptance NOT GRANTED. Repository administrators still need to make the Research discipline check mandatory in the active GitHub ruleset and review bypass actors.

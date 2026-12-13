@@ -72,15 +72,17 @@ No record may claim a universal theorem from a finite parameter sweep or a gener
 
 ## 5. Register and templates
 
-- Register: NEGATIVE_RESULTS_REGISTER.csv. It is intentionally header-only until an actual executed result satisfies the registration requirements.
+- Register: NEGATIVE_RESULTS_REGISTER.csv. It currently contains six INCONCLUSIVE_SOLVER_QUERY execution records. They preserve completed solver attempts but are not accepted scientific negative results. Do not describe the current register as header-only.
 - Template: NEGATIVE_RESULT_TEMPLATE.md.
 - Illustrative sample: examples/EXAMPLE_GI-NR-001_NOT_EXECUTED.md. This file is explicitly not an executed GI experiment and is not included in the register.
 
 The illustrative sample must never be cited as evidence that GI R1 was tested or failed.
 
-## 7. Current inconclusive records — master run #49064724649
+## 7. Current inconclusive records — original master run #49064724649 and post-PR #120 repeat
 
-The register contains six INCONCLUSIVE solver-query records: direct fixed-target r=1, bidirectional fixed-target r=1 midpoint m0, direct fixed-target r=2, bidirectional fixed-target r=2 midpoint m1, the preregistered r=3 T3-constrained query, and the preregistered full 64-round fixed-padded-abc two-state query. These records are execution-history entries, not accepted scientific negative results. The r=1/r=2 fixed-target controls did not have separate preregistration records; they are marked as exploratory controls and constitute a process gap. The r=3 and 64-round queries have separate preregistrations. All six returned UNKNOWN/timeout; none returned UNSAT.
+The six CSV entries are the original execution-history records from master run #49064724649: direct fixed-target r=1, bidirectional fixed-target r=1 midpoint m0, direct fixed-target r=2, bidirectional fixed-target r=2 midpoint m1, the preregistered r=3 T3-constrained query, and the preregistered full 64-round fixed-padded-abc two-state query. They are not accepted scientific negative results. The r=1/r=2 fixed-target controls did not have separate preregistration records; they are marked as exploratory controls and constitute a process gap. The r=3 and 64-round queries have separate preregistrations. All six original queries returned UNKNOWN/timeout; none returned UNSAT.
+
+The post-PR #120 master rerun [#49142546438](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49142546438) repeated these same four fixed-target controls and the r=3 / complete fixed-schedule 64-round queries; all six again returned UNKNOWN/timeout. The repeated executions are documented in `00_COMMAND/COMMAND_LOG.md` and `05_VALIDATION/CL007_64R_GLOBAL_QUERY_EXECUTION_REPORT_R1.md`; the original CSV rows remain intact with their original run ID and source revision. The same run reproduced the bounded r=1/r=2 free-start reduced-round collision witnesses; those positive witnesses belong in the CL-007 results archive, not in this negative/inconclusive register.
 
 ## 6. Status discipline
 
