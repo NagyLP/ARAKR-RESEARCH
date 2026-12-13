@@ -110,3 +110,8 @@ The module is discovered by the existing unittest-discovery step; the workflow i
 
 
 Execution report: [CL007_ELIMINATION_EXECUTION_REPORT_R1.md](CL007_ELIMINATION_EXECUTION_REPORT_R1.md). Branch-push artifact #16645950969 and post-merge artifact #16646200830 are both recorded with their GitHub digests. CL-033..CL-035 and CL-037 are EXECUTED_PASS; CL-038/039 are EXECUTED_PASS at CI level. Independent mathematical review remains pending.
+
+
+## CL-007 10,000-sample extended stress check
+
+The 200-sample unittest set is retained as a fast regression layer, not as a sufficiency claim. The Python research workflow now also executes `cl007_elimination.py --samples 10000 --seed 20261210`. The script performs 10,000 iterations separately for r=1, r=2 and r=3: 30,000 known-preimage reconstructions, 30,000 arbitrary target/free-word cases and 60,000 residual checks in total. See [CL007_ELIMINATION_10K_STRESS_PROTOCOL_R1.md](CL007_ELIMINATION_10K_STRESS_PROTOCOL_R1.md). This is finite implementation stress testing, not a universal proof or collision search. The new CI result is pending until the 10k workflow step completes.
