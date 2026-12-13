@@ -97,17 +97,3 @@ This is a documentation/governance rule, not a phase-opening authorization. It d
 - Research phase opening/closure: reserved to Kapitány.
 
 The rule requires complete file paths, exact commits, commands, workflow IDs and logs/checksums. It separately classifies SCIENTIFIC_RESULT, TECHNICAL_FAILURE, INCONCLUSIVE and NOT_A_RESULT. A solver UNKNOWN or missing dependency must not be re-labelled as a scientific conclusion.
-
-
-## Mandatory negative-results archive rule — 2026-12-13
-
-Kapitány explicitly directed that the existing 10_RESEARCH_NEGATIVES/ archive become mandatory and project-wide. The single canonical rule is 00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md; the single canonical archive remains 10_RESEARCH_NEGATIVES/. No duplicate archive, parallel register or substitute template may be created.
-
-This is a documentation/governance rule, not a phase-opening authorization. It does not change:
-- SHA-03: LOCKED.
-- ARAKR training: LOCKED.
-- New agent profile creation: LOCKED / NOT AUTHORIZED.
-- Final architecture acceptance: reserved to Kapitány.
-- Research phase opening/closure: reserved to Kapitány.
-
-The rule requires complete file paths, exact commits, commands, workflow IDs and logs/checksums. It separately classifies SCIENTIFIC_RESULT, TECHNICAL_FAILURE, INCONCLUSIVE and NOT_A_RESULT. A solver UNKNOWN or missing dependency must not be re-labelled as a scientific conclusion.
