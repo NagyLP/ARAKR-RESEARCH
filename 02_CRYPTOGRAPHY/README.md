@@ -90,3 +90,20 @@ See `BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md`. Address decoding, HASH160/SH
 ## PR #115 post-merge master runtime reproduction
 
 Master Python #49061454241 and CPU #49061453961 both SUCCESS. The r=3 T3 query returned UNKNOWN/timeout 60,012.554 ms. The full unrestricted 64-round fixed padded-abc two-state query returned UNKNOWN/timeout 64,371.706 ms with `complete_domain_query=true` and formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`. Master full64 artifact #16653882382 ZIP SHA-256 `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`. Both queries remain INCONCLUSIVE; fixed-schedule injectivity is OPEN_NOT_PROVEN.
+
+
+## PR #118 post-merge master rerun — CL-007 current execution
+
+The current documentation audit base is master `d75391906a11ea7a607f6fb690bbd10a53ca7436`;
+the last source-bearing implementation revision remains PR #114
+`fba7bb38c50394d6760ba5377a8fc0558107deca`.
+
+- Python Actions [#49063317620](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49063317620) SUCCESS (164 unittest tests; pytest groups 47/14/12/6; CL-007 elimination audit 10,000 samples at each of r=1,2,3).
+- CPU Actions [#49063317588](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49063317588) SUCCESS (Linux/GCC and Windows/MSVC).
+- Free-start differential searches: r=1 collision witness at 40.818 ms, formula SHA `dc1061c3b4e4bfde7d909eae9243d01320300c4b96d9d7c98b008fcf925d1a66`; r=2 collision witness at 5,933.570 ms, formula SHA `bf3f9dbd4682bd6c39243b3dab3bc0a04471e02946db363212a2cb48c7eabbea`. Both passed the independent Python round implementation and Z3 BitVec forward model.
+- r=3 T3 query: UNKNOWN/timeout at 60,013.015 ms; no witness and no UNSAT.
+- Full unrestricted 64-round two-state query: UNKNOWN/timeout at 64,861.136 ms; `complete_domain_query=true`; formula SHA `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
+- Direct and bidirectional fixed-target controls at r=1/r=2 returned UNKNOWN at their ~10 s limits. UNKNOWN is not UNSAT.
+- Current master artifacts: differential #16655295495, global 64r #16655335732, ISR01 #16654289516. Their GitHub artifact API digests are recorded in the command log; no local rehash is claimed here.
+
+The separate finite-state toy adapter's `GLOBAL INJECTIVITY: NONINJECTIVE` line is not a result for the SHA-256 64-round query. CL-007 remains OPEN_NOT_PROVEN; no all-schedules theorem, full SHA-256 message/digest collision, SHA-256d collision or Bitcoin result follows.
