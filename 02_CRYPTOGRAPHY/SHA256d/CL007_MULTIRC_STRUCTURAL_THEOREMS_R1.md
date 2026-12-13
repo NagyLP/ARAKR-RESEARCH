@@ -50,9 +50,13 @@ Free words: r=1 `(e)`; r=2 `(e,f)`; r=3 `(e,f,g)`.
 
 ## T3 — Collision-difference additive subgroup
 
-For any collision, `Delta = H1 - H2` lies in an additive subgroup of the ring module
-`(Z/(2^32 Z))^8`, with an alternating sign pattern. It is not a vector subspace over F2:
-the additive group of `Z/(2^32 Z)` is not an F2-vector space.
+For any ordered collision pair `(H1,H2)`, define `Delta = H2 - H1` word-wise modulo
+`2^32`, so `H2 = H1 + Delta`. Then `Delta` lies in an additive subgroup of the ring
+module `(Z/(2^32 Z))^8`, with an alternating sign pattern. This orientation matches
+`modular_difference(left,right)` in `cl007_differential.py` and the differential identity
+used in the solver. Reversing the pair negates `Delta`; subgroup membership is unchanged
+because the subgroup is closed under additive inverses. It is not a vector subspace over
+F2: the additive group of `Z/(2^32 Z)` is not an F2-vector space.
 
 For r<=3 the subgroup is isomorphic to `(Z/(2^32 Z))^(2*r)`: it has 2r free 32-bit
 coordinates and cardinality `2^(32 * min(8, 2*r))`. Equivalently, its log2-cardinality is
@@ -63,8 +67,10 @@ coordinates and cardinality `2^(32 * min(8, 2*r))`. Equivalently, its log2-cardi
 - r=3: `(a,b,c,-a, e,f,g,-e)` — 6 free words
 - r>=4: these shift-linear equations add no pairwise constraints — 8 free coordinates at this stage only; this does not assert that every difference is realized by a collision
 
-**Proof.** Each shift-linear equation `C_m = H_m + H_j` forces `Delta_m = -Delta_j`.
-Chaining these relations across each half leaves `2r` free words for r <= 3. QED.
+**Proof.** Subtract the first state's output equation from the second. Each shift-linear
+coordinate `C_m(H)=H_m+H_j` gives `Delta_m + Delta_j = 0`, hence
+`Delta_m = -Delta_j`. Chaining these relations across each half leaves `2r` free words
+for r <= 3. QED.
 
 Verified on both published counterexamples.
 
