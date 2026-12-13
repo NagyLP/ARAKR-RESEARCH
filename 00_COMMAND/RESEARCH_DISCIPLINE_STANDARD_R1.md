@@ -16,6 +16,8 @@
 
 ## 2. Research lifecycle — mandatory order
 
+**Binding full cycle:** Adat → Mintázat → Modell → Teszt → Kritika → Új Mintázat (újraértelmezés) → Finomítás → Újabb Teszt → Új modell. This is mandatory for each new model iteration. The operational definition, mathematical process model, data-leakage rules and evidence-continuity invariants are specified in 00_COMMAND/RESEARCH_LIFECYCLE_EVIDENCE_CONTINUITY_R1.md; that rule is normative, not an optional description.
+
 ### Gate A — authorization and scope
 
 Before work begins, identify the research question, work-package owner, permitted phase, expected outputs and relevant phase locks. The assistant must not infer authorization from a branch, issue, CI result, old instruction or agent profile.
@@ -31,6 +33,8 @@ For a research experiment, freeze the following before observing its outcome:
 - Algorithm/solver/measurement method, exact command, random seed, runtime environment and dependency versions.
 - Expected output, oracle or measurement resolution; statistical power/uncertainty when empirical.
 - Source commit, intended implementation revision and artifact/log locations.
+- Development, iterative-validation and post-refinement holdout/external data IDs and hashes, plus an explicit leakage/overlap statement; for formal work where splits do not apply, a reasoned NOT_APPLICABLE statement and substitute independent controls.
+- Parent model ID/version, original evidence IDs, planned pattern reinterpretation record and reserved evidence-graph node IDs.
 
 Exploratory work that cannot be preregistered must be labelled EXPLORATORY / NOT CONFIRMATORY before execution. It cannot later be described as a preregistered confirmation.
 
@@ -48,6 +52,8 @@ Exploratory work that cannot be preregistered must be labelled EXPLORATORY / NOT
 
 ### Gate D — implementation and testing
 
+- The initial Test phase occurs before critique/refinement and includes differential or cross-implementation/reference-oracle tests wherever applicable. A post-refinement test is a separate required stage; it repeats regression/differential controls and uses a previously unused holdout or external data where applicable. A reused regression dataset cannot be relabelled as fresh holdout evidence.
+- If holdout results are used to refine the model, that holdout is consumed; a later confirmatory iteration must reserve fresh evidence.
 - Make the smallest change that answers the stated task.
 - Add a regression test for every corrected defect where practical. Tests must fail against the defective behavior and pass against the correction.
 - Run the full applicable test suite, not only the new test. For source changes, run the full relevant CI matrix. For cryptographic, numerical or scientific claims, also verify boundary conditions, invalid inputs, alternative implementations and exact scope.
@@ -68,7 +74,7 @@ Use the repository's evidence labels:
 
 Every attempt receives exactly one disposition: SCIENTIFIC_RESULT, TECHNICAL_FAILURE, INCONCLUSIVE, or NOT_A_RESULT. The canonical negative-results archive is 10_RESEARCH_NEGATIVES/; do not create a parallel register. An INCONCLUSIVE solver timeout is not an NR-01…NR-07 scientific negative result, but it must still be registered there as an inconclusive execution record.
 
-For each result, preserve the exact source and implementation commits, run ID and URL, command, exit code, environment, dependencies, complete log, artifact paths, artifact SHA-256, formula hash(es), observed output, bounded interpretation, limitations, reviewer and next action. When any field is unavailable, state NOT RECORDED or NOT PERFORMED; do not infer it.
+For each result, preserve the exact source and implementation commits, run ID and URL, command, exit code, environment, dependencies, complete log, artifact paths, artifact SHA-256, formula hash(es), observed output, bounded interpretation, limitations, reviewer and next action. Link the claim through the central 11_EVIDENCE_GRAPH node/edge register to its original inputs, model/specification, derivation, implementation, tests, run, artifacts and review. When any field is unavailable, state NOT_RECORDED or NOT_PERFORMED; do not infer it.
 
 ### Gate F — review and merge
 
@@ -96,7 +102,7 @@ After merge, verify the PR state, merge commit, current master SHA and post-merg
 
 ## 4. PR and branch check
 
-The workflow .github/workflows/research-discipline.yml checks the PR title, branch naming, required PR sections, current-base ancestry and absence of merge commits. The check is named **Research discipline / enforce**.
+The workflow .github/workflows/research-discipline.yml checks the PR title, branch naming, required PR sections, current-base ancestry and absence of merge commits. It also invokes .github/scripts/check_experiment_preregistration.py: research model/data/implementation/test changes require a complete preregistration, an explicit CONFIRMATORY or EXPLORATORY class, and evidence-graph node IDs that exist in the canonical register. The script checks graph CSV referential integrity on every PR. The check is named **Research discipline / enforce**.
 
 **Important host-configuration limitation (observed 2026-12-13):** the active repository ruleset Elsőtiszt currently requires only default-branch creation/deletion restrictions. It does not require pull requests or status checks; the repository owner and GitHub App are listed as always bypass actors. The workflow can report a failed check, but it cannot prevent a privileged bypass until a repository administrator updates the ruleset. To make this gate technically mandatory, configure the ruleset to require PRs and the exact check **Research discipline / enforce** (plus applicable CI checks), require the branch to be up to date, and remove unrestricted always bypass for routine actors. Any emergency bypass must be exceptional, justified and logged. This repository change does not claim that host-level enforcement has already been enabled.
 
