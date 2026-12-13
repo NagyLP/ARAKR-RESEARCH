@@ -6,8 +6,8 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Master HEAD after PR #115:** `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a` (documentation-only synchronization).  
-**Last source-bearing revision:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; adds the global fixed-schedule 64-round model, runner, tests, preregistration and CI execution).
+**Master HEAD after PR #116:** `ce0a7f789d7ae6e3d106902fe176abbdaeb28634` (documentation-only reconciliation of CL-007 evidence).  
+**Last source-bearing revision:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; global fixed-schedule 64-round model, runner, tests, preregistration and CI execution).
 
 
 ## 1. Purpose
@@ -302,7 +302,7 @@ The negative-results policy and empty register are in `10_RESEARCH_NEGATIVES/`; 
 
 
 
-**Latest master runtime verification (source-bearing PR #114 merge; PR #115 documentation sync):** Python [#49060351343](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343) and CPU [#49060351320](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351320) both SUCCESS on source revision `fba7bb38c50394d6760ba5377a8fc0558107deca`; the PR #115 docs merge is `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a`. Python: 164 unittest tests; BitVec audit, 10k-per-depth r=1/r=2/r=3 elimination stress and targeted pytest groups PASS. The r=3 T3-constrained and complete unrestricted fixed-schedule 64-round query both returned UNKNOWN/timeout at 60 s; no r=3 collision or 64-round injectivity conclusion. See `05_VALIDATION/CL007_64R_GLOBAL_QUERY_RESULTS_R1.md` for the execution matrix and artifact hashes.
+**Latest master runtime verification after PR #115:** Python [#49061454241](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241) and CPU [#49061453961](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061453961) both SUCCESS on the source-bearing code baseline `fba7bb38c50394d6760ba5377a8fc0558107deca` (the run was triggered on docs HEAD `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a`; PR #116 later added documentation only). Python: 164 unittest tests; BitVec audit, 10k-per-depth r=1/r=2/r=3 elimination stress and pytest groups 47/14/12/6 PASS. The r=3 T3 query returned UNKNOWN/timeout at 60,012.554 ms. The full unrestricted 64-round fixed-abc two-state query returned UNKNOWN/timeout at 64,371.706 ms with `complete_domain_query=true`; no collision witness or injectivity proof. The 64r formula SHA-256 is `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
 
 
 ## CL-007 differential and bidirectional research — PR #104 engine merged; PR #109 T3 convention aligned
@@ -334,3 +334,6 @@ Bitcoin terminology correction: `02_CRYPTOGRAPHY/BITCOIN_ECDLP_AND_POINCARE_DIST
 - **Interpretation:** CI PASS means the tests/runner/archive steps completed, not that injectivity was proved. UNKNOWN is inconclusive. The fixed-schedule result does not generalize to all schedules, and CL-007 remains OPEN_NOT_PROVEN. Independent mathematical review remains pending.
 - Full execution record: [CL007_64R_GLOBAL_QUERY_EXECUTION_REPORT_R1.md](05_VALIDATION/CL007_64R_GLOBAL_QUERY_EXECUTION_REPORT_R1.md).
 - Consolidated r=3/64-round result matrix and artifact evidence: [CL007_64R_GLOBAL_QUERY_RESULTS_R1.md](05_VALIDATION/CL007_64R_GLOBAL_QUERY_RESULTS_R1.md).
+
+
+**Latest post-PR #115 master artefacts:** differential [#16654266142](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16654266142) ZIP SHA-256 `991ad7e3410b578f45f035d5d0d67268e79e8c60763d2ae0db89ff9a73532196`; global 64r [#16653882382](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16653882382) ZIP SHA-256 `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`; ISR01 [#16653408637](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16653408637) ZIP SHA-256 `f6f6c49183694b9a64e322a4bd6fbb96c96acaec13dfdfb812bbfee5fff9a657`. All downloaded ZIP digests matched GitHub; ISR01 has 8/8 manifest-listed files checked and 192 trace records.

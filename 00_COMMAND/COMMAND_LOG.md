@@ -942,3 +942,14 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - At commit `5a9a436bce90296d31306d3716ae8685cdb03d95`, `cl007_64r_injectivity_demo.py` and its accompanying test existed but both imported `cl007_global_injectivity.py`, which was absent from that master tree. The pair was consequently an incomplete, non-runnable implementation unit at that revision.
 - Commits `72fbace183f43265d3c62579fae4e30fe90aea22` and `59cb7411ea1fa54a59100ce26ef29098a24a48da` removed the orphaned test and demo as a dependency cleanup to restore a coherent baseline. The commit subjects did not explain this dependency reason; no mathematical rejection or experimental conclusion was intended or established by those deletions.
 - PR #114 later restored the complete feature, including the missing solver module and corrected regression tests. Current master contains the runner again. See `05_VALIDATION/CL007_64R_GLOBAL_QUERY_EXECUTION_REPORT_R1.md`.
+
+
+## 2026-12-13 — PR #115 post-merge master push rerun; PR #116 docs reconciliation
+
+- **PR #115:** merged at `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a`; documentation-only.
+- **Master push validation after PR #115:** Python [#49061454241](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241) SUCCESS; 164 unittest tests, BitVec audit, 10k-per-depth elimination stress and pytest groups 47/14/12/6 PASS; ISR01 trace generated. CPU [#49061453961](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061453961) SUCCESS on Linux/GCC and Windows/MSVC.
+- **r=3:** T3-constrained query UNKNOWN/timeout at 60,012.554 ms; formula SHA `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80`. No r=3 witness; no UNSAT.
+- **64 rounds:** unrestricted two-state fixed padded-abc query UNKNOWN/timeout at 64,371.706 ms; `complete_domain_query=true`; formula SHA `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
+- **Artifacts:** differential #16654266142 ZIP SHA `991ad7e3410b578f45f035d5d0d67268e79e8c60763d2ae0db89ff9a73532196`; global 64r #16653882382 ZIP SHA `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`; ISR01 #16653408637 ZIP SHA `f6f6c49183694b9a64e322a4bd6fbb96c96acaec13dfdfb812bbfee5fff9a657`. Downloaded hashes matched GitHub; formula hash matched JSON/manifest; ISR01 8/8 manifest-listed files validated; 192 records.
+- **PR #116:** merged at `ce0a7f789d7ae6e3d106902fe176abbdaeb28634` after reconciling CL-007 r=3/64-round evidence with PR #115 master. Documentation only. Current docs HEAD is ce0a7f; source-bearing code remains fba7bb.
+- **Interpretation:** CI PASS verifies the code/tests/artifact workflow; solver UNKNOWN does not imply UNSAT. CL-007 remains OPEN_NOT_PROVEN.

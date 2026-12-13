@@ -82,3 +82,18 @@ The Python job also emits a line `GLOBAL INJECTIVITY: NONINJECTIVE` during the s
 - No independent external mathematical review of T1–T5; the internal re-derivation remains internal review only.
 
 CL-007 remains OPEN_NOT_PROVEN. SHA-03 and ARAKR training remain LOCKED.
+
+
+## 8. Post-PR #115 master push rerun (before PR #116 docs merge)
+
+**Master source baseline:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114). The push was triggered by documentation HEAD `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a`; PR #116 later reconciled documentation only.
+
+- Python [#49061454241](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241): SUCCESS, 164 unittest tests; BitVec audit PASS; 10k-per-depth elimination stress r=1/r=2/r=3 PASS; pytest groups 47/14/12/6 PASS.
+- CPU [#49061453961](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061453961): SUCCESS (Linux/GCC and Windows/MSVC).
+- r=3 T3 query: UNKNOWN/timeout 60,012.554 ms, Z3 5.5.0, formula SHA `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80`.
+- Full unrestricted 64-round two-state query: UNKNOWN/timeout 64,371.706 ms, `complete_domain_query=true`, formula SHA `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
+- Differential artifact #16654266142 ZIP SHA `991ad7e3410b578f45f035d5d0d67268e79e8c60763d2ae0db89ff9a73532196`.
+- Global 64r artifact #16653882382 ZIP SHA `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`; exact formula hash matched JSON/manifest.
+- ISR01 artifact #16653408637 ZIP SHA `f6f6c49183694b9a64e322a4bd6fbb96c96acaec13dfdfb812bbfee5fff9a657`; 8/8 manifest-listed file size/checksum pairs matched locally, three traces x64=192 records.
+
+These repeated UNKNOWN outcomes are inconclusive; they are neither UNSAT nor evidence for injectivity. CL-007 remains OPEN_NOT_PROVEN.
