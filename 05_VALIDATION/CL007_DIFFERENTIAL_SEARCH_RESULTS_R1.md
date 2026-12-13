@@ -251,6 +251,35 @@ Recomputed ZIP SHA-256:
 
 This matches the digest returned by GitHub Actions. Direct fixed-target and bidirectional midpoint controls again returned UNKNOWN after their 10-second solver limits, not UNSAT.
 
+
+## 4.4 Post-PR #109 master verification — canonical witnesses reproduced
+
+**Master commit:** `841a6e8cda7b53cd9124cbfa03a4710252d2c49a`  
+**Python Actions:** [run #49056297347](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347) — SUCCESS, 159 unittest tests.  
+**CPU Actions:** [run #49056297379](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297379) — SUCCESS (Linux/GCC and Windows/MSVC).
+
+The latest master run completed the BitVec forward-model audit and the existing r=1/r=2/r=3 elimination stress audit at 10,000 samples per depth (10,000 reconstructions, 10,000 eliminated-tail checks and 20,000 residual checks at each depth). Targeted pytest groups passed: scalar-tensor 47, GI dimensional 14, CL-007 one-round 12 and CL-007 two-round 6.
+
+The unpinned T3 differential search reproduced the already archived witnesses:
+- r=1: **27.141 ms**, same pair as Section 2; formula SHA-256 `dc1061c3b4e4bfde7d909eae9243d01320300c4b96d9d7c98b008fcf925d1a66`.
+- r=2: **3,835.708 ms**, same pair as Section 3; formula SHA-256 `bf3f9dbd4682bd6c39243b3dab3bc0a04471e02946db363212a2cb48c7eabbea`.
+
+Both pairs passed the separate Python-round implementation and the Z3 BitVec forward model. This run did **not** produce another distinct r=2 pair: the distinct second r=2 pair remains the earlier master result in Section 4.2 / run #49054641895. The same SMT formula can return different satisfying models across solver runs.
+
+Direct fixed-target r=1/r=2 and bidirectional midpoint r=1/r=2 controls all returned UNKNOWN at their 10-second limits. UNKNOWN is not UNSAT; no midpoint speedup is claimed.
+
+### Latest master artifact integrity
+
+The CL-007 archive [#16651881906](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347/artifacts/16651881906) contains 13 entries: six SMT-LIB formulas, six JSON result records and a manifest. The downloaded ZIP SHA-256 was recomputed locally as:
+
+`8329ccf530d4ae7b01bc6e9a62d20b284e8af0a5afd3d4dfe965e1c8ddb41932`
+
+This matches the GitHub Actions digest. All six SMT-LIB files were re-hashed locally; each matched its paired JSON `formula_sha256`. The manifest source revision is the merge commit above.
+
+The separate ISR01 trace archive [#16651279198](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347/artifacts/16651279198) contains 10 entries and three compression JSONL traces of 64 records each (192 total). Its ZIP SHA-256 is `f9d30d7415c1249082b8a0ec5e7f15b928f3034f833b9c2773cee9bd042bab8e`; all nine manifest-listed member hashes matched on local recomputation. Its manifest source revision is `841a6e8cda7b53cd9124cbfa03a4710252d2c49a`.
+
+This is a reproducibility and artifact-integrity result, not an independent mathematical proof of T1–T5 or the full 64-round compression map.
+
 ## 5. What the result establishes
 
 For the specific fixed abc schedule:
