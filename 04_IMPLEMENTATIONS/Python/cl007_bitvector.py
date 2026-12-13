@@ -7,7 +7,7 @@ Scope:
 - Fixed schedule words and SHA-256 round constants.
 - 32-bit bit-vector semantics for all word arithmetic and Boolean operations.
 - r=1..64 forward compression model.
-- Fixed-target second-preimage query builder.
+- Fixed-target alternate-preimage query builder.
 
 The Python implementation in cl007_multirc_probe.py is the reference oracle.
 This module is a symbolic encoding, not an accepted cryptographic attack.
@@ -40,7 +40,7 @@ class BitVectorModelContractError(RuntimeError):
 
 
 @dataclass(frozen=True)
-class FixedTargetSecondPreimageQuery:
+class FixedTargetAlternatePreimageQuery:
     rounds: int
     schedule: tuple[int, ...]
     known_preimage: tuple[int, ...]
@@ -53,12 +53,12 @@ class FixedTargetSecondPreimageQuery:
 
 
 @dataclass(frozen=True)
-class FixedTargetSecondPreimageResult:
-    status: str  # SECOND_PREIMAGE_FOUND | NO_SECOND_PREIMAGE_FOR_TARGET | UNKNOWN
+class FixedTargetAlternatePreimageResult:
+    status: str  # ALTERNATE_PREIMAGE_FOUND | NO_ALTERNATE_PREIMAGE_FOR_TARGET | UNKNOWN
     rounds: int
     target: tuple[int, ...]
     known_preimage: tuple[int, ...]
-    second_preimage: tuple[int, ...] | None
+    alternate_preimage: tuple[int, ...] | None
     reason_unknown: str | None
     formula_smt2: str
     formula_sha256: str
@@ -221,12 +221,12 @@ def _new_solver(timeout_ms: int | None) -> z3.Solver:
     return solver
 
 
-def build_fixed_target_second_preimage_query(
+def build_fixed_target_alternate_preimage_query(
     known_preimage: Sequence[int],
     schedule: Sequence[int],
     rounds: int,
     timeout_ms: int | None = None,
-) -> FixedTargetSecondPreimageQuery:
+) -> FixedTargetAlternatePreimageQuery:
     """Build the exact 32-bit QF_BV query for another preimage of a known target.
 
     The known preimage is checked through the Python reference first. The solver
@@ -260,7 +260,7 @@ def build_fixed_target_second_preimage_query(
     )
     formula = solver.to_smt2()
 
-    return FixedTargetSecondPreimageQuery(
+    return FixedTargetAlternatePreimageQuery(
         rounds=rounds,
         schedule=W,
         known_preimage=known,
@@ -273,9 +273,9 @@ def build_fixed_target_second_preimage_query(
     )
 
 
-def solve_fixed_target_second_preimage(
-    query: FixedTargetSecondPreimageQuery,
-) -> FixedTargetSecondPreimageResult:
+def solve_fixed_target_alternate_preimage(
+    query: FixedTargetAlternatePreimageQuery,
+) -> FixedTargetAlternatePreimageResult:
     """Run a fixed-target search and retain SAT/UNSAT/UNKNOWN without promotion."""
     # Capture the exact formula after any caller-added constraints.
     executed_formula = query.solver.to_smt2()
@@ -283,12 +283,12 @@ def solve_fixed_target_second_preimage(
     result = query.solver.check()
 
     if result == z3.unknown:
-        return FixedTargetSecondPreimageResult(
+        return FixedTargetAlternatePreimageResult(
             status="UNKNOWN",
             rounds=query.rounds,
             target=query.target,
             known_preimage=query.known_preimage,
-            second_preimage=None,
+            alternate_preimage=None,
             reason_unknown=query.solver.reason_unknown(),
             formula_smt2=executed_formula,
             formula_sha256=executed_formula_sha256,
@@ -296,12 +296,12 @@ def solve_fixed_target_second_preimage(
         )
 
     if result == z3.unsat:
-        return FixedTargetSecondPreimageResult(
-            status="NO_SECOND_PREIMAGE_FOR_TARGET",
+        return FixedTargetAlternatePreimageResult(
+            status="NO_ALTERNATE_PREIMAGE_FOR_TARGET",
             rounds=query.rounds,
             target=query.target,
             known_preimage=query.known_preimage,
-            second_preimage=None,
+            alternate_preimage=None,
             reason_unknown=None,
             formula_smt2=executed_formula,
             formula_sha256=executed_formula_sha256,
@@ -323,15 +323,15 @@ def solve_fixed_target_second_preimage(
     python_values = compress_r(witness, query.schedule, query.rounds)
     if symbolic_values != query.target or python_values != query.target:
         raise BitVectorModelContractError(
-            "second-preimage witness failed symbolic/Python forward verification"
+            "alternate-preimage witness failed symbolic/Python forward verification"
         )
 
-    return FixedTargetSecondPreimageResult(
-        status="SECOND_PREIMAGE_FOUND",
+    return FixedTargetAlternatePreimageResult(
+        status="ALTERNATE_PREIMAGE_FOUND",
         rounds=query.rounds,
         target=query.target,
         known_preimage=query.known_preimage,
-        second_preimage=witness,
+        alternate_preimage=witness,
         reason_unknown=None,
         formula_smt2=executed_formula,
             formula_sha256=executed_formula_sha256,
