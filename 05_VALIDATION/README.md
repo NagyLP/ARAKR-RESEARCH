@@ -201,3 +201,11 @@ The full preimage sets matched the exhaustive oracle for observations (0), (1), 
 - The same run's r=3 T3 differential query also returned UNKNOWN/timeout at 60 seconds; no r=3 collision witness was produced. Formula archive: [#16653129589](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343/artifacts/16653129589).
 - CPU Actions [#49060351320](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351320) passed Linux/GCC and Windows/MSVC build/smoke jobs.
 - Workflow success records successful execution and upload, not a mathematical proof. CL-007 remains OPEN_NOT_PROVEN; independent review remains pending.
+
+
+## Latest post-PR #115 master push rerun
+
+- Python [#49061454241](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241) SUCCESS (164 tests; BitVec audit; 10k-per-depth elimination stress; pytest groups 47/14/12/6); CPU [#49061453961](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061453961) SUCCESS (Linux/GCC + Windows/MSVC).
+- r=3 T3 query UNKNOWN/timeout 60,012.554 ms; full unrestricted 64-round query UNKNOWN/timeout 64,371.706 ms, `complete_domain_query=true`, formula SHA `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
+- Global 64r archive #16653882382 ZIP SHA `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`; downloaded hash and formula digest matched. ISR01 #16653408637 ZIP SHA `f6f6c49183694b9a64e322a4bd6fbb96c96acaec13dfdfb812bbfee5fff9a657`; 8/8 manifest-listed files and 192 trace records.
+- UNKNOWN remains inconclusive; CL-007 is OPEN_NOT_PROVEN.
