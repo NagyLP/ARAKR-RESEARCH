@@ -8,11 +8,11 @@ import z3
 
 import cl007_multirc_probe as python_ref
 from cl007_bitvector import (
-    FixedTargetSecondPreimageQuery,
-    build_fixed_target_second_preimage_query,
+    FixedTargetAlternatePreimageQuery,
+    build_fixed_target_alternate_preimage_query,
     compress_bv,
     evaluate_compress_bv,
-    solve_fixed_target_second_preimage,
+    solve_fixed_target_alternate_preimage,
     verify_collision_pair,
     verify_forward_equivalence,
 )
@@ -54,9 +54,9 @@ class CL007BitVectorTests(unittest.TestCase):
         )
         self.assertEqual(output, ce["C"])
 
-    def test_fixed_target_query_accepts_known_r1_second_preimage(self):
+    def test_fixed_target_query_accepts_known_r1_alternate_preimage(self):
         ce = python_ref.COUNTEREXAMPLE_R1
-        query = build_fixed_target_second_preimage_query(
+        query = build_fixed_target_alternate_preimage_query(
             ce["H1"], self.schedule, rounds=1, timeout_ms=10000
         )
         self.assertEqual(query.target, ce["C"])
@@ -66,9 +66,9 @@ class CL007BitVectorTests(unittest.TestCase):
                 for i in range(8)
             ]
         )
-        result = solve_fixed_target_second_preimage(query)
-        self.assertEqual(result.status, "SECOND_PREIMAGE_FOUND")
-        self.assertEqual(result.second_preimage, ce["H2"])
+        result = solve_fixed_target_alternate_preimage(query)
+        self.assertEqual(result.status, "ALTERNATE_PREIMAGE_FOUND")
+        self.assertEqual(result.alternate_preimage, ce["H2"])
         self.assertEqual(result.target, ce["C"])
         self.assertEqual(len(result.formula_sha256), 64)
         self.assertEqual(
@@ -76,9 +76,9 @@ class CL007BitVectorTests(unittest.TestCase):
             hashlib.sha256(query.solver.to_smt2().encode("utf-8")).hexdigest(),
         )
 
-    def test_fixed_target_query_accepts_known_r2_second_preimage(self):
+    def test_fixed_target_query_accepts_known_r2_alternate_preimage(self):
         ce = python_ref.COUNTEREXAMPLE_R2
-        query = build_fixed_target_second_preimage_query(
+        query = build_fixed_target_alternate_preimage_query(
             ce["H1"], self.schedule, rounds=2, timeout_ms=10000
         )
         self.assertEqual(query.target, ce["C"])
@@ -88,14 +88,14 @@ class CL007BitVectorTests(unittest.TestCase):
                 for i in range(8)
             ]
         )
-        result = solve_fixed_target_second_preimage(query)
-        self.assertEqual(result.status, "SECOND_PREIMAGE_FOUND")
-        self.assertEqual(result.second_preimage, ce["H2"])
+        result = solve_fixed_target_alternate_preimage(query)
+        self.assertEqual(result.status, "ALTERNATE_PREIMAGE_FOUND")
+        self.assertEqual(result.alternate_preimage, ce["H2"])
         self.assertEqual(result.target, ce["C"])
 
     def test_fixed_target_query_rejects_wrong_state_arity(self):
         with self.assertRaisesRegex(ValueError, "exactly eight words"):
-            build_fixed_target_second_preimage_query(
+            build_fixed_target_alternate_preimage_query(
                 (1, 2, 3), self.schedule, rounds=1
             )
 
@@ -103,7 +103,7 @@ class CL007BitVectorTests(unittest.TestCase):
         fake_solver = Mock()
         fake_solver.check.return_value = z3.unknown
         fake_solver.reason_unknown.return_value = "timeout"
-        query = FixedTargetSecondPreimageQuery(
+        query = FixedTargetAlternatePreimageQuery(
             rounds=1,
             schedule=tuple(self.schedule),
             known_preimage=(0,) * 8,
@@ -114,10 +114,10 @@ class CL007BitVectorTests(unittest.TestCase):
             formula_sha256="0" * 64,
             solver_version="test-version",
         )
-        result = solve_fixed_target_second_preimage(query)
+        result = solve_fixed_target_alternate_preimage(query)
         self.assertEqual(result.status, "UNKNOWN")
         self.assertEqual(result.reason_unknown, "timeout")
-        self.assertIsNone(result.second_preimage)
+        self.assertIsNone(result.alternate_preimage)
 
     def test_round_count_and_expression_width_are_validated(self):
         with self.assertRaisesRegex(ValueError, r"\[1, 64\]"):
