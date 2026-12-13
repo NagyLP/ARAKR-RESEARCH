@@ -63,6 +63,7 @@
 | #97 | Exact exhaustive finite-state preimage-fiber reference backend, Z3xZ3 model and 13 tests | `39d64349b8908f541fa2722efe681e308b56b48e` | MERGED (SQUASH) |
 | #98 | Record finite-fiber PR/master CI evidence and roadmap update | `d8a2edf4d56d87c38c43658b47267385e8652d3c` | MERGED (SQUASH) |
 | #99 | Mandatory negative-results rule and Z3 finite-integer toy adapter | `4f7f2e9e8ed2adf628fcd26d21867abea60f4213` | MERGED; CI DEPENDENCY FAILURE RECORDED |
+| #100 | Pin Z3 dependency, run solver demo in CI, synchronize rule and adapter status | `0b4f6bdc129f71ac23aa05570b72eed33ba77130` | MERGED; PR/MASTER CI PASS |
 | #100 | Pin Z3 dependency, execute solver demo in CI, synchronize rule and adapter documentation | `0b4f6bdc129f71ac23aa05570b72eed33ba77130` | MERGED; PR AND MASTER CI PASS |
 
 ## Current research status
@@ -579,7 +580,7 @@ stabilization (R2) remain open. No phase lock changed.
 - Post-merge master CPU #49044682938 SUCCESS (Linux and Windows/MSVC).
 - Post-merge ISR01 artifact #16646850945, 15,753 bytes; GitHub digest sha256:5e40e2b1cdba96cc90fd6708b031ad7034a005f708dacfc3c6072a7c7a05c859; expires 2027-03-13.
 - Current open PR count at verification: zero.
-- ARAKR-PROP-IDENT-001 remains PROPOSED / NOT IMPLEMENTED; no phase was opened and no solver/API exists.
+- ARAKR-PROP-IDENT-001 is an experimental prototype: exhaustive reference and finite-integer Z3 toy adapter implemented; PR/master CI pass. Independent review remains pending; no CL-007 bit-vector backend yet.
 - CL-031 remains OPEN; full CL-007 remains OPEN_NOT_PROVEN; independent mathematical review remains pending.
 
 
