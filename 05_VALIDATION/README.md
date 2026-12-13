@@ -251,3 +251,18 @@ The process mathematics and immutable-lineage/data-leakage invariants are specif
 - **Artifact:** [#16692358980](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49152680714/artifacts/16692358980), 111,689 bytes; ZIP SHA-256 2e6147ae76182a589d14c53478191d8e7d3a3f4f3399670d951840a1c6e776f4. ZIP and formula hashes were downloaded/recomputed locally and match GitHub plus manifest/JSON.
 - **Workflow validation:** 187 unittest tests PASS; BitVec model audit PASS; 10k-per-depth r=1,2,3 elimination audit PASS; focused pytest groups 47/14/12/6 PASS; CPU build/smoke PASS.
 - **Interpretation:** timeout is INCONCLUSIVE, not UNSAT. The additional four minutes of solver budget did not resolve the fixed-schedule query. CL-007 remains OPEN_NOT_PROVEN; independent mathematical review remains pending.
+
+## CL-007 unified preimage-fiber architecture — R1 (Kapitány authorization, 2026-12-13)
+
+Implementation and validation paths on the dedicated research branch:
+
+- 04_IMPLEMENTATIONS/Python/solver_result.py — shared ZERO / UNIQUE / MULTIPLE / UNKNOWN target-fiber contract and BIJECTIVE / NON_BIJECTIVE / UNKNOWN global contract.
+- 04_IMPLEMENTATIONS/Python/cl007_fixed_point_tracker.py — computes H*_r = P_r^-1(0), verifies forward equations, tracks r=0..64 and compares schedules.
+- 04_IMPLEMENTATIONS/Python/cl007_structure_analyzer.py — first- and higher-order Boolean finite differences, sparse one-bit influence rows, and distinct modular/XOR differences.
+- 04_IMPLEMENTATIONS/Python/cl007_bijectivity_search.py — same-target direct and midpoint query comparison, fixed-point fiber search, r=3 fiber adapter and complete global-query adapter.
+- 04_IMPLEMENTATIONS/Python/cl007_r3_residual_search.py — exact BitVec(32) reconstruction of G3 and a 96-symbolic-bit query excluding one known root.
+- Tests: test_solver_result.py, test_cl007_fixed_point_tracker.py, test_cl007_structure_analyzer.py, test_cl007_bijectivity_search.py, test_cl007_r3_residual_search.py.
+
+The r=3 experiment is preregistered in CL007_R3_FIXED_TARGET_FIBER_PREREGISTRATION_R1.md. Its target is C3(0) under the padded-abc schedule prefix. SAT would prove a second preimage for that target; UNSAT would prove uniqueness only for that target; UNKNOWN remains inconclusive. This does not resolve global r=3 injectivity.
+
+The two-way midpoint formulation is exact but no speedup is presumed. Local finite differences are structural diagnostics, not a proof of injectivity. Fixed-point uniqueness is not compression injectivity. Existing r=64 5-minute UNKNOWN result remains unchanged until a separately justified strategy is tested.

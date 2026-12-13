@@ -129,3 +129,17 @@ CI validates structural completeness and traceability. It cannot determine wheth
 ## 7. Relationship to existing phase locks
 
 This lifecycle is a governance rule only. It does not open SHA-03, authorize ARAKR training, create/activate agents or accept the final architecture. MASTER-R1 authority and all existing phase locks remain in force.
+
+## 8. Pattern-derived solver restrictions
+
+A pattern discovered in data, traces, state differences or solver models is initially an observation, not an automatically valid formula constraint. Before any new pattern narrows a search domain, create a separately identifiable mathematical claim and record:
+- the exact function and complete domain/codomain;
+- arithmetic, parameter and schedule conventions;
+- whether the claim is necessary, sufficient or an equivalence;
+- the full derivation and implication direction;
+- counterexample/boundary checks and an independent implementation check where applicable;
+- review status and known limitations.
+
+Only a proven necessary condition may be used to exclude candidates from a complete search in its declared scope. A sufficient condition may guide witness construction but cannot be treated as necessary. Sample agreement and solver outcomes do not replace this proof gate. A new pattern that fails the gate may be retained as a diagnostic or hypothesis, but it must not constrain the accepted solver domain.
+
+This authorization adds a research-method rule only. It does not change phase locks or final-architecture authority.

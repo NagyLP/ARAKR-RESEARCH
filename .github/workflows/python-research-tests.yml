@@ -124,3 +124,28 @@ jobs:
           path: build/isr01-genesis-trace/
           if-no-files-found: error
           retention-days: 90
+
+      - name: Run preregistered CL-007 r=3 fixed-target 96-bit fiber query
+        if: >-
+          github.event_name == 'push' &&
+          github.ref == 'refs/heads/research/cl007-unified-fiber-bijectivity-r1' &&
+          startsWith(github.event.head_commit.message, '[ARAKR-CL007-R3-FIBER]')
+        env:
+          PYTHONPATH: 04_IMPLEMENTATIONS/Python
+        run: >-
+          python 04_IMPLEMENTATIONS/Python/cl007_r3_residual_demo.py
+          --timeout-ms 60000
+          --output-dir build/cl007-r3-fixed-target-fiber
+          --source-revision "$GITHUB_SHA"
+
+      - name: Upload preregistered CL-007 r=3 fixed-target fiber archive
+        if: >-
+          github.event_name == 'push' &&
+          github.ref == 'refs/heads/research/cl007-unified-fiber-bijectivity-r1' &&
+          startsWith(github.event.head_commit.message, '[ARAKR-CL007-R3-FIBER]')
+        uses: actions/upload-artifact@v4
+        with:
+          name: cl007-r3-fixed-target-fiber-${{ github.sha }}
+          path: build/cl007-r3-fixed-target-fiber/
+          if-no-files-found: error
+          retention-days: 90

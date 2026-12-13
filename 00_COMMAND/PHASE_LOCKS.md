@@ -97,3 +97,11 @@ This is a documentation/governance rule, not a phase-opening authorization. It d
 - Research phase opening/closure: reserved to Kapitány.
 
 The rule requires complete file paths, exact commits, commands, workflow IDs and logs/checksums. It separately classifies SCIENTIFIC_RESULT, TECHNICAL_FAILURE, INCONCLUSIVE and NOT_A_RESULT. A solver UNKNOWN or missing dependency must not be re-labelled as a scientific conclusion.
+
+## Scoped CL-007 development authorization — 2026-12-13
+
+**Exact Kapitány authorization:** the user explicitly approved implementation and documentation of (1) a common solver result contract; (2) a fixed-point tracker; (3) a differential structure analyzer; (4) a two-way bijectivity/fiber search; (5) the r=3 96-bit reduced residual-fiber query; (6) continued r=64 global investigation; (7) complete preimage-fiber and mathematical-invariant tracking; and (8) documentation. The user also explicitly approved the project-wide gate that every new pattern-derived solver restriction must first be justified as a separate mathematical claim before it can narrow a search domain.
+
+**Execution boundary:** permitted CL-007 research, mathematical modelling, implementation, tests, preregistration and archival work on a dedicated branch. No direct master write; PR review and merge remain separate.
+
+**Unchanged locks:** SHA-03 remains LOCKED; ARAKR training remains LOCKED; no new agent profile is created and no agent is activated by this authorization; research-phase opening/closure and final architecture acceptance remain reserved to Kapitány. The scoped work does not imply any of those permissions.

@@ -858,3 +858,14 @@ stabilization (R2) remain open. No phase lock changed.
 - **Post-merge verification:** master CPU #49154829496 SUCCESS; master Python #49154829423 SUCCESS. A separate push-triggered branch rerun #49154400895 was still running at this synchronization; it is not the primary recorded experiment and is not substituted for run #49152680714.
 - **Scientific classification:** INCONCLUSIVE_SOLVER_QUERY; CL-007 remains OPEN_NOT_PROVEN. This result is for one fixed schedule only and is not a SHA-256/SHA-256d digest collision, preimage or practical security break.
 - **Phase locks:** SHA-03 LOCKED; ARAKR training LOCKED; no agents activated; final architecture acceptance NOT GRANTED.
+
+## 2026-12-13 — Kapitány-authorized CL-007 unified preimage-fiber development
+
+- **Master base at task start:** `fdb5193cb374c444fd8ca3683c11d1fb7648965e`; latest master Python workflow #49159685755 completed SUCCESS.
+- **Dedicated branch:** `research/cl007-unified-fiber-bijectivity-r1`, created from that exact master commit.
+- **Authorized components:** shared solver-result/status architecture; fixed-point tracker; differential structure analyzer; forward/reverse and midpoint bijectivity/fiber search; r=3 96-bit reduced residual-fiber search; continued r=64 global investigation; full preimage-fiber/invariant tracking; documentation.
+- **Methodological gate:** all new pattern-derived solver restrictions must first be established as separate mathematical claims, including exact scope and necessary/sufficient direction, before use to narrow a solver domain. This is now recorded in the mandatory discipline/lifecycle documentation.
+- **New r=3 experiment:** preregistered fixed-target fiber search for C3(H0) with H0=(0)^8 and the padded-abc schedule prefix. The candidate parameter domain is 96 bits. SAT would provide a target-specific alternate preimage; UNSAT would prove uniqueness only for that target; UNKNOWN remains inconclusive. Run/artifact values are NOT_RECORDED before the Actions execution.
+- **Important interpretation limits:** fixed-point uniqueness is not compression injectivity; a sequence of fixed points across round depths is a family for different maps, not an orbit of one map; Boolean finite differences are local diagnostics, not a global injectivity proof; midpoint formulation is exact but no speedup is assumed.
+- **Phase locks unchanged:** SHA-03 LOCKED; ARAKR training LOCKED; no agent creation/activation; final architecture acceptance reserved to Kapitány.
+- **Evidence status:** source/tests/preregistration are on the development branch. CI result, exact branch commit SHA, run IDs and artifact digests must be recorded only after observed.

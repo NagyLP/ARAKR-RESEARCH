@@ -1077,3 +1077,14 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **Post-merge verification at this synchronization:** CPU master run #49154829496 SUCCESS; master Python run #49154829423 still running. A separate push-triggered repeat #49154400895 was also running; it is not substituted for the primary preregistered run.
 - **Result classification:** INCONCLUSIVE_SOLVER_QUERY; the archive contains seven inconclusive solver-query records and two bounded NR-01 mathematical counterexamples. CL-007 remains OPEN_NOT_PROVEN.
 - **Phase locks:** SHA-03 LOCKED; ARAKR training LOCKED; no agents activated; final architecture acceptance NOT GRANTED.
+
+## 2026-12-13 — Kapitány authorization: CL-007 unified preimage-fiber and bijectivity development
+
+- **Exact instruction:** Kapitány authorized adding the project-wide methodological rule that every new pattern-derived solver restriction must first be justified as a separate mathematical claim before it can narrow a search. Kapitány authorized integration of a common solver result contract, fixed-point tracker, differential structure analyzer, two-way bijectivity/fiber search, r=3 96-bit reduced residual-fiber query, continued r=64 global investigation, tracking of complete preimage fibers and mathematical invariants, and documentation.
+- **Scope:** CL-007 fixed-schedule free-start SHA-256 compression research. This instruction does not authorize SHA-03, ARAKR training, new agent creation/activation, phase opening/closure or final architecture acceptance.
+- **Repository state at branch creation:** master `fdb5193cb374c444fd8ca3683c11d1fb7648965e`; latest master Python run #49159685755 SUCCESS. No open PRs were present.
+- **Branch:** `research/cl007-unified-fiber-bijectivity-r1`, created from the exact master SHA above. No direct master write.
+- **New implementations:** shared solver-result contract; fixed-point tracker; Boolean/higher-order differential structure analyzer; direct/midpoint/fiber orchestration; exact r=3 96-bit reduced residual target query and archive runner.
+- **r=3 experiment preregistration:** `05_VALIDATION/CL007_R3_FIXED_TARGET_FIBER_PREREGISTRATION_R1.md`; fixed target `C3(0; padded-abc prefix)`, 96 symbolic candidate bits, Z3 timeout 60000 ms. No outcome is assumed. The experiment is triggered only by a matching branch push with the explicit commit marker.
+- **Pattern restriction gate:** inserted into the mandatory discipline and evidence-continuity rules. New constraints require a separate proof with direction-of-implication and review status before solver use.
+- **Evidence status at this entry:** implementations and unit tests are added on the branch; branch CI and the preregistered r=3 solver run are not yet observed. Exact commit SHA, run IDs and artifact hashes are NOT_RECORDED until the GitHub responses are available.

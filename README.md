@@ -6,8 +6,8 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Current master snapshot after PR #124:** `0151f55c979198f5098db796d43a0dcebf289d7f` (2026-12-13). PR #124 archives the preregistered five-minute CL-007 full 64-round solver test and its INCONCLUSIVE result.  
-**Last source-bearing revision:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; global fixed-schedule 64-round model, runner, tests, preregistration and CI execution).  
+**Master snapshot at start of the CL-007 unified-fiber work:** `fdb5193cb374c444fd8ca3683c11d1fb7648965e` (PR #126; 2026-12-13). The master Python workflow #49159685755 completed SUCCESS before this branch was created. PR #124's five-minute CL-007 64-round query remains archived as UNKNOWN/timeout.  
+**Prior master source-bearing revision:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; global fixed-schedule 64-round model, runner, tests, preregistration and CI execution). The unified-fiber implementation is being developed separately on `research/cl007-unified-fiber-bijectivity-r1`.  
 **PR #122 — lifecycle governance validation:** Research discipline [#49150532040](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532040), Python [#49150532072](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532072), CPU [#49150532102](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532102), SHA-02 CBlockHeader [#49150532047](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532047), SHA-02 Core reference [#49150532100](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532100), TupleHash [#49150532084](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532084) — all SUCCESS on PR #122. Post-merge master Python/CPU runs #49151336830 and #49151336868 were queued at this snapshot; no post-merge result is asserted here.
 
 
@@ -480,3 +480,22 @@ training remain LOCKED.
 - **Archive:** canonical negative-results register now has seven INCONCLUSIVE solver-query records and two bounded NR-01 results. The five-minute run is classified as INCONCLUSIVE_SOLVER_QUERY; the Evidence Graph has separate test, run and artifact nodes.
 - **Post-merge verification:** master CPU workflow #49154829496 SUCCESS; master Python workflow #49154829423 SUCCESS. A separate push-triggered repeat on the experiment branch (#49154400895) was still running when this note was synchronized; it is not substituted for the primary registered five-minute run #49152680714.
 - **Interpretation:** fixed padded-abc schedule only; no universal SHA-256 injectivity result, SHA-256/SHA-256d digest collision, preimage or practical security break. Independent mathematical review remains pending.
+
+## 14. CL-007 unified preimage-fiber and bijectivity architecture — authorized 2026-12-13
+
+Kapitány authorized a coherent CL-007 implementation cycle covering a common solver result contract, fixed-point tracking, differential structure analysis, forward/reverse fixed-target search, r=3 reduced residual-fiber work, continued r=64 global analysis and documentation.
+
+The development branch is based on master `fdb5193cb374c444fd8ca3683c11d1fb7648965e`. Implementations are kept modular:
+- `04_IMPLEMENTATIONS/Python/solver_result.py` — target-fiber and global bijectivity classifications, with UNKNOWN kept distinct from ZERO/UNIQUE.
+- `04_IMPLEMENTATIONS/Python/cl007_fixed_point_tracker.py` — unique fixed-point construction/verification by round depth and schedule perturbation.
+- `04_IMPLEMENTATIONS/Python/cl007_structure_analyzer.py` — exact Boolean finite differences, higher-order bit interactions and sparse influence profiles.
+- `04_IMPLEMENTATIONS/Python/cl007_bijectivity_search.py` — shared forward collision, reverse fiber and midpoint search results.
+- `04_IMPLEMENTATIONS/Python/cl007_r3_residual_search.py` — 96-bit per-target r=3 residual map query; result scope is one fixed target, not global r=3 injectivity.
+
+The first new r=3 confirmatory query is preregistered against the zero chaining state and the first three words of the canonical padded-abc schedule. Its exact source revision, solver result, formula digest and artifact digest are to be added only after the dedicated GitHub Actions execution returns. No result is assumed at this snapshot.
+
+A project-wide gate has been added: a newly observed pattern cannot narrow a solver domain until it has been recorded and justified as a separate mathematical claim, with necessary/sufficient direction and review limits explicit.
+
+The existing full 64-round unrestricted two-state query is retained unchanged as the global baseline. Its latest five-minute result remains UNKNOWN/timeout. The new tools do not claim a solution or a runtime speedup.
+
+Phase locks remain unchanged: SHA-03 LOCKED; ARAKR training LOCKED; no agents activated; final architecture acceptance not granted. This scoped implementation is not an accepted final architecture.

@@ -112,3 +112,11 @@ The workflow .github/workflows/research-discipline.yml checks the PR title, bran
 - Source-bearing CL-007 implementation baseline: fba7bb38c50394d6760ba5377a8fc0558107deca.
 - PR history #114–#119 includes stacked documentation integration and stale/superseded branches; see 00_COMMAND/COMMAND_LOG.md.
 - CL-007 remains OPEN_NOT_PROVEN; SHA-03 and ARAKR training remain LOCKED.
+
+## 6. Pattern-derived solver restriction gate — Kapitány authorization 2026-12-13
+
+Every new pattern proposed as a solver restriction must first be stated and assessed as a separate mathematical claim before it is allowed to reduce a search domain. The record must declare the exact map, domain, codomain, arithmetic, fixed parameters, assumptions, and whether the statement is necessary or sufficient. It must include a derivation/proof, direction of implication, appropriate boundary or counterexample checks, implementation-equivalence tests, review status and explicit limitations.
+
+A necessary constraint may enter a solver formula only after its necessity is justified for every solution in the declared scope. An observed sample pattern, empirical frequency, regression pass, solver timeout or heuristic is not a universal proof. A sufficient condition must not be misused as a necessary condition. Existing T1-T5/T3 claims retain their recorded review status; this gate does not retroactively grant independent review.
+
+This rule is project-wide. It does not unlock SHA-03 or ARAKR training, activate agents, open a reserved phase or accept a final architecture.
