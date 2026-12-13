@@ -10,8 +10,8 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD after PR #110: `86de7e20cd5323a086f5aa6daa9d2471b33f4968` (documentation-only merge; 5/5 PR checks and post-merge master Python/CPU CI PASS).
-- Last source-bearing revision: `841a6e8cda7b53cd9124cbfa03a4710252d2c49a` (PR #109; PR #110 changed documentation only). Latest master runtime verification is PR #110 merge commit `86de7e20cd5323a086f5aa6daa9d2471b33f4968`: Python #49056726171 and CPU #49056726160 both SUCCESS.
+- Master HEAD after PR #114: `fba7bb38c50394d6760ba5377a8fc0558107deca` (source-bearing PR merge; post-merge Python #49060351343 and CPU #49060351320 SUCCESS).
+- Last source-bearing revision: `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; adds the global fixed-schedule 64-round solver, runner, tests and preregistration). Latest master runtime verification: Python #49060351343 and CPU #49060351320 both SUCCESS.
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -74,6 +74,7 @@
 | #107 | Clarify Bitcoin ECDLP two-sided search/MITM limits; synchronize CL-007 master evidence | `05a03e30e725105a004455b7eda314a08effef91` | MERGED; documentation only |
 | #109 | Normalize CL-007 T3 collision-difference sign convention (`Delta = H2 - H1`) | `841a6e8cda7b53cd9124cbfa03a4710252d2c49a` | MERGED; PR/master CI PASS |
 | #110 | Synchronize project state, README and CL-007 final master evidence | `86de7e20cd5323a086f5aa6daa9d2471b33f4968` | MERGED; 5/5 PR CI + post-merge master Python/CPU CI PASS; documentation only |
+| #114 | Complete fixed-schedule 64-round global two-state query: solver module, runner, tests, preregistration and CI artifact | `fba7bb38c50394d6760ba5377a8fc0558107deca` | MERGED; PR checks PASS; post-merge Python/CPU CI PASS; 64-round result UNKNOWN/timeout, archived |
 
 ## Current research status
 
@@ -90,7 +91,7 @@
 | ISR01 fixed 64-round working-state schedule | COMPOSITION OF BIJECTIONS; bidirectional tests PASS; independent proof review pending |
 | SHA-256 compression bijectivity in initial chaining state | OPEN / NOT PROVEN (CL-007); feed-forward operand depends on the initial state |
 | CL-007 exact 32-bit BitVec forward model | IMPLEMENTED; post-PR #109 master CI PASS (159/159 unittest tests); BitVec audit PASS; r=1/r=2/r=3 elimination stress PASS at 10,000 samples per depth; independent review pending |
-| CL-007 differential / bidirectional engine | IMPLEMENTED; r=1/r=2 free-start, fixed padded-abc schedule witnesses passed independent Python-round and Z3 BitVec forward checks; two distinct r=2 witness pairs archived; direct and midpoint fixed-target controls UNKNOWN at 10 s, not UNSAT; r=3 collision search and 64-round injectivity query remain unrun; independent mathematical review pending |
+| CL-007 differential / bidirectional engine | IMPLEMENTED; r=1/r=2 free-start, fixed padded-abc schedule witnesses passed independent Python-round and Z3 BitVec forward checks; two distinct r=2 witness pairs archived; direct and midpoint fixed-target controls UNKNOWN at 10 s; r=3 T3 differential query executed but UNKNOWN/timeout at 60 s; complete fixed-schedule 64-round two-state query executed but UNKNOWN/timeout at 60 s; independent mathematical review pending |
 | Bitcoin ECDLP two-sided-search boundary | DOCUMENTED / ANALYSIS ONLY; generic 256-bit prime-order ECDLP remains ~2^128 group operations; BSGS has ~2^128 storage, Pollard rho low memory; no private-key recovery implementation or result |
 | Finite-state preimage-fiber + Z3 toy solver adapter | IMPLEMENTED; PR/master CI PASS, 138/138 tests; exact complete fibers for four observations match exhaustive reference; independent review pending |
 | ISR01-1.0 trace bundle | IMPLEMENTED; 4 local tests PASS; Actions run #47929012416 generated and uploaded 192-record ISR01 artifact; PR #66 explicitly runs pytest-style scalar tests |
@@ -713,3 +714,21 @@ stabilization (R2) remain open. No phase lock changed.
 - **CL-007 artifact:** [#16651881906](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347/artifacts/16651881906), 13 entries; ZIP SHA-256 `8329ccf530d4ae7b01bc6e9a62d20b284e8af0a5afd3d4dfe965e1c8ddb41932` matched GitHub and all six SMT-LIB hashes matched their JSON `formula_sha256`. Manifest source revision: `841a6e8cda7b53cd9124cbfa03a4710252d2c49a`.
 - **ISR01 artifact:** [#16651279198](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347/artifacts/16651279198), 10 entries; ZIP SHA-256 `f9d30d7415c1249082b8a0ec5e7f15b928f3034f833b9c2773cee9bd042bab8e` matched GitHub. All nine manifest-listed member hashes matched locally; three compression traces contain 64 records each (192 total). Manifest source revision: `841a6e8cda7b53cd9124cbfa03a4710252d2c49a`.
 - **Open gates unchanged:** independent review of T1–T5 and differential/midpoint semantics remains pending; no r=3 collision search or 64-round injectivity query executed; SHA-03 and ARAKR training remain LOCKED; no agents activated; canonical negative-results archive unchanged.
+
+
+## 2026-12-13 — PR #114 merged: CL-007 complete fixed-schedule 64-round query
+
+- **Master HEAD:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114). The PR adds `cl007_global_injectivity.py`, `cl007_64r_injectivity_demo.py`, `test_cl007_global_injectivity.py`, the preregistration and CI run/archive steps.
+- **Python master Actions:** [#49060351343](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343) SUCCESS; 164 unittest tests passed; the dedicated 64-round query and artifact-upload steps succeeded.
+- **64-round result:** `UNKNOWN`, `reason_unknown=timeout`, Z3 5.5.0, configured timeout 60,000 ms, elapsed 65,063.122 ms, `complete_domain_query=true`. No collision witness and no injectivity proof. CL-007 remains OPEN_NOT_PROVEN.
+- **64-round archive:** [artifact #16653129787](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343/artifacts/16653129787), 111,688 bytes; ZIP digest `26d8774024587b30e0cd79243b96afa919b5c0c0bcc30382a88158a9a1920a16` independently recomputed. SMT-LIB formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa` independently recomputed and matched JSON/manifest.
+- **Related r=3 query:** T3 differential query returned UNKNOWN/timeout after 60,013.627 ms; no collision witness. Seven-formula artifact [#16653129589](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343/artifacts/16653129589).
+- **CPU master Actions:** [#49060351320](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351320) SUCCESS on Linux/GCC and Windows/MSVC build/smoke jobs.
+- **Interpretation:** CI success verifies execution and archiving only. UNKNOWN is inconclusive, not UNSAT. This fixed padded-abc schedule query does not establish a result for all schedules or SHA-256 message/digest security. Independent mathematical review remains pending; SHA-03 and ARAKR training remain LOCKED.
+
+## 2026-12-13 — CL-007 runner cleanup rationale and restoration
+
+- At baseline commit `5a9a436bce90296d31306d3716ae8685cdb03d95`, the demo `cl007_64r_injectivity_demo.py` and its test file were present, but `04_IMPLEMENTATIONS/Python/cl007_global_injectivity.py` was absent. Both files imported that missing module; the demo/test pair was therefore incomplete and could not run from that master snapshot.
+- Commits `72fbace183f43265d3c62579fae4e30fe90aea22` and `59cb7411ea1fa54a59100ce26ef29098a24a48da` removed the orphaned test and demo files to restore a coherent baseline. This was an implementation/dependency cleanup, **not** a mathematical disproof, solver result, or rejection of the research question.
+- The complete feature was subsequently added through PR #114, with the missing solver module, corrected test fixture, demo runner, preregistration, CI execution and archived result. The demo file is present on current master again.
+- Communication correction: the cleanup commit message did not explain the missing dependency; the technical reason is now recorded here. No scientific claim follows from the deletion itself.
