@@ -238,3 +238,16 @@ Adat → Mintázat → Modell → Teszt → Kritika → Új Mintázat (újraért
 - Each material claim and model version must link to the central graph in 11_EVIDENCE_GRAPH/. CI checks graph CSV integrity and, when research artifacts change, validates the referenced preregistration and graph-node IDs.
 
 The process mathematics and immutable-lineage/data-leakage invariants are specified in ../00_COMMAND/RESEARCH_LIFECYCLE_EVIDENCE_CONTINUITY_R1.md. CI completeness is a structural check; it does not certify scientific validity or independent review.
+
+
+## CL-007 full 64-round global two-state query — 5-minute timeout repeat
+
+- **Preregistration:** CL007_64R_GLOBAL_QUERY_5MIN_PREREGISTRATION_R1.md; experiment ID ARAKR-CL007-64R-GLOBAL-5MIN-20261213.
+- **Execution report:** CL007_64R_GLOBAL_QUERY_5MIN_EXECUTION_REPORT_R1.md.
+- **Run:** Python research test suite [#49152680714](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49152680714), job #151202939496; source revision 1ea525d3ffd3a69255bc821737410bd9ebaf7aa8. The Python workflow and CPU build/smoke workflow #49152680707 both SUCCESS.
+- **Frozen model:** 64 rounds; one full padded-abc schedule; 512 unconstrained symbolic bits (H1 and unrestricted nonzero Delta); no T3 restriction. Only the Z3 timeout changed from 60,000 to 300,000 ms.
+- **Result:** UNKNOWN / reason_unknown=timeout; elapsed_ms=304267.892; timeout_ms=300000; complete_domain_query=true; Z3 5.5.0. No SAT witness and no UNSAT proof.
+- **Formula identity:** 719,331-byte SMT-LIB; SHA-256 c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa. It is byte-identical by digest to the 60-second baseline formula.
+- **Artifact:** [#16692358980](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49152680714/artifacts/16692358980), 111,689 bytes; ZIP SHA-256 2e6147ae76182a589d14c53478191d8e7d3a3f4f3399670d951840a1c6e776f4. ZIP and formula hashes were downloaded/recomputed locally and match GitHub plus manifest/JSON.
+- **Workflow validation:** 187 unittest tests PASS; BitVec model audit PASS; 10k-per-depth r=1,2,3 elimination audit PASS; focused pytest groups 47/14/12/6 PASS; CPU build/smoke PASS.
+- **Interpretation:** timeout is INCONCLUSIVE, not UNSAT. The additional four minutes of solver budget did not resolve the fixed-schedule query. CL-007 remains OPEN_NOT_PROVEN; independent mathematical review remains pending.
