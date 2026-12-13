@@ -11,7 +11,8 @@
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
 - Master HEAD after PR #115: `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a` (documentation-only merge; PR #115 five checks PASS).
-- Last source-bearing and runtime-verified revision: `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; global fixed-schedule 64-round solver, runner, tests and preregistration). Master Python #49060351343 and CPU #49060351320 both SUCCESS; PR #115 changes documentation only.
+- Last source-bearing revision: `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; global fixed-schedule 64-round solver, runner, tests and preregistration).
+- Post-PR #115 master push verification: Python #49061454241 SUCCESS (164 unittest tests; BitVec audit, bounded r=1/r=2/r=3 and full 64r query, 10k elimination stress, targeted pytest groups 47/14/12/6, ISR01 archive); CPU #49061453961 SUCCESS (Linux/GCC and Windows/MSVC).
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -77,7 +78,7 @@
 | #111 | Separate PR #110 master HEAD from last source-bearing revision | `195770f54d53203fc32765becdd97d612eb0b0c6` | MERGED; PR/MASTER CI PASS; documentation only |
 | #112 | Preregister and execute r=3 T3-constrained differential query; internal T1–T5 re-derivation | `9f0418146d72d7f92c582b21d6cd8f5152e607fc` | MERGED; r=3 UNKNOWN/timeout in PR and master runs |
 | #114 | Complete fixed-schedule 64-round global two-state query: solver module, runner, tests, preregistration and CI artifact | `fba7bb38c50394d6760ba5377a8fc0558107deca` | MERGED; PR checks PASS; post-merge Python/CPU CI PASS; 64-round result UNKNOWN/timeout, archived |
-| #115 | Record PR #114 CL-007 64-round query outcome, execution report and archive integrity | `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a` | MERGED; 5/5 PR CI PASS; documentation only |
+| #115 | Record PR #114 CL-007 64-round query outcome, execution report and archive integrity | `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a` | MERGED; 5/5 PR CI + post-merge master Python/CPU PASS; documentation only |
 
 ## Current research status
 
@@ -752,4 +753,6 @@ stabilization (R2) remain open. No phase lock changed.
 - **PR #115:** [Docs: record PR114 CL007 64-round query outcome](https://github.com/NagyLP/ARAKR-RESEARCH/pull/115), squash merge commit `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a`; five PR checks SUCCESS.
 - **Current master HEAD:** `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a` (documentation-only). Last source-bearing commit remains PR #114 `fba7bb38c50394d6760ba5377a8fc0558107deca`.
 - **Scope:** updates PROJECT_STATE, README, COMMAND_LOG, validation index and 64-round execution report; no source or solver formula change.
-- **Master post-PR #115 push validation:** Python #49061454241 was still running when this record was prepared; CPU master #49061453961 SUCCESS. Do not mark the Python push run successful until its final status is observed.
+- **Post-merge master push CI:** Python [#49061454241](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241) SUCCESS, 164 unittest tests; CPU [#49061453961](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061453961) SUCCESS (Linux/GCC and Windows/MSVC).
+- **Post-merge query outcomes:** r=3 T3 query UNKNOWN/timeout 60,012.554 ms, formula SHA `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80`; full unrestricted 64-round query UNKNOWN/timeout 64,371.706 ms with `complete_domain_query=true`, formula SHA `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
+- **Post-merge artefacts:** differential #16654266142 ZIP SHA `991ad7e3410b578f45f035d5d0d67268e79e8c60763d2ae0db89ff9a73532196`; global 64r #16653882382 ZIP SHA `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`; ISR01 #16653408637 ZIP SHA `f6f6c49183694b9a64e322a4bd6fbb96c96acaec13dfdfb812bbfee5fff9a657`. All three downloaded ZIP digests matched GitHub; the 64r formula hash matched JSON/manifest; ISR01 9/9 manifest entries and sizes matched; differential archive has 7 formula/result pairs.
