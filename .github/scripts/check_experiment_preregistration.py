@@ -84,11 +84,11 @@ def is_experiment_change(path: str) -> bool:
 
 def _field_value(document: str, label: str) -> str | None:
     pattern = re.compile(
-        rf"(?im)^[ \\t]*(?:[-*][ \\t]*)?\\*\\*{re.escape(label)}:\\*\\*[ \\t]*(.*?)[ \\t]*$"
+        rf"(?im)^[ \t]*(?:[-*][ \t]*)?\*\*{re.escape(label)}:\*\*[ \t]*(.*?)[ \t]*$"
     )
     match = pattern.search(document)
     if match:
-        return match.group(1).strip()
+    plain = re.compile(rf"(?im)^[ \t]*(?:[-*][ \t]*)?{re.escape(label)}:[ \t]*(.*?)[ \t]*$")
     plain = re.compile(rf"(?im)^[ \\t]*(?:[-*][ \\t]*)?{re.escape(label)}:[ \\t]*(.*?)[ \\t]*$")
     match = plain.search(document)
     return match.group(1).strip() if match else None
