@@ -931,3 +931,20 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - At commit `5a9a436bce90296d31306d3716ae8685cdb03d95`, `cl007_64r_injectivity_demo.py` and its accompanying test existed but both imported `cl007_global_injectivity.py`, which was absent from that master tree. The pair was consequently an incomplete, non-runnable implementation unit at that revision.
 - Commits `72fbace183f43265d3c62579fae4e30fe90aea22` and `59cb7411ea1fa54a59100ce26ef29098a24a48da` removed the orphaned test and demo as a dependency cleanup to restore a coherent baseline. The commit subjects did not explain this dependency reason; no mathematical rejection or experimental conclusion was intended or established by those deletions.
 - PR #114 later restored the complete feature, including the missing solver module and corrected regression tests. Current master contains the runner again. See `05_VALIDATION/CL007_64R_GLOBAL_QUERY_EXECUTION_REPORT_R1.md`.
+
+
+## 2026-12-13 — PR #112 r=3 T3 query execution and follow-up
+
+- **PR #112:** [Research: execute preregistered r=3 T3 collision query](https://github.com/NagyLP/ARAKR-RESEARCH/pull/112), merge `9f0418146d72d7f92c582b21d6cd8f5152e607fc`.
+- PR #112 head Python #49058242006: UNKNOWN/timeout 60,008.455 ms; post-merge master #49058607156: UNKNOWN/timeout 60,011.828 ms.
+- PR #114 head Python #49059829595: UNKNOWN/timeout 60,175.362 ms, formula SHA `3313f92113876b19c1fbf2cf7eb758a06fe27be3b823c07897bd7036541c4108`; post-merge master Python #49060351343: UNKNOWN/timeout 60,013.627 ms, formula SHA `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80`.
+- No r=3 collision witness and no UNSAT result. The query's UNKNOWN status remains INCONCLUSIVE.
+- T1–T5 internal re-derivation is recorded in `CL007_XO_MATHEMATICAL_REREDERIVATION_R1.md`; it is not third-party review.
+
+## 2026-12-13 — PR #115 MERGED; documentation sync after PR #114
+
+- **PR:** [#115 — Docs: record PR114 CL007 64-round query outcome](https://github.com/NagyLP/ARAKR-RESEARCH/pull/115).
+- **Merge commit / master HEAD:** `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a`; base/source commit `fba7bb38c50394d6760ba5377a8fc0558107deca`.
+- **PR checks:** Python #49061055044, CPU #49061055070, SHA-02 #49061055028, CBlockHeader #49061055035 and TupleHash #49061055067 — all SUCCESS.
+- **Scope:** documentation-only; no code, solver formula or research result changed. Source-bearing revision remains PR #114.
+- **Post-merge push checks at time of record:** CPU #49061453961 SUCCESS; Python #49061454241 still IN_PROGRESS, so its result is not yet asserted.
