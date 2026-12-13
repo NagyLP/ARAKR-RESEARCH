@@ -3,7 +3,7 @@
 **Proposal ID:** ARAKR-PROP-IDENT-001  
 **Revision:** R1  
 **Date:** 2026-12-13 (Europe/Budapest)  
-**Status:** EXPERIMENTAL PROTOTYPE — EXHAUSTIVE REFERENCE AND Z3 FINITE-INTEGER TOY ADAPTER IMPLEMENTED; CI VALIDATION PENDING; CL-007 BIT-VECTOR BACKEND NOT IMPLEMENTED  
+**Status:** EXPERIMENTAL PROTOTYPE — EXHAUSTIVE REFERENCE + Z3 FINITE-INTEGER TOY ADAPTER IMPLEMENTED; PR AND MASTER CI PASS; INDEPENDENT REVIEW PENDING; CL-007 BIT-VECTOR BACKEND NOT IMPLEMENTED  
 **Research basis:** CL-007 elimination/residual-map results and the general question of partial state recovery under information loss.  
 **Governance:** This document does not open a research phase, create an agent, authorize training, or accept a final architecture. Kapitány retains those decisions.
 
@@ -257,28 +257,30 @@ A report is incomplete unless it records the exact source commit, model/domain a
 
 Before coding the CL-007 backend:
 
-1. **COMPLETED — reference model:** implement an explicit finite-domain enumerator and toy maps with injective, many-to-one, no-preimage, and coordinate-ambiguous / derived-property-unique cases. See `05_VALIDATION/FINITE_STATE_FIBER_REFERENCE_MODEL_R1.md`.
-2. **COMPLETED — exhaustive classifications:** test UNIQUE, AMBIGUOUS and INCONSISTENT against complete fibers. The exhaustive backend does not return UNKNOWN because it never truncates or times out; UNKNOWN remains required for future incomplete solver executions.
-3. **NEXT — solver equivalence:** implement a solver adapter for the same toy maps and compare feasibility, complete preimages, property classifications and collision witnesses against the exhaustive reference.
-4. Encode the existing CL-007 r=1 and r=2 counterexamples as fixed-target ambiguity witnesses.
-5. For r=3, run a fixed-target two-solution query only after formula equivalence with the Python implementation is established.
-6. Recompress every SAT witness with an independent forward implementation.
-7. Preserve UNSAT/UNKNOWN distinction and do not claim a proof from a timeout.
-8. Keep CL-031 OPEN and full CL-007 OPEN_NOT_PROVEN until a genuine collision witness or global proof is independently checked.
+1. **COMPLETED — reference model:** explicit finite-domain enumerator and toy maps with injective, many-to-one, no-preimage, and coordinate-ambiguous / derived-property-unique cases. See 05_VALIDATION/FINITE_STATE_FIBER_REFERENCE_MODEL_R1.md.
+2. **COMPLETED — exhaustive classifications:** UNIQUE, AMBIGUOUS and INCONSISTENT verified against complete fibers. The exhaustive backend does not return UNKNOWN because it does not truncate or time out.
+3. **COMPLETED — Z3 toy adapter:** bounded integer-domain model enumeration, property ambiguity and global injectivity queries implemented.
+4. **COMPLETED — solver/exhaustive comparison:** PR #100 and post-merge master CI passed 138/138 tests. All complete Z3 fibers for observations 0,1,2 and empty-fiber observation 9 matched the exhaustive reference. See 05_VALIDATION/FINITE_FIBER_Z3_ADAPTER_R1.md.
+5. **NEXT — independent review:** review Python/Z3 symbolic equivalence, SAT witness checking, formula semantics and provenance.
+6. Implement CL-007 SHA-256 compression rounds using exact 32-bit bit-vector operations; compare the symbolic forward map against the Python reference on fixed vectors and deterministic test states.
+7. Encode the existing CL-007 r=1 and r=2 fixed-target collision witnesses as bit-vector constraints. Require SAT and forward verification of returned states.
+8. Only after the bit-vector forward model passes equivalence checks, run the r=3 fixed-target two-solution query. Preserve SAT/UNSAT/UNKNOWN and never treat timeout as proof.
+9. Keep CL-031 OPEN and full CL-007 OPEN_NOT_PROVEN until a genuine collision witness or global proof is independently checked.
 
 ## 10. Current evidence and non-claims
 
-- The r=1,2,3 reconstruction wrapper is implemented.
-- The 10,000-sample-per-depth stress audit passes on master.
-- These tests establish tested implementation consistency, not a full characterization of every solution fiber.
-- The current CI has not executed a solver-based identifiability classification.
-- No solver has established per-word uniqueness for a target.
-- No r=3 collision is established.
+- The r=1,2,3 Python reconstruction wrapper is implemented.
+- The 10,000-sample-per-depth CL-007 reconstruction stress audit passes on master.
+- The exhaustive finite-state reference backend and Z3 integer toy adapter are implemented; PR and master CI both passed.
+- The Z3 adapter is not a SHA-256 bit-vector encoding.
+- The toy-map comparison covers a nine-state domain only. It does not characterize any CL-007 solution fiber.
+- The toy solver classifies a and b as AMBIGUOUS and their modular sum as UNIQUE for observation 1; the toy map is NONINJECTIVE with a verified witness.
+- No per-word uniqueness classification has been established for a CL-007 SHA-256 target.
+- No r=3 SHA-256 compression collision is established.
 - No global injectivity result for the full 64-round compression map is established.
 
-**Status:** EXPERIMENTAL PROTOTYPE — EXHAUSTIVE FINITE-DOMAIN REFERENCE BACKEND IMPLEMENTED; SMT / CL-007 BACKEND NOT IMPLEMENTED.  
-**Next gate:** independent mathematical review of the CL-007 fiber parameterization, followed by solver-to-exhaustive equivalence on the toy models before any SHA-256 bit-vector backend.
-
+**Status:** EXPERIMENTAL PROTOTYPE — EXHAUSTIVE REFERENCE + Z3 FINITE-INTEGER TOY ADAPTER IMPLEMENTED; PR AND MASTER CI PASS; INDEPENDENT REVIEW PENDING; CL-007 BIT-VECTOR BACKEND NOT IMPLEMENTED.  
+**Next gate:** independent review followed by an exact CL-007 bit-vector forward model. The r=1/r=2 collision witnesses are initial encoding-equivalence tests; the r=3 fixed-target query follows only after that gate.
 
 ## 11. Implementation update — finite reference backend
 
@@ -310,6 +312,24 @@ It additionally implements:
 - Python recomputation of every returned witness;
 - SMT-LIB query text and SHA-256 formula digest in result metadata.
 
-**Theory boundary:** this adapter uses Z3 integer arithmetic for the Z3 toy model over Z3 x Z3. It is not a bit-vector model of SHA-256 and is not evidence for CL-007. The next solver gate is a clean PR/master CI execution and independent review of the Python/symbolic correspondence. Only after that gate should CL-007 r=1/r=2 witness queries and the r=3 32-bit bit-vector formula be implemented.
+**Theory boundary:** this adapter uses Z3 integer arithmetic for the Z3 toy model over Z3 x Z3. It is not a bit-vector model of SHA-256 and is not evidence for CL-007. Corrected PR and master CI each passed 138/138 unittest tests and all four full fibers matched the exhaustive reference. Independent review of the Python/symbolic correspondence is still pending. The next technical stage is the exact CL-007 32-bit bit-vector model, with the r=1/r=2 collision witnesses used as initial formula-equivalence tests before attempting r=3.
 
-**Preserved execution issue:** PR #99 Python Actions run #49048724111 failed before executing any solver query because the CI environment did not install the new Z3 dependency (ModuleNotFoundError: No module named z3). This is classified as TECHNICAL_FAILURE, not a scientific negative result. The source and test are retained; the workflow correction pins z3-solver==5.5.0.0. Revalidation is pending.
+**Preserved execution issue:** PR #99 Python Actions run #49048724111 failed before executing any solver query because the CI environment did not install the new Z3 dependency (ModuleNotFoundError: No module named z3). This is classified as TECHNICAL_FAILURE, not a scientific negative result. The source and test are retained. The corrected workflow pins z3-solver==5.5.0.0; PR #100 run #49049104264 and post-merge master run #49049108921 subsequently passed.
+
+
+## 13. Corrected CI execution — exact toy-model equivalence PASS
+
+PR #100 was merged at 0b4f6bdc129f71ac23aa05570b72eed33ba77130. The corrected dependency and demonstration step were executed on both the PR head and resulting master:
+
+- PR Python Actions #49049104264: 138 tests, 0.735 s, OK.
+- Post-merge master Python Actions #49049108921: 138 tests, 0.829 s, OK.
+- All 12 tests in 05_VALIDATION/test_finite_fiber_z3.py passed in both runs.
+- The demo compared the complete Z3 fibers with the exhaustive reference for four observations. All four comparisons returned MATCH; three targets had three preimages each; target 9 had no preimage.
+- For target 1, the solver classified a and b as AMBIGUOUS and (a+b) mod 3 as UNIQUE.
+- Global injectivity of the toy map was classified NONINJECTIVE, with the forward-verified witness ((1,1),(2,0)).
+
+PR CPU #49049104245, post-merge master CPU #49049108847, PR SHA-02 #49049104205, PR CBlockHeader #49049104222 and PR TupleHash #49049104253 all passed.
+
+The full run evidence, complete preimage sets, solver statuses, formula SHA-256 values and reproducible commands are recorded in 05_VALIDATION/FINITE_FIBER_Z3_ADAPTER_R1.md.
+
+This validates the Z3 adapter against the exhaustive reference only for the declared finite integer toy models. Independent review remains pending. It is not evidence about the SHA-256 compression function, CL-007 r=3, or 64-round injectivity.

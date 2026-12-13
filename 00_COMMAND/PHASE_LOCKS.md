@@ -83,3 +83,17 @@ PR #61 adds and verifies a test-only native readback of Bitcoin Core v27.0's int
 ## PR #61 merge reconfirmation — 2026-12-07
 
 PR #61 merged at `7a5d7df7f710898b56000cf084efbde30723f9c1`. Its test-only Core C1 instrumentation and audit updates do not open a new research phase. SHA-03 and ARAKR training remain LOCKED; final architecture acceptance remains reserved to the Kapitány. The Copilot review profile was requested in two waves, but no active agent session or independent review is claimed.
+
+
+## Mandatory negative-results archive rule — 2026-12-13
+
+Kapitány explicitly directed that the existing 10_RESEARCH_NEGATIVES/ archive become mandatory and project-wide. The single canonical rule is 00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md; the single canonical archive remains 10_RESEARCH_NEGATIVES/. No duplicate archive, parallel register or substitute template may be created.
+
+This is a documentation/governance rule, not a phase-opening authorization. It does not change:
+- SHA-03: LOCKED.
+- ARAKR training: LOCKED.
+- New agent profile creation: LOCKED / NOT AUTHORIZED.
+- Final architecture acceptance: reserved to Kapitány.
+- Research phase opening/closure: reserved to Kapitány.
+
+The rule requires complete file paths, exact commits, commands, workflow IDs and logs/checksums. It separately classifies SCIENTIFIC_RESULT, TECHNICAL_FAILURE, INCONCLUSIVE and NOT_A_RESULT. A solver UNKNOWN or missing dependency must not be re-labelled as a scientific conclusion.
