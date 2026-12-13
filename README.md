@@ -318,6 +318,8 @@ Research specification: `09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_
 
 **Controls:** direct fixed-target and bidirectional midpoint queries returned UNKNOWN/timeouts at 10 s; this is not UNSAT. The midpoint identity is exact, but no meet-in-the-middle speedup is claimed. No r=3 search or 64-round injectivity query was run. These are reduced-round free-start compression collisions, not SHA-256 message/digest collisions. Independent mathematical review remains pending.
 
+Post-merge master verification: [Python Actions #49054641895](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895) passed 159 tests, BitVec audit and 10k r=1/r=2/r=3 stress; CPU [#49054641750](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641750) passed Linux/GCC and Windows/MSVC. The master run also found a second distinct r=2 T3 collision pair; full record and artifact integrity are in `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md` and [artifact #16650694181](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895/artifacts/16650694181).
+
 Bitcoin terminology correction: `02_CRYPTOGRAPHY/BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md` separates address decoding, hash-preimage questions, secp256k1 ECDLP and the Poincare theorem.
 
 New research specification: `09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
