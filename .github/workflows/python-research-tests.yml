@@ -39,6 +39,11 @@ jobs:
           PYTHONPATH: 04_IMPLEMENTATIONS/Python
         run: python 04_IMPLEMENTATIONS/Python/finite_fiber_z3_demo.py
 
+      - name: Run CL-007 32-bit bit-vector forward-model verification
+        env:
+          PYTHONPATH: 04_IMPLEMENTATIONS/Python
+        run: python 04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py
+
       - name: Run extended CL-007 elimination stress audit (10,000 per round depth)
         env:
           PYTHONPATH: 04_IMPLEMENTATIONS/Python
