@@ -6,7 +6,7 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Master base for PR #106:** `2602d362fe20e23ce280e2bbccd69a78c7f04ae6` (PR #105 merge commit; PR #106 archives the post-merge CL-007 witness and artifact verification).
+**Master snapshot after PR #106:** `fbc742ae1221d38ef6884c1e68219ab39ac4ab68` (merged documentation/evidence update; post-merge master Python and CPU CI PASS).
 
 
 ## 1. Purpose
@@ -301,10 +301,10 @@ The negative-results policy and empty register are in `10_RESEARCH_NEGATIVES/`; 
 
 
 
-**Latest master verification (PR #95):** master Python [#49044682475](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044682475) and CPU [#49044682938](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044682938) both SUCCESS on `b97d40a563cde27a4633c0679fc507d0765bb321`. The Python run reports 113 unittest tests and the 10k-per-depth CL-007 audit PASS at r=1,2,3. ISR01 artifact #16646850945 is recorded in PROJECT_STATE.
+**Latest master verification (PR #106 post-merge):** Python [#49055583380](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380) and CPU [#49055582962](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055582962) both SUCCESS on `fbc742ae1221d38ef6884c1e68219ab39ac4ab68`. Python: 159 unittest tests; CL-007 BitVec and 10k-per-depth r=1,2,3 elimination audits PASS; pytest modules: scalar-tensor 47, GI dimensional 14, CL-007 one-round 12, two-round 6 PASS. ISR01 192-round trace artifact [#16650764720](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380/artifacts/16650764720) RESULT=PASS. The CL-007 formula archive [#16651900289](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380/artifacts/16651900289) has a locally verified ZIP digest and six formula hashes matched to JSON.
 
 
-## CL-007 differential and bidirectional research — r=1/r=2 differential witnesses EXECUTED; PR #104 MERGED
+## CL-007 differential and bidirectional research — r=1/r=2 witnesses EXECUTED; PR #104 implementation and PR #106 evidence MERGED
 
 Research specification: `09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
 
@@ -318,6 +318,6 @@ Research specification: `09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_
 
 **Controls:** direct fixed-target and bidirectional midpoint queries returned UNKNOWN/timeouts at 10 s; this is not UNSAT. The midpoint identity is exact, but no meet-in-the-middle speedup is claimed. No r=3 search or 64-round injectivity query was run. These are reduced-round free-start compression collisions, not SHA-256 message/digest collisions. Independent mathematical review remains pending.
 
-Post-merge master verification: [Python Actions #49054641895](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895) passed 159 tests, BitVec audit and 10k r=1/r=2/r=3 stress; CPU [#49054641750](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641750) passed Linux/GCC and Windows/MSVC. The master run also found a second distinct r=2 T3 collision pair; full record and artifact integrity are in `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md` and [artifact #16650694181](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895/artifacts/16650694181).
+Post-merge master run [#49054641895](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895) found the additional distinct r=2 T3 collision pair; both pairs passed independent Python-round and Z3 BitVec checks. The subsequent PR #106 merge is master commit `fbc742ae1221d38ef6884c1e68219ab39ac4ab68`: latest master Python [#49055583380](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380) (159 tests, BitVec audit and 10k stress PASS) and CPU [#49055582962](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055582962) both SUCCESS. The latest master formula artifact [#16651900289](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380/artifacts/16651900289) has 13 entries; its ZIP digest and all six SMT-LIB formula hashes were independently checked. Full vectors and evidence: `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`.
 
 Bitcoin terminology correction: `02_CRYPTOGRAPHY/BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md` separates address decoding, hash-preimage questions, secp256k1 ECDLP and the Poincare theorem.
