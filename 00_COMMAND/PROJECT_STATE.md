@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master baseline for this update after PR #99: `4f7f2e9e8ed2adf628fcd26d21867abea60f4213` (verified 2026-12-13 Europe/Budapest).
+- Master baseline for this update after PR #100: `0b4f6bdc129f71ac23aa05570b72eed33ba77130` (verified 2026-12-13 Europe/Budapest).
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -63,6 +63,7 @@
 | #97 | Exact exhaustive finite-state preimage-fiber reference backend, Z3xZ3 model and 13 tests | `39d64349b8908f541fa2722efe681e308b56b48e` | MERGED (SQUASH) |
 | #98 | Record finite-fiber PR/master CI evidence and roadmap update | `d8a2edf4d56d87c38c43658b47267385e8652d3c` | MERGED (SQUASH) |
 | #99 | Mandatory negative-results rule and Z3 finite-integer toy adapter | `4f7f2e9e8ed2adf628fcd26d21867abea60f4213` | MERGED; CI DEPENDENCY FAILURE RECORDED |
+| #100 | Pin Z3 dependency, execute solver demo in CI, synchronize rule and adapter documentation | `0b4f6bdc129f71ac23aa05570b72eed33ba77130` | MERGED; PR AND MASTER CI PASS |
 
 ## Current research status
 
@@ -78,6 +79,7 @@
 | ISR01 single SHA-256 round inversion | DERIVATION SPECIFIED; 9 local tests PASS; independent proof review pending |
 | ISR01 fixed 64-round working-state schedule | COMPOSITION OF BIJECTIONS; bidirectional tests PASS; independent proof review pending |
 | SHA-256 compression bijectivity in initial chaining state | OPEN / NOT PROVEN (CL-007); feed-forward operand depends on the initial state |
+| Finite-state preimage-fiber + Z3 toy solver adapter | IMPLEMENTED; PR/master CI PASS, 138/138 tests; exact complete fibers for four observations match exhaustive reference; independent review pending |
 | ISR01-1.0 trace bundle | IMPLEMENTED; 4 local tests PASS; Actions run #47929012416 generated and uploaded 192-record ISR01 artifact; PR #66 explicitly runs pytest-style scalar tests |
 | Scalar-tensor numerical probe from PR #63 | BLOCKED: explicit pytest run #47929456813 and master run #47930512450 each report 6 passed / 1 failed (seeded runaway to Inf); Issue #67 open; no source/model correction authorized |
 | Original GI recurrence transcription | RECORDED from MASTER-R1 |
@@ -595,3 +597,25 @@ stabilization (R2) remain open. No phase lock changed.
 - **Correction under PR #100:** pin z3-solver==5.5.0.0 and execute the adapter demo explicitly in .github/workflows/python-research-tests.yml. CI validation pending; do not mark the adapter EXECUTED_PASS before PR and post-merge master runs pass.
 - **Scope:** Z3 adapter uses finite bounded integer arithmetic for toy models; it is not the CL-007 32-bit bit-vector backend. No r=3 collision or 64-round injectivity result is claimed.
 - **Governance:** SHA-03 and ARAKR training remain LOCKED; no research phase opened; no new agent created/activated; final architecture not accepted.
+
+
+## 2026-12-13 — PR #100 corrected Z3 validation and post-merge master result
+
+- **PR #100:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/100.
+- **PR #100 merge commit / resulting master HEAD:** 0b4f6bdc129f71ac23aa05570b72eed33ba77130.
+- **PR head tested:** 9e28e7174f017a931cbaf848cea67c0dfe50c808.
+- **Python CI PR run:** [#49049104264](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49049104264) — SUCCESS; 138 tests in 0.735 s, OK.
+- **Python CI post-merge master run:** [#49049108921](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49049108921) — SUCCESS; 138 tests in 0.829 s, OK.
+- **Z3 dependency:** z3-solver==5.5.0.0, installed from the pinned workflow requirement under CPython 3.13.18.
+- **Z3 demo:** executed and passed on both PR and master. For observations 0,1,2, all three returned preimages matched the complete exhaustive reference; observation 9 returned the empty fiber as UNSAT. Every enumeration terminated completely.
+- **Property results for observation 1:** a=AMBIGUOUS; b=AMBIGUOUS; (a+b) mod 3=UNIQUE. Solver witnesses were recomputed through the Python forward function.
+- **Toy global injectivity:** NONINJECTIVE; solver witness ((1,1),(2,0)) maps to output 2. This applies only to F(a,b)=(a+b) mod 3 on Z3 x Z3, not SHA-256.
+- **Formula SHA-256:** y=0 4ca8d7fe76e1a87fd88b2e6bb97e8c6e4128f90a671825a36907f606e17dbcdc; y=1 f4a71f8467fab4b650d293db22849952e0b00b8eaab9aa0911aa743ab784f893; y=2 71e0f97c56099cc6514d45812c9bcc818fd314e6a184fa5cecac848892648016; y=9 4e9633738f94c731e1d80224f57d4637582f2f7329b84968b46c17e11670d726.
+- **Property ambiguity formula SHA-256:** a a17d1c632454779c09a11406b2f107921d9279916b17bc4d0756aa982f654381; b a9941e77bd1ca9b96c537b9cccc42333788e5d834b9a40777a2c23fe03b8ecf2.
+- **Toy injectivity formula SHA-256:** a2cc93f051998df8b7f0494d876dc3ad13912ae7a33aeeee2bc653d25ec9a5b0.
+- **Existing CL-007 10k audit:** r=1,2,3 all PASS in both Python runs; reconstruction 10,000/10,000, tail 10,000/10,000, residual 20,000/20,000 per depth.
+- **CPU PR run:** [#49049104245](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49049104245) — Linux/GCC and Windows/MSVC SUCCESS.
+- **CPU post-merge master run:** [#49049108847](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49049108847) — Linux/GCC and Windows/MSVC SUCCESS.
+- **Other PR checks:** SHA-02 [#49049104205](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49049104205), full CBlockHeader [#49049104222](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49049104222), TupleHash [#49049104253](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49049104253) all SUCCESS.
+- **Next gate:** independent review of the Python/Z3 integer model correspondence, then exact SHA-256 bit-vector encoding. CL-007 r=3 collision and full 64-round injectivity remain OPEN / NOT PROVEN.
+- **Earlier failure preserved:** PR #99 run #49048724111 remains TECHNICAL_FAILURE due to missing Z3 dependency; corrected PR/master runs pass. No scientific negative conclusion is drawn from the initial dependency error.
