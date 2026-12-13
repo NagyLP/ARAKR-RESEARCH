@@ -92,3 +92,8 @@ See `BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md`. Address decoding, HASH160/SH
 - The fixed padded-abc, free-start r=3 T3-constrained search was run on PR #112 and PR #114 PR/master. All results UNKNOWN/timeout at 60 s; no collision witness or UNSAT result.
 - The complete unrestricted 64-round two-state fixed-schedule query is documented in `../05_VALIDATION/CL007_64R_GLOBAL_QUERY_EXECUTION_REPORT_R1.md`; PR and master runs both UNKNOWN/timeout with `complete_domain_query=true`.
 - CL-007 remains OPEN_NOT_PROVEN. T3 is necessary, not sufficient; the 64-round result applies only to the fixed padded-abc schedule; no all-schedules, message/digest or SHA-256d collision claim follows.
+
+
+## PR #115 post-merge master rerun — CL-007 r=3 and 64-round status
+
+Post-PR #115 master Python #49061454241 and CPU #49061453961 both SUCCESS. The r=3 T3 query returned UNKNOWN/timeout at 60,012.554 ms. The full unrestricted 64-round fixed padded-abc two-state query returned UNKNOWN/timeout at 64,371.706 ms with `complete_domain_query=true` and formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`. Master 64-round archive #16653882382 ZIP SHA-256 `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`. These remain inconclusive results; fixed-schedule injectivity is OPEN_NOT_PROVEN.
