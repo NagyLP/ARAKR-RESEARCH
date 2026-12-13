@@ -1,0 +1,191 @@
+# CL-007 Differential Search Results R1
+
+**Report ID:** ARAKR-CL007-DIFF-RESULTS-R1  
+**Execution date:** 2026-12-13 (Europe/Budapest)  
+**Canonical experiment source commit:** `894ea0fb411f2291835e587d1588227844675665`  
+**Experiment branch:** `research/cl007-differential-bidirectional-r1`  
+**Canonical GitHub Actions run:** [Python research run #49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237)  
+**Solver:** Z3 5.5.0  
+**Schedule:** fixed single-block SHA-256 schedule for the padded message `abc`; fixed SHA-256 round constants K.  
+**Model:** free-start reduced-round compression `C_r(H)=H+P_r(H)`, with arbitrary 256-bit chaining states and fixed W/K.  
+**Classification:** EXECUTED POSITIVE WITNESSES + EXECUTED UNKNOWN/TIMEOUT CONTROLS + ARCHIVED SMT-LIB FORMULAE.
+
+## 1. Main result
+
+The previously implemented T3-constrained differential solver was run without pinning a known state or known difference. It returned a new witness for each of r=1 and r=2.
+
+Both pairs were checked by:
+1. the Python reference compression path in `cl007_multirc_probe.py`;
+2. a separate reduced-round compression path built from `sha256_round_inverse.forward_round`;
+3. the Z3 32-bit BitVec forward model through `cl007_bitvector.verify_collision_pair`.
+
+The experiment log explicitly reports `independent_round_impl=PASS bitvector_model=PASS` for both witnesses.
+
+These are free-start reduced-round compression collisions for the specified fixed schedule. They are not SHA-256 message/digest collisions, not Bitcoin transaction collisions, not arbitrary preimages, and not a result about the full 64-round compression map.
+
+## 1.1 Symbolic variable count
+
+Each unpinned T3 differential query declares:
+- 8 × 32-bit chaining-state words H: 256 symbolic bits;
+- 2r × 32-bit T3 difference parameters: 64r symbolic bits;
+- Delta is derived exactly from those parameters and is not declared as a second independent 256-bit vector.
+
+Therefore the declared free bit-vector widths are:
+- r=1: 256 + 64 = **320 bits**;
+- r=2: 256 + 128 = **384 bits**.
+
+These are formula variable widths, not a practical search-space estimate or a complexity bound. Solver propagation and the nonlinear bit-vector constraints determine actual runtime; the measured 27.076 ms and 3,814.985 ms must not be extrapolated as a generic attack cost.
+
+## 2. r=1 witness
+
+Solver status: `DIFFERENTIAL_COLLISION_FOUND`  
+Measured elapsed time: **30.428 ms**  
+Z3 formula SHA-256:
+
+```text
+dc1061c3b4e4bfde7d909eae9243d01320300c4b96d9d7c98b008fcf925d1a66
+```
+
+H1 (8 × 32-bit words):
+
+```text
+00380010 40d00083 5004175b 00000000
+2500ccfa 13efef03 03bf3749 00000000
+```
+
+H2:
+
+```text
+048101d4 3c86febf 544d191f fbb6fe3c
+2d00dcb9 0befdf44 0bbf4708 f7fff041
+```
+
+Delta = H2 − H1 modulo 2^32:
+
+```text
+044901c4 fbb6fe3c 044901c4 fbb6fe3c
+08000fbf f7fff041 08000fbf f7fff041
+```
+
+T3 free parameters: `d=044901c4`, `e=08000fbf`.
+
+Common compression output:
+
+```text
+c039b23a 41080093 90d417de 5004175b
+c4643d4d 38f0bbfd 17af264c 03bf3749
+```
+
+Independent round implementation: **PASS**.  
+Z3 BitVec forward recompression: **PASS**.
+
+## 3. r=2 witness
+
+Solver status: `DIFFERENTIAL_COLLISION_FOUND`  
+Measured elapsed time: **4,084.922 ms**  
+Z3 formula SHA-256:
+
+```text
+bf3f9dbd4682bd6c39243b3dab3bc0a04471e02946db363212a2cb48c7eabbea
+```
+
+H1:
+
+```text
+01494557 4b5c3218 6a0e8807 2c1692a1
+7a052068 4e28c036 57d80038 ec17fee0
+```
+
+H2:
+
+```text
+41554597 94944668 2a0287c7 e2de7e51
+418c00a9 6f5b3036 90511ff7 cae58ee0
+```
+
+Delta = H2 − H1 modulo 2^32:
+
+```text
+400c0040 49381450 bff3ffc0 b6c7ebb0
+c786e041 21327000 38791fbf decd9000
+```
+
+T3 free parameters: `a=400c0040`, `b=49381450`, `e=c786e041`, `f=21327000`.
+
+Common compression output:
+
+```text
+5b610792 f4fb2b89 6b57cd5e 7772c4b9
+5abfc54c 08934517 d1dd20a0 3a40bf16
+```
+
+Independent round implementation: **PASS**.  
+Z3 BitVec forward recompression: **PASS**.
+
+## 4. Direct-target and bidirectional controls
+
+The direct fixed-target alternate-preimage query and the bidirectional midpoint query were each given a 10,000 ms solver timeout.
+
+| Query | Status | Elapsed | Formula SHA-256 |
+|---|---|---:|---|
+| Direct fixed target, r=1 | UNKNOWN / timeout | 10,002.236 ms | `0c15f6f172b2bcd61efacfafb4912b1fd40a6ebaffaa8ef5b3e08995a6b484b7` |
+| Bidirectional midpoint m=0, r=1 | UNKNOWN / timeout | 10,002.450 ms | `5992d3aee5bea20d6b42ac767f40f171aabd4e8cba1bb188a50d01dd086dc8a6` |
+| Direct fixed target, r=2 | UNKNOWN / timeout | 10,003.896 ms | `503cdbdce4eb61a07573a8ae200b34a37e43701076bb31fa668d35a58bf7bf66` |
+| Bidirectional midpoint m=1, r=2 | UNKNOWN / timeout | 10,015.388 ms | `1c9ee08fe2d46081adfcb4e68b20f0bf21301d32fddb6ce323124f62610b95a1` |
+
+Every timeout remains UNKNOWN. No timeout is interpreted as UNSAT or as evidence that an alternate preimage does not exist.
+
+The midpoint formula is exact but is not a proven meet-in-the-middle speedup. The same unknown chaining state appears on both sides. The results above do not establish that the bidirectional encoding is faster than the direct encoding.
+
+## 4.1 Downloaded artifact integrity check
+
+The Actions artifact ZIP was downloaded and inspected in the research runtime:
+- ZIP: `cl007-differential-results-16650448326.zip`.
+- Entries: **13** — six `.smt2` formulas, six per-query `.json` records and one `manifest.json`.
+- Manifest schema: `ARAKR-CL007-DIFFERENTIAL-RESULTS-R1`.
+- Manifest source revision: `894ea0fb411f2291835e587d1588227844675665`.
+- Manifest: 64 schedule words and 64 SHA-256 round constants recorded.
+- All six archived formula files were re-hashed locally; every SHA-256 matched the corresponding JSON `formula_sha256`.
+- Recomputed ZIP SHA-256: `d4dbae2dcbc0227e5741997f5095c2e142c620ccb297365818a6a424555f6afb`, matching the digest reported by GitHub Actions.
+
+This verifies the integrity and internal linkage of the downloaded experiment archive. It is an artifact-integrity check, not an independent mathematical proof of the SHA-256 model.
+
+## 5. What the result establishes
+
+For the specific fixed abc schedule:
+- the one-round free-start compression map is non-injective;
+- the two-round free-start compression map is non-injective;
+- the T3-constrained differential formulas found valid collision witnesses without pinning the known witness states;
+- both returned pairs survived independent Python-round and symbolic BitVec forward verification.
+
+The positive collision witnesses do not depend on assuming that all T3 subgroup elements are realizable; the concrete states were checked through the full eight-word forward compression map. T3 is a search-space restriction whose proof still awaits independent review.
+
+## 6. What remains open
+
+- No r=3 search was run.
+- No 64-round compression injectivity query was run.
+- No full SHA-256 digest or message collision was found.
+- No arbitrary SHA-256 preimage was recovered.
+- No claim is made about Bitcoin addresses, private keys or ECDLP.
+- Independent mathematical review of T1–T5 and the new solver encodings remains pending.
+
+The next gate is to independently review the T3 derivation and the exact SMT equations, then benchmark several midpoint splits and encodings under matched resource limits. Only after these gates should an r=3 differential query be attempted.
+
+## 7. Reproduction
+
+The canonical successful experiment, logs and exact formula archive are available at:
+- [GitHub Actions run #49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237)
+- [CL-007 differential formula archive #16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326)
+- The same run also uploaded the separate pre-existing ISR01 SHA-256d trace artifact #16650008938; it is not the CL-007 formula archive.
+
+An earlier matching witness run [#49053406522](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053406522) first recorded the independently checked r=1/r=2 pairs; the canonical run above repeated the search and archived all exact SMT-LIB formulae.
+
+The experiment command in the branch workflow is:
+
+```bash
+PYTHONPATH=04_IMPLEMENTATIONS/Python \
+  python 04_IMPLEMENTATIONS/Python/cl007_differential_demo.py \
+  --timeout-ms 10000
+```
+
+The exact source commit used by the canonical experiment is recorded at the top of this report. The later documentation commits do not alter the solver formulae or the archived result vectors.

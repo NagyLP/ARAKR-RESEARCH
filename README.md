@@ -302,3 +302,30 @@ The negative-results policy and empty register are in `10_RESEARCH_NEGATIVES/`; 
 
 
 **Latest master verification (PR #95):** master Python [#49044682475](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044682475) and CPU [#49044682938](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044682938) both SUCCESS on `b97d40a563cde27a4633c0679fc507d0765bb321`. The Python run reports 113 unittest tests and the 10k-per-depth CL-007 audit PASS at r=1,2,3. ISR01 artifact #16646850945 is recorded in PROJECT_STATE.
+
+
+## CL-007 differential and bidirectional research — r=1/r=2 differential witnesses EXECUTED; PR #104 OPEN
+
+Research specification: `09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
+
+- Exact additive difference identity: (P_r(H+\Delta)-P_r(H)=-\Delta) is equivalent to a collision of (C_r(H)=H+P_r(H)).
+- T3-constrained Z3 BitVec model and one-bit Boolean derivative diagnostic: `04_IMPLEMENTATIONS/Python/cl007_differential.py`.
+- Exact bidirectional midpoint model: `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`.
+- Experiment runner: `04_IMPLEMENTATIONS/Python/cl007_differential_demo.py`; exact SMT-LIB formulas, JSON query results and schedule manifest are uploaded as a GitHub Actions artifact.
+- Results: `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`; test protocol: `05_VALIDATION/CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`.
+
+**Executed:** the unpinned global T3 differential query found a free-start compression collision at r=1 (27.076 ms) and r=2 (3,814.985 ms) for the fixed padded-`abc` W/K schedule. Both witnesses passed the independent `sha256_round_inverse.py` round implementation and the `cl007_bitvector.py` Z3 BitVec forward model. Canonical Python Actions run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237) passed 159 tests and contains the exact six-formula archive [#16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326).
+
+**Controls:** direct fixed-target and bidirectional midpoint queries returned UNKNOWN/timeouts at 10 s; this is not UNSAT. The midpoint identity is exact, but no meet-in-the-middle speedup is claimed. No r=3 search or 64-round injectivity query was run. These are reduced-round free-start compression collisions, not SHA-256 message/digest collisions. Independent mathematical review remains pending.
+
+Bitcoin terminology correction: `02_CRYPTOGRAPHY/BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md` separates address decoding, hash-preimage questions, secp256k1 ECDLP and the Poincare theorem.
+
+New research specification: `09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
+
+- Exact additive difference identity: (P_r(H+\Delta)-P_r(H)=-\Delta) is equivalent to a collision of (C_r(H)=H+P_r(H)).
+- T3-constrained Z3 BitVec model: `04_IMPLEMENTATIONS/Python/cl007_differential.py`.
+- Exact bidirectional midpoint model: `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`.
+- New deterministic validation: `05_VALIDATION/test_cl007_differential_bidirectional.py`; execution report: `05_VALIDATION/CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`.
+- The new branch tests accept already-published r=1/r=2 witnesses with constraints pinned. This is formula acceptance, not unconstrained discovery. No r=3 search or 64-round injectivity query is claimed.
+
+Bitcoin terminology correction: `02_CRYPTOGRAPHY/BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md` separates address decoding, hash-preimage questions, secp256k1 ECDLP and the Poincare theorem.

@@ -155,3 +155,33 @@ For a fixed observation y, a property phi is uniquely recoverable exactly when p
 4. Independently validate the full 64-round formula before any 64-round global two-state injectivity query.
 
 **Non-claims:** the current run did not execute an unconstrained collision search, did not establish an r=3 collision and did not decide 64-round compression injectivity. CL-031 and full CL-007 remain OPEN / NOT PROVEN.
+
+
+## 7. CL-007 differential and bidirectional engine
+
+Proposal: `CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
+
+The work separates four exact representations:
+- additive modular difference in (Z/2^32 Z)^8, used by T3;
+- one-bit Boolean derivative D_(j,k)F(H)=F(H) XOR F(H XOR e_(j,k)), measured for both P_r and C_r;
+- general XOR/Boolean difference between two states, distinct from modular subtraction;
+- bidirectional midpoint equality for the fixed-W/K working-state permutation.
+
+The exact compression collision identity is (P_r(H+\Delta)-P_r(H)=-\Delta). The existing T3 subgroup is used as a necessary difference restriction only for r=1,2,3. An SMT SAT witness must pass full Python recompression. An UNSAT result is scoped to the exact schedule, round count and formula; UNKNOWN remains UNKNOWN.
+
+The forward/backward midpoint model is (P_{0:m}(H)=P_{m:r}^{-1}(C-H)). It is an exact formula split, not an assumed complexity improvement: both halves depend on H. Compare solver runtimes and formula sizes against the direct forward model before making any performance claim.
+
+New code:
+- `04_IMPLEMENTATIONS/Python/cl007_differential.py`
+- `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`
+
+New validation:
+- `05_VALIDATION/test_cl007_differential_bidirectional.py`
+- `05_VALIDATION/CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`
+- `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`
+
+The experiment runner archives every SMT-LIB query, JSON result, exact schedule and K constants under `build/cl007-differential-results/`, uploaded by GitHub Actions as a 90-day artifact.
+
+**Executed status:** the unpinned T3 differential solver found a free-start compression collision at r=1 (30.428 ms) and r=2 (4,084.922 ms) for the fixed padded-`abc` schedule. Both witnesses passed the independent `sha256_round_inverse.py` Python round path and the `cl007_bitvector.py` Z3 BitVec forward model. See `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md` and Actions canonical run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237); exact formula archive [#16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326).
+
+Direct fixed-target and bidirectional midpoint queries returned UNKNOWN after 10-second limits; these are not UNSAT results. The bidirectional midpoint is an exact formula split, not a proven MITM speedup. The canonical Boolean-derivative and collision-witness regression suite passed 159 tests at run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237). No r=3 search or 64-round compression injectivity query was run. Independent review of T1-T5 and the new query semantics remains pending.

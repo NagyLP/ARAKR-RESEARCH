@@ -816,3 +816,23 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **Non-claims:** no unconstrained r=1/r=2 search; no r=3 collision search; no full 64-round injectivity query. R3_COLLISION_SEARCH and 64_ROUND_INJECTIVITY_QUERY printed NOT RUN.
 - **Independent review:** PENDING. CL-031 OPEN; full CL-007 64-round compression injectivity OPEN_NOT_PROVEN.
 - **Next gate:** independent review, then unconstrained r=1/r=2 fixed-target alternate-preimage queries. Only after these gates should the r=3 fixed-target two-state query proceed.
+
+
+## 2026-12-13 — Kapitány utasítás: CL-007 differenciális és kétirányú motor
+
+- **Instruction:** Kapitány ordered the differential-state, differential solver and backward/bidirectional engine to be added to the repository and READMEs.
+- **Base master:** `e311899e13a2d9c2cc8234a02bf42f0eea0146fb`.
+- **Branch / PR:** `research/cl007-differential-bidirectional-r1`; [PR #104](https://github.com/NagyLP/ARAKR-RESEARCH/pull/104).
+- **New code:** `04_IMPLEMENTATIONS/Python/cl007_differential.py`; `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`; `04_IMPLEMENTATIONS/Python/cl007_differential_demo.py`.
+- **New mathematical specification:** `09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
+- **Bitcoin reference:** `02_CRYPTOGRAPHY/BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md`.
+- **Validation:** `05_VALIDATION/test_cl007_differential_bidirectional.py`; `05_VALIDATION/CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`; `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`.
+- **Exact differential identity:** (C_r(H+\Delta)-C_r(H)=\Delta+P_r(H+\Delta)-P_r(H)). Therefore collision is equivalent to (P_r(H+\Delta)-P_r(H)=-\Delta) modulo 2^32.
+- **Bidirectional equation:** (P_{0:m}(H)=P_{m:r}^{-1}(C-H)), exact for fixed W/K; the split is not a claimed classical MITM speedup.
+- **Unpinned search results:** r=1 collision found in 27.076 ms; r=2 in 3,814.985 ms, for the fixed padded-`abc` schedule. Formula hashes and full witnesses are in `CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`.
+- **Independent verification:** both new witnesses recompressed by `sha256_round_inverse.py` and the Z3 BitVec model in `cl007_bitvector.py`; both PASS. canonical Actions run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237); exact formula archive [#16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326).
+- **Regression:** canonical push run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237) executed 159 tests, SUCCESS; Boolean derivative, witness regression, BitVec demo and 10k elimination stress all PASS. The subsequent Boolean derivative test and exact formula artifact are included in the currently running latest-head CI.
+- **Timeouts retained:** direct target and bidirectional midpoint queries returned UNKNOWN / timeout at 10 s. This is not UNSAT.
+- **Limits:** no r=3 search; no 64-round compression injectivity query; no message/digest collision or Bitcoin key-recovery result. Independent mathematical review remains pending.
+- **Technical failure preserved:** intermediate commit f8d012... had a test NameError (MASK32 import missing); classified as a test-code technical failure, corrected in f932716... and the corrected PR CI passed. No negative archive entry was created for it.
+- **Governance:** SHA-03 and ARAKR training remain LOCKED; no agents activated; final architecture remains with Kapitány. The canonical `10_RESEARCH_NEGATIVES/` archive is unchanged.

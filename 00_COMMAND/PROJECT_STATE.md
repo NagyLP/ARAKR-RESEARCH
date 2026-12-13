@@ -647,3 +647,20 @@ stabilization (R2) remain open. No phase lock changed.
 - **Explicit non-claims:** r=3 collision search NOT RUN; 64-round injectivity query NOT RUN; no unconstrained r=1/r=2 alternate-preimage search executed; no SHA-256 message/digest collision claim.
 - **Next gate:** independent review of the Python/BitVec model, then unconstrained r=1/r=2 fixed-target queries; only after those should the r=3 fixed-target two-state query be attempted.
 - **Independent review:** PENDING. CL-031 remains OPEN; full CL-007 64-round compression injectivity remains OPEN_NOT_PROVEN.
+
+
+## 2026-12-13 — CL-007 differential and bidirectional branch
+
+- **Base master:** `e311899e13a2d9c2cc8234a02bf42f0eea0146fb`.
+- **Branch / PR:** `research/cl007-differential-bidirectional-r1`; [PR #104](https://github.com/NagyLP/ARAKR-RESEARCH/pull/104), open at the time of this update.
+- **New differential engine:** `04_IMPLEMENTATIONS/Python/cl007_differential.py`; exact one-bit Boolean derivatives for P_r and C_r, modular/XOR differences, collision identity and T3-constrained Z3 BitVec query.
+- **New bidirectional engine:** `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`; exact forward/inverse working-state rounds and fixed-target midpoint equation.
+- **Experiment runner:** `04_IMPLEMENTATIONS/Python/cl007_differential_demo.py`; 10 s limit per query, independent Python/BitVec witness checks, and exact SMT-LIB + JSON + schedule-manifest output under `build/cl007-differential-results/` for a 90-day Actions artifact.
+- **Executed result:** unpinned T3 search found r=1 and r=2 free-start compression collision witnesses under the fixed padded-`abc` schedule. r=1 30.428 ms, formula SHA-256 `dc1061c3b4e4bfde7d909eae9243d01320300c4b96d9d7c98b008fcf925d1a66`; r=2 4,084.922 ms, formula SHA-256 `bf3f9dbd4682bd6c39243b3dab3bc0a04471e02946db363212a2cb48c7eabbea`.
+- **Independent checks:** both witnesses passed a separate Python round implementation through `sha256_round_inverse.py` and the Z3 BitVec forward model in `cl007_bitvector.py`. Full words and outputs: `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`. Execution run [#49053406522](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053406522).
+- **Direct / backward controls:** direct fixed-target and bidirectional midpoint formulas returned UNKNOWN / timeout at 10 s; no UNSAT result. No speedup claim.
+- **Regression CI:** Canonical Python run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237) passed 159 tests, including the one-bit Boolean derivative and discovered-witness regression; BitVec demo and 10k r=1,2,3 stress audit passed. Exact SMT formulas archive: [#16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326).
+- **Unrun:** no r=3 search; no 64-round compression injectivity query; no SHA-256 digest/message collision.
+- **Independent review:** pending for T1-T5 and the differential/midpoint formula semantics.
+- **Bitcoin terminology:** `02_CRYPTOGRAPHY/BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md` separates address decoding, hash-preimage recovery, secp256k1 ECDLP and the Poincare theorem; classical generic ECDLP scale is approximately 2^128 group operations for a 256-bit prime-order group.
+- **Governance:** no SHA-03 opening, no ARAKR training, no agent creation/activation, no final-architecture acceptance. The canonical negative-results archive is unchanged.

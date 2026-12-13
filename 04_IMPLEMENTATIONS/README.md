@@ -35,3 +35,13 @@ This directory contains reference and experimental code. Experimental implementa
 - Do not claim execution or correctness from code inspection alone.
 - Cryptographic implementations must use standard, vetted libraries for standard algorithms; custom cryptography remains research-only.
 - Measurement analysis must preserve raw input and metadata, identify the exact run configuration, and clearly separate descriptive statistics from entropy assessment.
+
+
+## CL-007 differential and bidirectional engines
+
+- `Python/cl007_differential.py`: exact one-bit Boolean derivative for P_r and C_r, modular/XOR difference utilities, the collision identity (P_r(H+\Delta)-P_r(H)=-\Delta), T3 difference parameterization for r=1,2,3, and a Z3 32-bit differential query with Python witness recomputation.
+- `Python/cl007_bidirectional.py`: exact symbolic forward/inverse working-state rounds and fixed-target midpoint query (P_{0:m}(H)=P_{m:r}^{-1}(C-H)).
+- Both modules are experimental research code, not production cryptography. A midpoint split is a formula reformulation; no automatic MITM speedup is claimed.
+- Bounded experiment runner: `Python/cl007_differential_demo.py`; runs unpinned T3 differential searches for r=1/r=2 and direct/bidirectional fixed-target controls with a 10 s per-query timeout. It preserves UNKNOWN and cross-checks each SAT witness with an independent Python round implementation plus `cl007_bitvector.py`. It writes each executed SMT-LIB formula, JSON result, exact schedule/constants and a manifest under `build/cl007-differential-results/` for the Actions artifact.
+- Executed r=1/r=2 witnesses and formula digests: `../05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`; canonical run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237), 159 tests PASS; exact formula archive [#16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326). No r=3 search is included.
+- Regression tests: `../05_VALIDATION/test_cl007_differential_bidirectional.py`.

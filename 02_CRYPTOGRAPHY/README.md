@@ -71,3 +71,17 @@ The SHA-256 implementation and fixed-round proof use **NIST FIPS PUB 180-4**, pa
 - Reconstruction from a known preimage and its free words is not collision discovery. For a fixed target C, a collision requires two distinct free tuples with zero residual. No r=3 collision is claimed.
 - CL-031 (r>=3 non-injectivity) and CL-007 (full 64-round compression injectivity) remain OPEN / OPEN_NOT_PROVEN respectively.
 - Generic birthday estimates are heuristics, not demonstrated attack costs. No elapsed-time estimate is recorded without reproducible throughput evidence.
+
+
+## CL-007 differential and bidirectional search R1
+
+- Research specification: `../09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
+- Exact modular differential identity and T3-constrained solver: `../04_IMPLEMENTATIONS/Python/cl007_differential.py`.
+- Symbolic forward/backward midpoint engine: `../04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`.
+- Bounded experiment runner: `../04_IMPLEMENTATIONS/Python/cl007_differential_demo.py`; the Python CI workflow runs r=1/r=2 unconstrained T3 differential controls and direct/bidirectional fixed-target controls with a 10 s per-query timeout.
+- Validation: `../05_VALIDATION/test_cl007_differential_bidirectional.py` and `../05_VALIDATION/CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`.
+- Executed result: unpinned T3 differential searches found free-start r=1 and r=2 collision witnesses on the fixed padded-abc schedule. Both passed independent Python round and Z3 BitVec forward checks. Full vectors, formula hashes and controls: `../05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`; canonical experiment run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237); exact formulas/JSON/manifest artifact [#16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326). Direct fixed-target and bidirectional controls timed out (UNKNOWN). No r=3 or 64-round result is claimed; independent review remains pending.
+
+## Bitcoin ECDLP and Poincare distinction
+
+See `BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md`. Address decoding, HASH160/SHA-256 preimage recovery, secp256k1 ECDLP and the Poincare theorem are separate problems. Generic classical ECDLP work on a 256-bit prime-order group is about 2^128 elliptic-curve group operations; this is not a measured runtime.
