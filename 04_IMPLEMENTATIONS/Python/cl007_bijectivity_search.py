@@ -8,6 +8,7 @@ from cl007_bidirectional import build_bidirectional_fixed_target_alternate_preim
 from cl007_fixed_point_tracker import compute_fixed_point
 from cl007_global_injectivity import build_global_two_state_injectivity_query, solve_global_two_state_injectivity_query
 from cl007_r3_residual_search import build_r3_alternate_preimage_query, solve_r3_alternate_preimage_query
+from cl007_multirc_probe import MASK, compress_r
 from solver_result import BijectivitySummary, PreimageFiberSummary, summarize_fixed_target_result, summarize_global_pair_query
 
 @dataclass(frozen=True)
