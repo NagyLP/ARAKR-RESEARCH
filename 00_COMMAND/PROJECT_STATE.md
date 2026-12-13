@@ -657,7 +657,7 @@ stabilization (R2) remain open. No phase lock changed.
 - **New bidirectional engine:** `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`; exact forward/inverse working-state rounds and fixed-target midpoint equation.
 - **Experiment runner:** `04_IMPLEMENTATIONS/Python/cl007_differential_demo.py`; 10 s limit per query, independent Python/BitVec witness checks, and exact SMT-LIB + JSON + schedule-manifest output under `build/cl007-differential-results/` for a 90-day Actions artifact.
 - **Executed result:** unpinned T3 search found r=1 and r=2 free-start compression collision witnesses under the fixed padded-`abc` schedule. Canonical PR run: r=1 30.428 ms, formula SHA-256 `dc1061c3b4e4bfde7d909eae9243d01320300c4b96d9d7c98b008fcf925d1a66`; r=2 4,084.922 ms, formula SHA-256 `bf3f9dbd4682bd6c39243b3dab3bc0a04471e02946db363212a2cb48c7eabbea`.
-- **Independent checks:** both witnesses passed a separate Python round implementation through `sha256_round_inverse.py` and the Z3 BitVec forward model in `cl007_bitvector.py`. Full words and outputs: `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`. Execution run [#49053406522](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053406522).
+- **Independent checks:** both witnesses passed a separate Python round implementation through `sha256_round_inverse.py` and the Z3 BitVec forward model in `cl007_bitvector.py`. Full words and outputs: `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`. Canonical experiment run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237).
 - **Additional master witness:** post-merge master run #49054641895 found a second distinct r=2 collision pair in 4,805.499 ms using the same formula SHA-256 `bf3f9dbd4682bd6c39243b3dab3bc0a04471e02946db363212a2cb48c7eabbea`. Both states passed independent Python-round and BitVec forward checks. Full vectors and master artifact integrity: `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`; artifact [#16650694181](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895/artifacts/16650694181), ZIP SHA-256 `787024ab4104b6c543544d760c79559fa388d0acaae7d024bb338f29a2d32aae`.
 - **Direct / backward controls:** direct fixed-target and bidirectional midpoint formulas returned UNKNOWN / timeout at 10 s; no UNSAT result. No speedup claim.
 - **Regression CI:** Canonical Python run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237) passed 159 tests, including the one-bit Boolean derivative and discovered-witness regression; BitVec demo and 10k r=1,2,3 stress audit passed. Exact SMT formulas archive: [#16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326).
@@ -666,3 +666,12 @@ stabilization (R2) remain open. No phase lock changed.
 - **Bitcoin terminology:** `02_CRYPTOGRAPHY/BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md` separates address decoding, hash-preimage recovery, secp256k1 ECDLP and the Poincare theorem; classical generic ECDLP scale is approximately 2^128 group operations for a 256-bit prime-order group.
 - **Post-merge master CI:** Python [run #49054641895](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895) SUCCESS, 159 tests; CPU [run #49054641750](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641750) SUCCESS. BitVec audit and 10k r=1/r=2/r=3 elimination stress PASS.
 - **Governance:** no SHA-03 opening, no ARAKR training, no agent creation/activation, no final-architecture acceptance. The canonical negative-results archive is unchanged.
+
+
+## 2026-12-13 — PR #105 post-merge state synchronization
+
+- **PR:** [#105 — Docs: record PR #104 merge state](https://github.com/NagyLP/ARAKR-RESEARCH/pull/105).
+- **State:** MERGED.
+- **Merge commit:** `2602d362fe20e23ce280e2bbccd69a78c7f04ae6`.
+- **Changes:** root README and project/command state identify PR #104 as merged.
+- **PR validation:** Python, CPU Linux/GCC, Windows/MSVC, SHA-02, CBlockHeader and TupleHash checks passed.
