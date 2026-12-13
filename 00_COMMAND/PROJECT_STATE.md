@@ -10,8 +10,8 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD after PR #115: `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a` (documentation-only synchronization; PR #115 merged).
-- Last source-bearing revision: `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; adds the global fixed-schedule 64-round solver, runner, tests and preregistration). Latest master runtime verification: Python #49060351343 and CPU #49060351320 both SUCCESS.
+- Master HEAD after PR #116: `ce0a7f789d7ae6e3d106902fe176abbdaeb28634` (documentation-only reconciliation; PR #116 merged).
+- Last source-bearing revision: `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; global fixed-schedule 64-round solver, runner, tests and preregistration). Post-PR #115 master push CI on the same source tree: Python #49061454241 and CPU #49061453961 both SUCCESS.
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -77,6 +77,8 @@
 | #111 | Record PR #110 master HEAD and tested-source baseline separately | `195770f54d53203fc32765becdd97d612eb0b0c6` | MERGED; PR 5/5 CI PASS; master Python/CPU PASS |
 | #112 | Preregister and execute bounded r=3 T3-constrained collision search; internal T1–T5 re-derivation | `9f0418146d72d7f92c582b21d6cd8f5152e607fc` | MERGED; r=3 UNKNOWN/timeout in PR and master runs |
 | #114 | Complete fixed-schedule 64-round global two-state query: solver module, runner, tests, preregistration and CI artifact | `fba7bb38c50394d6760ba5377a8fc0558107deca` | MERGED; PR checks PASS; post-merge Python/CPU CI PASS; 64-round result UNKNOWN/timeout, archived |
+| #115 | Record PR #114 CL-007 64-round query outcome, execution report and archive integrity | `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a` | MERGED; 5/5 PR CI PASS; documentation only |
+| #116 | Reconcile CL-007 r=3 and 64-round query results with PR #115 master | `ce0a7f789d7ae6e3d106902fe176abbdaeb28634` | MERGED; documentation only; r=3/64r result matrix integrated |
 
 ## Current research status
 
@@ -92,9 +94,9 @@
 | ISR01 single SHA-256 round inversion | DERIVATION SPECIFIED; 9 local tests PASS; independent proof review pending |
 | ISR01 fixed 64-round working-state schedule | COMPOSITION OF BIJECTIONS; bidirectional tests PASS; independent proof review pending |
 | SHA-256 compression bijectivity in initial chaining state | OPEN / NOT PROVEN (CL-007); feed-forward operand depends on the initial state |
-| CL-007 exact 32-bit BitVec forward model | IMPLEMENTED; post-PR #109 master CI PASS (159/159 unittest tests); BitVec audit PASS; r=1/r=2/r=3 elimination stress PASS at 10,000 samples per depth; independent review pending |
-| CL-007 differential / bidirectional engine | IMPLEMENTED; r=1/r=2 free-start fixed padded-abc witnesses pass independent Python-round and Z3 BitVec forward checks; two distinct r=2 pairs archived; direct/midpoint fixed-target controls UNKNOWN at 10 s; r=3 T3-constrained query executed in PR #112/#114 and master reruns, all UNKNOWN/timeout at 60 s; independent mathematical review pending |
-| CL-007 global 64-round two-state query | IMPLEMENTED / EXECUTED; complete unrestricted two-state QF_BV formula (512 symbolic input bits, no T3 restriction) for one fixed full padded-abc schedule; PR #114 and master runs UNKNOWN/timeout at 60 s with `complete_domain_query=true`; formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`; injectivity remains OPEN / NOT PROVEN |
+| CL-007 exact 32-bit BitVec forward model | IMPLEMENTED; post-PR #115 master push CI PASS (164/164 unittest tests); BitVec audit PASS; r=1/r=2/r=3 elimination stress PASS at 10,000 samples per depth; targeted pytest groups 47/14/12/6 PASS; independent review pending |
+| CL-007 differential / bidirectional engine | IMPLEMENTED; r=1/r=2 free-start fixed padded-abc witnesses pass independent Python-round and Z3 BitVec forward checks; two distinct r=2 pairs archived; direct/midpoint fixed-target controls UNKNOWN at 10 s. r=3 T3-constrained query latest post-PR #115 master rerun UNKNOWN/timeout at 60,012.554 ms; no witness and no UNSAT result. Independent mathematical review pending |
+| CL-007 global 64-round two-state query | IMPLEMENTED / EXECUTED; complete unrestricted two-state QF_BV formula (512 symbolic input bits, no T3 restriction) for one fixed full padded-abc schedule; PR #114 and post-PR #115 master runs UNKNOWN/timeout at 60 s with `complete_domain_query=true`; latest master elapsed 64,371.706 ms; formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`; injectivity remains OPEN / NOT PROVEN |
 | Bitcoin ECDLP two-sided-search boundary | DOCUMENTED / ANALYSIS ONLY; generic 256-bit prime-order ECDLP remains ~2^128 group operations; BSGS has ~2^128 storage, Pollard rho low memory; no private-key recovery implementation or result |
 | Finite-state preimage-fiber + Z3 toy solver adapter | IMPLEMENTED; PR/master CI PASS, 138/138 tests; exact complete fibers for four observations match exhaustive reference; independent review pending |
 | ISR01-1.0 trace bundle | IMPLEMENTED; 4 local tests PASS; Actions run #47929012416 generated and uploaded 192-record ISR01 artifact; PR #66 explicitly runs pytest-style scalar tests |
@@ -735,3 +737,14 @@ stabilization (R2) remain open. No phase lock changed.
 - Commits `72fbace183f43265d3c62579fae4e30fe90aea22` and `59cb7411ea1fa54a59100ce26ef29098a24a48da` removed the orphaned test and demo files to restore a coherent baseline. This was an implementation/dependency cleanup, **not** a mathematical disproof, solver result, or rejection of the research question.
 - The complete feature was subsequently added through PR #114, with the missing solver module, corrected test fixture, demo runner, preregistration, CI execution and archived result. The demo file is present on current master again.
 - Communication correction: the cleanup commit message did not explain the missing dependency; the technical reason is now recorded here. No scientific claim follows from the deletion itself.
+
+
+## 2026-12-13 — PR #115 post-merge master push rerun
+
+- **Current documentation master HEAD:** `ce0a7f789d7ae6e3d106902fe176abbdaeb28634` (PR #116 reconciliation; documentation-only). The last source-bearing revision remains PR #114 `fba7bb38c50394d6760ba5377a8fc0558107deca`.
+- **Master Python:** [#49061454241](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241) SUCCESS; 164 unittest tests; BitVec audit PASS; r=1/r=2/r=3 elimination stress 10,000 per depth PASS; pytest groups PASS (47 scalar-tensor, 14 GI dimensional, 12 CL-007 one-round, 6 CL-007 two-round); ISR01 trace generated/uploaded.
+- **Master CPU:** [#49061453961](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061453961) SUCCESS (Linux/GCC and Windows/MSVC).
+- **r=3 T3 search:** UNKNOWN/timeout at 60,012.554 ms; formula SHA `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80`; no collision witness and no UNSAT result.
+- **Full 64-round two-state query:** UNKNOWN/timeout at 64,371.706 ms; `complete_domain_query=true`; formula SHA `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`; no injectivity conclusion.
+- **Master artifacts:** differential #16654266142 ZIP SHA `991ad7e3410b578f45f035d5d0d67268e79e8c60763d2ae0db89ff9a73532196`; global 64r #16653882382 ZIP SHA `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`; ISR01 #16653408637 ZIP SHA `f6f6c49183694b9a64e322a4bd6fbb96c96acaec13dfdfb812bbfee5fff9a657`. All downloaded ZIP digests matched GitHub. The 64r formula hash matched JSON/manifest; ISR01 8/8 manifest-listed files passed local size/SHA-256 checks; 192 trace records total.
+- **Scope:** this push run follows PR #115 and predates the docs-only PR #116 merge. PR #116 did not change source or solver formula. No scientific result is upgraded: r=3 and full fixed-schedule 64-round injectivity remain INCONCLUSIVE / OPEN_NOT_PROVEN.
