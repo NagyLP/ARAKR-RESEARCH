@@ -896,3 +896,14 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **Master CL-007 artifact:** [#16651881906](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347/artifacts/16651881906), 13 files; ZIP SHA-256 `8329ccf530d4ae7b01bc6e9a62d20b284e8af0a5afd3d4dfe965e1c8ddb41932`; 6/6 SMT-LIB hashes match the JSON `formula_sha256` values.
 - **Master ISR01 artifact:** [#16651279198](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347/artifacts/16651279198), 10 files and 192 per-round trace records; ZIP SHA-256 `f9d30d7415c1249082b8a0ec5e7f15b928f3034f833b9c2773cee9bd042bab8e`; 9/9 internal checksums match.
 - **Research gates:** independent review of T1–T5 and differential/midpoint semantics remains pending; no r=3 collision search or 64-round injectivity query was run. SHA-03 and ARAKR training remain LOCKED; no agents activated; canonical negative-results archive unchanged.
+
+
+## 2026-12-13 — PR #110 MERGED; documentation state synchronized
+
+- **PR:** [#110 — Docs: sync project state after PR107/109 and archive final master run](https://github.com/NagyLP/ARAKR-RESEARCH/pull/110).
+- **State:** CLOSED / MERGED by squash.
+- **Merge commit / current master HEAD:** `86de7e20cd5323a086f5aa6daa9d2471b33f4968`.
+- **Base:** PR #109 merge commit `841a6e8cda7b53cd9124cbfa03a4710252d2c49a`.
+- **Scope:** documentation-only; 4 files (`PROJECT_STATE.md`, root `README.md`, `COMMAND_LOG.md`, `CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`). No source code, solver formula or research model changed.
+- **PR checks:** Python #49056592011, CPU #49056592196, TupleHash #49056592121, SHA-02 #49056592028 and CBlockHeader #49056592025 — all SUCCESS.
+- **Validation boundary:** PR #109 remains the last implementation/runtime-verified snapshot. PR #110 is a documentation sync on top of it; no post-merge push workflow was returned for the docs-only merge.
