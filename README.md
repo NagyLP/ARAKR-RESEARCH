@@ -6,7 +6,7 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Master baseline when the 10k stress branch was created:** `9f13d9fd38261fd735fff1569145855d7368fe6b` (PR #91 docs merge plus repository-owner README-formatting commit).
+**Current master HEAD:** `40c30a901a177448a9b78e2db9503090055baa8c` — PR #92 merged; post-merge Python and CPU workflows SUCCESS.
 
 
 ## 1. Purpose
@@ -213,21 +213,20 @@ Active workflows: Python research test suite, CPU timing probe smoke, SHA-02 Bit
 reference, SHA-02 full CBlockHeader integration, SHA-02 Core midstate, TupleHash independent
 cross-check.
 
-The Python suite runs unittest discovery over `05_VALIDATION` plus explicit pytest
-invocations for the pytest-style modules (scalar-tensor, GI dimensional probe, CL-007
-one-round probe). Unittest discovery imports but does not execute free pytest functions,
-so each such module needs its own explicit step.
+The Python suite runs unittest discovery over `05_VALIDATION`, a deterministic 10,000-iteration-per-depth CL-007 elimination stress audit (r=1,2,3), and explicit pytest invocations for the pytest-style modules (scalar-tensor, GI dimensional probe, CL-007 one-round and two-round probes). Unittest discovery imports but does not execute free pytest functions, so each such module needs its own explicit step.
 
 Recent merges:
 - **#84–#89** — CL-007 T1–T5 structural analysis, fixed-point theorem, r=1/r=2 counterexamples, standard-library probe, 19 regression tests, claim-register entries and README synchronization.
 - **#90** — explicit CL-007 r=1,2,3 elimination reconstruction/residual maps, full-output tests, claim-register extension and research negative-results archive.
+- **#91** — post-PR #90 project-state and validation-document synchronization.
+- **#92** — 10,000-iteration-per-depth CL-007 stress audit added to Python CI; CL-040 evidence and protocol archived.
 - **#73** (`6bbdfe6`) — scalar-tensor sign convention derived from the action; 10 checks passed.
 - **#76** (`53b91a8`) — two-round compression non-injectivity counterexample.
 - `23062c3` — counterexample constant corrected to `0x0AAF395C`; master suite #589 SUCCESS.
 
 ## 5. Independent review queue
 
-Issue states last read 2026-12-08:
+Issue states: Issue #7 was rechecked 2026-12-13 and remains OPEN / UNASSIGNED; other issue states below require separate current verification:
 
 | Issue | Target | Status |
 |---|---|---|
@@ -289,5 +288,5 @@ complete or production-ready.**
 The negative-results policy and empty register are in `10_RESEARCH_NEGATIVES/`; the GI-NR-001 file is an explicitly unexecuted illustration, not research evidence.
 
 
-**Extended CL-007 stress validation:** quick unittest regression remains 200 states per depth. A separate CI audit now runs 10,000 iterations per depth at r=1,2,3. The first run passed all 30,000 known-preimage cases, 30,000 arbitrary-target cases and 60,000 residual checks: [Actions #49043850408](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49043850408). Protocol: 05_VALIDATION/CL007_ELIMINATION_10K_STRESS_PROTOCOL_R1.md. This is implementation stress testing, not a universal proof or collision search.
+**CL-007 sample-size design:** the 200-case unittest set remains the quick regression layer. CI additionally runs 10,000 iterations independently at each r=1,2,3. Branch run [#49043850408](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49043850408), PR run [#49044005750](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044005750), and post-merge master run [#49044085971](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044085971) all report 10,000/10,000 reconstructions, 10,000/10,000 eliminated-tail checks and 20,000/20,000 residual checks at every depth. The post-merge master is `40c30a901a177448a9b78e2db9503090055baa8c`; CPU run [#49044086054](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044086054) also passed. Post-merge ISR01 artifact #16645379392 is archived. Full details: `05_VALIDATION/CL007_ELIMINATION_10K_STRESS_PROTOCOL_R1.md`. This is finite implementation stress testing, not a universal proof or collision search.
 
