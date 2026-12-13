@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import hashlib
 import unittest
-from unittest.mock import Mock
 
 import z3
 
@@ -66,11 +65,20 @@ class TestGlobalTwoStateInjectivityModel(unittest.TestCase):
         query.solver.pop()
 
     def test_unknown_is_preserved(self):
-        fake_solver = Mock()
-        fake_solver.to_smt2.return_value = "(check-sat)"
-        fake_solver.check.return_value = z3.unknown
-        fake_solver.reason_unknown.return_value = "timeout"
-        fake_solver.assertions.return_value = ()
+        class UnknownSolver:
+            def to_smt2(self):
+                return "(check-sat)"
+
+            def check(self):
+                return z3.unknown
+
+            def reason_unknown(self):
+                return "timeout"
+
+            def assertions(self):
+                return ()
+
+        fake_solver = UnknownSolver()
         query = GlobalTwoStateInjectivityQuery(
             rounds=64,
             schedule=tuple(self.schedule),
