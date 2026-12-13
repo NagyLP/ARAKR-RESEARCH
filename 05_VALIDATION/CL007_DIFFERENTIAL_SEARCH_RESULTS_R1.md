@@ -137,6 +137,19 @@ Every timeout remains UNKNOWN. No timeout is interpreted as UNSAT or as evidence
 
 The midpoint formula is exact but is not a proven meet-in-the-middle speedup. The same unknown chaining state appears on both sides. The results above do not establish that the bidirectional encoding is faster than the direct encoding.
 
+## 4.1 Downloaded artifact integrity check
+
+The Actions artifact ZIP was downloaded and inspected in the research runtime:
+- ZIP: `cl007-differential-results-16650448326.zip`.
+- Entries: **13** — six `.smt2` formulas, six per-query `.json` records and one `manifest.json`.
+- Manifest schema: `ARAKR-CL007-DIFFERENTIAL-RESULTS-R1`.
+- Manifest source revision: `894ea0fb411f2291835e587d1588227844675665`.
+- Manifest: 64 schedule words and 64 SHA-256 round constants recorded.
+- All six archived formula files were re-hashed locally; every SHA-256 matched the corresponding JSON `formula_sha256`.
+- Recomputed ZIP SHA-256: `d4dbae2dcbc0227e5741997f5095c2e142c620ccb297365818a6a424555f6afb`, matching the digest reported by GitHub Actions.
+
+This verifies the integrity and internal linkage of the downloaded experiment archive. It is an artifact-integrity check, not an independent mathematical proof of the SHA-256 model.
+
 ## 5. What the result establishes
 
 For the specific fixed abc schedule:
