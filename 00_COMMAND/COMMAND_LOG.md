@@ -737,3 +737,16 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - PR #94 is a proposal specification only, not implementation. It introduces preimage-fiber and property-wise identifiability definitions, exact ambiguity queries and an UNKNOWN state. No solver API exists.
 - CL-031 remains OPEN; full CL-007 remains OPEN_NOT_PROVEN.
 
+
+
+## 2026-12-13 — PR #95 and final master verification
+
+- PR #95 squash merge commit: b97d40a563cde27a4633c0679fc507d0765bb321.
+- PR checks: Python #49044612709, CPU #49044612775, SHA-02 reference #49044612741, CBlockHeader #49044612751, TupleHash #49044612732 all SUCCESS.
+- Post-merge master Python #49044682475: 113 tests in 0.718s, OK; r=1,2,3 each 10k/10k reconstruction, 10k/10k eliminated-tail and 20k/20k residual checks; AUDIT: PASS.
+- Post-merge master CPU #49044682938: SUCCESS, Linux and Windows/MSVC.
+- ISR01 artifact #16646850945, size 15,753 bytes; GitHub digest sha256:5e40e2b1cdba96cc90fd6708b031ad7034a005f708dacfc3c6072a7c7a05c859.
+- PR #95 closed/merged; no open PR at verification.
+- General reconstruction/identifiability framework is documented in 09_RESEARCH_PROPOSALS/ARAKR_IDENTIFIABILITY_ANALYZER_R1.md as PROPOSED / NOT IMPLEMENTED.
+- No per-word solver classification or r=3 collision is claimed. CL-031 remains OPEN; CL-007 remains OPEN_NOT_PROVEN.
+

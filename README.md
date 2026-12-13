@@ -6,7 +6,7 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Current master HEAD:** `836fff1809b14b3f17e6345964ac426d68b86f09` — PR #94 merged; post-merge Python and CPU workflows SUCCESS.
+**Master baseline at this snapshot (post-PR #95):** `b97d40a563cde27a4633c0679fc507d0765bb321` — PR #95 docs sync merged; post-merge Python and CPU workflows SUCCESS.
 
 
 ## 1. Purpose
@@ -226,13 +226,14 @@ Recent merges:
 - **#92** — 10,000-iteration-per-depth CL-007 stress audit added to Python CI; CL-040 evidence and protocol archived.
 - **#93** — synchronize README, validation index, project state and execution report after PR #92.
 - **#94** — add the general reconstruction/identifiability analyzer specification as a PROPOSED, NOT IMPLEMENTED research direction.
+- **#95** — synchronize README, project state, command log and roadmap after PR #94; record the current master CI results.
 - **#73** (`6bbdfe6`) — scalar-tensor sign convention derived from the action; 10 checks passed.
 - **#76** (`53b91a8`) — two-round compression non-injectivity counterexample.
 - `23062c3` — counterexample constant corrected to `0x0AAF395C`; master suite #589 SUCCESS.
 
 ## 5. Independent review queue
 
-Issue states: Issue #7 was rechecked 2026-12-13 and remains OPEN / UNASSIGNED; other issue states below require separate current verification:
+Issue states: Issue #7 was rechecked 2026-12-13 and remains OPEN / UNASSIGNED; the general identifiability proposal is linked there for review. Other issue states below require separate current verification:
 
 | Issue | Target | Status |
 |---|---|---|
@@ -296,3 +297,6 @@ The negative-results policy and empty register are in `10_RESEARCH_NEGATIVES/`; 
 
 **CL-007 sample-size design:** the 200-case unittest set remains the quick regression layer. CI additionally runs 10,000 iterations independently at each r=1,2,3. Branch run [#49043850408](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49043850408), PR run [#49044005750](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044005750), and post-merge master run [#49044085971](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044085971) all report 10,000/10,000 reconstructions, 10,000/10,000 eliminated-tail checks and 20,000/20,000 residual checks at every depth. The post-merge master is `40c30a901a177448a9b78e2db9503090055baa8c`; CPU run [#49044086054](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044086054) also passed. Post-merge ISR01 artifact #16645379392 is archived. Full details: `05_VALIDATION/CL007_ELIMINATION_10K_STRESS_PROTOCOL_R1.md`. This is finite implementation stress testing, not a universal proof or collision search.
 
+
+
+**Latest master verification (PR #95):** master Python [#49044682475](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044682475) and CPU [#49044682938](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044682938) both SUCCESS on `b97d40a563cde27a4633c0679fc507d0765bb321`. The Python run reports 113 unittest tests and the 10k-per-depth CL-007 audit PASS at r=1,2,3. ISR01 artifact #16646850945 is recorded in PROJECT_STATE.
