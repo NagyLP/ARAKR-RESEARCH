@@ -126,7 +126,7 @@ This is a technical recommendation, not an authorization to open a locked phase.
 All work described here remains research preparation under existing controls. SHA-03 remains LOCKED, ARAKR training remains LOCKED, and final architecture acceptance remains reserved to the Kapitány. This roadmap does not change any phase lock or authorize a new agent.
 
 
-## 6. General reconstruction and identifiability analysis — EXHAUSTIVE REFERENCE AND Z3 TOY ADAPTER IMPLEMENTED; CL-007 BIT-VECTOR SOLVER PROPOSED
+## 6. General reconstruction and identifiability analysis — EXHAUSTIVE REFERENCE + Z3 TOY ADAPTER + CL-007 BIT-VECTOR FORWARD MODEL IMPLEMENTED; CI PENDING
 
 **Proposal:** [ARAKR-PROP-IDENT-001](ARAKR_IDENTIFIABILITY_ANALYZER_R1.md).
 
