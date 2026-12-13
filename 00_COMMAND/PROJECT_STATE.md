@@ -10,7 +10,8 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master HEAD after PR #109: `841a6e8cda7b53cd9124cbfa03a4710252d2c49a` (verified 2026-12-13 Europe/Budapest; post-merge Python and CPU CI PASS).
+- Master HEAD after PR #110: `86de7e20cd5323a086f5aa6daa9d2471b33f4968` (documentation-only merge; all five PR checks PASS).
+- Last implementation/runtime-verified master revision: `841a6e8cda7b53cd9124cbfa03a4710252d2c49a` (PR #109; Python and CPU master CI PASS). PR #110 adds documentation only and does not change this tested code baseline.
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -72,6 +73,7 @@
 | #106 | Archive post-merge CL-007 master witness and artifact verification | `fbc742ae1221d38ef6884c1e68219ab39ac4ab68` | MERGED; PR/master CI PASS |
 | #107 | Clarify Bitcoin ECDLP two-sided search/MITM limits; synchronize CL-007 master evidence | `05a03e30e725105a004455b7eda314a08effef91` | MERGED; documentation only |
 | #109 | Normalize CL-007 T3 collision-difference sign convention (`Delta = H2 - H1`) | `841a6e8cda7b53cd9124cbfa03a4710252d2c49a` | MERGED; PR/master CI PASS |
+| #110 | Synchronize project state, README and CL-007 final master evidence | `86de7e20cd5323a086f5aa6daa9d2471b33f4968` | MERGED; 5/5 PR CI PASS; documentation only |
 
 ## Current research status
 
