@@ -276,8 +276,8 @@ Before coding the CL-007 backend:
 - No r=3 collision is established.
 - No global injectivity result for the full 64-round compression map is established.
 
-**Status:** PROPOSED — NOT IMPLEMENTED.  
-**Next gate:** independent mathematical review of the fiber parameterization, then a small exhaustive toy-model prototype before any SHA-256 solver backend.
+**Status:** EXPERIMENTAL PROTOTYPE — EXHAUSTIVE FINITE-DOMAIN REFERENCE BACKEND IMPLEMENTED; SMT / CL-007 BACKEND NOT IMPLEMENTED.  
+**Next gate:** independent mathematical review of the CL-007 fiber parameterization, followed by solver-to-exhaustive equivalence on the toy models before any SHA-256 bit-vector backend.
 
 
 ## 11. Implementation update — finite reference backend
