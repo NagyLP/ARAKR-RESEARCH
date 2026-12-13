@@ -70,14 +70,14 @@ class TestGlobalTwoStateInjectivityModel(unittest.TestCase):
         fake_solver.to_smt2.return_value = "(check-sat)"
         fake_solver.check.return_value = z3.unknown
         fake_solver.reason_unknown.return_value = "timeout"
+        fake_solver.assertions.return_value = ()
         query = GlobalTwoStateInjectivityQuery(
             rounds=64,
             schedule=tuple(self.schedule),
             state=tuple(z3.BitVec("unknown_h_%d" % i, 32) for i in range(8)),
             delta=tuple(z3.BitVec("unknown_d_%d" % i, 32) for i in range(8)),
             solver=fake_solver,
-            base_formula_smt2="(check-sat)",
-            base_formula_sha256=hashlib.sha256(b"(check-sat)").hexdigest(),
+            base_assertions=(),
             timeout_ms=60000,
             solver_version="test-version",
         )
