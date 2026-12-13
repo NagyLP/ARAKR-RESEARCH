@@ -42,4 +42,5 @@ This directory contains reference and experimental code. Experimental implementa
 - `Python/cl007_differential.py`: exact modular/XOR difference utilities, the collision identity (P_r(H+\Delta)-P_r(H)=-\Delta), T3 difference parameterization for r=1,2,3, and a Z3 32-bit differential query with Python witness recomputation.
 - `Python/cl007_bidirectional.py`: exact symbolic forward/inverse working-state rounds and fixed-target midpoint query (P_{0:m}(H)=P_{m:r}^{-1}(C-H)).
 - Both modules are experimental research code, not production cryptography. A midpoint split is a formula reformulation; no automatic MITM speedup is claimed.
+- Bounded experiment runner: `Python/cl007_differential_demo.py`; runs unconstrained T3 differential controls for r=1/r=2 and fixed-target direct/bidirectional controls with a per-query timeout. It preserves UNKNOWN.
 - Regression tests: `../05_VALIDATION/test_cl007_differential_bidirectional.py`.
