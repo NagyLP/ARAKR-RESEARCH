@@ -2,7 +2,7 @@
 
 **Archive ID:** ARAKR-RESEARCH-NEGATIVES-R1  
 **Created:** 2026-12-13 (Europe/Budapest)  
-**Status:** REGISTER OPEN — six INCONCLUSIVE solver-query records and two NR-01 scientific counterexamples (CL-022/CL-024), both REVIEW_PENDING; zero ACCEPTED_IN_SCOPE records.  
+**Status:** REGISTER OPEN — seven INCONCLUSIVE solver-query records and two NR-01 scientific counterexamples (CL-022/CL-024), both REVIEW_PENDING; zero ACCEPTED_IN_SCOPE records.  
 **Governance:** MANDATORY under Kapitány instruction (2026-12-13). This is the single canonical archive; do not create a parallel register.  
 **Rule:** [00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md](https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md).
 
@@ -72,7 +72,7 @@ No record may claim a universal theorem from a finite parameter sweep or a gener
 
 ## 5. Register and templates
 
-- Register: NEGATIVE_RESULTS_REGISTER.csv. It currently contains six INCONCLUSIVE_SOLVER_QUERY execution records and two NR-01 SCIENTIFIC_RESULT records (CL-022 and CL-024), each bounded to a reduced-round free-start compression map and each REVIEW_PENDING for independent mathematical review. Do not describe the register as header-only.
+- Register: NEGATIVE_RESULTS_REGISTER.csv. It currently contains seven INCONCLUSIVE_SOLVER_QUERY execution records and two NR-01 SCIENTIFIC_RESULT records (CL-022 and CL-024), each bounded to a reduced-round free-start compression map and each REVIEW_PENDING for independent mathematical review. Do not describe the register as header-only.
 - Template: NEGATIVE_RESULT_TEMPLATE.md.
 - Illustrative sample: examples/EXAMPLE_GI-NR-001_NOT_EXECUTED.md. This file is explicitly not an executed GI experiment and is not included in the register.
 
@@ -121,3 +121,15 @@ Evidence: the two-round probe, its tests, claim-register CL-024/CL-025, PR #76 h
 These are mathematical counterexamples to injectivity of the specified one-round and two-round reduced maps, with fixed schedules and free-start chaining states. They are **not** collisions of the complete 64-round SHA-256 compression function, are **not** SHA-256 or SHA-256d digest collisions, are **not** preimages and do **not** demonstrate a practical cryptographic attack or general security break. CL-007 for the complete 64-round compression map remains OPEN_NOT_PROVEN. Independent mathematical review is pending for both claims.
 
 The missing original discovery-run metadata is intentionally marked NOT_RECORDED. A later successful regression run must never be substituted for an original search run.
+
+
+## 9. INCONCLUSIVE — CL-007 complete 64-round query with five-minute timeout
+
+**Record:** CL007-64R-GLOBAL-5MIN-20261213  
+**Disposition:** INCONCLUSIVE; **primary result type:** INCONCLUSIVE_SOLVER_QUERY; **status:** REVIEW_PENDING.
+
+The complete 512-bit global two-state query for the free-start 64-round compression map under one fixed padded-abc schedule was rerun with Z3 timeout 300,000 ms. It returned UNKNOWN with reason_unknown=timeout after 304,267.892 ms wrapper-call elapsed time. The complete-domain marker remained true. No SAT collision witness and no UNSAT injectivity proof were produced.
+
+The query formula was unchanged from the 60-second baseline: formula SHA-256 c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa. This five-minute run therefore adds solver-runtime evidence, not a new mathematical conclusion. The ZIP artifact #16692358980 (111,689 bytes) was downloaded and locally rehashed; its SHA-256 matches GitHub's digest 2e6147ae76182a589d14c53478191d8e7d3a3f4f3399670d951840a1c6e776f4. The SMT-LIB member digest was also independently recomputed and matches JSON/manifest.
+
+CL-007 remains OPEN_NOT_PROVEN. The result does not imply injectivity, non-injectivity, a SHA-256/SHA-256d digest collision, preimage or practical security break. Any later attempt needs its own preregistration and a justified solver-strategy or encoding change; a further timeout increase is not automatic.
