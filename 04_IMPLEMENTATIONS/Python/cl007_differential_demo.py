@@ -1,19 +1,26 @@
-"""Run bounded, unconstrained CL-007 differential and bidirectional controls.
+"""Run bounded, reproducible CL-007 differential and bidirectional controls.
 
 The script preserves SAT/UNSAT/UNKNOWN. It is an experiment, not a unit test:
 a timeout or UNKNOWN does not fail the workflow and is never promoted to UNSAT.
+Executed formulae, statuses, timings and witnesses are written to an output
+directory so the GitHub Actions artifact preserves the exact experiment record.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
+from pathlib import Path
+import platform
+import sys
 import time
+from dataclasses import asdict
 
 from cl007_bitvector import (
     build_fixed_target_alternate_preimage_query,
     solve_fixed_target_alternate_preimage,
+    verify_collision_pair,
 )
-from cl007_bitvector import verify_collision_pair
 from cl007_bidirectional import (
     build_bidirectional_fixed_target_alternate_preimage_query,
     solve_bidirectional_fixed_target_alternate_preimage,
@@ -22,12 +29,13 @@ from cl007_differential import (
     build_t3_differential_collision_query,
     solve_t3_differential_collision_query,
 )
-from sha256_round_inverse import MASK32, SHA256_K, forward_round
 from cl007_multirc_probe import (
     COUNTEREXAMPLE_R1,
     COUNTEREXAMPLE_R2,
+    K,
     abc_schedule,
 )
+from sha256_round_inverse import MASK32, SHA256_K, forward_round
 
 
 def _hex_words(words):
@@ -58,7 +66,35 @@ def _timed(name, operation):
     ))
     if result.reason_unknown:
         print("%s: reason_unknown=%s" % (name, result.reason_unknown))
-    return result
+    return result, elapsed_ms
+
+
+def _archive_result(output_dir, name, result, elapsed_ms, timeout_ms):
+    """Write the exact SMT-LIB formula and a machine-readable execution record."""
+    payload = asdict(result)
+    formula = payload.pop("formula_smt2")
+    safe_name = name.lower().replace("/", "_")
+    formula_name = safe_name + ".smt2"
+    json_name = safe_name + ".json"
+
+    (output_dir / formula_name).write_text(formula, encoding="utf-8")
+    payload["experiment_name"] = name
+    payload["elapsed_ms"] = round(elapsed_ms, 3)
+    payload["timeout_ms"] = timeout_ms
+    payload["formula_file"] = formula_name
+
+    for key in (
+        "left_state", "right_state", "delta", "common_output",
+        "target", "known_preimage", "alternate_preimage", "midpoint_state",
+    ):
+        if payload.get(key) is not None:
+            payload[key + "_hex"] = _hex_words(payload[key])
+
+    (output_dir / json_name).write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return payload
 
 
 def main() -> int:
@@ -66,30 +102,50 @@ def main() -> int:
         description="Bounded CL-007 differential and bidirectional control searches"
     )
     parser.add_argument("--timeout-ms", type=int, default=10000)
+    parser.add_argument(
+        "--output-dir",
+        default="build/cl007-differential-results",
+        help="directory for exact SMT-LIB formulae and JSON results",
+    )
+    parser.add_argument(
+        "--source-revision",
+        default=os.environ.get("GITHUB_SHA", "UNRECORDED"),
+    )
     args = parser.parse_args()
     if args.timeout_ms <= 0:
         parser.error("--timeout-ms must be positive")
+
+    output_dir = Path(args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     schedule = abc_schedule()
     examples = ((1, COUNTEREXAMPLE_R1), (2, COUNTEREXAMPLE_R2))
     print("CL007 DIFFERENTIAL / BIDIRECTIONAL CONTROL EXPERIMENT")
     print("scope=free-start fixed-W/K compression, abc schedule")
     print("timeout_ms_per_query=%d" % args.timeout_ms)
+    print("source_revision=%s" % args.source_revision)
     print("no r=3 or 64-round search is run")
 
+    records = []
     for rounds, example in examples:
         print("\nROUND_DEPTH=%d" % rounds)
 
         differential_query = build_t3_differential_collision_query(
             schedule, rounds, timeout_ms=args.timeout_ms
         )
-        differential_result = _timed(
-            "T3_DIFFERENTIAL_UNCONSTRAINED_R%d" % rounds,
+        differential_name = "T3_DIFFERENTIAL_UNCONSTRAINED_R%d" % rounds
+        differential_result, elapsed = _timed(
+            differential_name,
             lambda: solve_t3_differential_collision_query(differential_query),
         )
+        records.append(_archive_result(
+            output_dir, differential_name, differential_result, elapsed,
+            args.timeout_ms,
+        ))
+
         if differential_result.status == "DIFFERENTIAL_COLLISION_FOUND":
-            print("T3_DIFFERENTIAL_UNCONSTRAINED_R%d: left=%s right=%s delta=%s output=%s" % (
-                rounds,
+            print("%s: left=%s right=%s delta=%s output=%s" % (
+                differential_name,
                 json.dumps(_hex_words(differential_result.left_state)),
                 json.dumps(_hex_words(differential_result.right_state)),
                 json.dumps(_hex_words(differential_result.delta)),
@@ -113,18 +169,22 @@ def main() -> int:
                 or symbolic_output != differential_result.common_output
             ):
                 raise RuntimeError("new differential witness failed independent forward checks")
-            print("T3_DIFFERENTIAL_UNCONSTRAINED_R%d: independent_round_impl=PASS bitvector_model=PASS" % rounds)
+            print("%s: independent_round_impl=PASS bitvector_model=PASS" % differential_name)
 
         direct_query = build_fixed_target_alternate_preimage_query(
             example["H1"], schedule, rounds, timeout_ms=args.timeout_ms
         )
-        direct_result = _timed(
-            "DIRECT_FIXED_TARGET_R%d" % rounds,
+        direct_name = "DIRECT_FIXED_TARGET_R%d" % rounds
+        direct_result, elapsed = _timed(
+            direct_name,
             lambda: solve_fixed_target_alternate_preimage(direct_query),
         )
+        records.append(_archive_result(
+            output_dir, direct_name, direct_result, elapsed, args.timeout_ms
+        ))
         if direct_result.alternate_preimage is not None:
-            print("DIRECT_FIXED_TARGET_R%d: alternate=%s" % (
-                rounds, json.dumps(_hex_words(direct_result.alternate_preimage))
+            print("%s: alternate=%s" % (
+                direct_name, json.dumps(_hex_words(direct_result.alternate_preimage))
             ))
 
         midpoint = rounds // 2
@@ -132,19 +192,49 @@ def main() -> int:
             example["H1"], schedule, rounds, midpoint,
             timeout_ms=args.timeout_ms,
         )
-        bidirectional_result = _timed(
-            "BIDIRECTIONAL_FIXED_TARGET_R%d_M%d" % (rounds, midpoint),
+        bidirectional_name = "BIDIRECTIONAL_FIXED_TARGET_R%d_M%d" % (
+            rounds, midpoint
+        )
+        bidirectional_result, elapsed = _timed(
+            bidirectional_name,
             lambda: solve_bidirectional_fixed_target_alternate_preimage(
                 bidirectional_query
             ),
         )
+        records.append(_archive_result(
+            output_dir, bidirectional_name, bidirectional_result,
+            elapsed, args.timeout_ms
+        ))
         if bidirectional_result.alternate_preimage is not None:
-            print("BIDIRECTIONAL_FIXED_TARGET_R%d: alternate=%s midpoint=%s" % (
-                rounds,
+            print("%s: alternate=%s midpoint=%s" % (
+                bidirectional_name,
                 json.dumps(_hex_words(bidirectional_result.alternate_preimage)),
                 json.dumps(_hex_words(bidirectional_result.midpoint_state)),
             ))
 
+    manifest = {
+        "schema": "ARAKR-CL007-DIFFERENTIAL-RESULTS-R1",
+        "source_revision": args.source_revision,
+        "scope": "free-start fixed-W/K reduced-round SHA-256 compression",
+        "message_schedule_label": "single-block padded abc message",
+        "timeout_ms_per_query": args.timeout_ms,
+        "python_version": sys.version,
+        "platform": platform.platform(),
+        "solver_version": records[0]["solver_version"] if records else None,
+        "schedule_words_hex": _hex_words(schedule),
+        "round_constants_hex": _hex_words(K),
+        "results": records,
+        "interpretation": (
+            "SAT witnesses are reduced-round free-start compression collisions. "
+            "UNKNOWN is not UNSAT. No r=3 or 64-round search is run."
+        ),
+    }
+    (output_dir / "manifest.json").write_text(
+        json.dumps(manifest, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    print("ARCHIVE_DIR=%s" % output_dir)
+    print("ARCHIVED_FORMULAE=%d" % len(records))
     print("EXPERIMENT_COMPLETED: all outcomes retained; UNKNOWN is not UNSAT")
     return 0
 
