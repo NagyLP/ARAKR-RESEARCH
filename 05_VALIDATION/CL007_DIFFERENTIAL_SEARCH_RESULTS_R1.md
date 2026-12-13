@@ -280,6 +280,47 @@ The separate ISR01 trace archive [#16651279198](https://github.com/NagyLP/ARAKR-
 
 This is a reproducibility and artifact-integrity result, not an independent mathematical proof of T1–T5 or the full 64-round compression map.
 
+## 4.5 PR #112 / PR #114 — r=3 and full 64-round query results
+
+### r=3 T3-constrained query
+
+The preregistered fixed padded-abc, free-start r=3 T3 query was executed with a 60,000 ms solver timeout:
+
+| Run | Result | Elapsed | Formula SHA-256 |
+|---|---|---:|---|
+| PR #112 head (Python run #49058242006) | UNKNOWN / timeout | 60,008.455 ms | `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80` |
+| PR #114 head (Python run #49059829595) | UNKNOWN / timeout | 60,175.362 ms | `3313f92113876b19c1fbf2cf7eb758a06fe27be3b823c07897bd7036541c4108` |
+| PR #114 post-merge master (#49060351343) | UNKNOWN / timeout | 60,013.627 ms | `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80` |
+
+The PR #114 and master r=3 queries both preserve UNKNOWN; no r=3 collision witness was found, and no UNSAT result was obtained. Their exact serialized formula hashes are preserved separately in the respective 15-entry differential ZIPs. A matching result label across runs is not a proof of byte-identical formulae; compare the exact archived SMT-LIB files.
+
+### Unrestricted full 64-round global two-state query
+
+The separate global query uses the fixed complete padded-abc schedule and standard SHA-256 K constants, with all 8 words of H1 and all 8 words of nonzero Delta unconstrained (512 symbolic bits), H2=H1+Delta modulo 2^32. It applies no T3 or reduced-round restriction. The exact collision equation is `P64(H1+Delta;W)-P64(H1;W)=-Delta mod 2^32`.
+
+| Run | Result | Elapsed | Complete domain | Formula SHA-256 |
+|---|---|---:|---|---|
+| PR #114 Python #49059829595 | UNKNOWN / timeout | 64,885.156 ms | `true` | `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa` |
+| Post-merge master #49060351343 | UNKNOWN / timeout | 65,063.122 ms | `true` | `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa` |
+
+Both runs used Z3 5.5.0 and returned `reason_unknown=timeout`. In both JSON records `complete_domain_query=true`; no additional assertions restricted the complete pair domain. The same formula SHA-256 was produced in both runs. This is a reproducible INCONCLUSIVE result, not an injectivity proof and not a collision witness.
+
+### Exact archive integrity
+
+- PR #114 full 64-round archive [#16652489452](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49059829595/artifacts/16652489452): ZIP SHA-256 `54a024d3d0fa7bdfffb2a3de6ca4e5d389c4d27fcf373cb645d1d1e2fdfe5b38`; ZIP contains JSON, exact SMT-LIB and manifest. Downloaded ZIP digest matches GitHub; formula hash matches JSON and manifest.
+- Master full 64-round archive [#16653129787](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343/artifacts/16653129787): ZIP SHA-256 `26d8774024587b30e0cd79243b96afa919b5c0c0bcc30382a88158a9a1920a16`; source revision `fba7bb38c50394d6760ba5377a8fc0558107deca`; downloaded ZIP digest and formula hashes independently matched GitHub / JSON / manifest.
+- Master differential archive [#16653129589](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343/artifacts/16653129589): ZIP SHA-256 `3cb8b94b2c74a3d7f26e8ddcd15bed2eaa50ace37df8a623527a7a7eb470ed4a`; all seven SMT-LIB files matched their corresponding JSON formula hashes.
+- Master ISR01 archive [#16652874908](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343/artifacts/16652874908): ZIP SHA-256 `9483e5aba7ade90a0a778943b5bd88befc35fd4710955534c6b57d539b0b26ed`; all nine internal file checksums and file sizes matched; three traces contain 64 records each (192 total).
+
+The master Python workflow also reports `GLOBAL INJECTIVITY: NONINJECTIVE` during the separate finite-state preimage-fiber toy adapter demonstration. That message refers to the demonstration's own small finite-domain model and witness, not the CL-007 64-round SHA-256 compression formula. The dedicated 64-round query is the later `GLOBAL_64R_TWO_STATE_QUERY` step and returned UNKNOWN/timeout.
+
+### Current scientific classification
+
+- r=1/r=2: two distinct r=2 pairs and the canonical r=1 pair remain verified for fixed padded-abc reduced-round compression.
+- r=3: the necessary-T3 query has been run repeatedly, but all executions are UNKNOWN/timeout; neither a collision nor UNSAT has been established.
+- 64 rounds: the complete unrestricted two-state fixed-schedule query has been run on PR and master; both executions are UNKNOWN/timeout with `complete_domain_query=true`.
+- The full fixed-schedule injectivity question remains OPEN / NOT PROVEN. No all-schedules statement, SHA-256 message/digest collision, SHA-256d or Bitcoin claim follows from these experiments.
+
 ## 5. What the result establishes
 
 For the specific fixed abc schedule:
@@ -292,14 +333,14 @@ The positive collision witnesses do not depend on assuming that all T3 subgroup 
 
 ## 6. What remains open
 
-- No r=3 search was run.
-- No 64-round compression injectivity query was run.
+- The fixed-schedule r=3 T3-constrained search was executed under PR #112/#114 and master; all bounded runs returned UNKNOWN/timeout. No r=3 collision witness or UNSAT conclusion.
+- The complete unrestricted 64-round two-state fixed-schedule query was executed on PR #114 and master; both returned UNKNOWN/timeout with `complete_domain_query=true`. No injectivity proof or collision witness.
 - No full SHA-256 digest or message collision was found.
 - No arbitrary SHA-256 preimage was recovered.
 - No claim is made about Bitcoin addresses, private keys or ECDLP.
 - Independent mathematical review of T1–T5 and the new solver encodings remains pending.
 
-The next gate is to independently review the T3 derivation and the exact SMT equations, then benchmark several midpoint splits and encodings under matched resource limits. Only after these gates should an r=3 differential query be attempted.
+The next gate is independent review of T1–T5 and the exact QF_BV query construction, followed by improving the r=3 and 64-round solver encodings/resource strategy while preserving all UNKNOWN results. The r=3 and full 64-round queries have already been executed; further runs are separate experiments and must retain exact formulas, timeouts and artefacts.
 
 ## 7. Reproduction
 

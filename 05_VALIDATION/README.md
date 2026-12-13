@@ -1,7 +1,7 @@
 # Validation
 
 **Documentation snapshot:** 2026-12-13  
-**Base master revision for this validation update:** `624daaa934e04fd6dcfddabd9deb1fcdf84f9060` (post-PR #101; CL-007 bit-vector branch base).
+**Source baseline covered by this validation snapshot:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (post-PR #114; current documentation base after PR #115: `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a`).
 
 ## Evidence labels
 
@@ -173,12 +173,12 @@ The full preimage sets matched the exhaustive oracle for observations (0), (1), 
 - r=2 executed formula SHA-256: 1e3557aee32c90cda6a7f6acd1d1d7dee3d64f8fac026ae17940e3d390835d53.
 - PR CPU #49050228145 and master CPU #49050310448 passed Linux/GCC and Windows/MSVC. PR SHA-02 #49050227990, CBlockHeader #49050228029 and TupleHash #49050228043 passed.
 - The CL-007 10k stress audit remained PASS at r=1,2,3 in both Python runs.
-- Demo reports R3_COLLISION_SEARCH: NOT RUN and 64_ROUND_INJECTIVITY_QUERY: NOT RUN.
+- The r=3 T3-constrained query and the unrestricted full 64-round two-state fixed-schedule query were subsequently executed; both returned UNKNOWN/timeout. No r=3 collision or 64-round injectivity result is established. See `CL007_64R_GLOBAL_QUERY_RESULTS_R1.md`.
 - Full execution logs and source URLs: 05_VALIDATION/CL007_BITVECTOR_MODEL_R1.md.
 - Scope boundary: W is concrete and fixed; no message-schedule expansion. This is free-start compression, not a SHA-256 digest/message collision. No unconstrained CL-007 alternate-preimage query has been executed. No r=3 collision or 64-round injectivity result is established. Independent review remains pending.
 
 
-## CL-007 differential and bidirectional validation — r=1/r=2 executed witnesses; PR #104 merged; master verified
+## CL-007 differential, r=3 and global 64-round validation — r=1/r=2 witnesses; r=3 and 64r UNKNOWN
 
 - Implementations: `04_IMPLEMENTATIONS/Python/cl007_differential.py` and `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`.
 - Tests: `test_cl007_differential_bidirectional.py`, automatically selected by existing unittest discovery.
@@ -187,13 +187,14 @@ The full preimage sets matched the exhaustive oracle for observations (0), (1), 
 - Checks cover modular versus XOR differences, the exact additive differential identity, T3 parameter recovery, symbolic fixed-schedule forward/inverse round trips and midpoint formula acceptance.
 - The unpinned r=1/r=2 T3 differential search produced collision witnesses for fixed padded-abc W/K; both passed an independent Python round implementation and the Z3 BitVec forward model. See canonical run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237), which passed 159 tests and uploaded the exact formula archive [#16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326).
 - Post-merge master run [#49054641895](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895) repeated the search and found a second distinct r=2 witness (4,805.499 ms); both r=2 pairs passed independent Python-round and BitVec forward checks. Master CPU [#49054641750](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641750) passed Linux/GCC and Windows/MSVC. The six-formula master archive [#16650694181](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895/artifacts/16650694181) passed local formula-hash and ZIP-digest verification.
-- The canonical push Python run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237) passed 159 tests, including the Boolean derivative and new witness regression. Direct fixed-target and bidirectional midpoint queries returned UNKNOWN/timeouts, not UNSAT. No r=3 or 64-round search is claimed; independent mathematical review remains pending.
+- The canonical push Python run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237) passed 159 tests, including the Boolean derivative and witness regression. Direct fixed-target and bidirectional midpoint queries returned UNKNOWN/timeouts, not UNSAT. Subsequent r=3 T3-constrained and unrestricted 64-round queries were executed under PR #112/#114 and returned UNKNOWN/timeouts; neither a collision nor UNSAT result was obtained. Independent mathematical review remains pending.
 
 
 ## CL-007 complete fixed-schedule 64-round two-state query — PR #114
 
 - Preregistration: [CL007_64R_GLOBAL_QUERY_PREREGISTRATION_R1.md](CL007_64R_GLOBAL_QUERY_PREREGISTRATION_R1.md).
 - Execution report: [CL007_64R_GLOBAL_QUERY_EXECUTION_REPORT_R1.md](CL007_64R_GLOBAL_QUERY_EXECUTION_REPORT_R1.md).
+- Consolidated PR #112/#114 execution matrix, exact formula hashes and verified artifacts: [CL007_64R_GLOBAL_QUERY_RESULTS_R1.md](CL007_64R_GLOBAL_QUERY_RESULTS_R1.md).
 - Implementation: `04_IMPLEMENTATIONS/Python/cl007_global_injectivity.py`; runner: `04_IMPLEMENTATIONS/Python/cl007_64r_injectivity_demo.py`; tests: `test_cl007_global_injectivity.py`.
 - Master Python Actions [#49060351343](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343): SUCCESS; 164 unittest tests passed. The full 512-bit, unrestricted two-state query for the one fixed padded-abc schedule returned UNKNOWN/timeout at 60 seconds (Z3 5.5.0; `complete_domain_query=true`).
 - Archive [#16653129787](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343/artifacts/16653129787): 111,688 bytes; ZIP SHA-256 `26d8774024587b30e0cd79243b96afa919b5c0c0bcc30382a88158a9a1920a16`, independently recomputed. The 719,331-byte SMT-LIB formula SHA-256 is `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`, independently recomputed and matched to JSON/manifest.
