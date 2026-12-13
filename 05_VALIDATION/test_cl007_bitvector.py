@@ -26,7 +26,7 @@ class CL007BitVectorTests(unittest.TestCase):
     def setUpClass(cls):
         cls.schedule = python_ref.abc_schedule()
 
-    def test_bitvector_forward_matches_python_for_r1_r2_r3(self):
+    def test_bitvector_forward_matches_python_for_r1_r2_r3_r64(self):
         rng = random.Random(SEED)
         for rounds in (1, 2, 3, 64):
             for sample in range(12):
