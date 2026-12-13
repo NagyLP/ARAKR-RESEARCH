@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master baseline for this update after PR #100: `0b4f6bdc129f71ac23aa05570b72eed33ba77130` (verified 2026-12-13 Europe/Budapest).
+- Master baseline for this update after PR #102: `863bbe47a2b6651a4136a01d15f48dde5461f1b7` (verified 2026-12-13 Europe/Budapest).
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -64,6 +64,8 @@
 | #98 | Record finite-fiber PR/master CI evidence and roadmap update | `d8a2edf4d56d87c38c43658b47267385e8652d3c` | MERGED (SQUASH) |
 | #99 | Mandatory negative-results rule and Z3 finite-integer toy adapter | `4f7f2e9e8ed2adf628fcd26d21867abea60f4213` | MERGED; CI DEPENDENCY FAILURE RECORDED |
 | #100 | Pin Z3 dependency, execute solver demo in CI, synchronize rule and adapter documentation | `0b4f6bdc129f71ac23aa05570b72eed33ba77130` | MERGED; PR AND MASTER CI PASS |
+| #101 | Synchronize mandatory negative-results rule and Z3 solver-equivalence evidence | `624daaa934e04fd6dcfddabd9deb1fcdf84f9060` | MERGED (SQUASH) |
+| #102 | Exact CL-007 32-bit BitVec forward model, tests and CI demo | `863bbe47a2b6651a4136a01d15f48dde5461f1b7` | MERGED; PR/MASTER CI PASS |
 
 ## Current research status
 
@@ -79,6 +81,7 @@
 | ISR01 single SHA-256 round inversion | DERIVATION SPECIFIED; 9 local tests PASS; independent proof review pending |
 | ISR01 fixed 64-round working-state schedule | COMPOSITION OF BIJECTIONS; bidirectional tests PASS; independent proof review pending |
 | SHA-256 compression bijectivity in initial chaining state | OPEN / NOT PROVEN (CL-007); feed-forward operand depends on the initial state |
+| CL-007 exact 32-bit BitVec forward model | IMPLEMENTED; PR/master CI PASS, 147/147 tests; forward equivalence PASS at r=1,2,3,64; archived r=1/r=2 witness checks PASS; independent review pending |
 | Finite-state preimage-fiber + Z3 toy solver adapter | IMPLEMENTED; PR/master CI PASS, 138/138 tests; exact complete fibers for four observations match exhaustive reference; independent review pending |
 | ISR01-1.0 trace bundle | IMPLEMENTED; 4 local tests PASS; Actions run #47929012416 generated and uploaded 192-record ISR01 artifact; PR #66 explicitly runs pytest-style scalar tests |
 | Scalar-tensor numerical probe from PR #63 | BLOCKED: explicit pytest run #47929456813 and master run #47930512450 each report 6 passed / 1 failed (seeded runaway to Inf); Issue #67 open; no source/model correction authorized |
@@ -619,3 +622,28 @@ stabilization (R2) remain open. No phase lock changed.
 - **Other PR checks:** SHA-02 [#49049104205](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49049104205), full CBlockHeader [#49049104222](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49049104222), TupleHash [#49049104253](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49049104253) all SUCCESS.
 - **Next gate:** independent review of the Python/Z3 integer model correspondence, then exact SHA-256 bit-vector encoding. CL-007 r=3 collision and full 64-round injectivity remain OPEN / NOT PROVEN.
 - **Earlier failure preserved:** PR #99 run #49048724111 remains TECHNICAL_FAILURE due to missing Z3 dependency; corrected PR/master runs pass. No scientific negative conclusion is drawn from the initial dependency error.
+
+
+## 2026-12-13 — PR #102: CL-007 exact 32-bit BitVec forward-model validation
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/102
+- **PR head tested:** ae9a1f20422f052daaa3b6f462afadf262cc0da2
+- **PR merge commit / resulting master HEAD:** 863bbe47a2b6651a4136a01d15f48dde5461f1b7
+- **Implementation:** 04_IMPLEMENTATIONS/Python/cl007_bitvector.py
+- **Demo:** 04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py
+- **Tests:** 05_VALIDATION/test_cl007_bitvector.py
+- **Specification:** 05_VALIDATION/CL007_BITVECTOR_MODEL_R1.md
+- **Python reference:** 04_IMPLEMENTATIONS/Python/cl007_multirc_probe.py
+- **Workflow:** .github/workflows/python-research-tests.yml
+- **Pinned dependency:** z3-solver==5.5.0.0; CI CPython 3.13.18; runtime Z3 engine 5.5.0.
+- **Python PR Actions:** #49050227988 — SUCCESS; 147 tests in 1.445 s, OK.
+- **Python post-merge master Actions:** #49050310446 — SUCCESS; 147 tests in 1.384 s, OK.
+- **Forward-equivalence demo:** seed 20261213; fixed abc schedule; six states each for r=1,2,3 and two states for r=64; all eight symbolic 32-bit output words matched Python reference; BITVECTOR_MODEL_AUDIT: PASS.
+- **Archived r=1/r=2 witness formula checks:** known alternate state explicitly pinned; symbolic and Python recompression PASS. r=1 executed formula SHA-256 b3a09ec3dbd1a7f256f628295ef739ae8d4110674861d6ab7f30c6f2822e3995; r=2 executed formula SHA-256 1e3557aee32c90cda6a7f6acd1d1d7dee3d64f8fac026ae17940e3d390835d53. These checks accept pre-existing witnesses; they are not unconstrained solver discoveries.
+- **PR CPU:** #49050228145 — SUCCESS, Linux/GCC and Windows/MSVC.
+- **Master CPU:** #49050310448 — SUCCESS, Linux/GCC and Windows/MSVC.
+- **Other PR checks:** SHA-02 #49050227990, full CBlockHeader #49050228029, TupleHash #49050228043 — all SUCCESS.
+- **Existing CL-007 10k audit:** r=1,2,3 all PASS in PR and master Python workflows, with 10,000 reconstructions, 10,000 eliminated-tail checks and 20,000 residual checks at each depth.
+- **Explicit non-claims:** r=3 collision search NOT RUN; 64-round injectivity query NOT RUN; no unconstrained r=1/r=2 alternate-preimage search executed; no SHA-256 message/digest collision claim.
+- **Next gate:** independent review of the Python/BitVec model, then unconstrained r=1/r=2 fixed-target queries; only after those should the r=3 fixed-target two-state query be attempted.
+- **Independent review:** PENDING. CL-031 remains OPEN; full CL-007 64-round compression injectivity remains OPEN_NOT_PROVEN.

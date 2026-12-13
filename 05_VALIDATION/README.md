@@ -157,31 +157,22 @@ Post-merge verification after PR #92: master Python [#49044085971](https://githu
 The full preimage sets matched the exhaustive oracle for observations (0), (1), (2) and the empty-fiber observation (9). For y=(1), the properties a and b were AMBIGUOUS and (a+b) mod 3 was UNIQUE. The toy map was NONINJECTIVE with a verified toy collision witness. These are finite toy-model results only, not CL-007 results. Independent review remains pending.
 
 
-## CL-007 exact 32-bit bit-vector forward model R1 — CI PENDING
+## CL-007 exact 32-bit bit-vector forward model R1 — PR AND MASTER CI PASS
 
 - Implementation: 04_IMPLEMENTATIONS/Python/cl007_bitvector.py.
 - Demo: 04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py.
-- Tests: 05_VALIDATION/test_cl007_bitvector.py.
-- Python reference: 04_IMPLEMENTATIONS/Python/cl007_multirc_probe.py.
-- Specification: 05_VALIDATION/CL007_BITVECTOR_MODEL_R1.md.
-- Exact model: fixed W and SHA-256 K; all state words, additions, Boolean operations, rotations and feed-forward use 32-bit Z3 bit-vectors. Round count supported: 1..64.
-- Test design: compare all eight symbolic output words with the Python reference for deterministic states at r=1,2,3,64; recheck archived r=1/r=2 collision pairs through both implementations; submit each archived pair as a pinned alternate-preimage witness to the fixed-target formula.
-- Important limit: the r=1/r=2 SAT tests pin the already known alternate state. They verify the formula accepts the witness; they are not unconstrained solver discoveries. No free r=3 search is run by this demo.
-- CI workflow update: one dedicated step runs 04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py after the finite-fiber Z3 demo. Test discovery includes test_cl007_bitvector.py.
-- State at branch creation: IMPLEMENTED; PR and master CI pending. No test execution or success is claimed until the actual Actions output is archived.
-- No message-schedule expansion is modeled; W is concrete and fixed. This is free-start compression, not a SHA-256 digest/message collision.
-
-
-## CL-007 exact 32-bit bit-vector forward model R1 — CI PENDING
-
-- Implementation: 04_IMPLEMENTATIONS/Python/cl007_bitvector.py.
-- Demo: 04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py.
-- Tests: 05_VALIDATION/test_cl007_bitvector.py.
+- Tests: 05_VALIDATION/test_cl007_bitvector.py (9 new tests; included in 147-test suite).
 - Python reference: 04_IMPLEMENTATIONS/Python/cl007_multirc_probe.py.
 - Specification: 05_VALIDATION/CL007_BITVECTOR_MODEL_R1.md.
 - Exact model: fixed W and SHA-256 K; all chaining-state words, additions, Boolean operations, rotations and feed-forward use 32-bit Z3 bit-vectors. Round count supported: 1..64.
-- Tests compare all eight symbolic output words with the Python reference for deterministic states at r=1,2,3,64; they also check the archived r=1/r=2 collision pairs through both forward implementations.
-- The fixed-target query tests pin the already known alternate state. This confirms that the formula accepts the archived witness; it is not an unconstrained collision discovery.
-- The workflow has a dedicated step for 04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py; unittest discovery automatically includes test_cl007_bitvector.py.
-- State on this branch: IMPLEMENTED; PR and master CI not yet executed. No solver run or test result is claimed.
-- Scope boundary: W is concrete and fixed; no message-schedule expansion. This is free-start compression, not a SHA-256 digest/message collision. No r=3 search or 64-round injectivity query is performed.
+- PR Python Actions #49050227988: SUCCESS, 147/147 tests (1.445 s).
+- Post-merge master Python Actions #49050310446: SUCCESS, 147/147 tests (1.384 s).
+- PR and master demo output: Z3 5.5.0; forward equivalence PASS at r=1,2,3 (6 deterministic states each) and r=64 (2 deterministic states).
+- Archived r=1/r=2 pair formula checks both PASS. The known alternate state was pinned in each query, so these checks validate formula acceptance and witness recompression; they are not unconstrained solver discoveries.
+- r=1 executed formula SHA-256: b3a09ec3dbd1a7f256f628295ef739ae8d4110674861d6ab7f30c6f2822e3995.
+- r=2 executed formula SHA-256: 1e3557aee32c90cda6a7f6acd1d1d7dee3d64f8fac026ae17940e3d390835d53.
+- PR CPU #49050228145 and master CPU #49050310448 passed Linux/GCC and Windows/MSVC. PR SHA-02 #49050227990, CBlockHeader #49050228029 and TupleHash #49050228043 passed.
+- The CL-007 10k stress audit remained PASS at r=1,2,3 in both Python runs.
+- Demo reports R3_COLLISION_SEARCH: NOT RUN and 64_ROUND_INJECTIVITY_QUERY: NOT RUN.
+- Full execution logs and source URLs: 05_VALIDATION/CL007_BITVECTOR_MODEL_R1.md.
+- Scope boundary: W is concrete and fixed; no message-schedule expansion. This is free-start compression, not a SHA-256 digest/message collision. No unconstrained CL-007 alternate-preimage query has been executed. No r=3 collision or 64-round injectivity result is established. Independent review remains pending.

@@ -1,7 +1,7 @@
 # CL-007 Exact 32-Bit Bit-Vector Forward Model R1
 
 **ID:** ARAKR-CL007-BITVECTOR-R1  
-**Status:** IMPLEMENTED — PR/MASTER CI PENDING; INDEPENDENT REVIEW PENDING  
+**Status:** IMPLEMENTED — PR AND POST-MERGE MASTER CI PASS; INDEPENDENT REVIEW PENDING  
 **Research line:** Free-start SHA-256 compression, fixed message schedule and constants.  
 **Dependency:** z3-solver==5.5.0.0, installed by the pinned Python research workflow.
 
@@ -122,14 +122,14 @@ No r=3 collision and no full 64-round injectivity result is established by this 
 
 Branch under review: research/cl007-bitvector-r1. The following URLs open the exact files on that branch.
 
-- Bit-vector implementation: https://github.com/NagyLP/ARAKR-RESEARCH/blob/research/cl007-bitvector-r1/04_IMPLEMENTATIONS/Python/cl007_bitvector.py
-- Forward-model demo: https://github.com/NagyLP/ARAKR-RESEARCH/blob/research/cl007-bitvector-r1/04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py
-- Test module: https://github.com/NagyLP/ARAKR-RESEARCH/blob/research/cl007-bitvector-r1/05_VALIDATION/test_cl007_bitvector.py
-- Python reference implementation: https://github.com/NagyLP/ARAKR-RESEARCH/blob/research/cl007-bitvector-r1/04_IMPLEMENTATIONS/Python/cl007_multirc_probe.py
-- Existing r=1/r=2 collision vectors: https://github.com/NagyLP/ARAKR-RESEARCH/blob/research/cl007-bitvector-r1/04_IMPLEMENTATIONS/Python/cl007_multirc_probe.py
-- CI workflow: https://github.com/NagyLP/ARAKR-RESEARCH/blob/research/cl007-bitvector-r1/.github/workflows/python-research-tests.yml
-- Canonical negative-results rule: https://github.com/NagyLP/ARAKR-RESEARCH/blob/research/cl007-bitvector-r1/00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md
-- Canonical negative-results archive: https://github.com/NagyLP/ARAKR-RESEARCH/tree/research/cl007-bitvector-r1/10_RESEARCH_NEGATIVES
+- Bit-vector implementation: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/04_IMPLEMENTATIONS/Python/cl007_bitvector.py
+- Forward-model demo: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py
+- Test module: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/05_VALIDATION/test_cl007_bitvector.py
+- Python reference implementation: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/04_IMPLEMENTATIONS/Python/cl007_multirc_probe.py
+- Existing r=1/r=2 collision vectors: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/04_IMPLEMENTATIONS/Python/cl007_multirc_probe.py
+- CI workflow: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/.github/workflows/python-research-tests.yml
+- Canonical negative-results rule: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md
+- Canonical negative-results archive: https://github.com/NagyLP/ARAKR-RESEARCH/tree/master/10_RESEARCH_NEGATIVES
 
 Reproduction from a fresh repository checkout:
 
@@ -137,4 +137,85 @@ Reproduction from a fresh repository checkout:
     PYTHONPATH=04_IMPLEMENTATIONS/Python python -m unittest -v 05_VALIDATION.test_cl007_bitvector
     PYTHONPATH=04_IMPLEMENTATIONS/Python python 04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py
 
-The complete project CI additionally runs unittest discovery, the finite-fiber Z3 demo and the existing 10,000-per-depth CL-007 elimination stress audit. The CI log and exact commit must be cited after execution; local Z3 execution is not claimed in this record.
+The complete project CI additionally runs unittest discovery, the finite-fiber Z3 demo and the existing 10,000-per-depth CL-007 elimination stress audit. PR and master CI execution evidence is recorded in Section 10 below. Local Z3 execution is not claimed.
+
+
+## 10. PR and post-merge master execution evidence — PASS
+
+**PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/102  
+**PR head tested:** ae9a1f20422f052daaa3b6f462afadf262cc0da2  
+**PR merge commit / resulting master HEAD:** 863bbe47a2b6651a4136a01d15f48dde5461f1b7
+
+### Python test execution
+
+- PR Python Actions run #49050227988: SUCCESS — 147 tests in 1.445 s, OK.
+- Post-merge master Python Actions run #49050310446: SUCCESS — 147 tests in 1.384 s, OK.
+- The 9 new CL-007 bit-vector tests are included in both 147-test runs.
+- Z3 package pin: z3-solver==5.5.0.0.
+- Z3 engine version printed by the demo: 5.5.0.
+- CI interpreter: CPython 3.13.18.
+
+### Exact forward-model demo output
+
+The demo used the existing 64-word fixed abc schedule and seed 20261213.
+
+- r=1: 6 deterministic eight-word states — FORWARD_EQUIVALENCE PASS.
+- r=2: 6 deterministic eight-word states — FORWARD_EQUIVALENCE PASS.
+- r=3: 6 deterministic eight-word states — FORWARD_EQUIVALENCE PASS.
+- r=64: 2 deterministic eight-word states — FORWARD_EQUIVALENCE PASS.
+
+Every comparison checked all eight 32-bit output words between the Z3 BitVec evaluator and the existing Python compress_r() reference.
+
+### Archived r=1/r=2 pair formula checks
+
+These are known witnesses from the existing Python probe, not newly discovered solver collisions. In each query the archived alternate state was explicitly pinned before check-sat.
+
+- r=1 target: ec07d275 7bee4522 7feba3d0 0be9fa0e 1d7de9e2 dc1e577e dcb7a589 ef66ff47.
+- r=1 result: ALTERNATE_PREIMAGE_FOUND; pinned witness passed symbolic and Python forward verification.
+- r=1 executed SMT-LIB SHA-256: b3a09ec3dbd1a7f256f628295ef739ae8d4110674861d6ab7f30c6f2822e3995.
+- r=2 target: 3fcb854d 21df93b0 1e5f74ab 9c3d11f2 40b8e6a5 d7a2c913 6b1f88e4 2af0c35d.
+- r=2 result: ALTERNATE_PREIMAGE_FOUND; pinned witness passed symbolic and Python forward verification.
+- r=2 executed SMT-LIB SHA-256: 1e3557aee32c90cda6a7f6acd1d1d7dee3d64f8fac026ae17940e3d390835d53.
+
+Both PR and master demos printed BITVECTOR_MODEL_AUDIT: PASS, R3_COLLISION_SEARCH: NOT RUN and 64_ROUND_INJECTIVITY_QUERY: NOT RUN.
+
+### Existing CL-007 10,000-per-depth audit
+
+The same Python workflows also executed the pre-existing elimination stress protocol:
+- r=1: reconstruction 10,000/10,000; eliminated-tail 10,000/10,000; residual-check 20,000/20,000; PASS.
+- r=2: reconstruction 10,000/10,000; eliminated-tail 10,000/10,000; residual-check 20,000/20,000; PASS.
+- r=3: reconstruction 10,000/10,000; eliminated-tail 10,000/10,000; residual-check 20,000/20,000; PASS.
+- Overall AUDIT: PASS on both PR and master.
+
+### Other required PR checks
+
+- PR CPU run #49050228145: SUCCESS — Linux/GCC and Windows/MSVC.
+- Post-merge master CPU run #49050310448: SUCCESS — Linux/GCC and Windows/MSVC.
+- PR SHA-02 reference run #49050227990: SUCCESS.
+- PR full CBlockHeader integration run #49050228029: SUCCESS.
+- PR TupleHash independent cross-check run #49050228043: SUCCESS.
+
+### Full run URLs and canonical source paths
+
+- PR #102: https://github.com/NagyLP/ARAKR-RESEARCH/pull/102
+- PR merge commit: https://github.com/NagyLP/ARAKR-RESEARCH/commit/863bbe47a2b6651a4136a01d15f48dde5461f1b7
+- PR Python log: https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49050227988
+- Master Python log: https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49050310446
+- PR CPU log: https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49050228145
+- Master CPU log: https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49050310448
+- SHA-02 PR log: https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49050227990
+- CBlockHeader PR log: https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49050228029
+- TupleHash PR log: https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49050228043
+- Source: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/04_IMPLEMENTATIONS/Python/cl007_bitvector.py
+- Demo: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py
+- Tests: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/05_VALIDATION/test_cl007_bitvector.py
+- Python reference: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/04_IMPLEMENTATIONS/Python/cl007_multirc_probe.py
+- Workflow: https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/.github/workflows/python-research-tests.yml
+
+### Evidence boundaries
+
+The PR and master runs establish deterministic implementation-level forward equivalence for the tested states and round counts. They do not prove a universal identity for all 2^256 chaining states and do not replace independent mathematical review.
+
+The fixed-target r=1/r=2 checks are pinned to known alternate states; they are formula-consistency checks, not unconstrained solver discoveries.
+
+No unconstrained CL-007 alternate-preimage query has been executed in this revision. No r=3 collision is established. No full 64-round injectivity result is established. Independent review remains PENDING.

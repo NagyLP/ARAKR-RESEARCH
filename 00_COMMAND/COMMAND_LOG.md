@@ -789,3 +789,30 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **CPU PR/master:** #49049104245 and #49049108847 both SUCCESS on Linux/GCC and Windows/MSVC.
 - **Other PR checks:** SHA-02 #49049104205, CBlockHeader #49049104222 and TupleHash #49049104253 all SUCCESS.
 - **Interpretation:** solver/exhaustive equivalence is executed and passed for this toy model. Independent model review remains pending. No CL-007 bit-vector query, r=3 collision or 64-round injectivity result has been produced.
+
+
+## 2026-12-13 — PR #102: CL-007 32-bit BitVec forward-model implementation and CI
+
+- **PR:** https://github.com/NagyLP/ARAKR-RESEARCH/pull/102
+- **Branch:** research/cl007-bitvector-r1.
+- **PR head tested:** ae9a1f20422f052daaa3b6f462afadf262cc0da2.
+- **Merge commit / master:** 863bbe47a2b6651a4136a01d15f48dde5461f1b7.
+- **Full implementation path:** 04_IMPLEMENTATIONS/Python/cl007_bitvector.py.
+- **Demo:** 04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py.
+- **Tests:** 05_VALIDATION/test_cl007_bitvector.py.
+- **Specification:** 05_VALIDATION/CL007_BITVECTOR_MODEL_R1.md.
+- **Python reference:** 04_IMPLEMENTATIONS/Python/cl007_multirc_probe.py.
+- **Workflow:** .github/workflows/python-research-tests.yml.
+- **Z3 package:** z3-solver==5.5.0.0; runtime engine 5.5.0; CI interpreter CPython 3.13.18.
+- **PR Python Actions:** #49050227988, https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49050227988 — SUCCESS; 147 tests in 1.445 seconds, OK.
+- **Post-merge master Python Actions:** #49050310446, https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49050310446 — SUCCESS; 147 tests in 1.384 seconds, OK.
+- **PR CPU Actions:** #49050228145, https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49050228145 — SUCCESS; Linux/GCC and Windows/MSVC.
+- **Post-merge master CPU Actions:** #49050310448, https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49050310448 — SUCCESS; Linux/GCC and Windows/MSVC.
+- **Other PR checks:** SHA-02 #49050227990; CBlockHeader #49050228029; TupleHash #49050228043 — all SUCCESS.
+- **Forward model:** deterministic seed 20261213, fixed 64-word abc schedule; r=1,2,3 six states each; r=64 two states. All eight 32-bit output words matched the Python compress_r() reference; BITVECTOR_MODEL_AUDIT: PASS.
+- **Archived r=1/r=2 collision-pair formula checks:** existing alternate states were explicitly pinned in each query. Both were SAT and passed Python plus symbolic recompression. r=1 formula SHA-256 b3a09ec3dbd1a7f256f628295ef739ae8d4110674861d6ab7f30c6f2822e3995; r=2 formula SHA-256 1e3557aee32c90cda6a7f6acd1d1d7dee3d64f8fac026ae17940e3d390835d53. They are accepted archived witnesses, not new unconstrained discoveries.
+- **Existing CL-007 stress audit:** r=1,2,3 each PASS in PR and master. At every depth: 10,000 known-preimage reconstructions; 10,000 eliminated-tail checks; 20,000 residual checks.
+- **Interpretation:** fixed-W/K free-start compression only. Message schedule expansion is not modeled. No SHA-256 digest/message collision claim.
+- **Non-claims:** no unconstrained r=1/r=2 search; no r=3 collision search; no full 64-round injectivity query. R3_COLLISION_SEARCH and 64_ROUND_INJECTIVITY_QUERY printed NOT RUN.
+- **Independent review:** PENDING. CL-031 OPEN; full CL-007 64-round compression injectivity OPEN_NOT_PROVEN.
+- **Next gate:** independent review, then unconstrained r=1/r=2 fixed-target alternate-preimage queries. Only after these gates should the r=3 fixed-target two-state query proceed.

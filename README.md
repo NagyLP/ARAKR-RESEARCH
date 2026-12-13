@@ -6,7 +6,7 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Base master revision for this update:** `624daaa934e04fd6dcfddabd9deb1fcdf84f9060` (post-PR #101 merge; mandatory negative-results rule and Z3 equivalence status synchronized).
+**Base master revision for this update:** `863bbe47a2b6651a4136a01d15f48dde5461f1b7` (post-PR #102 merge; exact CL-007 32-bit BitVec forward model validated by PR and master CI).
 
 
 ## 1. Purpose
@@ -28,7 +28,7 @@ average them into a single project percentage.
 | Research direction | Estimate | Current state | Main remaining gate |
 |---|---:|---|---|
 | SHA-02 Bitcoin Core / SHA-256d / PoW | **82%** | Pinned Core source path, PoW boundaries, Core-internal C1 midstate PASS; 192-round forward trace archived with C++ cross-check | Independent source audit (#7); historic R8 provenance |
-| SHA-256 compression structure (CL-007 line) | **45%** | Fixed-W/K round and schedule bijections; unique compression fixed point; verified r=1/r=2 counterexamples; T1–T5; explicit r=1,2,3 elimination; exact 32-bit Z3 BitVec forward model implemented (CI pending) | Independent proof review; r=3 fixed-target two-solution search after BitVec validation; full 64-round compression injectivity remains OPEN_NOT_PROVEN |
+| SHA-256 compression structure (CL-007 line) | **45%** | Fixed-W/K round and schedule bijections; unique compression fixed point; verified r=1/r=2 counterexamples; T1–T5; r=1,2,3 elimination; exact 32-bit Z3 BitVec forward model PR/master CI PASS at r=1,2,3,64 | Independent proof review; unconstrained r=1/r=2 alternate-preimage queries; r=3 fixed-target two-solution search; full 64-round compression injectivity remains OPEN_NOT_PROVEN |
 | SHAKE256 / TupleHash256 | **75%** | Python reference, NIST vectors, tuple boundaries, PyCryptodome 4.7.0 cross-check | Full Keccak-f audit (#4) |
 | GI scalar I-branch | **80%** | Exact finite-sum solution, multiplier boundaries, regression tests | Source-dependency validation |
 | GI candidate coupled closure | **65%** | Conditional 4x4 matrix and rho(A) > 1 theorem; proof limits documented | Independent review (#5); source-backed closure |
@@ -141,9 +141,9 @@ Primary files:
 - `05_VALIDATION/test_cl007_elimination_verification.py`
 - `08_AGENTS/REVIEWS/CL007_MULTIRC_PRELIMINARY_REVIEW_R1.md` (preliminary only; not independent certification)
 
-### 3.3 General reconstruction and identifiability — EXHAUSTIVE REFERENCE + Z3 TOY ADAPTER IMPLEMENTED; CL-007 BIT-VECTOR SOLVER OPEN
+### 3.3 General reconstruction and identifiability — EXHAUSTIVE REFERENCE + Z3 TOY ADAPTER + CL-007 BIT-VECTOR FORWARD MODEL IMPLEMENTED; COLLISION SEARCH OPEN
 
-`04_IMPLEMENTATIONS/Python/finite_fiber.py` is the exact exhaustive oracle for explicit finite domains. `04_IMPLEMENTATIONS/Python/finite_fiber_z3.py` adds Z3 model enumeration and two-state identifiability/global-injectivity queries for finite integer toy models. PR #100 and post-merge master Python CI passed 138/138 tests; the full fibers for observations 0,1,2 and an empty-fiber target matched the exhaustive oracle, as did property-wise identifiability. The finite-integer adapter is distinct from the CL-007 SHA-256 bit-vector model. The exact 32-bit CL-007 forward-model prototype now exists in `04_IMPLEMENTATIONS/Python/cl007_bitvector.py`; its PR CI is pending. The earlier PR #99 missing-dependency run #49048724111 remains `TECHNICAL_FAILURE`, not scientific evidence. No r=3 collision or 64-round injectivity result is claimed; CL-031 and full CL-007 remain open.
+`04_IMPLEMENTATIONS/Python/finite_fiber.py` is the exact exhaustive oracle for explicit finite domains. `04_IMPLEMENTATIONS/Python/finite_fiber_z3.py` adds Z3 model enumeration for finite integer toy models; PR #100 and master CI passed 138/138 tests, with complete fibers matching the exhaustive oracle. Separately, `04_IMPLEMENTATIONS/Python/cl007_bitvector.py` is an exact 32-bit Z3 BitVec forward model for fixed-W/K free-start SHA-256 compression. PR #102 and master Python CI passed 147/147 tests; the demo verified Python/BitVec forward equality at r=1,2,3 and 64 and rechecked the archived r=1/r=2 pairs with their known alternate states pinned. This is not an unconstrained collision search. The earlier PR #99 missing-dependency run #49048724111 remains `TECHNICAL_FAILURE`, not scientific evidence. No r=3 collision or 64-round injectivity result is claimed; CL-031 and full CL-007 remain open.
 
 ### 3.4 SHAKE256 / TupleHash256
 
