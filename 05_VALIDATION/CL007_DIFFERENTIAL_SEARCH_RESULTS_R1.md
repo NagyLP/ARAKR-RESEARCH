@@ -2,13 +2,13 @@
 
 **Report ID:** ARAKR-CL007-DIFF-RESULTS-R1  
 **Execution date:** 2026-12-13 (Europe/Budapest)  
-**Experiment source commit:** `be4c00035728d17be4d55fd3cdcf27ce7ae50aea`  
+**Canonical experiment source commit:** `894ea0fb411f2291835e587d1588227844675665`  
 **Experiment branch:** `research/cl007-differential-bidirectional-r1`  
-**GitHub Actions:** [Python research run #49053406522](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053406522)  
+**Canonical GitHub Actions run:** [Python research run #49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237)  
 **Solver:** Z3 5.5.0  
 **Schedule:** fixed single-block SHA-256 schedule for the padded message `abc`; fixed SHA-256 round constants K.  
 **Model:** free-start reduced-round compression `C_r(H)=H+P_r(H)`, with arbitrary 256-bit chaining states and fixed W/K.  
-**Classification:** EXECUTED POSITIVE WITNESSES + EXECUTED UNKNOWN/TIMEOUT CONTROLS.
+**Classification:** EXECUTED POSITIVE WITNESSES + EXECUTED UNKNOWN/TIMEOUT CONTROLS + ARCHIVED SMT-LIB FORMULAE.
 
 ## 1. Main result
 
@@ -39,7 +39,7 @@ These are formula variable widths, not a practical search-space estimate or a co
 ## 2. r=1 witness
 
 Solver status: `DIFFERENTIAL_COLLISION_FOUND`  
-Measured elapsed time: **27.076 ms**  
+Measured elapsed time: **30.428 ms**  
 Z3 formula SHA-256:
 
 ```text
@@ -82,7 +82,7 @@ Z3 BitVec forward recompression: **PASS**.
 ## 3. r=2 witness
 
 Solver status: `DIFFERENTIAL_COLLISION_FOUND`  
-Measured elapsed time: **3,814.985 ms**  
+Measured elapsed time: **4,084.922 ms**  
 Z3 formula SHA-256:
 
 ```text
@@ -128,10 +128,10 @@ The direct fixed-target alternate-preimage query and the bidirectional midpoint 
 
 | Query | Status | Elapsed | Formula SHA-256 |
 |---|---|---:|---|
-| Direct fixed target, r=1 | UNKNOWN / timeout | 10,001.680 ms | `0c15f6f172b2bcd61efacfafb4912b1fd40a6ebaffaa8ef5b3e08995a6b484b7` |
-| Bidirectional midpoint m=0, r=1 | UNKNOWN / timeout | 10,002.042 ms | `5992d3aee5bea20d6b42ac767f40f171aabd4e8cba1bb188a50d01dd086dc8a6` |
-| Direct fixed target, r=2 | UNKNOWN / timeout | 10,003.103 ms | `503cdbdce4eb61a07573a8ae200b34a37e43701076bb31fa668d35a58bf7bf66` |
-| Bidirectional midpoint m=1, r=2 | UNKNOWN / timeout | 10,002.552 ms | `1c9ee08fe2d46081adfcb4e68b20f0bf21301d32fddb6ce323124f62610b95a1` |
+| Direct fixed target, r=1 | UNKNOWN / timeout | 10,002.236 ms | `0c15f6f172b2bcd61efacfafb4912b1fd40a6ebaffaa8ef5b3e08995a6b484b7` |
+| Bidirectional midpoint m=0, r=1 | UNKNOWN / timeout | 10,002.450 ms | `5992d3aee5bea20d6b42ac767f40f171aabd4e8cba1bb188a50d01dd086dc8a6` |
+| Direct fixed target, r=2 | UNKNOWN / timeout | 10,003.896 ms | `503cdbdce4eb61a07573a8ae200b34a37e43701076bb31fa668d35a58bf7bf66` |
+| Bidirectional midpoint m=1, r=2 | UNKNOWN / timeout | 10,015.388 ms | `1c9ee08fe2d46081adfcb4e68b20f0bf21301d32fddb6ce323124f62610b95a1` |
 
 Every timeout remains UNKNOWN. No timeout is interpreted as UNSAT or as evidence that an alternate preimage does not exist.
 
@@ -160,9 +160,12 @@ The next gate is to independently review the T3 derivation and the exact SMT equ
 
 ## 7. Reproduction
 
-The successful experiment and logs are available at:
-- [GitHub Actions run #49053406522](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053406522)
-- [Uploaded run artifact #16650186974](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053406522/artifacts/16650186974)
+The canonical successful experiment, logs and exact formula archive are available at:
+- [GitHub Actions run #49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237)
+- [CL-007 differential formula archive #16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326)
+- The same run also uploaded the separate pre-existing ISR01 SHA-256d trace artifact #16650008938; it is not the CL-007 formula archive.
+
+An earlier matching witness run [#49053406522](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053406522) first recorded the independently checked r=1/r=2 pairs; the canonical run above repeated the search and archived all exact SMT-LIB formulae.
 
 The experiment command in the branch workflow is:
 
@@ -172,4 +175,4 @@ PYTHONPATH=04_IMPLEMENTATIONS/Python \
   --timeout-ms 10000
 ```
 
-The exact source commit used by the experiment is recorded at the top of this report. Later commits add regression tests and documentation; they do not alter the differential solver or the experimental vectors.
+The exact source commit used by the canonical experiment is recorded at the top of this report. The later documentation commits do not alter the solver formulae or the archived result vectors.
