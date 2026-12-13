@@ -9,7 +9,11 @@ Describe one coherent objective. List the exact files/modules and explicitly sta
 - **Evidence class:** SOURCE_FACT / DERIVATION / EXECUTED_TEST / INDEPENDENTLY_REPRODUCED / INDEPENDENTLY_REVIEWED / HYPOTHESIS / PROPOSED_ARCHITECTURE
 - **Source commit:**
 - **Implementation commit:**
-- **Preregistration:** link, or EXPLORATORY / NOT CONFIRMATORY with reason
+- **Experiment class:** NOT_APPLICABLE (no experiment/model/data/test changes) / CONFIRMATORY / EXPLORATORY
+- **Preregistration ID:** stable ID, or NOT_APPLICABLE with reason for a non-experiment PR
+- **Preregistration file:** exact 05_VALIDATION/ path, or NOT_APPLICABLE with reason
+- **Evidence graph node IDs:** comma-separated IDs from 11_EVIDENCE_GRAPH/EVIDENCE_NODES.csv, or NOT_APPLICABLE with reason
+- **Preregistration:** link to completed pre-execution record; exploratory records remain NOT CONFIRMATORY
 - **Disposition of every attempted experiment:** SCIENTIFIC_RESULT / TECHNICAL_FAILURE / INCONCLUSIVE / NOT_A_RESULT
 - **Limitations, unresolved issues and risk:**
 
