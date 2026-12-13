@@ -1,7 +1,7 @@
 # ARAKR Research Roadmap R1
 
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Baseline:** `b97d40a563cde27a4633c0679fc507d0765bb321` — master baseline after PR #95  
+**Base master revision for this update:** `1c7576f7b81e6cab974d50cbaa64f9b87553cb9c` — post-PR #96  
 **Authority:** Kapitány retains all phase-opening and final-architecture decisions.
 
 ## Purpose and status semantics
@@ -139,7 +139,7 @@ For a fixed observation y, a property phi is uniquely recoverable exactly when p
 
 **CL-007 application:** the current elimination parameterization gives H_C(x) and a reduced map G_(r,C)(x). The zero-residual set S_(r,C) defines the preimage fiber. Per-word recovery is decided by whether each coordinate's value is constant over S_(r,C). A fixed-target collision requires two distinct zero-residual tuples for the same C.
 
-**Current status:** specification only. No SMT solver, identifiability API or per-coordinate classification has been implemented. The current 10k stress audit does not classify solution fibers.
+**Current status:** an exact exhaustive finite-domain reference backend is implemented in `04_IMPLEMENTATIONS/Python/finite_fiber.py`, with a complete `Z_3 x Z_3` example and 13 unit tests. It classifies full fibers, property-wise uniqueness and finite-domain injectivity. This is not an SMT solver and does not model SHA-256. No CL-007 fiber is yet fully enumerated; the 10k stress audit remains an implementation-consistency test only.
 
-**Next gates:** (1) independent review of the fiber parameterization; (2) toy finite maps with exhaustive truth tables; (3) compare the prototype solver with exhaustive enumeration on small word widths; (4) only then encode the CL-007 bit-vector formulas. No r=3 collision or 64-round injectivity result is implied.
+**Next gates:** (1) independent review of the CL-007 fiber parameterization; (2) implement a solver adapter for the same toy maps and compare its output against the exhaustive reference; (3) encode CL-007 r=1/r=2 fixed-target witnesses; (4) only then encode the CL-007 r=3 bit-vector formulas and subsequently assess the 64-round two-state injectivity query. No r=3 collision or 64-round injectivity result is implied.
 
