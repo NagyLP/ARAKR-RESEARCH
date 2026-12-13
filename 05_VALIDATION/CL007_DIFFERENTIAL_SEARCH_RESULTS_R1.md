@@ -23,6 +23,19 @@ The experiment log explicitly reports `independent_round_impl=PASS bitvector_mod
 
 These are free-start reduced-round compression collisions for the specified fixed schedule. They are not SHA-256 message/digest collisions, not Bitcoin transaction collisions, not arbitrary preimages, and not a result about the full 64-round compression map.
 
+## 1.1 Symbolic variable count
+
+Each unpinned T3 differential query declares:
+- 8 × 32-bit chaining-state words H: 256 symbolic bits;
+- 2r × 32-bit T3 difference parameters: 64r symbolic bits;
+- Delta is derived exactly from those parameters and is not declared as a second independent 256-bit vector.
+
+Therefore the declared free bit-vector widths are:
+- r=1: 256 + 64 = **320 bits**;
+- r=2: 256 + 128 = **384 bits**.
+
+These are formula variable widths, not a practical search-space estimate or a complexity bound. Solver propagation and the nonlinear bit-vector constraints determine actual runtime; the measured 27.076 ms and 3,814.985 ms must not be extrapolated as a generic attack cost.
+
 ## 2. r=1 witness
 
 Solver status: `DIFFERENTIAL_COLLISION_FOUND`  
