@@ -1,7 +1,7 @@
 # Validation
 
 **Documentation snapshot:** 2026-12-13  
-**Source baseline covered by this validation snapshot:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (post-PR #114; current documentation base after PR #115: `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a`).
+**Source baseline covered by this validation snapshot:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; last source-bearing revision). **Documentation/verification base for this update:** `d75391906a11ea7a607f6fb690bbd10a53ca7436` (post-PR #118 master).
 
 ## Evidence labels
 
@@ -28,6 +28,7 @@
 - **SHA-02:** Python Genesis reference, pinned Core `CBlockHeader::GetHash()` and PoW integration, and native Core-internal C1 midstate readback are executed. The 192-round CSV/JSONL trace and C++ cross-check are archived; this is not historic R8 provenance. Independent source review remains open in [Issue #7](https://github.com/NagyLP/ARAKR-RESEARCH/issues/7). See [C1 execution report](SHA02_CORE_C1_MIDSTATE_EXECUTION_REPORT_R1.md).
 - **SHAKE256 / TupleHash256:** NIST known-answer vectors, tuple-boundary and encoding edge cases are tested; the recorded PyCryptodome 4.7.0 independent implementation cross-check agrees. The full Keccak-f source/implementation audit remains open in [Issue #4](https://github.com/NagyLP/ARAKR-RESEARCH/issues/4).
 - **GI:** recurrence and boundary tests are executed. These are synthetic mathematical tests, not empirical validation of the original full GI model. Independent mathematical review remains open in [Issue #5](https://github.com/NagyLP/ARAKR-RESEARCH/issues/5).
+- **Scalar–tensor / EFT reduced probe:** PR #73 merged the action-derived sign and dimensional-normalization correction under (-+++); Issue #67 is CLOSED. The preserved `legacy_r1` path retains the earlier runaway for audit. The latest master pytest group is 47/47 PASS. The implementation is a homogeneous 0+1 ODE, not a spatial SPDE.
 - **AI model fingerprint:** architecture and canonical-serialization requirements are documented; no real checkpoint fingerprint has been executed.
 - **Direct oscillator / PLL phase noise:** no calibrated physical measurement has been performed.
 
@@ -209,3 +210,15 @@ The full preimage sets matched the exhaustive oracle for observations (0), (1), 
 - r=3 T3 query UNKNOWN/timeout 60,012.554 ms; full unrestricted 64-round query UNKNOWN/timeout 64,371.706 ms, `complete_domain_query=true`, formula SHA `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
 - Global 64r archive #16653882382 ZIP SHA `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`; downloaded hash and formula digest matched. ISR01 #16653408637 ZIP SHA `f6f6c49183694b9a64e322a4bd6fbb96c96acaec13dfdfb812bbfee5fff9a657`; 8/8 manifest-listed files and 192 trace records.
 - UNKNOWN remains inconclusive; CL-007 is OPEN_NOT_PROVEN.
+
+
+## Latest post-PR #118 master push rerun
+
+- Python [#49063317620](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49063317620) SUCCESS: 164 unittest tests; scalar–tensor 47, GI dimensional 14, CL-007 one-round 12, CL-007 two-round 6 pytest tests all PASS.
+- CPU [#49063317588](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49063317588) SUCCESS on Linux/GCC and Windows/MSVC.
+- CL-007 elimination audit: r=1/r=2/r=3 each 10,000/10,000 reconstruction, 10,000/10,000 eliminated-tail and 20,000/20,000 residual checks PASS.
+- Differential search: r=1 collision witness at 40.818 ms; r=2 collision witness at 5,933.570 ms. Both passed independent Python round and Z3 BitVec forward checks.
+- r=3 T3 query UNKNOWN/timeout at 60,013.015 ms; no r=3 witness and no UNSAT result.
+- Full unrestricted 64-round query UNKNOWN/timeout at 64,861.136 ms, `complete_domain_query=true`, formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
+- Artifact IDs: differential #16655295495; full64 #16655335732; ISR01 #16654289516. GitHub artifact API digests are recorded in the execution report and command log; this synchronization does not claim a fresh local rehash.
+- The separate finite-state toy adapter's `GLOBAL INJECTIVITY: NONINJECTIVE` output is not the CL-007 full 64-round result. CL-007 remains OPEN_NOT_PROVEN.

@@ -953,3 +953,28 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **Artifacts:** differential #16654266142 ZIP SHA `991ad7e3410b578f45f035d5d0d67268e79e8c60763d2ae0db89ff9a73532196`; global 64r #16653882382 ZIP SHA `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`; ISR01 #16653408637 ZIP SHA `f6f6c49183694b9a64e322a4bd6fbb96c96acaec13dfdfb812bbfee5fff9a657`. Downloaded hashes matched GitHub; formula hash matched JSON/manifest; ISR01 8/8 manifest-listed files validated; 192 records.
 - **PR #116:** merged at `ce0a7f789d7ae6e3d106902fe176abbdaeb28634` after reconciling CL-007 r=3/64-round evidence with PR #115 master. Documentation only. Current docs HEAD is ce0a7f; source-bearing code remains fba7bb.
 - **Interpretation:** CI PASS verifies the code/tests/artifact workflow; solver UNKNOWN does not imply UNSAT. CL-007 remains OPEN_NOT_PROVEN.
+
+## 2026-12-13 — PR #118 merged; post-merge master verification
+
+- **PR #118:** [Docs: record PR115 post-merge CL-007 r3 and 64-round outcomes](https://github.com/NagyLP/ARAKR-RESEARCH/pull/118), merged at `d75391906a11ea7a607f6fb690bbd10a53ca7436`; 8 files changed; documentation-only.
+- **PR #117:** closed without merge. Its diverged documentation branch was not merged as a unit; relevant evidence and corrections are reconciled in this follow-up synchronization.
+- **PR #115 accounting:** GitHub reports 8 commits in PR #115. The repository default-branch history at the #118 master snapshot contains 638 commits (GitHub commits API pagination: six full 100-entry pages plus 38 entries).
+- **Source baseline:** last source-bearing implementation revision remains PR #114 `fba7bb38c50394d6760ba5377a8fc0558107deca`. PRs #115, #116 and #118 changed documentation, not the CL-007 solver implementation.
+- **Master push CI:** Python [#49063317620](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49063317620) SUCCESS; CPU [#49063317588](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49063317588) SUCCESS, including Linux/GCC and Windows/MSVC.
+- **Python tests:** 164 unittest tests PASS; explicit pytest groups PASS: scalar-tensor 47, GI dimensional 14, CL-007 one-round 12, CL-007 two-round 6.
+- **CL-007 elimination stress:** r=1, r=2 and r=3 each passed 10,000/10,000 reconstructions, 10,000/10,000 eliminated-tail checks and 20,000/20,000 residual checks.
+- **r=1 free-start differential search:** `DIFFERENTIAL_COLLISION_FOUND`, 40.818 ms, formula SHA-256 `dc1061c3b4e4bfde7d909eae9243d01320300c4b96d9d7c98b008fcf925d1a66`; independent Python round implementation and Z3 BitVec forward model both PASS.
+- **r=2 free-start differential search:** `DIFFERENTIAL_COLLISION_FOUND`, 5,933.570 ms, formula SHA-256 `bf3f9dbd4682bd6c39243b3dab3bc0a04471e02946db363212a2cb48c7eabbea`; independent Python round implementation and Z3 BitVec forward model both PASS.
+- **Direct / bidirectional fixed-target controls:** UNKNOWN / timeout at approximately 10 s for r=1 and r=2. These are not UNSAT outcomes.
+- **r=3 T3-constrained query:** UNKNOWN / timeout at 60,013.015 ms; formula SHA-256 `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80`; no witness and no UNSAT result.
+- **Complete 64-round two-state query:** UNKNOWN / timeout at 64,861.136 ms; 512 symbolic input bits, no T3 restriction, `complete_domain_query=true`; formula SHA-256 unchanged at `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
+- **Toy-adapter log disambiguation:** the separate finite-state adapter's `GLOBAL INJECTIVITY: NONINJECTIVE` message belongs to its small finite toy domain, not the CL-007 SHA-256 64-round query.
+- **Uploaded artifacts:** differential #16655295495 (17,358 bytes; GitHub artifact API digest `sha256:994d1267fda0ed8293dfafb6c5f3aa2c45b13bc634fe90f821fb0e18fc06caed`); global 64r #16655335732 (111,686 bytes; GitHub artifact API digest `sha256:59cd67324cbee79b3b3a520d4a71bcbf8816be76c341696a9467dbf210bf24af`); ISR01 #16654289516 (15,753 bytes; GitHub artifact API digest `sha256:4c9ac00cde4f867fb9ac95b46159bb5a17489a038b931b0b8edc2e0cd9bea8cf`). The API-reported digests are recorded; no new local ZIP rehash is claimed in this audit.
+- **Scientific classification:** r=1/r=2 free-start reduced-round collision witnesses are retained; r=3 and full fixed-schedule 64-round outcomes remain INCONCLUSIVE. CL-007 remains OPEN_NOT_PROVEN. No full SHA-256 message/digest, SHA-256d, Bitcoin or ECDLP result follows.
+- **Governance:** SHA-03 and ARAKR training remain LOCKED; no phase or final architecture acceptance was changed.
+## Scalar–tensor status reconciliation — PR #73 / Issue #67
+
+- Issue #67 is CLOSED / COMPLETED on GitHub.
+- PR #73 merged at `6bbdfe6ecc2797644e1866330f07a9c4b1ff6a2f`; its documented changes derive the reduced scalar sign from the action under (-+++), add the reference-scale dimensional ledger, use velocity-Verlet, and preserve the old runaway path under `legacy_r1`.
+- The post-PR #118 Python run #49063317620 explicitly executed `test_scalar_tensor_probe.py`: 47 passed in 0.32 s.
+- This closes the implementation blocker tracked by Issue #67. It does not certify the full spatial field theory, metric variation, Noether identity or physical noise law; those remain separate research gates.

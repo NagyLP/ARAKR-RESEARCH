@@ -6,7 +6,7 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Master HEAD after PR #116:** `ce0a7f789d7ae6e3d106902fe176abbdaeb28634` (documentation-only reconciliation of CL-007 evidence).  
+**Master snapshot synchronized by this update:** `d75391906a11ea7a607f6fb690bbd10a53ca7436` (PR #118 post-merge documentation baseline; source implementation remains PR #114).  
 **Last source-bearing revision:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; global fixed-schedule 64-round model, runner, tests, preregistration and CI execution).
 
 
@@ -302,7 +302,7 @@ The negative-results policy and empty register are in `10_RESEARCH_NEGATIVES/`; 
 
 
 
-**Latest master runtime verification after PR #115:** Python [#49061454241](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241) and CPU [#49061453961](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061453961) both SUCCESS on the source-bearing code baseline `fba7bb38c50394d6760ba5377a8fc0558107deca` (the run was triggered on docs HEAD `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a`; PR #116 later added documentation only). Python: 164 unittest tests; BitVec audit, 10k-per-depth r=1/r=2/r=3 elimination stress and pytest groups 47/14/12/6 PASS. The r=3 T3 query returned UNKNOWN/timeout at 60,012.554 ms. The full unrestricted 64-round fixed-abc two-state query returned UNKNOWN/timeout at 64,371.706 ms with `complete_domain_query=true`; no collision witness or injectivity proof. The 64r formula SHA-256 is `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
+**Historical master runtime verification after PR #115 (superseded by PR #118):** Python [#49061454241](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241) and CPU [#49061453961](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061453961) both SUCCESS on the source-bearing code baseline `fba7bb38c50394d6760ba5377a8fc0558107deca` (the run was triggered on docs HEAD `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a`; PR #116 later added documentation only). Python: 164 unittest tests; BitVec audit, 10k-per-depth r=1/r=2/r=3 elimination stress and pytest groups 47/14/12/6 PASS. The r=3 T3 query returned UNKNOWN/timeout at 60,012.554 ms. The full unrestricted 64-round fixed-abc two-state query returned UNKNOWN/timeout at 64,371.706 ms with `complete_domain_query=true`; no collision witness or injectivity proof. The 64r formula SHA-256 is `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
 
 
 ## CL-007 differential and bidirectional research — PR #104 engine merged; PR #109 T3 convention aligned
@@ -336,4 +336,43 @@ Bitcoin terminology correction: `02_CRYPTOGRAPHY/BITCOIN_ECDLP_AND_POINCARE_DIST
 - Consolidated r=3/64-round result matrix and artifact evidence: [CL007_64R_GLOBAL_QUERY_RESULTS_R1.md](05_VALIDATION/CL007_64R_GLOBAL_QUERY_RESULTS_R1.md).
 
 
-**Latest post-PR #115 master artefacts:** differential [#16654266142](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16654266142) ZIP SHA-256 `991ad7e3410b578f45f035d5d0d67268e79e8c60763d2ae0db89ff9a73532196`; global 64r [#16653882382](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16653882382) ZIP SHA-256 `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`; ISR01 [#16653408637](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16653408637) ZIP SHA-256 `f6f6c49183694b9a64e322a4bd6fbb96c96acaec13dfdfb812bbfee5fff9a657`. All downloaded ZIP digests matched GitHub; ISR01 has 8/8 manifest-listed files checked and 192 trace records.
+**Historical post-PR #115 master artefacts (superseded by PR #118):** differential [#16654266142](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16654266142) ZIP SHA-256 `991ad7e3410b578f45f035d5d0d67268e79e8c60763d2ae0db89ff9a73532196`; global 64r [#16653882382](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16653882382) ZIP SHA-256 `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`; ISR01 [#16653408637](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16653408637) ZIP SHA-256 `f6f6c49183694b9a64e322a4bd6fbb96c96acaec13dfdfb812bbfee5fff9a657`. All downloaded ZIP digests matched GitHub; ISR01 has 8/8 manifest-listed files checked and 192 trace records.
+
+
+## 8. Master evidence snapshot after PR #118
+
+The documentation baseline audited for this synchronization is master commit
+`d75391906a11ea7a607f6fb690bbd10a53ca7436`. GitHub reports PR #115 contained
+8 commits; the default-branch history at this snapshot contains 638 commits.
+
+- PR #115 merged at `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a`.
+- PR #116 merged at `ce0a7f789d7ae6e3d106902fe176abbdaeb28634`.
+- PR #117 closed without merge; its branch was not merged as a unit.
+- PR #118 merged at `d75391906a11ea7a607f6fb690bbd10a53ca7436`, documentation-only.
+- The last source-bearing revision remains PR #114 `fba7bb38c50394d6760ba5377a8fc0558107deca`.
+
+**Post-PR #118 master CI:** Python run [#49063317620](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49063317620)
+and CPU run [#49063317588](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49063317588)
+both completed SUCCESS. Python: 164 unittest tests; pytest groups 47/14/12/6 PASS;
+the r=1/r=2/r=3 elimination audit passed 10,000 cases per depth.
+
+**Latest CL-007 outcomes:** r=1 and r=2 free-start differential searches found collision
+witnesses, independently checked by the Python round implementation and Z3 BitVec
+forward model. The r=3 T3-constrained query returned UNKNOWN/timeout after 60,013.015 ms.
+The complete unrestricted 64-round two-state query returned UNKNOWN/timeout after
+64,861.136 ms, with `complete_domain_query=true` and formula SHA-256
+`c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
+Neither UNKNOWN result is UNSAT or a proof of injectivity.
+
+GitHub artifact API digests are recorded in `00_COMMAND/COMMAND_LOG.md` and the
+CL-007 validation reports. They are not represented here as newly rehashed local files.
+The finite-state toy adapter's `GLOBAL INJECTIVITY: NONINJECTIVE` line is not the
+CL-007 64-round SHA-256 result.
+
+The scalar–tensor blocker reported earlier was corrected through PR #73; Issue #67 is
+closed. The revised 0+1-dimensional homogeneous ODE, 47 passing scalar–tensor tests and
+preserved `legacy_r1` path are distinct from a full spatial field-equation validation.
+
+**Open boundaries remain:** CL-007 is OPEN_NOT_PROVEN; independent external review of
+the mathematical derivations and solver encoding remains pending. SHA-03 and ARAKR
+training remain LOCKED.
