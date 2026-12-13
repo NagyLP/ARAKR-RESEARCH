@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Current master HEAD after PR #94: `836fff1809b14b3f17e6345964ac426d68b86f09` (verified 2026-12-13 Europe/Budapest).
+- Master baseline at this snapshot after PR #95: `b97d40a563cde27a4633c0679fc507d0765bb321` (verified 2026-12-13 Europe/Budapest).
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -58,6 +58,7 @@
 | #92 | Add 10,000-iteration-per-depth CL-007 elimination stress audit to Python CI; CL-040 | `40c30a901a177448a9b78e2db9503090055baa8c` | MERGED (SQUASH) |
 | #93 | Post-PR #92 README, validation and evidence synchronization | `8b60a7c7e2639e966c4e19a30b6efc6dc62adc89` | MERGED BY REPOSITORY OWNER |
 | #94 | General reconstruction and identifiability analyzer R1 specification; proposal-only | `836fff1809b14b3f17e6345964ac426d68b86f09` | MERGED BY REPOSITORY OWNER; PROPOSED ONLY |
+| #95 | Post-PR #94 master status synchronization and CI evidence | `b97d40a563cde27a4633c0679fc507d0765bb321` | MERGED (SQUASH) |
 
 ## Current research status
 
@@ -561,4 +562,17 @@ stabilization (R2) remain open. No phase lock changed.
 - Post-merge ISR01 artifact #16646955556, 15,751 bytes, GitHub digest sha256:b7bb0201ac40526859a9f1905b9633d17a626c731e432f17b0fefa9749d393b9; expires 2027-03-13.
 - PR #94 adds a proposal only: ARAKR-PROP-IDENT-001. It is NOT IMPLEMENTED and does not open a research phase. It distinguishes feasibility, one-candidate reconstruction, full inversion and property-wise identifiability over the complete preimage fiber.
 - No solver-based per-coordinate recovery result or r=3 collision is claimed. CL-031 remains OPEN; full CL-007 remains OPEN_NOT_PROVEN.
+
+
+
+## PR #95 — final master synchronization — 2026-12-13
+
+- PR #95 squash merge commit / observed master baseline at this snapshot: b97d40a563cde27a4633c0679fc507d0765bb321.
+- PR #95 checks: Python #49044612709 SUCCESS; CPU #49044612775 SUCCESS (Linux and Windows); SHA-02 reference #49044612741 all jobs SUCCESS; full CBlockHeader #49044612751 SUCCESS; TupleHash #49044612732 SUCCESS.
+- Post-merge master Python #49044682475 SUCCESS: 113 unittest tests in 0.718s, OK; 10k CL-007 audit r=1,2,3 all PASS with 10,000/10,000 reconstruction, 10,000/10,000 eliminated-tail and 20,000/20,000 residual checks at every depth.
+- Post-merge master CPU #49044682938 SUCCESS (Linux and Windows/MSVC).
+- Post-merge ISR01 artifact #16646850945, 15,753 bytes; GitHub digest sha256:5e40e2b1cdba96cc90fd6708b031ad7034a005f708dacfc3c6072a7c7a05c859; expires 2027-03-13.
+- Current open PR count at verification: zero.
+- ARAKR-PROP-IDENT-001 remains PROPOSED / NOT IMPLEMENTED; no phase was opened and no solver/API exists.
+- CL-031 remains OPEN; full CL-007 remains OPEN_NOT_PROVEN; independent mathematical review remains pending.
 
