@@ -517,3 +517,18 @@ stabilization (R2) remain open. No phase lock changed.
 - **Post-merge artifact:** ID 16646200830, name isr01-genesis-trace-2dd4e2d1e48432319f76b8a34139cc4b305d5bfe, size 15,752 bytes, created 2026-12-12T23:51:43Z, expiry 2027-03-12T23:51:26Z, GitHub artifact digest sha256:754667c265effa7d4f51bdbf102c2f7d75d1778394ccaeb6d794e2c7329acd0a.
 - **Issue #7:** remains OPEN / UNASSIGNED. The review queue and issue comment now include T1–T5, the explicit elimination cascade, T3 additive subgroup wording, and the distinction between reconstruction and collision.
 - **CL-031:** remains OPEN; no r=3 collision is claimed. **CL-007:** full 64-round compression injectivity remains OPEN_NOT_PROVEN. Supplied review note is PRELIMINARY / NOT INDEPENDENTLY CERTIFIED.
+
+
+## CL-007 10,000-sample stress extension — 2026-12-13
+
+- Branch: research/cl007-10k-stress-validation-r1.
+- Branch base: master 9f13d9fd38261fd735fff1569145855d7368fe6b.
+- Workflow change: add an explicit 10,000-iteration-per-depth audit step to python-research-tests.yml; keep 200-sample unittests as the fast regression layer.
+- Python Actions #49043850408 on commit 6ab9c791bcdb793be6e0e8e90b162017fdd3eb55: SUCCESS; 113 unittests in 0.405s, OK.
+- Stress result: r=1,2,3 each 10,000/10,000 reconstruction, 10,000/10,000 eliminated-tail and 20,000/20,000 residual checks; AUDIT: PASS.
+- Total workload across depths: 30,000 known-preimage cases; 30,000 arbitrary-target/free-word cases; 60,000 residual checks.
+- CPU smoke #49043850437: SUCCESS, Linux and Windows.
+- ISR01 artifact #16645758188: 15,753 bytes; GitHub digest sha256:fac28b0409f15738bb72a9135cb32b4978344e5152d7fe962d17f4e12a91e516.
+- Claim CL-040: EXECUTED_PASS; independent mathematical review remains pending.
+- Interpretation limit: the 10k run is deterministic finite implementation testing. It is not a universal proof and not an r=3 collision search.
+
