@@ -141,7 +141,7 @@ Primary files:
 - `05_VALIDATION/test_cl007_elimination_verification.py`
 - `08_AGENTS/REVIEWS/CL007_MULTIRC_PRELIMINARY_REVIEW_R1.md` (preliminary only; not independent certification)
 
-### 3.3 General reconstruction and identifiability — EXHAUSTIVE REFERENCE + Z3 TOY ADAPTER IMPLEMENTED; CL-007 BIT-VECTOR SOLVER OPEN
+### 3.3 General reconstruction and identifiability — EXHAUSTIVE REFERENCE + Z3 TOY ADAPTER + CL-007 BIT-VECTOR FORWARD MODEL IMPLEMENTED; COLLISION SEARCH OPEN
 
 `04_IMPLEMENTATIONS/Python/finite_fiber.py` is the exact exhaustive oracle for explicit finite domains. `04_IMPLEMENTATIONS/Python/finite_fiber_z3.py` adds Z3 model enumeration for finite integer toy models; PR #100 and master CI passed 138/138 tests, with complete fibers matching the exhaustive oracle. Separately, `04_IMPLEMENTATIONS/Python/cl007_bitvector.py` is an exact 32-bit Z3 BitVec forward model for fixed-W/K free-start SHA-256 compression. PR #102 and master Python CI passed 147/147 tests; the demo verified Python/BitVec forward equality at r=1,2,3 and 64 and rechecked the archived r=1/r=2 pairs with their known alternate states pinned. This is not an unconstrained collision search. The earlier PR #99 missing-dependency run #49048724111 remains `TECHNICAL_FAILURE`, not scientific evidence. No r=3 collision or 64-round injectivity result is claimed; CL-031 and full CL-007 remain open.
 
