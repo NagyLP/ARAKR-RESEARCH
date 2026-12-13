@@ -85,3 +85,8 @@ The SHA-256 implementation and fixed-round proof use **NIST FIPS PUB 180-4**, pa
 ## Bitcoin ECDLP and Poincare distinction
 
 See `BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md`. Address decoding, HASH160/SHA-256 preimage recovery, secp256k1 ECDLP and the Poincare theorem are separate problems. Generic classical ECDLP work on a 256-bit prime-order group is about 2^128 elliptic-curve group operations; this is not a measured runtime. A balanced baby-step/giant-step split retains the same generic 2^128 work scale with about 2^128 stored points; Pollard rho has the same expected group-operation scale with much lower memory. Two AI workers do not reduce that exponent. See Section 6 of the Bitcoin/ECDLP reference.
+
+
+## PR #115 post-merge master runtime reproduction
+
+Master Python #49061454241 and CPU #49061453961 both SUCCESS. The r=3 T3 query returned UNKNOWN/timeout 60,012.554 ms. The full unrestricted 64-round fixed padded-abc two-state query returned UNKNOWN/timeout 64,371.706 ms with `complete_domain_query=true` and formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`. Master full64 artifact #16653882382 ZIP SHA-256 `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`. Both queries remain INCONCLUSIVE; fixed-schedule injectivity is OPEN_NOT_PROVEN.
