@@ -128,3 +128,21 @@ The PR and post-merge CI evidence establish that the submitted implementation an
 ## 7. Extended 10,000-sample stress test — added after PR #90
 
 The original PR #90 unit-test suite remains at 200 random states per round depth for quick regression. No statistical sufficiency claim was made for 200. The new branch adds a separate Python workflow step using `cl007_elimination.py --samples 10000 --seed 20261210`. That runs 10,000 iterations at each of r=1,2,3 (30,000 known-preimage cases, 30,000 arbitrary-target/free-word cases and 60,000 residual checks). Protocol: [CL007_ELIMINATION_10K_STRESS_PROTOCOL_R1.md](CL007_ELIMINATION_10K_STRESS_PROTOCOL_R1.md). The new stress result remains pending until the CI step is observed. A passing result still does not prove a universal identity or establish an r=3 collision.
+
+
+## 8. Extended 10,000-sample stress execution
+
+The fast unit-test suite remains at 200 random states per r as a regression layer. A separate CI step ran 10,000 iterations at each r=1,2,3:
+
+- Python research workflow: [#49043850408](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49043850408)
+- Executed source/workflow commit: 6ab9c791bcdb793be6e0e8e90b162017fdd3eb55
+- 113 tests in 0.405s — OK.
+- r=1: reconstruction 10,000/10,000; eliminated-tail 10,000/10,000; residual-check 20,000/20,000; PASS.
+- r=2: reconstruction 10,000/10,000; eliminated-tail 10,000/10,000; residual-check 20,000/20,000; PASS.
+- r=3: reconstruction 10,000/10,000; eliminated-tail 10,000/10,000; residual-check 20,000/20,000; PASS.
+- Overall stress audit: AUDIT: PASS.
+- CPU build/smoke workflow #49043850437: SUCCESS on Linux and Windows.
+- ISR01 artifact #16645758188 uploaded, 15,753 bytes; GitHub digest sha256:fac28b0409f15738bb72a9135cb32b4978344e5152d7fe962d17f4e12a91e516.
+
+The 10k run comprises, across the three depths, 30,000 known-preimage reconstruction cases, 30,000 arbitrary-target/free-word cases and 60,000 residual checks. It is finite deterministic implementation testing, not a proof over all inputs and not a collision search. CL-040 is EXECUTED_PASS; independent review remains pending.
+
