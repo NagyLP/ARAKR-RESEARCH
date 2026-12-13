@@ -28,6 +28,7 @@ def main() -> int:
     print("MODEL: CL-007 SHA-256 compression, free-start, fixed abc schedule")
     print("ARITHMETIC: exact 32-bit Z3 BitVec operations")
     print("SCHEDULE_WORDS:", len(schedule))
+    print("Z3_VERSION:", z3.get_version_string())
     print("SEED:", SEED)
 
     for rounds in (1, 2, 3, 64):
