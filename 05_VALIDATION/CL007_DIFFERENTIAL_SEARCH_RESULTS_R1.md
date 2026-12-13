@@ -292,14 +292,14 @@ The positive collision witnesses do not depend on assuming that all T3 subgroup 
 
 ## 6. What remains open
 
-- No r=3 search was run.
-- No 64-round compression injectivity query was run.
+- The r=3 T3-constrained search was executed repeatedly (PR #112 and PR #114 PR/master); all bounded runs returned UNKNOWN/timeout at 60 s. No r=3 collision witness or UNSAT result.
+- The full unrestricted 64-round fixed-schedule two-state query was executed on PR #114 and master; both returned UNKNOWN/timeout with `complete_domain_query=true`. Full fixed-schedule injectivity remains OPEN / NOT PROVEN.
 - No full SHA-256 digest or message collision was found.
 - No arbitrary SHA-256 preimage was recovered.
 - No claim is made about Bitcoin addresses, private keys or ECDLP.
 - Independent mathematical review of T1–T5 and the new solver encodings remains pending.
 
-The next gate is to independently review the T3 derivation and the exact SMT equations, then benchmark several midpoint splits and encodings under matched resource limits. Only after these gates should an r=3 differential query be attempted.
+The next gate is independent review of T1–T5, followed by one-factor-at-a-time improvements to the r=3 and full 64-round query encoding/solver strategy. Both queries have already run; future attempts must preserve each formula and UNKNOWN outcome as separate experiments.
 
 ## 7. Reproduction
 
@@ -319,3 +319,21 @@ PYTHONPATH=04_IMPLEMENTATIONS/Python \
 ```
 
 The exact source commit used by the canonical experiment is recorded at the top of this report. The later documentation commits do not alter the solver formulae or the archived result vectors.
+
+
+## 4.5 r=3 T3-constrained query — PR and master execution history
+
+The fixed padded-abc, free-start r=3 query uses the necessary T3 difference subgroup and a 60,000 ms solver timeout. It has been run repeatedly:
+
+| Execution | Result | Elapsed | Formula SHA-256 |
+|---|---|---:|---|
+| PR #112 head — Python #49058242006 | UNKNOWN / timeout | 60,008.455 ms | `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80` |
+| PR #112 merge master — Python #49058607156 | UNKNOWN / timeout | 60,011.828 ms | `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80` |
+| PR #114 head — Python #49059829595 | UNKNOWN / timeout | 60,175.362 ms | `3313f92113876b19c1fbf2cf7eb758a06fe27be3b823c07897bd7036541c4108` |
+| PR #114 merge master — Python #49060351343 | UNKNOWN / timeout | 60,013.627 ms | `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80` |
+
+No run returned a collision witness or UNSAT. UNKNOWN is inconclusive; it is not evidence that no r=3 collision exists. The T3 subgroup remains a necessary condition, not a sufficient construction.
+
+PR #114 master differential archive [#16653129589](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343/artifacts/16653129589) contains seven SMT-LIB formulas and seven JSON result records; all 7 formula hashes matched their JSON metadata. The ZIP SHA-256 is `3cb8b94b2c74a3d7f26e8ddcd15bed2eaa50ace37df8a623527a7a7eb470ed4a`.
+
+PR #112 and PR #114 also generated an internal T1–T5 re-derivation. It remains an internal assistant review, not independent third-party verification. External mathematical review remains pending.
