@@ -46,6 +46,14 @@ def _eval_state(expressions):
     return tuple(result)
 
 
+def _independent_compress_r(state, schedule, rounds):
+    initial = tuple(value & MASK32 for value in state)
+    working = initial
+    for t in range(rounds):
+        working = forward_round(working, schedule[t], SHA256_K[t])
+    return tuple((initial[i] + working[i]) & MASK32 for i in range(8))
+
+
 class TestCL007DifferentialModel(unittest.TestCase):
     def setUp(self):
         self.W = abc_schedule()
@@ -112,6 +120,56 @@ class TestCL007DifferentialModel(unittest.TestCase):
                 self.assertTrue(result.is_collision)
                 self.assertEqual(result.left_compression, example["C"])
                 self.assertEqual(result.right_compression, example["C"])
+
+    def test_unconstrained_r1_r2_solver_witnesses_regression(self):
+        # New unpinned T3 solver witnesses from Actions run 49053406522.
+        # These are free-start reduced-round compression collisions, not
+        # SHA-256 message/digest collisions.
+        vectors = (
+            (
+                1,
+                (0x00380010, 0x40D00083, 0x5004175B, 0x00000000,
+                 0x2500CCFA, 0x13EFEF03, 0x03BF3749, 0x00000000),
+                (0x048101D4, 0x3C86FEBF, 0x544D191F, 0xFBB6FE3C,
+                 0x2D00DCB9, 0x0BEFDF44, 0x0BBF4708, 0xF7FFF041),
+                (0xC039B23A, 0x41080093, 0x90D417DE, 0x5004175B,
+                 0xC4643D4D, 0x38F0BBFD, 0x17AF264C, 0x03BF3749),
+                (0x044901C4, 0x08000FBF),
+            ),
+            (
+                2,
+                (0x01494557, 0x4B5C3218, 0x6A0E8807, 0x2C1692A1,
+                 0x7A052068, 0x4E28C036, 0x57D80038, 0xEC17FEE0),
+                (0x41554597, 0x94944668, 0x2A0287C7, 0xE2DE7E51,
+                 0x418C00A9, 0x6F5B3036, 0x90511FF7, 0xCAE58EE0),
+                (0x5B610792, 0xF4FB2B89, 0x6B57CD5E, 0x7772C4B9,
+                 0x5ABFC54C, 0x08934517, 0xD1DD20A0, 0x3A40BF16),
+                (0x400C0040, 0x49381450, 0xC786E041, 0x21327000),
+            ),
+        )
+        for rounds, left, right, expected_output, expected_parameters in vectors:
+            with self.subTest(rounds=rounds):
+                delta = modular_difference(left, right)
+                self.assertEqual(
+                    t3_parameters_from_delta(rounds, delta),
+                    expected_parameters,
+                )
+                evaluated = evaluate_differential_pair(
+                    left, delta, self.W, rounds
+                )
+                self.assertTrue(evaluated.is_collision)
+                self.assertEqual(evaluated.right_state, right)
+                self.assertEqual(evaluated.left_compression, expected_output)
+                self.assertEqual(evaluated.right_compression, expected_output)
+
+                independent_left = _independent_compress_r(left, self.W, rounds)
+                independent_right = _independent_compress_r(right, self.W, rounds)
+                self.assertEqual(independent_left, expected_output)
+                self.assertEqual(independent_right, expected_output)
+                self.assertEqual(
+                    verify_collision_pair(left, right, self.W, rounds),
+                    expected_output,
+                )
 
     def test_t3_z3_formula_accepts_archived_pairs_pinned(self):
         # Formula-acceptance test only: the published state and parameters are pinned.
