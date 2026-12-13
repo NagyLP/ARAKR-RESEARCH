@@ -863,3 +863,19 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **Changes:** documentation-only synchronization; root README, PROJECT_STATE and COMMAND_LOG now identify PR #104 as merged and record master validation.
 - **PR checks:** Python suite, CPU Linux/GCC, Windows/MSVC, SHA-02, CBlockHeader and TupleHash all passed.
 - **No implementation or cryptographic formula changed.** SHA-03 and ARAKR training remain LOCKED; no agents activated; canonical negative-results archive unchanged.
+
+
+## 2026-12-13 — PR #106 MERGED; post-merge master validation
+
+- **PR:** [#106 — Docs: archive post-merge CL-007 master witness](https://github.com/NagyLP/ARAKR-RESEARCH/pull/106).
+- **State:** CLOSED / MERGED; merge recorded by GitHub.
+- **Merge commit:** `fbc742ae1221d38ef6884c1e68219ab39ac4ab68`; base was PR #105 merge `2602d362fe20e23ce280e2bbccd69a78c7f04ae6`.
+- **Scope:** documentation/evidence only; no code, solver formula, or model change.
+- **Final PR-head checks:** Python #49055457798, SHA-02 #49055457855, CBlockHeader #49055457861, TupleHash #49055457803, CPU #49055457946 — all SUCCESS.
+- **Post-merge master checks:** Python #49055583380 SUCCESS (159 unittest tests); CPU #49055582962 SUCCESS.
+- **Post-merge tests:** BitVec forward audit PASS; CL-007 elimination stress at r=1,2,3 each PASS (10,000 reconstructions, 10,000 tail checks, 20,000 residual checks); pytest scalar-tensor 47/47, GI dimensional 14/14, CL-007 one-round 12/12, two-round 6/6 PASS.
+- **Differential rerun:** fixed padded-abc schedule; r=1 29.976 ms and r=2 4,090.011 ms, both independently accepted by Python-round and BitVec forward recompression. This run reproduced the canonical r=1/r=2 witnesses; the distinct second r=2 pair remains the earlier post-merge run #49054641895 result.
+- **Controls:** direct fixed-target and bidirectional midpoint queries remained UNKNOWN at the 10 s timeout; UNKNOWN is not UNSAT.
+- **CL-007 artifact:** [#16651900289](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380/artifacts/16651900289); 13 entries; ZIP SHA-256 `1701cf77b1b884bad4a66f033b213294e0b49419f1697c30052856f416934c2c`. Local downloaded ZIP digest matched GitHub; 6/6 SMT-LIB formula hashes matched paired JSON metadata.
+- **ISR01 artifact:** [#16650764720](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380/artifacts/16650764720); compression_count=3; round_records=192; RESULT=PASS; ZIP SHA-256 `c6e8a0a5025d81bf23dda6c54e2c2047c1785fa76169b13147e35ee6e69fe8a0`.
+- **Open gates:** independent review of T1–T5 and differential/midpoint formulas remains pending; r=3 and 64-round injectivity queries remain unrun. SHA-03 and ARAKR training remain LOCKED; no agents activated; canonical negative-results archive unchanged.
