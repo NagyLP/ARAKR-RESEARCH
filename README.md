@@ -287,3 +287,7 @@ complete or production-ready.**
 
 
 The negative-results policy and empty register are in `10_RESEARCH_NEGATIVES/`; the GI-NR-001 file is an explicitly unexecuted illustration, not research evidence.
+
+
+**Extended CL-007 stress validation:** quick unittest regression remains 200 states per depth. A separate CI audit now runs 10,000 iterations per depth at r=1,2,3. The first run passed all 30,000 known-preimage cases, 30,000 arbitrary-target cases and 60,000 residual checks: [Actions #49043850408](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49043850408). Protocol: 05_VALIDATION/CL007_ELIMINATION_10K_STRESS_PROTOCOL_R1.md. This is implementation stress testing, not a universal proof or collision search.
+
