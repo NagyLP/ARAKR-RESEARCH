@@ -19,7 +19,7 @@ Canonical files:
 - 10_RESEARCH_NEGATIVES/NEGATIVE_RESULT_TEMPLATE.md
 - 10_RESEARCH_NEGATIVES/examples/EXAMPLE_GI-NR-001_NOT_EXECUTED.md
 
-The GI-NR-001 example remains EXAMPLE_ONLY_NOT_REGISTERED / NOT_A_RESULT. It is not evidence that a GI experiment was executed. The register remains header-only until an actual record satisfies the archive's requirements.
+The GI-NR-001 example remains EXAMPLE_ONLY_NOT_REGISTERED / NOT_A_RESULT. It is not evidence that a GI experiment was executed. The current register contains six INCONCLUSIVE_SOLVER_QUERY records and two bounded NR-01 SCIENTIFIC_RESULT records (CL-022 and CL-024), both REVIEW_PENDING for independent mathematical review.
 
 ## 2. Result type and disposition are separate fields
 
@@ -37,6 +37,8 @@ A technical failure is not automatically a scientific negative result. Do not co
 An SMT/bit-vector result of UNKNOWN remains UNKNOWN at the solver layer. Its research disposition must be assessed separately; timeout alone does not establish injectivity, non-injectivity, uniqueness or ambiguity.
 
 ## 3. Mandatory preregistration and post-run record
+
+Every new experiment, confirmatory or exploratory, must use docs/EXPERIMENT_TEMPLATE.md before execution. Apply the full cycle in 00_COMMAND/RESEARCH_LIFECYCLE_EVIDENCE_CONTINUITY_R1.md. The initial Test phase includes differential/reference checks where applicable; after reinterpretation and refinement, run a separately identified post-refinement test using fresh holdout/external evidence where applicable. A consumed holdout cannot be reused as fresh evidence.
 
 Before an experiment, freeze the exact claim, model/specification version, acceptance and rejection criteria, assumptions, domain, parameters, initial/boundary conditions, method, command, random seed, runtime environment and dependencies.
 
@@ -63,7 +65,7 @@ Use complete repository paths, not shortened or ambiguous filenames. A reader mu
 
 ## 5. Evidence and acceptance
 
-Use the status and evidence labels defined by the canonical archive and 05_VALIDATION/README.md. Distinguish specification, derivation, implementation, local execution, CI execution, independent replication and independent review.
+Use the status and evidence labels defined by the canonical archive and 05_VALIDATION/README.md. Link each material claim and experiment through 11_EVIDENCE_GRAPH/EVIDENCE_NODES.csv and EVIDENCE_EDGES.csv. Distinguish specification, derivation, implementation, local execution, CI execution, independent replication and independent review.
 
 A record is not ACCEPTED_IN_SCOPE merely because a test or solver returned a result. Its exact assumptions, model encoding, complete domain, evidence and interpretation must pass the archive's quality and review requirements.
 
