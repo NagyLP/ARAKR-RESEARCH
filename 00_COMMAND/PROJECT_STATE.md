@@ -647,3 +647,16 @@ stabilization (R2) remain open. No phase lock changed.
 - **Explicit non-claims:** r=3 collision search NOT RUN; 64-round injectivity query NOT RUN; no unconstrained r=1/r=2 alternate-preimage search executed; no SHA-256 message/digest collision claim.
 - **Next gate:** independent review of the Python/BitVec model, then unconstrained r=1/r=2 fixed-target queries; only after those should the r=3 fixed-target two-state query be attempted.
 - **Independent review:** PENDING. CL-031 remains OPEN; full CL-007 64-round compression injectivity remains OPEN_NOT_PROVEN.
+
+
+## 2026-12-13 — CL-007 differential and bidirectional branch
+
+- **Base master:** `e311899e13a2d9c2cc8234a02bf42f0eea0146fb`.
+- **Branch:** `research/cl007-differential-bidirectional-r1`.
+- **New differential engine:** `04_IMPLEMENTATIONS/Python/cl007_differential.py`; encodes modular and XOR differences, the exact compression collision identity and a T3-constrained 32-bit Z3 query.
+- **New bidirectional engine:** `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`; encodes forward and inverse working-state rounds with a configurable midpoint and fixed-target query.
+- **Specification:** `09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
+- **Bitcoin terminology:** `02_CRYPTOGRAPHY/BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md`.
+- **Validation:** `05_VALIDATION/test_cl007_differential_bidirectional.py`; `05_VALIDATION/CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`.
+- **Status:** committed to research branch; CI and independent review pending. No new unconstrained collision search has been run. Existing r=1/r=2 witnesses are pinned only as formula-acceptance tests. r=3 and 64-round conclusions remain open.
+- **Governance:** no SHA-03 opening, no ARAKR training, no agent creation/activation, no final-architecture acceptance. The canonical negative-results archive is unchanged.
