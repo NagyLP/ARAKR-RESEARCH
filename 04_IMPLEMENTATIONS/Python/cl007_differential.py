@@ -70,6 +70,44 @@ def xor_difference(left: Sequence[int], right: Sequence[int]) -> tuple[int, ...]
                  for i in range(len(lhs)))
 
 
+def boolean_derivative(
+    state: Sequence[int],
+    word_index: int,
+    bit_index: int,
+    schedule: Sequence[int],
+    rounds: int,
+    *,
+    include_feedforward: bool = True,
+) -> tuple[int, ...]:
+    """Return the vector Boolean derivative for one input-state bit.
+
+    D_(word_index,bit_index)F(H) = F(H) XOR F(H XOR e_(word_index,bit_index)).
+
+    With include_feedforward=True, F is C_r. Otherwise F is the working-state
+    permutation P_r. This is a one-bit XOR perturbation, not the modular T3
+    difference convention.
+    """
+    source = _normalize_words(state, 8, "state")
+    if type(word_index) is not int or not 0 <= word_index < 8:
+        raise ValueError("word_index must be an integer in [0, 7]")
+    if type(bit_index) is not int or not 0 <= bit_index < 32:
+        raise ValueError("bit_index must be an integer in [0, 31]")
+    if type(include_feedforward) is not bool:
+        raise TypeError("include_feedforward must be a bool")
+    W = _normalize_schedule(schedule, rounds)
+    perturbed = list(source)
+    perturbed[word_index] ^= 1 << bit_index
+
+    if include_feedforward:
+        original_output = compress_r(source, W, rounds)
+        perturbed_output = compress_r(perturbed, W, rounds)
+    else:
+        original_output = forward_r(source, W, rounds)
+        perturbed_output = forward_r(perturbed, W, rounds)
+
+    return xor_difference(original_output, perturbed_output)
+
+
 def apply_modular_delta(
     state: Sequence[int], delta: Sequence[int]
 ) -> tuple[int, ...]:
