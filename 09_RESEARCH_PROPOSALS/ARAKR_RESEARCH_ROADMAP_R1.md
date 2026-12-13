@@ -1,7 +1,7 @@
 # ARAKR Research Roadmap R1
 
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Base master revision for this update:** `624daaa934e04fd6dcfddabd9deb1fcdf84f9060` — post-PR #101  
+**Documentation base master revision:** `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a` (post-PR #115); **source baseline:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (post-PR #114).  
 **Authority:** Kapitány retains all phase-opening and final-architecture decisions.
 
 ## Purpose and status semantics
@@ -154,7 +154,7 @@ For a fixed observation y, a property phi is uniquely recoverable exactly when p
 3. After the model/witness gates, run the r=3 fixed-target two-state query for the fixed schedule.
 4. Independently validate the full 64-round formula before any 64-round global two-state injectivity query.
 
-**Non-claims:** the current run did not execute an unconstrained collision search, did not establish an r=3 collision and did not decide 64-round compression injectivity. CL-031 and full CL-007 remain OPEN / NOT PROVEN.
+**Updated execution status (2026-12-13):** the r=3 T3-constrained fixed-abc search ran on PR #112/#114 and master with 60 s limits; all runs returned UNKNOWN/timeout, with no collision witness or UNSAT result. The full unrestricted 64-round two-state fixed-abc query (512 symbolic bits; no T3 restriction) ran on PR #114 and master and returned UNKNOWN/timeout with `complete_domain_query=true`. Neither result decides 64-round injectivity. CL-031 and full CL-007 remain OPEN / NOT PROVEN.
 
 
 ## 7. CL-007 differential and bidirectional engine
@@ -184,4 +184,12 @@ The experiment runner archives every SMT-LIB query, JSON result, exact schedule 
 
 **Executed status:** the unpinned T3 differential solver found a free-start compression collision at r=1 (30.428 ms) and r=2 (4,084.922 ms) for the fixed padded-`abc` schedule. Both witnesses passed the independent `sha256_round_inverse.py` Python round path and the `cl007_bitvector.py` Z3 BitVec forward model. See `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md` and Actions canonical run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237); exact formula archive [#16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326). The post-merge master run [#49054641895](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895) repeated the r=1 witness and produced a second distinct r=2 collision pair (4,805.499 ms), independently forward-verified; master CPU [#49054641750](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641750) passed. The master SMT artifact [#16650694181](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895/artifacts/16650694181) has verified formula hashes and ZIP digest.
 
-Direct fixed-target and bidirectional midpoint queries returned UNKNOWN after 10-second limits; these are not UNSAT results. The bidirectional midpoint is an exact formula split, not a proven MITM speedup. The canonical Boolean-derivative and collision-witness regression suite passed 159 tests at run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237). No r=3 search or 64-round compression injectivity query was run. Independent review of T1-T5 and the new query semantics remains pending.
+Direct fixed-target and bidirectional midpoint queries returned UNKNOWN after 10-second limits; these are not UNSAT results. The bidirectional midpoint is an exact formula split, not a proven MITM speedup. The canonical Boolean-derivative and collision-witness regression suite passed 159 tests at run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237). Subsequent r=3 T3-constrained and complete 64-round global two-state queries ran under PR #112/#114; both returned UNKNOWN/timeouts, not UNSAT. Independent review of T1–T5 and the new query semantics remains pending.
+
+## 7.1 CL-007 r=3 and full 64-round execution — 2026-12-13
+
+The T3-constrained r=3 collision question has been executed with a 60 s timeout on PR #112, PR #114 and post-merge master. All statuses were UNKNOWN/timeout; no collision witness or UNSAT result was obtained.
+
+A separate complete-domain 64-round two-state query was added and preregistered. The model uses an arbitrary 256-bit H1 and arbitrary nonzero 256-bit Delta, H2=H1+Delta, over the complete fixed padded-abc W/K schedule. It does not impose T3. PR #114 run #49059829595 returned UNKNOWN after 64,885.156 ms; post-merge master #49060351343 returned UNKNOWN after 65,063.122 ms. Both have `complete_domain_query=true` and the same exact formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
+
+This does not prove or disprove injectivity. It is a bounded solver timeout, not an UNSAT result. The fixed-schedule 64-round question remains OPEN / NOT PROVEN. Exact details are in `05_VALIDATION/CL007_64R_GLOBAL_QUERY_RESULTS_R1.md`.

@@ -918,6 +918,17 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **Scope:** PR #110 changes were documentation-only; these post-merge workflows verify the resulting master snapshot. Last source-bearing revision remains PR #109 `841a6e8cda7b53cd9124cbfa03a4710252d2c49a`.
 
 
+## 2026-12-13 — PR #112 MERGED; bounded r=3 T3 search executed
+
+- PR #112 merged at `9f0418146d72d7f92c582b21d6cd8f5152e607fc`.
+- Fixed padded-abc W/K schedule; free-start 3-round compression; necessary T3 difference restriction; Z3 5.5.0; 60,000 ms solver timeout.
+- PR run #49058242006 returned UNKNOWN/timeout at 60,008.455 ms; post-merge master run #49058607156 returned UNKNOWN/timeout at 60,011.828 ms. Neither produced a collision witness or UNSAT result.
+- Python/CPU post-merge workflows passed; this validates execution, not a mathematical conclusion.
+
+## 2026-12-13 — PR #113 closed without merge; 64r branch recovery
+
+- PR #113 was closed without merge after its branch base became stale during recovery. The intended 64-round feature was rebuilt from the refreshed master in PR #114.
+- During the initial PR #113 preparation, two files were briefly committed to the default branch because the branch parameter was omitted; commits `72fbace183f43265d3c62579fae4e30fe90aea22` and `59cb7411ea1fa54a59100ce26ef29098a24a48da` removed the incomplete files. PR #114 later restored the complete solver module, runner, tests and preregistration.
 ## 2026-12-13 — PR #114: CL-007 full-domain fixed-schedule 64-round query
 
 - PR #114 merged at `fba7bb38c50394d6760ba5377a8fc0558107deca`; the source unit includes the unrestricted two-state solver, paired runner, five regression tests, preregistration and an Actions archive step.

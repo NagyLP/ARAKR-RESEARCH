@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master source baseline at PR #115 creation: `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; post-merge Python #49060351343 and CPU #49060351320 SUCCESS).
+- Master HEAD after PR #115: `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a` (documentation-only synchronization; PR #115 merged).
 - Last source-bearing revision: `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; adds the global fixed-schedule 64-round solver, runner, tests and preregistration). Latest master runtime verification: Python #49060351343 and CPU #49060351320 both SUCCESS.
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
@@ -74,6 +74,8 @@
 | #107 | Clarify Bitcoin ECDLP two-sided search/MITM limits; synchronize CL-007 master evidence | `05a03e30e725105a004455b7eda314a08effef91` | MERGED; documentation only |
 | #109 | Normalize CL-007 T3 collision-difference sign convention (`Delta = H2 - H1`) | `841a6e8cda7b53cd9124cbfa03a4710252d2c49a` | MERGED; PR/master CI PASS |
 | #110 | Synchronize project state, README and CL-007 final master evidence | `86de7e20cd5323a086f5aa6daa9d2471b33f4968` | MERGED; 5/5 PR CI + post-merge master Python/CPU CI PASS; documentation only |
+| #111 | Record PR #110 master HEAD and tested-source baseline separately | `195770f54d53203fc32765becdd97d612eb0b0c6` | MERGED; PR 5/5 CI PASS; master Python/CPU PASS |
+| #112 | Preregister and execute bounded r=3 T3-constrained collision search; internal T1–T5 re-derivation | `9f0418146d72d7f92c582b21d6cd8f5152e607fc` | MERGED; r=3 UNKNOWN/timeout in PR and master runs |
 | #114 | Complete fixed-schedule 64-round global two-state query: solver module, runner, tests, preregistration and CI artifact | `fba7bb38c50394d6760ba5377a8fc0558107deca` | MERGED; PR checks PASS; post-merge Python/CPU CI PASS; 64-round result UNKNOWN/timeout, archived |
 
 ## Current research status
@@ -91,7 +93,8 @@
 | ISR01 fixed 64-round working-state schedule | COMPOSITION OF BIJECTIONS; bidirectional tests PASS; independent proof review pending |
 | SHA-256 compression bijectivity in initial chaining state | OPEN / NOT PROVEN (CL-007); feed-forward operand depends on the initial state |
 | CL-007 exact 32-bit BitVec forward model | IMPLEMENTED; post-PR #109 master CI PASS (159/159 unittest tests); BitVec audit PASS; r=1/r=2/r=3 elimination stress PASS at 10,000 samples per depth; independent review pending |
-| CL-007 differential / bidirectional engine | IMPLEMENTED; r=1/r=2 free-start, fixed padded-abc schedule witnesses passed independent Python-round and Z3 BitVec forward checks; two distinct r=2 witness pairs archived; direct and midpoint fixed-target controls UNKNOWN at 10 s; r=3 T3 differential query executed but UNKNOWN/timeout at 60 s; complete fixed-schedule 64-round two-state query executed but UNKNOWN/timeout at 60 s; independent mathematical review pending |
+| CL-007 differential / bidirectional engine | IMPLEMENTED; r=1/r=2 free-start fixed padded-abc witnesses pass independent Python-round and Z3 BitVec forward checks; two distinct r=2 pairs archived; direct/midpoint fixed-target controls UNKNOWN at 10 s; r=3 T3-constrained query executed in PR #112/#114 and master reruns, all UNKNOWN/timeout at 60 s; independent mathematical review pending |
+| CL-007 global 64-round two-state query | IMPLEMENTED / EXECUTED; complete unrestricted two-state QF_BV formula (512 symbolic input bits, no T3 restriction) for one fixed full padded-abc schedule; PR #114 and master runs UNKNOWN/timeout at 60 s with `complete_domain_query=true`; formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`; injectivity remains OPEN / NOT PROVEN |
 | Bitcoin ECDLP two-sided-search boundary | DOCUMENTED / ANALYSIS ONLY; generic 256-bit prime-order ECDLP remains ~2^128 group operations; BSGS has ~2^128 storage, Pollard rho low memory; no private-key recovery implementation or result |
 | Finite-state preimage-fiber + Z3 toy solver adapter | IMPLEMENTED; PR/master CI PASS, 138/138 tests; exact complete fibers for four observations match exhaustive reference; independent review pending |
 | ISR01-1.0 trace bundle | IMPLEMENTED; 4 local tests PASS; Actions run #47929012416 generated and uploaded 192-record ISR01 artifact; PR #66 explicitly runs pytest-style scalar tests |
