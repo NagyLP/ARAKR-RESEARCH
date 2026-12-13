@@ -13,6 +13,7 @@ from cl007_bitvector import (
     build_fixed_target_alternate_preimage_query,
     solve_fixed_target_alternate_preimage,
 )
+from cl007_bitvector import verify_collision_pair
 from cl007_bidirectional import (
     build_bidirectional_fixed_target_alternate_preimage_query,
     solve_bidirectional_fixed_target_alternate_preimage,
@@ -21,6 +22,7 @@ from cl007_differential import (
     build_t3_differential_collision_query,
     solve_t3_differential_collision_query,
 )
+from sha256_round_inverse import MASK32, SHA256_K, forward_round
 from cl007_multirc_probe import (
     COUNTEREXAMPLE_R1,
     COUNTEREXAMPLE_R2,
@@ -32,6 +34,15 @@ def _hex_words(words):
     if words is None:
         return None
     return ["%08x" % value for value in words]
+
+
+def _independent_compress_r(state, schedule, rounds):
+    """Independent reduced-round forward implementation via sha256_round_inverse."""
+    initial = tuple(value & MASK32 for value in state)
+    working = initial
+    for t in range(rounds):
+        working = forward_round(working, schedule[t], SHA256_K[t])
+    return tuple((initial[i] + working[i]) & MASK32 for i in range(8))
 
 
 def _timed(name, operation):
@@ -67,7 +78,7 @@ def main() -> int:
     print("no r=3 or 64-round search is run")
 
     for rounds, example in examples:
-        print("\\nROUND_DEPTH=%d" % rounds)
+        print("\nROUND_DEPTH=%d" % rounds)
 
         differential_query = build_t3_differential_collision_query(
             schedule, rounds, timeout_ms=args.timeout_ms
@@ -84,6 +95,25 @@ def main() -> int:
                 json.dumps(_hex_words(differential_result.delta)),
                 json.dumps(_hex_words(differential_result.common_output)),
             ))
+            independent_left = _independent_compress_r(
+                differential_result.left_state, schedule, rounds
+            )
+            independent_right = _independent_compress_r(
+                differential_result.right_state, schedule, rounds
+            )
+            symbolic_output = verify_collision_pair(
+                differential_result.left_state,
+                differential_result.right_state,
+                schedule,
+                rounds,
+            )
+            if (
+                independent_left != differential_result.common_output
+                or independent_right != differential_result.common_output
+                or symbolic_output != differential_result.common_output
+            ):
+                raise RuntimeError("new differential witness failed independent forward checks")
+            print("T3_DIFFERENTIAL_UNCONSTRAINED_R%d: independent_round_impl=PASS bitvector_model=PASS" % rounds)
 
         direct_query = build_fixed_target_alternate_preimage_query(
             example["H1"], schedule, rounds, timeout_ms=args.timeout_ms
