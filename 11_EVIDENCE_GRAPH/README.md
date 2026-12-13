@@ -32,3 +32,8 @@ A purely mathematical claim may not have empirical data; use its exact axioms, d
 CL-022 and CL-024 are entered as bounded one-round and two-round reduced-compression counterexamples. Their later CI checks are regression evidence only. The original discovery-run IDs and raw campaign artifact checksums are not present in the preserved repository record and are deliberately marked NOT_RECORDED. Independent mathematical review remains pending. Neither result establishes a full 64-round SHA-256 compression collision or a SHA-256/SHA-256d digest attack.
 
 The graph is a provenance index, not a certificate of truth. Structural CI checks do not replace mathematical review.
+
+
+## CL-007 64-round five-minute solver repeat
+
+The graph contains a separate TEST / RUN / ARTIFACT lineage for experiment ARAKR-CL007-64R-GLOBAL-5MIN-20261213. It links the unchanged complete 512-bit model and fixed padded-abc schedule to the prior 60-second baseline and the new five-minute execution. Run #49152680714 returned UNKNOWN/timeout (300,000 ms configured; 304,267.892 ms wrapper elapsed). Artifact #16692358980 was locally rehashed; ZIP digest 2e6147ae76182a589d14c53478191d8e7d3a3f4f3399670d951840a1c6e776f4. The 719,331-byte formula digest remained c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa. This is inconclusive solver evidence and does not change CL-007's OPEN_NOT_PROVEN status.
