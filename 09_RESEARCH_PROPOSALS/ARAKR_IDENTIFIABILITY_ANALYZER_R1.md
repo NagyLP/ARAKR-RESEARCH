@@ -290,4 +290,4 @@ The first executable stage is now implemented:
 
 The reference backend is deliberately not called an SMT solver. Its exactness is conditional on the supplied finite domain being complete and the forward/property functions matching the declared model. The implementation uses no approximation and no external dependency.
 
-Local execution: 13/13 tests passed. GitHub Actions execution and independent review are pending until their evidence is recorded. No CL-007 formula has been encoded; no r=3 collision or 64-round injectivity conclusion follows from this prototype.
+Local execution: 13/13 tests passed. PR #97 Python Actions #49047311795 and post-merge master #49047389110 both completed SUCCESS with 126/126 unittest tests, including the 13 finite-fiber tests; the CL-007 10k stress audit passed at r=1,2,3 in both runs. PR CPU #49047311789 and master CPU #49047389160 passed Linux/GCC and Windows/MSVC jobs. Independent mathematical review remains pending. No CL-007 formula has been encoded; no r=3 collision or 64-round injectivity conclusion follows from this prototype.

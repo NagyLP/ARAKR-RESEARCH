@@ -141,7 +141,7 @@ Primary files:
 
 ### 3.3 General reconstruction and identifiability — FINITE REFERENCE BACKEND IMPLEMENTED; CL-007 SOLVER OPEN
 
-`09_RESEARCH_PROPOSALS/ARAKR_IDENTIFIABILITY_ANALYZER_R1.md` defines property-wise uniqueness over the complete preimage fiber. The exhaustive finite-domain reference backend is implemented in `04_IMPLEMENTATIONS/Python/finite_fiber.py`, with a `Z_3 x Z_3` model and 13 tests. This is a complete oracle for explicitly supplied small finite domains, not an SMT/bit-vector solver. No CL-007 solver integration or full-fiber classification of `G_(r,C)` is implemented. No r=3 collision or 64-round injectivity result is implied; CL-031 and full CL-007 remain open.
+`09_RESEARCH_PROPOSALS/ARAKR_IDENTIFIABILITY_ANALYZER_R1.md` defines property-wise uniqueness over the complete preimage fiber. The exhaustive finite-domain reference backend is implemented in `04_IMPLEMENTATIONS/Python/finite_fiber.py`, with a `Z_3 x Z_3` model and 13 tests; PR and post-merge master Python CI each passed 126/126 tests (runs #49047311795 and #49047389110). This is a complete oracle for explicitly supplied small finite domains, not an SMT/bit-vector solver. No CL-007 solver integration or full-fiber classification of `G_(r,C)` is implemented. No r=3 collision or 64-round injectivity result is implied; CL-031 and full CL-007 remain open.
 
 ### 3.4 SHAKE256 / TupleHash256
 
