@@ -19,7 +19,7 @@ Canonical files:
 - 10_RESEARCH_NEGATIVES/NEGATIVE_RESULT_TEMPLATE.md
 - 10_RESEARCH_NEGATIVES/examples/EXAMPLE_GI-NR-001_NOT_EXECUTED.md
 
-The GI-NR-001 example remains EXAMPLE_ONLY_NOT_REGISTERED / NOT_A_RESULT. It is not evidence that a GI experiment was executed. The current register contains six INCONCLUSIVE_SOLVER_QUERY records and two bounded NR-01 SCIENTIFIC_RESULT records (CL-022 and CL-024), both REVIEW_PENDING for independent mathematical review.
+The GI-NR-001 example remains EXAMPLE_ONLY_NOT_REGISTERED / NOT_A_RESULT. It is not evidence that a GI experiment was executed. At the 2026-12-13 CL-007 unified-fiber update, the register contains thirteen INCONCLUSIVE_SOLVER_QUERY records and four NR-01 SCIENTIFIC_RESULT records (CL-022 and CL-024, including two additional solver-discovered witnesses), all REVIEW_PENDING for independent mathematical review.
 
 ## 2. Result type and disposition are separate fields
 

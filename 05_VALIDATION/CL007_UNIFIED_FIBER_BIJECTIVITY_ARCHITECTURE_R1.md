@@ -165,3 +165,16 @@ This development adds a shared result layer, fixed-point target probes, differen
 Unit tests are regression and model-equivalence controls. They do not independently certify the structural theorems. Any solver SAT witness must pass full-output recompression and independent forward checks. Any UNSAT claim is bounded by the exact formula, model, schedule, target and finite domain. Any UNKNOWN result remains unresolved.
 
 The exact branch CI run, solver experiment run, artifact IDs, formula hashes and ZIP/file checksums are recorded only after GitHub Actions returns them. Missing values remain NOT_RECORDED. The architecture is not a final accepted ARAKR architecture; it is a scoped CL-007 research implementation.
+
+## 10. Validation snapshot — 2026-12-13, commit f715
+
+**Python workflow:** #49164341506 SUCCESS; 212 unit tests in 2.106 s; finite-fiber Z3 demo and BitVec forward audit passed.  
+**CPU workflow:** #49164341610 SUCCESS; Linux/GCC and Windows/MSVC build/smoke.  
+
+**Additional reduced-round findings:** the unpinned T3 differential query found a new r1 collision (40.192 ms; formula SHA dc1061c3b4e4bfde7d909eae9243d01320300c4b96d9d7c98b008fcf925d1a66) and a new r2 collision (5885.122 ms; formula SHA bf3f9dbd4682bd6c39243b3dab3bc0a04471e02946db363212a2cb48c7eabbea). Both passed the separate Python round implementation and Z3 BitVec forward recomputation. These results remain fixed-schedule, free-start, reduced-round compression witnesses only; independent mathematical review is pending.
+
+**Unresolved searches:** four direct/midpoint target queries at r1/r2 returned UNKNOWN/timeout at 10 s; the r3 T3 collision query returned UNKNOWN/timeout at 60 s; the unrestricted full r64 query returned UNKNOWN/timeout at 64,280.412 ms, complete_domain_query=true, formula SHA unchanged at c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa. None of these UNKNOWN outcomes is UNSAT or evidence of injectivity.
+
+**Artifacts and checksums:** differential #16696799792 sha256:b5ef86849cffd40523cf57de0cebd42b986ef2b424fdb6c25f0bb0cdbc47af83; global r64 #16697765383 sha256:e3588fbed92b22f704525489176644782354a722a7ac72308d9c54e90c351c8a; ISR01 trace #16697087248 sha256:7e2ff689302e887d74d00c96977e3c4b21dc1fde4de80e07c63ee4961ac2ec07. ZIP checksums were recomputed locally and matched GitHub artifact digests. The r64 SMT-LIB formula is 719,331 bytes and its internal formula hash matches the JSON and manifest.
+
+**r3 fixed-target 96-bit experiment:** not executed in this commit because the one-time workflow marker was absent. Its frozen preregistration remains active; no outcome is asserted. The next explicitly marked branch commit must trigger it before this architecture record can be called experiment-complete.

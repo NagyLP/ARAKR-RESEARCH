@@ -499,3 +499,16 @@ A project-wide gate has been added: a newly observed pattern cannot narrow a sol
 The existing full 64-round unrestricted two-state query is retained unchanged as the global baseline. Its latest five-minute result remains UNKNOWN/timeout. The new tools do not claim a solution or a runtime speedup.
 
 Phase locks remain unchanged: SHA-03 LOCKED; ARAKR training LOCKED; no agents activated; final architecture acceptance not granted. This scoped implementation is not an accepted final architecture.
+
+## 15. CL-007 unified preimage-fiber validation — 2026-12-13
+
+**Implementation branch:** research/cl007-unified-fiber-bijectivity-r1  
+**Validated commit:** f7153f0ae4da052b34d7030809af9b278e943f00  
+**Python Actions:** #49164341506 SUCCESS — 212 unit tests / 2.106 s; finite-fiber Z3 and BitVec audits passed.  
+**CPU Actions:** #49164341610 SUCCESS — Linux/GCC and Windows/MSVC.  
+
+New r1 and r2 T3 differential searches found additional fixed-schedule free-start reduced-round compression collision pairs; both passed separate Python round and BitVec recomputation. Four target-specific direct/midpoint queries (r1/r2) returned UNKNOWN/timeout. The r3 T3 query returned UNKNOWN/timeout at 60 s. The unrestricted 512-bit r64 query returned UNKNOWN/timeout at 64,280.412 ms with the same formula hash as the earlier baseline. These scopes and results are entered in the canonical negative-results register and evidence graph; CL-007 full 64-round injectivity remains OPEN_NOT_PROVEN.
+
+Three Actions archives were downloaded and rehashed locally: differential #16696799792 (sha256:b5ef86849cffd40523cf57de0cebd42b986ef2b424fdb6c25f0bb0cdbc47af83), r64 #16697765383 (sha256:e3588fbed92b22f704525489176644782354a722a7ac72308d9c54e90c351c8a), and ISR01 192-record trace #16697087248 (sha256:7e2ff689302e887d74d00c96977e3c4b21dc1fde4de80e07c63ee4961ac2ec07).
+
+The preregistered r3 96-bit fixed-target experiment has not yet executed at this snapshot; the dedicated Actions step was skipped because the run commit lacked its one-time trigger marker. No result is claimed. SHA-03 and ARAKR training remain LOCKED; no agents were activated; final architecture acceptance remains reserved to Kapitány.

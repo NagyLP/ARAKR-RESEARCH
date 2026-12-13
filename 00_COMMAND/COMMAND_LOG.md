@@ -1088,3 +1088,17 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **r=3 experiment preregistration:** `05_VALIDATION/CL007_R3_FIXED_TARGET_FIBER_PREREGISTRATION_R1.md`; fixed target `C3(0; padded-abc prefix)`, 96 symbolic candidate bits, Z3 timeout 60000 ms. No outcome is assumed. The experiment is triggered only by a matching branch push with the explicit commit marker.
 - **Pattern restriction gate:** inserted into the mandatory discipline and evidence-continuity rules. New constraints require a separate proof with direction-of-implication and review status before solver use.
 - **Evidence status at this entry:** implementations and unit tests are added on the branch; branch CI and the preregistered r=3 solver run are not yet observed. Exact commit SHA, run IDs and artifact hashes are NOT_RECORDED until the GitHub responses are available.
+
+## 2026-12-13 — CL-007 unified-fiber implementation validation (f715)
+
+- Final implementation commit: f7153f0ae4da052b34d7030809af9b278e943f00. Python run #49164341506 SUCCESS; CPU run #49164341610 SUCCESS.
+- Python run: 212 tests in 2.106 s, OK; finite-fiber Z3 demo PASS; 32-bit BitVec forward-model audit PASS; differential/bidirectional archive upload PASS; elimination 10k audit and standard project pytest phases passed.
+- Earlier failed runs retained: #49164034066 failed one regression because it expected an unpinned, timed-out query to return MULTIPLE; #49164255142 failed due to missing MASK import and an unsupported r=0 test depth. Fixes are committed in later revisions; neither failure is a scientific result.
+- r1 T3 unpinned query found an additional collision in 40.192 ms (formula SHA dc1061c3b4e4bfde7d909eae9243d01320300c4b96d9d7c98b008fcf925d1a66); independent Python round + BitVec forward checks PASS.
+- r2 T3 unpinned query found an additional collision in 5885.122 ms (formula SHA bf3f9dbd4682bd6c39243b3dab3bc0a04471e02946db363212a2cb48c7eabbea); independent Python round + BitVec forward checks PASS.
+- Direct/midpoint fixed-target queries r1/r2: all four UNKNOWN/timeout at 10s; hashes and elapsed times in the canonical negative register.
+- r3 T3-constrained query: UNKNOWN/timeout at 60013.398 ms; formula SHA 17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80.
+- Full unrestricted r64 query: UNKNOWN/timeout at 64280.412 ms; complete_domain_query=true; formula SHA unchanged at c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa.
+- Artifacts: differential #16696799792 sha256:b5ef86849cffd40523cf57de0cebd42b986ef2b424fdb6c25f0bb0cdbc47af83; r64 #16697765383 sha256:e3588fbed92b22f704525489176644782354a722a7ac72308d9c54e90c351c8a; ISR01 trace #16697087248 sha256:7e2ff689302e887d74d00c96977e3c4b21dc1fde4de80e07c63ee4961ac2ec07. All locally rehashed and matched GitHub digests.
+- The r3 fixed-target 96-bit experiment was skipped on this commit because it lacked the one-time [ARAKR-CL007-R3-FIBER] marker. Its preregistration remains frozen and no solver result is claimed yet.
+- The canonical negative archive has 13 INCONCLUSIVE and 4 NR-01 records; all remain REVIEW_PENDING.

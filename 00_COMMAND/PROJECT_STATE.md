@@ -869,3 +869,18 @@ stabilization (R2) remain open. No phase lock changed.
 - **Important interpretation limits:** fixed-point uniqueness is not compression injectivity; a sequence of fixed points across round depths is a family for different maps, not an orbit of one map; Boolean finite differences are local diagnostics, not a global injectivity proof; midpoint formulation is exact but no speedup is assumed.
 - **Phase locks unchanged:** SHA-03 LOCKED; ARAKR training LOCKED; no agent creation/activation; final architecture acceptance reserved to Kapitány.
 - **Evidence status:** source/tests/preregistration are on the development branch. CI result, exact branch commit SHA, run IDs and artifact digests must be recorded only after observed.
+
+## 2026-12-13 — CL-007 unified-fiber validation snapshot (branch f715)
+
+- **Implementation commit:** f7153f0ae4da052b34d7030809af9b278e943f00 on research/cl007-unified-fiber-bijectivity-r1.
+- **Python Actions:** #49164341506 SUCCESS; 212 tests in 2.106 s, OK. Finite-fiber Z3 demo and BitVec forward audit PASS.
+- **CPU Actions:** #49164341610 SUCCESS; Linux/GCC and Windows/MSVC build/smoke.
+- **New r1/r2 results:** additional T3 differential collision witnesses; separate Python round implementation and BitVec forward recomputation PASS. Scope remains reduced-round free-start compression with fixed padded-abc schedule. These support CL-022/CL-024; independent review remains pending.
+- **Target-specific controls:** r1 direct, r1 midpoint m0, r2 direct, r2 midpoint m1 all UNKNOWN/timeout at 10,000 ms.
+- **r3 T3 collision query:** UNKNOWN/timeout at 60,000 ms; no r3 collision claimed.
+- **r64 unrestricted global query:** UNKNOWN/timeout; wrapper elapsed 64,280.412 ms; complete_domain_query=true; same formula SHA-256 c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa as prior baseline.
+- **Artifacts:** differential #16696799792 / sha256:b5ef86849cffd40523cf57de0cebd42b986ef2b424fdb6c25f0bb0cdbc47af83; global r64 #16697765383 / sha256:e3588fbed92b22f704525489176644782354a722a7ac72308d9c54e90c351c8a; ISR01 trace #16697087248 / sha256:7e2ff689302e887d74d00c96977e3c4b21dc1fde4de80e07c63ee4961ac2ec07. All three ZIP SHA-256 values were independently recomputed locally and match GitHub digests.
+- **New r3 96-bit fixed-target query:** still PREREGISTERED / NOT_EXECUTED at this snapshot. Its unit/model-equivalence tests passed, but the dedicated solver step was skipped on this non-marker commit. It must be triggered separately by the frozen workflow guard.
+- **Failure preservation:** initial Python runs #49164034066 and #49164255142 remain documented as TECHNICAL_FAILURE with exact causes; fixes are in subsequent commits. No run is relabelled.
+- **Negative archive:** updated to 13 inconclusive solver-query records and 4 bounded NR-01 records, all REVIEW_PENDING.
+- **Phase locks unchanged:** SHA-03 LOCKED; ARAKR training LOCKED; no agents activated; final architecture acceptance reserved to Kapitány.

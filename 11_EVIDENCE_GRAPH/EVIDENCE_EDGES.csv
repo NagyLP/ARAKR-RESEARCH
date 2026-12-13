@@ -35,3 +35,22 @@ IMPL-CL007-R3-FIBER-R1,REGRESSION_TESTED_BY,TEST-CL007-R3-FIBER-R1,Symbolic/Pyth
 CLAIM-CL007-R3-FIXED-TARGET-FIBER,TESTS_MODEL,MODEL-CL007-R3-RESIDUAL-FIBER,Preregistered fixed-target query.
 TEST-CL007-R3-FIBER-R1,EXECUTED_IN,RUN-CL007-R3-FIBER-R1,Execution is pending at the initial implementation commit.
 RUN-CL007-R3-FIBER-R1,PRODUCES,ART-CL007-R3-FIBER-R1,Artifact planned by preregistration; not yet created.
+RUN-CL007-UNIFIED-PYTHON-49164341506,VALIDATES,MODEL-CL007-UNIFIED-FIBER-R1,"212 Python tests, finite-fiber demonstration and BitVec forward audit passed."
+RUN-CL007-UNIFIED-CPU-49164341610,VALIDATES,MODEL-CL007-UNIFIED-FIBER-R1,Linux/GCC and Windows/MSVC CPU build/smoke workflow SUCCESS.
+RUN-CL007-UNIFIED-INITIAL-PYTHON-49164034066,EXECUTED_TEST,TEST-CL007-BIDIRECTIONAL-UNIFIED-R1,Initial regression incorrectly expected an unpinned time-limited query to return MULTIPLE; retained as technical failure.
+RUN-CL007-UNIFIED-ITER2-PYTHON-49164255142,EXECUTED_TEST,TEST-CL007-BIDIRECTIONAL-UNIFIED-R1,Second attempt preserved missing MASK import and invalid derivative test depth; corrected later.
+RUN-CL007-R1-T3-WITNESS-F7153,SUPPORTS,CLAIM-CL022,Additional r1 distinct-state collision; separate Python round and BitVec recomputations passed.
+RUN-CL007-R2-T3-WITNESS-F7153,SUPPORTS,CLAIM-CL024,Additional r2 distinct-state collision; separate Python round and BitVec recomputations passed.
+RUN-CL007-R1-T3-WITNESS-F7153,PRODUCES,ART-CL007-DIFFERENTIAL-F7153,"Full vectors, SMT-LIB formula and JSON result included in archive."
+RUN-CL007-R2-T3-WITNESS-F7153,PRODUCES,ART-CL007-DIFFERENTIAL-F7153,"Full vectors, SMT-LIB formula and JSON result included in archive."
+RUN-CL007-FT-CONTROLS-F7153,PRODUCES,ART-CL007-DIFFERENTIAL-F7153,Four fixed-target direct/midpoint UNKNOWN results retained.
+RUN-CL007-R3-T3-UNKNOWN-F7153,PRODUCES,ART-CL007-DIFFERENTIAL-F7153,"The r3 T3 query is UNKNOWN, not a mathematical negative result."
+RUN-CL007-64R-60S-UNKNOWN-F7153,REPEATS_BASELINE,TEST-CL007-64R-60S-BASELINE,Same unrestricted complete two-state formula SHA-256 as earlier 60-second baseline.
+RUN-CL007-64R-60S-UNKNOWN-F7153,PRODUCES,ART-CL007-64R-GLOBAL-F7153,"SMT-LIB formula, JSON result and manifest archived."
+RUN-CL007-UNIFIED-PYTHON-49164341506,PRODUCES,ART-ISR01-TRACE-F7153,192-record trace archive produced by same Python research workflow.
+TEST-CL007-SOLVER-CONTRACT-R1,EXECUTED_IN,RUN-CL007-UNIFIED-PYTHON-49164341506,212-test unittest run; PASS.
+TEST-CL007-FIXED-POINT-R1,EXECUTED_IN,RUN-CL007-UNIFIED-PYTHON-49164341506,Fixed-point depth r0..64 tests PASS.
+TEST-CL007-STRUCTURE-R1,EXECUTED_IN,RUN-CL007-UNIFIED-PYTHON-49164341506,Boolean finite-difference and full 256-input influence profile tests PASS.
+TEST-CL007-BIDIRECTIONAL-UNIFIED-R1,EXECUTED_IN,RUN-CL007-UNIFIED-PYTHON-49164341506,Pinned known-witness direct/midpoint cross-encoding test PASS.
+TEST-CL007-R3-FIBER-R1,EXECUTED_IN,RUN-CL007-UNIFIED-PYTHON-49164341506,Symbolic/Python G3 reconstruction equivalence tests PASS; dedicated solver query skipped.
+RUN-CL007-R3-FIBER-R1,NOT_EXECUTED_IN,RUN-CL007-UNIFIED-PYTHON-49164341506,Dedicated r3 fixed-target query skipped because commit lacked one-time trigger marker; preregistration unchanged.

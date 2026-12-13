@@ -2,7 +2,7 @@
 
 **Archive ID:** ARAKR-RESEARCH-NEGATIVES-R1  
 **Created:** 2026-12-13 (Europe/Budapest)  
-**Status:** REGISTER OPEN — seven INCONCLUSIVE solver-query records and two NR-01 scientific counterexamples (CL-022/CL-024), both REVIEW_PENDING; zero ACCEPTED_IN_SCOPE records.  
+**Status:** REGISTER OPEN — thirteen INCONCLUSIVE solver-query records and four NR-01 scientific counterexamples (CL-022/CL-024 plus two additional solver-discovered witnesses), all REVIEW_PENDING; zero ACCEPTED_IN_SCOPE records.  
 **Governance:** MANDATORY under Kapitány instruction (2026-12-13). This is the single canonical archive; do not create a parallel register.  
 **Rule:** [00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md](https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md).
 
@@ -72,7 +72,7 @@ No record may claim a universal theorem from a finite parameter sweep or a gener
 
 ## 5. Register and templates
 
-- Register: NEGATIVE_RESULTS_REGISTER.csv. It currently contains seven INCONCLUSIVE_SOLVER_QUERY execution records and two NR-01 SCIENTIFIC_RESULT records (CL-022 and CL-024), each bounded to a reduced-round free-start compression map and each REVIEW_PENDING for independent mathematical review. Do not describe the register as header-only.
+- Register: NEGATIVE_RESULTS_REGISTER.csv. It currently contains thirteen INCONCLUSIVE_SOLVER_QUERY execution records and four NR-01 SCIENTIFIC_RESULT records (CL-022 and CL-024, including two additional solver-discovered witnesses), each bounded to a reduced-round free-start compression map and each REVIEW_PENDING for independent mathematical review. Do not describe the register as header-only.
 - Template: NEGATIVE_RESULT_TEMPLATE.md.
 - Illustrative sample: examples/EXAMPLE_GI-NR-001_NOT_EXECUTED.md. This file is explicitly not an executed GI experiment and is not included in the register.
 
@@ -80,7 +80,7 @@ The illustrative sample must never be cited as evidence that GI R1 was tested or
 
 ## 7. Current inconclusive records — original master run #49064724649 and post-PR #120 repeat
 
-The six CSV entries are the original execution-history records from master run #49064724649: direct fixed-target r=1, bidirectional fixed-target r=1 midpoint m0, direct fixed-target r=2, bidirectional fixed-target r=2 midpoint m1, the preregistered r=3 T3-constrained query, and the preregistered full 64-round fixed-padded-abc two-state query. They are not accepted scientific negative results. The r=1/r=2 fixed-target controls did not have separate preregistration records; they are marked as exploratory controls and constitute a process gap. The r=3 and 64-round queries have separate preregistrations. All six original queries returned UNKNOWN/timeout; none returned UNSAT.
+The six original CSV entries are the first execution-history records from master run #49064724649: direct fixed-target r=1, bidirectional fixed-target r=1 midpoint m0, direct fixed-target r=2, bidirectional fixed-target r=2 midpoint m1, the preregistered r=3 T3-constrained query, and the preregistered full 64-round fixed-padded-abc two-state query. They are not accepted scientific negative results. The r=1/r=2 fixed-target controls did not have separate preregistration records; they are marked as exploratory controls and constitute a process gap. The r=3 and 64-round queries have separate preregistrations. All six original queries returned UNKNOWN/timeout; none returned UNSAT.
 
 The post-PR #120 master rerun [#49142546438](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49142546438) repeated these same four fixed-target controls and the r=3 / complete fixed-schedule 64-round queries; all six again returned UNKNOWN/timeout. The repeated executions are documented in `00_COMMAND/COMMAND_LOG.md` and `05_VALIDATION/CL007_64R_GLOBAL_QUERY_EXECUTION_REPORT_R1.md`; the original CSV rows remain intact with their original run ID and source revision. The same run reproduced the bounded r=1/r=2 free-start reduced-round collision witnesses; those positive witnesses belong in the CL-007 results archive, not in this negative/inconclusive register.
 
@@ -133,3 +133,12 @@ The complete 512-bit global two-state query for the free-start 64-round compress
 The query formula was unchanged from the 60-second baseline: formula SHA-256 c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa. This five-minute run therefore adds solver-runtime evidence, not a new mathematical conclusion. The ZIP artifact #16692358980 (111,689 bytes) was downloaded and locally rehashed; its SHA-256 matches GitHub's digest 2e6147ae76182a589d14c53478191d8e7d3a3f4f3399670d951840a1c6e776f4. The SMT-LIB member digest was also independently recomputed and matches JSON/manifest.
 
 CL-007 remains OPEN_NOT_PROVEN. The result does not imply injectivity, non-injectivity, a SHA-256/SHA-256d digest collision, preimage or practical security break. Any later attempt needs its own preregistration and a justified solver-strategy or encoding change; a further timeout increase is not automatic.
+
+
+## 9. Unified-fiber branch repeat — 2026-12-13
+
+Run #49164341506, implementation commit f7153f0ae4da052b34d7030809af9b278e943f00, added four target-specific direct/midpoint repeats (r1/r2), a repeat of the r3 T3-constrained query and a 60-second repeat of the unrestricted r64 fixed-schedule two-state query. All six returned UNKNOWN/timeout and remain INCONCLUSIVE; none returned UNSAT. Exact formula hashes, elapsed times, scope and artifact checksums are recorded in the six appended CSV rows.
+
+The same run found an additional r1 T3 collision in 40.192 ms and an additional r2 T3 collision in 5,885.122 ms. Both witnesses passed the separate Python round implementation and the Z3 BitVec forward model. They are additional bounded NR-01 witnesses for existing claims CL-022 and CL-024, not full SHA-256 compression collisions. Both remain REVIEW_PENDING for independent mathematical review.
+
+The complete r64 query returned UNKNOWN/timeout at 64,280.412 ms with complete_domain_query=true and the unchanged formula hash c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa. This is inconclusive, not evidence for injectivity or non-injectivity.

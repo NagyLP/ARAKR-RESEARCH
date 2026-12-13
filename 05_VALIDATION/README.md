@@ -266,3 +266,15 @@ Implementation and validation paths on the dedicated research branch:
 The r=3 experiment is preregistered in CL007_R3_FIXED_TARGET_FIBER_PREREGISTRATION_R1.md. Its target is C3(0) under the padded-abc schedule prefix. SAT would prove a second preimage for that target; UNSAT would prove uniqueness only for that target; UNKNOWN remains inconclusive. This does not resolve global r=3 injectivity.
 
 The two-way midpoint formulation is exact but no speedup is presumed. Local finite differences are structural diagnostics, not a proof of injectivity. Fixed-point uniqueness is not compression injectivity. Existing r=64 5-minute UNKNOWN result remains unchanged until a separately justified strategy is tested.
+
+## CL-007 unified-fiber validation — run #49164341506
+
+- Python workflow: SUCCESS; 212 unit tests in 2.106 s, OK. The finite-fiber Z3 demo and BitVec forward audit passed.
+- CPU workflow: #49164341610 SUCCESS (Linux/GCC; Windows/MSVC).
+- Fixed-point tracker: r=0..64 test family passed; each point is forward-verified for its own round-depth map.
+- Differential structure analyzer: first/higher Boolean differences and full 256-input-bit influence profile tests passed.
+- Two-way adapter: archived r1 alternate witness was pinned in both formulas for a regression control; the unpinned target-specific controls remained UNKNOWN and were not misclassified.
+- New r1/r2 T3 collision pairs were independently recomputed through the separate Python round path and Z3 BitVec model. r3 T3 query remained UNKNOWN/timeout at 60 s.
+- Full r64 unrestricted pair-domain query returned UNKNOWN/timeout at 64,280.412 ms; formula hash unchanged from baseline.
+- Differential, global r64 and ISR01 trace ZIPs all passed local SHA-256 verification against GitHub artifact digests.
+- The preregistered r3 96-bit fixed-target solver query was skipped because the commit did not carry the one-time experiment marker. Unit model-equivalence tests passed, but the confirmatory solver run remains pending.
