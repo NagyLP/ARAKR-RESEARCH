@@ -675,3 +675,16 @@ stabilization (R2) remain open. No phase lock changed.
 - **Merge commit:** `2602d362fe20e23ce280e2bbccd69a78c7f04ae6`.
 - **Changes:** root README and project/command state identify PR #104 as merged.
 - **PR validation:** Python, CPU Linux/GCC, Windows/MSVC, SHA-02, CBlockHeader and TupleHash checks passed.
+
+
+## 2026-12-13 — PR #106 merged and master verified
+
+- **PR:** [#106 — Docs: archive post-merge CL-007 master witness](https://github.com/NagyLP/ARAKR-RESEARCH/pull/106).
+- **State:** MERGED by squash; rebase merge is disabled by repository settings.
+- **Merge commit:** `fbc742ae1221d38ef6884c1e68219ab39ac4ab68`.
+- **PR-head Python run:** [#49055457798](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055457798) SUCCESS, 159 tests; Boolean derivative, collision witness regression, BitVec, T3 differential, 10k stress all PASS.
+- **PR-head integrations:** CPU Linux/GCC + Windows/MSVC, SHA-02 Bitcoin Core, CBlockHeader and TupleHash all PASS.
+- **Post-merge master:** Python [#49055583380](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380) SUCCESS, 159 tests; BitVec audit and 10k r=1/r=2/r=3 stress PASS. CPU [#49055582962](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055582962) SUCCESS.
+- **Repeated differential run:** master r=1 29.976 ms and r=2 4,090.011 ms; both returned the canonical PR r=1/r=2 pairs and passed independent Python-round plus Z3 BitVec forward verification.
+- **Exact latest master archive:** [#16651900289](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380/artifacts/16651900289); 6 SMT-LIB formulas + 6 JSON records + manifest. All formula hashes verified locally. ZIP SHA-256 `1701cf77b1b884bad4a66f033b213294e0b49419f1697c30052856f416934c2c`, matches GitHub's digest.
+- **ECDLP note:** the Bitcoin reference now documents the 2^128 generic meet-in-the-middle/Pollard-rho work-factor boundary and explains why two workers do not lower the exponent.
