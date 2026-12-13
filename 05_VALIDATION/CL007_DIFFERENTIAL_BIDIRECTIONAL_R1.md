@@ -59,12 +59,12 @@ They are NOT unconstrained collision discoveries. The test output must not be pr
 ## 5. Executed experiment and CI evidence
 
 Unpinned differential search and independent witness verification were executed in:
-- [Python Actions run #49053406522](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053406522)
-- Executed demo source commit: `be4c00035728d17be4d55fd3cdcf27ce7ae50aea`.
+- [Python Actions run #49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237)
+- Canonical experiment source commit: `894ea0fb411f2291835e587d1588227844675665`.
 - Solver: Z3 5.5.0; workflow dependency pinned to `z3-solver==5.5.0.0`.
 - Fixed schedule: padded single-block `abc`; free-start reduced-round compression.
-- r=1: `DIFFERENTIAL_COLLISION_FOUND`, 27.076 ms.
-- r=2: `DIFFERENTIAL_COLLISION_FOUND`, 3,814.985 ms.
+- r=1: `DIFFERENTIAL_COLLISION_FOUND`, 30.428 ms.
+- r=2: `DIFFERENTIAL_COLLISION_FOUND`, 4,084.922 ms.
 - Both witnesses passed the independent `sha256_round_inverse.py` Python round path and `cl007_bitvector.py` Z3 BitVec forward recompression.
 - Formula digests, exact H1/H2/Delta/output vectors and direct/bidirectional timeout controls are in `CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`.
 
