@@ -12,3 +12,10 @@ CLAIM-CL024,REGRESSION_TESTED_BY,TEST-CL024,Later regression test.
 TEST-CL024,EXECUTED_IN,RUN-49142546438,Later CI regression.
 CLAIM-CL024,HISTORICAL_DISCOVERY_NARRATIVE,PR-CL024-HISTORY,PR #76 historical implementation/evaluation description.
 CLAIM-CL024,ORIGINAL_DISCOVERY_RUN,RUN-CL024-ORIGINAL,Explicitly not recorded.
+CLAIM-CL007-64R-FIXED-ABC,INPUTS_FIXED,DATA-CL007-ABC-64R,Single deterministic full padded-abc schedule.
+CLAIM-CL007-64R-FIXED-ABC,MODELED_BY,MODEL-CL007-64R-GLOBAL,Complete 512-bit two-state map for the fixed schedule.
+MODEL-CL007-64R-GLOBAL,IMPLEMENTED_BY,IMPL-CL007-GLOBAL64,"Existing, unchanged implementation."
+TEST-CL007-64R-5MIN,REPEATS_BASELINE,TEST-CL007-64R-60S-BASELINE,Same assertions and schedule; only Z3 timeout increases to 300000ms.
+TEST-CL007-64R-5MIN,TESTS_MODEL,MODEL-CL007-64R-GLOBAL,Full pair-domain query.
+TEST-CL007-64R-5MIN,EXECUTED_IN,RUN-CL007-64R-5MIN,GitHub Actions Python research test suite run #49152680714; UNKNOWN/timeout at the preregistered 300000ms limit.
+RUN-CL007-64R-5MIN,PRODUCED,ART-CL007-64R-5MIN,Artifact #16692358980; locally rehashed ZIP digest and matching formula digest recorded in execution report.

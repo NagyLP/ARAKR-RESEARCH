@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Current master/documentation snapshot: `c7a65a60cdbafb72116694f86528eacc3d28a3e9` (PR #122 merge; mandatory evidence-continuity lifecycle, preregistration/testing rules, Evidence Graph, negative-results CI validation and README mathematics). PR #122's six checks passed; post-merge master Python/CPU runs #49151336830/#49151336868 were queued at this snapshot.
+- Current master/documentation snapshot before the five-minute solver experiment: `d803b318eacd10134ba70c096198509c62f7df1e` (PR #123 documentation synchronization after PR #122). The separate CL-007 five-minute experiment is on research/cl007-64r-global-5min-20261213 and is not yet a master commit.
 - Last source-bearing revision: `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; global fixed-schedule 64-round solver, runner, tests and preregistration). PR #122's PR-head CI: Python [#49150532072](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532072), CPU [#49150532102](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532102), Research discipline [#49150532040](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532040), SHA-02 Core [#49150532100](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532100), CBlockHeader [#49150532047](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532047) and TupleHash [#49150532084](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532084) all SUCCESS.
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
@@ -833,3 +833,15 @@ stabilization (R2) remain open. No phase lock changed.
 - **CL-007:** r=1/r=2 bounded differential witnesses passed forward checks. r=3 and full fixed-schedule 64-round queries remain UNKNOWN/timeouts; CL-007 OPEN_NOT_PROVEN. Independent mathematical reviews remain pending.
 - **Phase locks:** SHA-03 LOCKED; ARAKR training LOCKED; no agents activated; final architecture acceptance NOT GRANTED.
 - **Ruleset:** the CI workflow is active and passed as a check, but host-level mandatory/non-bypassable enforcement still requires repository-administrator configuration.
+
+## 2026-12-13 — CL-007 complete 64-round five-minute solver test
+
+- **Experiment ID / preregistration:** ARAKR-CL007-64R-GLOBAL-5MIN-20261213; 05_VALIDATION/CL007_64R_GLOBAL_QUERY_5MIN_PREREGISTRATION_R1.md.
+- **Execution:** GitHub Actions Python #49152680714, job #151202939496; branch research/cl007-64r-global-5min-20261213; executed revision 1ea525d3ffd3a69255bc821737410bd9ebaf7aa8, based on master d803b318eacd10134ba70c096198509c62f7df1e. CPU build/smoke #49152680707 also SUCCESS.
+- **Query:** complete 512-bit H1/Delta global two-state model, 64 rounds, one fixed full padded-abc schedule, no T3 restriction. Only Z3 timeout changed to 300,000 ms from the 60,000 ms baseline.
+- **Result:** UNKNOWN / timeout; 304,267.892 ms wrapper elapsed; timeout_ms=300000; Z3 5.5.0; complete_domain_query=true; no SAT witness and no UNSAT proof. Formula SHA-256 c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa, identical to baseline. CL-007 stays OPEN_NOT_PROVEN.
+- **Tests:** 187 unittest tests PASS; BitVec model audit PASS; 10k-per-depth r=1,2,3 elimination stress PASS; focused pytest groups 47/14/12/6 PASS; CPU smoke PASS.
+- **Artifact:** #16692358980, 111,689 bytes, ZIP SHA-256 2e6147ae76182a589d14c53478191d8e7d3a3f4f3399670d951840a1c6e776f4; local ZIP rehash and formula-member rehash matched GitHub/API and JSON/manifest.
+- **Status:** added as INCONCLUSIVE_SOLVER_QUERY record CL007-64R-GLOBAL-5MIN-20261213; Evidence Graph TEST/RUN/ARTIFACT links updated. No mathematical claim upgraded.
+- **Review:** independent mathematical review of model/encoding remains pending. No broader schedule, SHA-256 digest, SHA-256d, preimage or security-impact conclusion is claimed.
+- **Phase locks:** SHA-03 LOCKED; ARAKR training LOCKED; no agents activated; final architecture acceptance NOT GRANTED.
