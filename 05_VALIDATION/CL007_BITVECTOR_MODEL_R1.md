@@ -116,3 +116,25 @@ A passing CI run will support implementation-level forward equivalence on the te
 5. Treat the full 64-round two-state injectivity query as a distinct later task with its own forward-encoding and solver-proof gates.
 
 No r=3 collision and no full 64-round injectivity result is established by this R1 forward-model implementation.
+
+
+## 9. Canonical full repository URLs and execution paths
+
+Branch under review: research/cl007-bitvector-r1. The following URLs open the exact files on that branch.
+
+- Bit-vector implementation: https://github.com/NagyLP/ARAKR-RESEARCH/blob/research/cl007-bitvector-r1/04_IMPLEMENTATIONS/Python/cl007_bitvector.py
+- Forward-model demo: https://github.com/NagyLP/ARAKR-RESEARCH/blob/research/cl007-bitvector-r1/04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py
+- Test module: https://github.com/NagyLP/ARAKR-RESEARCH/blob/research/cl007-bitvector-r1/05_VALIDATION/test_cl007_bitvector.py
+- Python reference implementation: https://github.com/NagyLP/ARAKR-RESEARCH/blob/research/cl007-bitvector-r1/04_IMPLEMENTATIONS/Python/cl007_multirc_probe.py
+- Existing r=1/r=2 collision vectors: https://github.com/NagyLP/ARAKR-RESEARCH/blob/research/cl007-bitvector-r1/04_IMPLEMENTATIONS/Python/cl007_multirc_probe.py
+- CI workflow: https://github.com/NagyLP/ARAKR-RESEARCH/blob/research/cl007-bitvector-r1/.github/workflows/python-research-tests.yml
+- Canonical negative-results rule: https://github.com/NagyLP/ARAKR-RESEARCH/blob/research/cl007-bitvector-r1/00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md
+- Canonical negative-results archive: https://github.com/NagyLP/ARAKR-RESEARCH/tree/research/cl007-bitvector-r1/10_RESEARCH_NEGATIVES
+
+Reproduction from a fresh repository checkout:
+
+    python -m pip install --disable-pip-version-check z3-solver==5.5.0.0
+    PYTHONPATH=04_IMPLEMENTATIONS/Python python -m unittest -v 05_VALIDATION.test_cl007_bitvector
+    PYTHONPATH=04_IMPLEMENTATIONS/Python python 04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py
+
+The complete project CI additionally runs unittest discovery, the finite-fiber Z3 demo and the existing 10,000-per-depth CL-007 elimination stress audit. The CI log and exact commit must be cited after execution; local Z3 execution is not claimed in this record.
