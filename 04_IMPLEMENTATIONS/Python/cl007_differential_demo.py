@@ -84,7 +84,7 @@ def _archive_result(output_dir, name, result, elapsed_ms, timeout_ms):
     payload["formula_file"] = formula_name
 
     for key in (
-        "left_state", "right_state", "delta", "common_output",
+        "left_state", "right_state", "delta", "parameters", "common_output",
         "target", "known_preimage", "alternate_preimage", "midpoint_state",
     ):
         if payload.get(key) is not None:
