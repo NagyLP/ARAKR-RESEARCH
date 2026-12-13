@@ -68,7 +68,7 @@ jobs:
           PYTHONPATH: 04_IMPLEMENTATIONS/Python
         run: >-
           python 04_IMPLEMENTATIONS/Python/cl007_64r_injectivity_demo.py
-          --timeout-ms 60000
+          --timeout-ms "${{ github.ref == 'refs/heads/research/cl007-64r-global-5min-20261213' && github.event_name == 'push' && '300000' || '60000' }}"
           --output-dir build/cl007-64r-injectivity
           --source-revision "$GITHUB_SHA"
 
