@@ -16,6 +16,7 @@ from cl007_bidirectional import (
 )
 from cl007_differential import (
     apply_modular_delta,
+    boolean_derivative,
     build_t3_differential_collision_query,
     evaluate_differential_pair,
     modular_difference,
@@ -81,6 +82,43 @@ class TestCL007DifferentialModel(unittest.TestCase):
             t3_parameters_from_delta(3, (1, 2, 3, 4, 5, 6, 7, 8))
         with self.assertRaises(ValueError):
             t3_delta_from_parameters(4, (1,) * 8)
+
+    def test_one_bit_boolean_derivative_against_direct_forward_difference(self):
+        rng = random.Random(0xB001EA)
+        state = tuple(rng.getrandbits(32) for _ in range(8))
+        for rounds in (1, 3):
+            for word_index in (0, 3, 7):
+                for bit_index in (0, 7, 15, 31):
+                    flipped = list(state)
+                    flipped[word_index] ^= 1 << bit_index
+                    with self.subTest(
+                        rounds=rounds, word_index=word_index, bit_index=bit_index
+                    ):
+                        expected_compression = xor_difference(
+                            compress_r(state, self.W, rounds),
+                            compress_r(flipped, self.W, rounds),
+                        )
+                        expected_working = xor_difference(
+                            forward_r(state, self.W, rounds),
+                            forward_r(flipped, self.W, rounds),
+                        )
+                        self.assertEqual(
+                            boolean_derivative(
+                                state, word_index, bit_index, self.W, rounds
+                            ),
+                            expected_compression,
+                        )
+                        self.assertEqual(
+                            boolean_derivative(
+                                state, word_index, bit_index, self.W, rounds,
+                                include_feedforward=False,
+                            ),
+                            expected_working,
+                        )
+        with self.assertRaises(ValueError):
+            boolean_derivative(state, 8, 0, self.W, 1)
+        with self.assertRaises(ValueError):
+            boolean_derivative(state, 0, 32, self.W, 1)
 
     def test_modular_and_xor_differences_are_distinct(self):
         left = (0x7FFFFFFF,)
