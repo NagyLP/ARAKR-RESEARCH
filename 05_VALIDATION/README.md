@@ -1,7 +1,7 @@
 # Validation
 
 **Documentation snapshot:** 2026-12-13  
-**Master baseline for this refresh (post-PR #90):** `2dd4e2d1e48432319f76b8a34139cc4b305d5bfe` (PR #90 merge commit; verified 2026-12-13 Europe/Budapest).
+**Master baseline for this refresh (post-PR #92):** `40c30a901a177448a9b78e2db9503090055baa8c` (PR #92 squash merge; verified 2026-12-13 Europe/Budapest).
 
 ## Evidence labels
 
@@ -114,8 +114,11 @@ Execution report: [CL007_ELIMINATION_EXECUTION_REPORT_R1.md](CL007_ELIMINATION_E
 
 ## CL-007 10,000-sample extended stress check
 
-The 200-sample unittest set is retained as a fast regression layer, not as a sufficiency claim. The Python research workflow now also executes `cl007_elimination.py --samples 10000 --seed 20261210`. The script performs 10,000 iterations separately for r=1, r=2 and r=3: 30,000 known-preimage reconstructions, 30,000 arbitrary target/free-word cases and 60,000 residual checks in total. See [CL007_ELIMINATION_10K_STRESS_PROTOCOL_R1.md](CL007_ELIMINATION_10K_STRESS_PROTOCOL_R1.md). This is finite implementation stress testing, not a universal proof or collision search. The new CI result is pending until the 10k workflow step completes.
+The 200-sample unittest set is retained as a fast regression layer, not as a sufficiency claim. The Python research workflow now also executes `cl007_elimination.py --samples 10000 --seed 20261210`. The script performs 10,000 iterations separately for r=1, r=2 and r=3: 30,000 known-preimage reconstructions, 30,000 arbitrary target/free-word cases and 60,000 residual checks in total. See [CL007_ELIMINATION_10K_STRESS_PROTOCOL_R1.md](CL007_ELIMINATION_10K_STRESS_PROTOCOL_R1.md). This is finite implementation stress testing, not a universal proof or collision search. The 10k workflow step is now executed: branch-push run #49043850408, PR run #49044005750 and post-merge master run #49044085971 all report AUDIT: PASS.
 
 
 The 10k stress protocol is now executed: [run #49043850408](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49043850408) reported r=1/2/3 each with 10,000/10,000 known-preimage reconstructions, 10,000/10,000 eliminated-tail checks and 20,000/20,000 residual checks; overall AUDIT: PASS. Full unittest discovery was 113/113 PASS. CPU smoke #49043850437 passed Linux and Windows. See the [10k stress protocol](CL007_ELIMINATION_10K_STRESS_PROTOCOL_R1.md). CL-040 is EXECUTED_PASS; independent review remains pending.
 
+
+
+Post-merge verification after PR #92: master Python [#49044085971](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044085971) and CPU [#49044086054](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044086054) both SUCCESS on master 40c30a901a177448a9b78e2db9503090055baa8c. The Python run repeated 113/113 unittest PASS and the 10k-per-depth audit PASS at r=1,2,3. The post-merge ISR01 artifact is #16645379392 (15,753 bytes; GitHub digest sha256:19ae9bcada0979050612186b01c8bab12a9c2ba1be4a83561468bac0cd7aa178).
