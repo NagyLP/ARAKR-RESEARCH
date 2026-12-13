@@ -66,6 +66,8 @@ class GlobalTwoStateInjectivityQuery:
     state: tuple[z3.BitVecRef, ...]
     delta: tuple[z3.BitVecRef, ...]
     solver: z3.Solver
+    base_formula_smt2: str
+    base_formula_sha256: str
     timeout_ms: int
     solver_version: str
 
@@ -82,6 +84,7 @@ class GlobalTwoStateInjectivityResult:
     reason_unknown: str | None
     formula_smt2: str
     formula_sha256: str
+    complete_domain_query: bool
     timeout_ms: int
     solver_version: str
 
@@ -126,12 +129,15 @@ def build_global_two_state_injectivity_query(
         for i in range(8)
     ])
 
+    base_formula = solver.to_smt2()
     return GlobalTwoStateInjectivityQuery(
         rounds=rounds,
         schedule=words,
         state=state,
         delta=delta,
         solver=solver,
+        base_formula_smt2=base_formula,
+        base_formula_sha256=_formula_digest(base_formula),
         timeout_ms=timeout_ms,
         solver_version=z3.get_version_string(),
     )
@@ -143,6 +149,7 @@ def solve_global_two_state_injectivity_query(
     """Solve the complete pair query and independently verify every SAT witness."""
     formula = query.solver.to_smt2()
     digest = _formula_digest(formula)
+    complete_domain_query = digest == query.base_formula_sha256
     status = query.solver.check()
 
     if status == z3.unknown:
@@ -157,13 +164,17 @@ def solve_global_two_state_injectivity_query(
             reason_unknown=query.solver.reason_unknown(),
             formula_smt2=formula,
             formula_sha256=digest,
+            complete_domain_query=complete_domain_query,
             timeout_ms=query.timeout_ms,
             solver_version=query.solver_version,
         )
 
     if status == z3.unsat:
         return GlobalTwoStateInjectivityResult(
-            status="INJECTIVE_FOR_FIXED_SCHEDULE",
+            status=(
+                "INJECTIVE_FOR_FIXED_SCHEDULE"
+                if complete_domain_query else "UNSAT_FOR_MODIFIED_QUERY"
+            ),
             rounds=query.rounds,
             schedule=query.schedule,
             left_state=None,
@@ -173,6 +184,7 @@ def solve_global_two_state_injectivity_query(
             reason_unknown=None,
             formula_smt2=formula,
             formula_sha256=digest,
+            complete_domain_query=complete_domain_query,
             timeout_ms=query.timeout_ms,
             solver_version=query.solver_version,
         )
@@ -220,6 +232,7 @@ def solve_global_two_state_injectivity_query(
         reason_unknown=None,
         formula_smt2=formula,
         formula_sha256=digest,
+        complete_domain_query=complete_domain_query,
         timeout_ms=query.timeout_ms,
         solver_version=query.solver_version,
     )
