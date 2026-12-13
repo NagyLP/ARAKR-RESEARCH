@@ -162,8 +162,9 @@ For a fixed observation y, a property phi is uniquely recoverable exactly when p
 Proposal: `CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
 
 The work separates four exact representations:
-- additive modular difference in ((\mathbb Z/2^{32}\mathbb Z)^8);
-- XOR/Boolean difference;
+- additive modular difference in (Z/2^32 Z)^8, used by T3;
+- one-bit Boolean derivative D_(j,k)F(H)=F(H) XOR F(H XOR e_(j,k)), measured for both P_r and C_r;
+- general XOR/Boolean difference between two states, distinct from modular subtraction;
 - bidirectional midpoint equality for the fixed-W/K working-state permutation.
 
 The exact compression collision identity is (P_r(H+\Delta)-P_r(H)=-\Delta). The existing T3 subgroup is used as a necessary difference restriction only for r=1,2,3. An SMT SAT witness must pass full Python recompression. An UNSAT result is scoped to the exact schedule, round count and formula; UNKNOWN remains UNKNOWN.
