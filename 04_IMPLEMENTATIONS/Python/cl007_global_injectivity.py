@@ -66,8 +66,7 @@ class GlobalTwoStateInjectivityQuery:
     state: tuple[z3.BitVecRef, ...]
     delta: tuple[z3.BitVecRef, ...]
     solver: z3.Solver
-    base_formula_smt2: str
-    base_formula_sha256: str
+    base_assertions: tuple[z3.BoolRef, ...]
     timeout_ms: int
     solver_version: str
 
@@ -129,15 +128,14 @@ def build_global_two_state_injectivity_query(
         for i in range(8)
     ])
 
-    base_formula = solver.to_smt2()
+    base_assertions = tuple(solver.assertions())
     return GlobalTwoStateInjectivityQuery(
         rounds=rounds,
         schedule=words,
         state=state,
         delta=delta,
         solver=solver,
-        base_formula_smt2=base_formula,
-        base_formula_sha256=_formula_digest(base_formula),
+        base_assertions=base_assertions,
         timeout_ms=timeout_ms,
         solver_version=z3.get_version_string(),
     )
@@ -149,7 +147,11 @@ def solve_global_two_state_injectivity_query(
     """Solve the complete pair query and independently verify every SAT witness."""
     formula = query.solver.to_smt2()
     digest = _formula_digest(formula)
-    complete_domain_query = digest == query.base_formula_sha256
+    current_assertions = tuple(query.solver.assertions())
+    complete_domain_query = (
+        len(current_assertions) == len(query.base_assertions)
+        and all(current.eq(base) for current, base in zip(current_assertions, query.base_assertions))
+    )
     status = query.solver.check()
 
     if status == z3.unknown:
