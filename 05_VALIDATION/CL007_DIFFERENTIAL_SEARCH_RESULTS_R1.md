@@ -321,6 +321,109 @@ The master Python workflow also reports `GLOBAL INJECTIVITY: NONINJECTIVE` durin
 - 64 rounds: the complete unrestricted two-state fixed-schedule query has been run on PR and master; both executions are UNKNOWN/timeout with `complete_domain_query=true`.
 - The full fixed-schedule injectivity question remains OPEN / NOT PROVEN. No all-schedules statement, SHA-256 message/digest collision, SHA-256d or Bitcoin claim follows from these experiments.
 
+
+## 4.5 r=3 T3-constrained query — PR and master execution history
+
+The fixed padded-abc, free-start r=3 query uses the necessary T3 difference subgroup
+and a 60,000 ms solver timeout. The repeated executions are:
+
+| Execution | Result | Elapsed | Formula SHA-256 |
+|---|---|---:|---|
+| PR #112 head — Python #49058242006 | UNKNOWN / timeout | 60,008.455 ms | `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80` |
+| PR #112 merge master — Python #49058607156 | UNKNOWN / timeout | 60,011.828 ms | `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80` |
+| PR #114 head — Python #49059829595 | UNKNOWN / timeout | 60,175.362 ms | `3313f92113876b19c1fbf2cf7eb758a06fe27be3b823c07897bd7036541c4108` |
+| PR #114 merge master — Python #49060351343 | UNKNOWN / timeout | 60,013.627 ms | `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80` |
+| Post-PR #115 master — Python #49061454241 | UNKNOWN / timeout | 60,012.554 ms | `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80` |
+| Post-PR #118 master — Python #49063317620 | UNKNOWN / timeout | 60,013.015 ms | `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80` |
+
+No execution returned an r=3 collision witness or UNSAT. UNKNOWN is inconclusive; it is
+not evidence that no r=3 collision exists. The T3 subgroup remains a necessary condition,
+not a sufficient collision construction. The 10,000-sample-per-depth elimination audit
+tests reconstruction/residual identities and is not an r=3 collision search.
+
+## 4.6 Post-PR #118 master differential rerun
+
+**Master / workflow source revision:** `d75391906a11ea7a607f6fb690bbd10a53ca7436`.
+The last source-bearing implementation revision remains PR #114
+`fba7bb38c50394d6760ba5377a8fc0558107deca`.
+
+Python Actions [#49063317620](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49063317620)
+completed SUCCESS; the differential experiment used Z3 5.5.0 and the fixed padded-abc
+W/K schedule.
+
+### r=1 witness
+
+- Status: `DIFFERENTIAL_COLLISION_FOUND`; elapsed 40.818 ms.
+- Formula SHA-256: `dc1061c3b4e4bfde7d909eae9243d01320300c4b96d9d7c98b008fcf925d1a66`.
+- Independent round implementation: PASS; Z3 BitVec forward model: PASS.
+
+H1 (left):
+```text
+00380010 40d00083 5004175b 00000000 2500ccfa 13efef03 03bf3749 00000000
+```
+H2 (right):
+```text
+048101d4 3c86febf 544d191f fbb6fe3c 2d00dcb9 0befdf44 0bbf4708 f7fff041
+```
+Delta = H2 − H1 modulo 2^32:
+```text
+044901c4 fbb6fe3c 044901c4 fbb6fe3c 08000fbf f7fff041 08000fbf f7fff041
+```
+Common output:
+```text
+c039b23a 41080093 90d417de 5004175b c4643d4d 38f0bbfd 17af264c 03bf3749
+```
+
+### r=2 witness
+
+- Status: `DIFFERENTIAL_COLLISION_FOUND`; elapsed 5,933.570 ms.
+- Formula SHA-256: `bf3f9dbd4682bd6c39243b3dab3bc0a04471e02946db363212a2cb48c7eabbea`.
+- Independent round implementation: PASS; Z3 BitVec forward model: PASS.
+
+H1 (left):
+```text
+01494557 4b5c3218 6a0e8807 2c1692a1 7a052068 4e28c036 57d80038 ec17fee0
+```
+H2 (right):
+```text
+41554597 94944668 2a0287c7 e2de7e51 418c00a9 6f5b3036 90511ff7 cae58ee0
+```
+Delta = H2 − H1 modulo 2^32:
+```text
+400c0040 49381450 bff3ffc0 b6c7ebb0 c786e041 21327000 38791fbf decd9000
+```
+Common output:
+```text
+5b610792 f4fb2b89 6b57cd5e 7772c4b9 5abfc54c 08934517 d1dd20a0 3a40bf16
+```
+
+Both are reduced-round, free-start compression-map witnesses for the fixed padded-abc
+schedule. They are not full SHA-256 message/digest collisions, not SHA-256d collisions,
+and not Bitcoin results.
+
+### Controls and adjacent queries
+
+- Direct fixed-target r=1: UNKNOWN / timeout at 10,002.395 ms.
+- Bidirectional fixed-target r=1 midpoint 0: UNKNOWN / timeout at 10,002.548 ms.
+- Direct fixed-target r=2: UNKNOWN / timeout at 10,003.856 ms.
+- Bidirectional fixed-target r=2 midpoint 1: UNKNOWN / timeout at 10,017.611 ms.
+- r=3 T3-constrained query: UNKNOWN / timeout at 60,013.015 ms; no witness or UNSAT.
+- The separate full 64-round query is recorded in `CL007_64R_GLOBAL_QUERY_EXECUTION_REPORT_R1.md`; it returned UNKNOWN / timeout at 64,861.136 ms.
+
+### Artifact record
+
+- Differential formulas/results artifact #16655295495: 17,358 bytes; GitHub artifact API digest
+  `sha256:994d1267fda0ed8293dfafb6c5f3aa2c45b13bc634fe90f821fb0e18fc06caed`.
+- Global 64-round artifact #16655335732: 111,686 bytes; GitHub artifact API digest
+  `sha256:59cd67324cbee79b3b3a520d4a71bcbf8816be76c341696a9467dbf210bf24af`.
+- ISR01 trace artifact #16654289516: 15,753 bytes; GitHub artifact API digest
+  `sha256:4c9ac00cde4f867fb9ac95b46159bb5a17489a038b931b0b8edc2e0cd9bea8cf`.
+
+The artifact digests are the values returned by GitHub Actions; a fresh local ZIP
+download/re-hash was not performed in this synchronization. The toy adapter's
+`GLOBAL INJECTIVITY: NONINJECTIVE` log is a result for its separate finite toy domain,
+not the dedicated CL-007 64-round query, which returned UNKNOWN.
+
 ## 5. What the result establishes
 
 For the specific fixed abc schedule:

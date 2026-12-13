@@ -1,7 +1,7 @@
 # ARAKR Research Roadmap R1
 
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Documentation base master revision:** `ce0a7f789d7ae6e3d106902fe176abbdaeb28634` (post-PR #116); **source baseline:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114).  
+**Documentation / verification base for this update:** `d75391906a11ea7a607f6fb690bbd10a53ca7436` (post-PR #118); **last source-bearing baseline:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114).  
 **Authority:** Kapitány retains all phase-opening and final-architecture decisions.
 
 ## Purpose and status semantics
@@ -198,3 +198,21 @@ This does not prove or disprove injectivity. It is a bounded solver timeout, not
 ## 7.4 PR #115 post-merge master push rerun
 
 Post-PR #115 master push Python #49061454241 SUCCESS (164 tests, BitVec audit, 10k elimination stress, targeted pytest groups 47/14/12/6); CPU #49061453961 SUCCESS (Linux/GCC and Windows/MSVC). The r=3 T3 query remained UNKNOWN/timeout at 60,012.554 ms. The full unrestricted 64-round fixed padded-abc two-state query remained UNKNOWN/timeout at 64,371.706 ms with `complete_domain_query=true` and formula SHA `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`. The master archive #16653882382 ZIP SHA is `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`. These are reproducible INCONCLUSIVE results; CL-007 remains OPEN_NOT_PROVEN.
+
+
+## 7.5 PR #118 post-merge master rerun — 2026-12-13
+
+The post-PR #118 master snapshot is documentation commit
+`d75391906a11ea7a607f6fb690bbd10a53ca7436`; the last source-bearing CL-007
+implementation remains PR #114 `fba7bb38c50394d6760ba5377a8fc0558107deca`.
+
+- Python Actions #49063317620 SUCCESS: 164 unittest tests; explicit pytest groups 47/14/12/6 PASS.
+- CPU Actions #49063317588 SUCCESS (Linux/GCC and Windows/MSVC).
+- The r=1 and r=2 free-start fixed padded-abc differential searches found collision witnesses at 40.818 ms and 5,933.570 ms; both passed the independent Python round implementation and Z3 BitVec forward model.
+- The r=3 T3-constrained query returned UNKNOWN/timeout at 60,013.015 ms; it produced neither a collision witness nor UNSAT.
+- The complete unrestricted 64-round two-state query returned UNKNOWN/timeout at 64,861.136 ms, with `complete_domain_query=true` and formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
+- The three uploaded artifacts are differential #16655295495, global 64r #16655335732 and ISR01 #16654289516. Their GitHub artifact API digests are recorded in the command log and validation reports; no fresh local rehash is claimed.
+- The scalar–tensor implementation blocker is closed through PR #73 / Issue #67; its 47-test pytest group passed in this run. This does not close independent review of the wider EFT equations or the original GI model.
+
+These results do not prove full SHA-256 compression injectivity. CL-007 remains
+OPEN_NOT_PROVEN; SHA-03 and ARAKR training remain LOCKED.

@@ -2,6 +2,7 @@
 
 **Execution date:** 2026-12-13 (Europe/Budapest)  
 **Source-bearing master commit:** `fba7bb38c50394d6760ba5377a8fc0558107deca`  
+**Latest documentation / verification snapshot:** `d75391906a11ea7a607f6fb690bbd10a53ca7436` (PR #118 merge; documentation-only)  
 **PR:** [#114 — Research: run complete 64-round fixed-schedule two-state query](https://github.com/NagyLP/ARAKR-RESEARCH/pull/114)  
 **Classification:** EXECUTED / UNKNOWN-TIMEOUT / ARTIFACTS HASH-VERIFIED  
 **Scientific status:** CL-007 remains OPEN / NOT PROVEN.
@@ -21,6 +22,7 @@ Model: fixed padded-abc W/K schedule, free-start three-round compression, necess
 | PR #112 head / Python #49058242006 | UNKNOWN / timeout | 60,008.455 ms | `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80` |
 | PR #114 head / Python #49059829595 | UNKNOWN / timeout | 60,175.362 ms | `3313f92113876b19c1fbf2cf7eb758a06fe27be3b823c07897bd7036541c4108` |
 | PR #114 post-merge master / Python #49060351343 | UNKNOWN / timeout | 60,013.627 ms | `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80` |
+| Post-PR #118 master / Python #49063317620 | UNKNOWN / timeout | 60,013.015 ms | `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80` |
 
 The serialized formula hash differs between the PR #114 branch run and its master rerun; the exact SMT-LIB is retained in each Actions artifact. The result status is consistently UNKNOWN/timeout. Do not treat UNKNOWN as UNSAT or as evidence of injectivity.
 
@@ -44,6 +46,7 @@ No T3, T1, T2 or reduced-round structural restriction is imposed. Therefore, for
 |---|---|---:|---|---|
 | PR #114 Python #49059829595 | UNKNOWN / timeout | 64,885.156 ms | `true` | `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa` |
 | Post-merge master Python #49060351343 | UNKNOWN / timeout | 65,063.122 ms | `true` | `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa` |
+| Post-PR #118 master Python #49063317620 | UNKNOWN / timeout | 64,861.136 ms | `true` | `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa` |
 
 Both used Z3 5.5.0, timeout 60,000 ms, `reason_unknown=timeout`, no witness states and no common output. The AST-based scope guard recorded `complete_domain_query=true` in both runs. The exact formula SHA-256 is identical across both executions.
 
@@ -84,7 +87,7 @@ The Python job also emits a line `GLOBAL INJECTIVITY: NONINJECTIVE` during the s
 CL-007 remains OPEN_NOT_PROVEN. SHA-03 and ARAKR training remain LOCKED.
 
 
-## 8. Post-PR #115 master push rerun (before PR #116 docs merge)
+## 8. Historical post-PR #115 master push rerun (before PR #116 and PR #118 documentation merges)
 
 **Master source baseline:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114). The push was triggered by documentation HEAD `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a`; PR #116 later reconciled documentation only.
 
@@ -97,3 +100,16 @@ CL-007 remains OPEN_NOT_PROVEN. SHA-03 and ARAKR training remain LOCKED.
 - ISR01 artifact #16653408637 ZIP SHA `f6f6c49183694b9a64e322a4bd6fbb96c96acaec13dfdfb812bbfee5fff9a657`; 8/8 manifest-listed file size/checksum pairs matched locally, three traces x64=192 records.
 
 These repeated UNKNOWN outcomes are inconclusive; they are neither UNSAT nor evidence for injectivity. CL-007 remains OPEN_NOT_PROVEN.
+
+
+## 9. Post-PR #118 master push rerun
+
+- Documentation snapshot / workflow source revision: `d75391906a11ea7a607f6fb690bbd10a53ca7436`; last source-bearing implementation revision: PR #114 `fba7bb38c50394d6760ba5377a8fc0558107deca`.
+- Python [#49063317620](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49063317620) SUCCESS; 164 unittest tests; CPU [#49063317588](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49063317588) SUCCESS (Linux/GCC and Windows/MSVC).
+- r=3 T3-constrained query: UNKNOWN/timeout 60,013.015 ms; formula SHA-256 `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80`.
+- Full unrestricted 64-round two-state query: UNKNOWN/timeout 64,861.136 ms; `complete_domain_query=true`; formula SHA-256 unchanged at `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
+- Neither query returned SAT or UNSAT. Both remain INCONCLUSIVE; CL-007 remains OPEN_NOT_PROVEN.
+- Global 64r artifact #16655335732 (111,686 bytes), GitHub artifact API digest `sha256:59cd67324cbee79b3b3a520d4a71bcbf8816be76c341696a9467dbf210bf24af`.
+- Differential artifact #16655295495 (17,358 bytes), GitHub artifact API digest `sha256:994d1267fda0ed8293dfafb6c5f3aa2c45b13bc634fe90f821fb0e18fc06caed`.
+- ISR01 artifact #16654289516 (15,753 bytes), GitHub artifact API digest `sha256:4c9ac00cde4f867fb9ac95b46159bb5a17489a038b931b0b8edc2e0cd9bea8cf`. The uploaded ISR01 bundle contains 10 files; the trace-format tests passed with 192 round records.
+- Artifact digests above are the GitHub Actions artifact API values. A fresh local download and ZIP rehash was not performed for this rerun.

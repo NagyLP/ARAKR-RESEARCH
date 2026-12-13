@@ -3,7 +3,8 @@
 **Record ID:** ARAKR-CL007-64R-GLOBAL-INJECTIVITY-EXEC-R1  
 **Preregistration:** [CL007_64R_GLOBAL_QUERY_PREREGISTRATION_R1.md](CL007_64R_GLOBAL_QUERY_PREREGISTRATION_R1.md)  
 **Execution date:** 2026-12-13 (UTC; Europe/Budapest local date identical)  
-**Source revision:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114 merge commit)  
+**Source revision:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114 merge commit; last source-bearing revision)  
+**Latest documentation / verification snapshot:** `d75391906a11ea7a607f6fb690bbd10a53ca7436` (PR #118 merge; documentation-only)  
 **Evidence class:** EXECUTED_TEST / INCONCLUSIVE_SOLVER_RESULT
 
 ## 1. Scope executed
@@ -87,3 +88,32 @@ The source-bearing baseline remained PR #114 commit `fba7bb38c50394d6760ba5377a8
 - Related r=3 T3 query: UNKNOWN/timeout 60,012.554 ms, formula SHA-256 `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80`.
 - Global 64r artifact [#16653882382](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16653882382), ZIP SHA-256 `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`; downloaded ZIP SHA matched GitHub and formula hash matched JSON/manifest.
 - The same workflow's toy finite-state adapter reports a `GLOBAL INJECTIVITY: NONINJECTIVE` line for its own finite-domain demonstration. This is not the CL-007 64-round query; the dedicated global query is UNKNOWN as above.
+
+
+## 9. Post-PR #118 master push rerun
+
+The dedicated full 64-round query was rerun on the post-PR #118 master snapshot.
+The implementation baseline remains PR #114 `fba7bb38c50394d6760ba5377a8fc0558107deca`;
+the workflow checkout/source revision was documentation commit
+`d75391906a11ea7a607f6fb690bbd10a53ca7436`.
+
+- Python Actions [#49063317620](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49063317620): SUCCESS; 164 unittest tests; the dedicated global query and archive upload completed.
+- Runtime: CPython 3.13.18; Z3 5.5.0; configured timeout 60,000 ms.
+- Result:
+  ```text
+  GLOBAL_64R_TWO_STATE_QUERY: status=UNKNOWN
+  elapsed_ms=64861.136
+  solver=5.5.0
+  timeout_ms=60000
+  complete_domain_query=True
+  reason_unknown=timeout
+  formula_sha256=c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa
+  ```
+- The query still has 512 symbolic input bits (H1 and unrestricted nonzero Delta), no T3 restriction, and one fixed complete padded-abc W/K schedule.
+- No SAT witness and no UNSAT result were produced. The result remains INCONCLUSIVE; fixed-schedule 64-round injectivity remains OPEN_NOT_PROVEN.
+- Uploaded archive #16655335732, 111,686 bytes; GitHub artifact API digest: `sha256:59cd67324cbee79b3b3a520d4a71bcbf8816be76c341696a9467dbf210bf24af`. This is the service-reported artifact digest; no independent local ZIP rehash is claimed in this report.
+- Related CPU workflow [#49063317588](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49063317588) passed Linux/GCC and Windows/MSVC.
+
+The same Python run emits a `GLOBAL INJECTIVITY: NONINJECTIVE` line from the separate
+finite-state toy adapter demonstration. That finite toy-domain result is not the CL-007
+64-round SHA-256 query.
