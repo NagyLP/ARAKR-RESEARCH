@@ -155,3 +155,27 @@ For a fixed observation y, a property phi is uniquely recoverable exactly when p
 4. Independently validate the full 64-round formula before any 64-round global two-state injectivity query.
 
 **Non-claims:** the current run did not execute an unconstrained collision search, did not establish an r=3 collision and did not decide 64-round compression injectivity. CL-031 and full CL-007 remain OPEN / NOT PROVEN.
+
+
+## 7. CL-007 differential and bidirectional engine
+
+Proposal: `CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
+
+The work separates three exact representations:
+- additive modular difference in ((\mathbb Z/2^{32}\mathbb Z)^8);
+- XOR/Boolean difference;
+- bidirectional midpoint equality for the fixed-W/K working-state permutation.
+
+The exact compression collision identity is (P_r(H+\Delta)-P_r(H)=-\Delta). The existing T3 subgroup is used as a necessary difference restriction only for r=1,2,3. An SMT SAT witness must pass full Python recompression. An UNSAT result is scoped to the exact schedule, round count and formula; UNKNOWN remains UNKNOWN.
+
+The forward/backward midpoint model is (P_{0:m}(H)=P_{m:r}^{-1}(C-H)). It is an exact formula split, not an assumed complexity improvement: both halves depend on H. Compare solver runtimes and formula sizes against the direct forward model before making any performance claim.
+
+New code:
+- `04_IMPLEMENTATIONS/Python/cl007_differential.py`
+- `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`
+
+New validation:
+- `05_VALIDATION/test_cl007_differential_bidirectional.py`
+- `05_VALIDATION/CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`
+
+Current status on branch: implementation committed, CI pending. Tests pin known r=1/r=2 examples as formula-acceptance controls; they do not discover new collisions. No r=3 collision or 64-round compression injectivity result is established. Independent review remains pending.
