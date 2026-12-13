@@ -6,7 +6,7 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Master HEAD at snapshot:** `2dd4e2d1e48432319f76b8a34139cc4b305d5bfe` — PR #90 merged; post-merge Python and CPU workflows both SUCCESS (2026-12-13 Europe/Budapest).
+**Master baseline when the 10k stress branch was created:** `9f13d9fd38261fd735fff1569145855d7368fe6b` (PR #91 docs merge plus repository-owner README-formatting commit).
 
 
 ## 1. Purpose
@@ -84,7 +84,7 @@ Probe: `04_IMPLEMENTATIONS/Python/cl007_multirc_probe.py` (standard library only
 Tests: `05_VALIDATION/test_cl007_multirc_probe.py` (unittest, executed by the existing
 discovery step; no workflow change required).
 
-**Explicit elimination cascade R1:** `04_IMPLEMENTATIONS/Python/cl007_elimination.py` exposes `reconstruct()`, `residual()` and `verify_candidate()` for r=1,2,3. The reduced map G_r has r 32-bit coordinates; the other 8-r output coordinates are satisfied by the elimination equations. `05_VALIDATION/test_cl007_elimination_verification.py` checks 200 random states per depth, edge states, arbitrary target/free-word tail constraints, exact residual equivalence, modulo-2^32 normalization, and forward/inverse round trips through 64 rounds.
+**Explicit elimination cascade R1:** `04_IMPLEMENTATIONS/Python/cl007_elimination.py` exposes `reconstruct()`, `residual()` and `verify_candidate()` for r=1,2,3. The reduced map G_r has r 32-bit coordinates; the other 8-r output coordinates are satisfied by the elimination equations. `05_VALIDATION/test_cl007_elimination_verification.py` keeps 200 random states per depth for quick regression; the CI now additionally runs `cl007_elimination.py --samples 10000 --seed 20261210`, meaning 10,000 audit iterations at each r=1,2,3. See `05_VALIDATION/CL007_ELIMINATION_10K_STRESS_PROTOCOL_R1.md`.
 
 **Interpretation boundary:** reconstruction from a known preimage and its original free words is not collision discovery. A collision for fixed C requires two distinct free tuples that are both zeros of G_r. No r=3 collision is claimed; CL-031 and CL-007 remain open. See `02_CRYPTOGRAPHY/SHA256d/CL007_MULTIRC_ELIMINATION_CASCADE_R1.md`.
 
@@ -287,3 +287,7 @@ complete or production-ready.**
 
 
 The negative-results policy and empty register are in `10_RESEARCH_NEGATIVES/`; the GI-NR-001 file is an explicitly unexecuted illustration, not research evidence.
+
+
+**Extended CL-007 stress validation:** quick unittest regression remains 200 states per depth. A separate CI audit now runs 10,000 iterations per depth at r=1,2,3. The first run passed all 30,000 known-preimage cases, 30,000 arbitrary-target cases and 60,000 residual checks: [Actions #49043850408](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49043850408). Protocol: 05_VALIDATION/CL007_ELIMINATION_10K_STRESS_PROTOCOL_R1.md. This is implementation stress testing, not a universal proof or collision search.
+

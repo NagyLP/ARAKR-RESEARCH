@@ -695,3 +695,18 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - New post-merge ISR01 artifact #16646200830: 15,752 bytes; GitHub digest sha256:754667c265effa7d4f51bdbf102c2f7d75d1778394ccaeb6d794e2c7329acd0a; expires 2027-03-12.
 - Issue #7 remains OPEN / UNASSIGNED; comment #7662319627 extends its independent-review scope to the r=1,2,3 elimination cascade and T3 subgroup correction.
 - No r=3 collision is claimed. CL-031 remains OPEN; full CL-007 64-round compression injectivity remains OPEN_NOT_PROVEN. Supplied review note is PRELIMINARY / NOT INDEPENDENTLY CERTIFIED.
+
+
+## 2026-12-13 — CL-007 10,000-sample stress audit
+
+- Why 200 remained: fast deterministic regression, not a mathematically justified sufficiency threshold. It stays for rapid feedback.
+- Added separate CI step: 10,000 iterations per supported depth r=1,2,3, seed 20261210.
+- Run #49043850408 on 6ab9c791bcdb793be6e0e8e90b162017fdd3eb55: 113 unittest tests in 0.405s, OK.
+- r=1: reconstruction 10,000/10,000; tail 10,000/10,000; residual 20,000/20,000; PASS.
+- r=2: reconstruction 10,000/10,000; tail 10,000/10,000; residual 20,000/20,000; PASS.
+- r=3: reconstruction 10,000/10,000; tail 10,000/10,000; residual 20,000/20,000; PASS.
+- 30,000 known-preimage reconstructions; 30,000 arbitrary target/free-word cases; 60,000 residual checks total.
+- CPU #49043850437: SUCCESS, Linux and Windows. ISR01 artifact #16645758188 uploaded.
+- CL-040 upgraded to EXECUTED_PASS, independent review pending.
+- No universal proof, no r=3 collision search and no change to CL-031 / CL-007 openness.
+

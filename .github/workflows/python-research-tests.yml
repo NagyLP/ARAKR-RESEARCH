@@ -34,6 +34,14 @@ jobs:
           PYTHONPATH: 04_IMPLEMENTATIONS/Python
         run: python -m unittest discover -s 05_VALIDATION -p "test_*.py" -v
 
+      - name: Run extended CL-007 elimination stress audit (10,000 per round depth)
+        env:
+          PYTHONPATH: 04_IMPLEMENTATIONS/Python
+        run: >-
+          python 04_IMPLEMENTATIONS/Python/cl007_elimination.py
+          --samples 10000
+          --seed 20261210
+
       - name: Run pytest-style scalar-tensor tests
         env:
           PYTHONPATH: 04_IMPLEMENTATIONS/Python
