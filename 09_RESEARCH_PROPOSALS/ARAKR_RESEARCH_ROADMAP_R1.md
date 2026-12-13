@@ -1,7 +1,7 @@
 # ARAKR Research Roadmap R1
 
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Documentation base master revision:** `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a` (post-PR #115); **source baseline:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (post-PR #114).  
+**Documentation base master revision:** `ce0a7f789d7ae6e3d106902fe176abbdaeb28634` (post-PR #116); **source baseline:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114).  
 **Authority:** Kapitány retains all phase-opening and final-architecture decisions.
 
 ## Purpose and status semantics
@@ -193,3 +193,8 @@ The T3-constrained r=3 collision question has been executed with a 60 s timeout 
 A separate complete-domain 64-round two-state query was added and preregistered. The model uses an arbitrary 256-bit H1 and arbitrary nonzero 256-bit Delta, H2=H1+Delta, over the complete fixed padded-abc W/K schedule. It does not impose T3. PR #114 run #49059829595 returned UNKNOWN after 64,885.156 ms; post-merge master #49060351343 returned UNKNOWN after 65,063.122 ms. Both have `complete_domain_query=true` and the same exact formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
 
 This does not prove or disprove injectivity. It is a bounded solver timeout, not an UNSAT result. The fixed-schedule 64-round question remains OPEN / NOT PROVEN. Exact details are in `05_VALIDATION/CL007_64R_GLOBAL_QUERY_RESULTS_R1.md`.
+
+
+## 7.4 PR #115 post-merge master push rerun
+
+Post-PR #115 master push Python #49061454241 SUCCESS (164 tests, BitVec audit, 10k elimination stress, targeted pytest groups 47/14/12/6); CPU #49061453961 SUCCESS (Linux/GCC and Windows/MSVC). The r=3 T3 query remained UNKNOWN/timeout at 60,012.554 ms. The full unrestricted 64-round fixed padded-abc two-state query remained UNKNOWN/timeout at 64,371.706 ms with `complete_domain_query=true` and formula SHA `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`. The master archive #16653882382 ZIP SHA is `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`. These are reproducible INCONCLUSIVE results; CL-007 remains OPEN_NOT_PROVEN.
