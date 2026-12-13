@@ -101,6 +101,7 @@ class CL007BitVectorTests(unittest.TestCase):
 
     def test_solver_unknown_is_preserved(self):
         fake_solver = Mock()
+        fake_solver.to_smt2.return_value = "(check-sat)"
         fake_solver.check.return_value = z3.unknown
         fake_solver.reason_unknown.return_value = "timeout"
         query = FixedTargetAlternatePreimageQuery(
