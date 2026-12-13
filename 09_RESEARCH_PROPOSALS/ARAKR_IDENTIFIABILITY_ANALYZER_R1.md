@@ -257,28 +257,30 @@ A report is incomplete unless it records the exact source commit, model/domain a
 
 Before coding the CL-007 backend:
 
-1. **COMPLETED — reference model:** implement an explicit finite-domain enumerator and toy maps with injective, many-to-one, no-preimage, and coordinate-ambiguous / derived-property-unique cases. See `05_VALIDATION/FINITE_STATE_FIBER_REFERENCE_MODEL_R1.md`.
-2. **COMPLETED — exhaustive classifications:** test UNIQUE, AMBIGUOUS and INCONSISTENT against complete fibers. The exhaustive backend does not return UNKNOWN because it never truncates or times out; UNKNOWN remains required for future incomplete solver executions.
-3. **NEXT — solver equivalence:** implement a solver adapter for the same toy maps and compare feasibility, complete preimages, property classifications and collision witnesses against the exhaustive reference.
-4. Encode the existing CL-007 r=1 and r=2 counterexamples as fixed-target ambiguity witnesses.
-5. For r=3, run a fixed-target two-solution query only after formula equivalence with the Python implementation is established.
-6. Recompress every SAT witness with an independent forward implementation.
-7. Preserve UNSAT/UNKNOWN distinction and do not claim a proof from a timeout.
-8. Keep CL-031 OPEN and full CL-007 OPEN_NOT_PROVEN until a genuine collision witness or global proof is independently checked.
+1. **COMPLETED — reference model:** explicit finite-domain enumerator and toy maps with injective, many-to-one, no-preimage, and coordinate-ambiguous / derived-property-unique cases. See 05_VALIDATION/FINITE_STATE_FIBER_REFERENCE_MODEL_R1.md.
+2. **COMPLETED — exhaustive classifications:** UNIQUE, AMBIGUOUS and INCONSISTENT verified against complete fibers. The exhaustive backend does not return UNKNOWN because it does not truncate or time out.
+3. **COMPLETED — Z3 toy adapter:** bounded integer-domain model enumeration, property ambiguity and global injectivity queries implemented.
+4. **COMPLETED — solver/exhaustive comparison:** PR #100 and post-merge master CI passed 138/138 tests. All complete Z3 fibers for observations 0,1,2 and empty-fiber observation 9 matched the exhaustive reference. See 05_VALIDATION/FINITE_FIBER_Z3_ADAPTER_R1.md.
+5. **NEXT — independent review:** review Python/Z3 symbolic equivalence, SAT witness checking, formula semantics and provenance.
+6. Implement CL-007 SHA-256 compression rounds using exact 32-bit bit-vector operations; compare the symbolic forward map against the Python reference on fixed vectors and deterministic test states.
+7. Encode the existing CL-007 r=1 and r=2 fixed-target collision witnesses as bit-vector constraints. Require SAT and forward verification of returned states.
+8. Only after the bit-vector forward model passes equivalence checks, run the r=3 fixed-target two-solution query. Preserve SAT/UNSAT/UNKNOWN and never treat timeout as proof.
+9. Keep CL-031 OPEN and full CL-007 OPEN_NOT_PROVEN until a genuine collision witness or global proof is independently checked.
 
 ## 10. Current evidence and non-claims
 
-- The r=1,2,3 reconstruction wrapper is implemented.
-- The 10,000-sample-per-depth stress audit passes on master.
-- These tests establish tested implementation consistency, not a full characterization of every solution fiber.
-- The current CI has not executed a solver-based identifiability classification.
-- No solver has established per-word uniqueness for a target.
-- No r=3 collision is established.
+- The r=1,2,3 Python reconstruction wrapper is implemented.
+- The 10,000-sample-per-depth CL-007 reconstruction stress audit passes on master.
+- The exhaustive finite-state reference backend and Z3 integer toy adapter are implemented; PR and master CI both passed.
+- The Z3 adapter is not a SHA-256 bit-vector encoding.
+- The toy-map comparison covers a nine-state domain only. It does not characterize any CL-007 solution fiber.
+- The toy solver classifies a and b as AMBIGUOUS and their modular sum as UNIQUE for observation 1; the toy map is NONINJECTIVE with a verified witness.
+- No per-word uniqueness classification has been established for a CL-007 SHA-256 target.
+- No r=3 SHA-256 compression collision is established.
 - No global injectivity result for the full 64-round compression map is established.
 
-**Status:** EXPERIMENTAL PROTOTYPE — EXHAUSTIVE FINITE-DOMAIN REFERENCE BACKEND IMPLEMENTED; SMT / CL-007 BACKEND NOT IMPLEMENTED.  
-**Next gate:** independent mathematical review of the CL-007 fiber parameterization, followed by solver-to-exhaustive equivalence on the toy models before any SHA-256 bit-vector backend.
-
+**Status:** EXPERIMENTAL PROTOTYPE — EXHAUSTIVE REFERENCE + Z3 FINITE-INTEGER TOY ADAPTER IMPLEMENTED; PR AND MASTER CI PASS; INDEPENDENT REVIEW PENDING; CL-007 BIT-VECTOR BACKEND NOT IMPLEMENTED.  
+**Next gate:** independent review followed by an exact CL-007 bit-vector forward model. The r=1/r=2 collision witnesses are initial encoding-equivalence tests; the r=3 fixed-target query follows only after that gate.
 
 ## 11. Implementation update — finite reference backend
 
