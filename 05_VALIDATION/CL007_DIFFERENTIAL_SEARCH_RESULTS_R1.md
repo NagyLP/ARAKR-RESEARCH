@@ -223,6 +223,34 @@ This matches the digest reported by GitHub Actions for the uploaded artifact. Th
 
 The master run's direct fixed-target and bidirectional midpoint control queries remained `UNKNOWN` after 10-second timeouts. They remain UNKNOWN, not UNSAT.
 
+## 4.3 Final post-PR106 master rerun — same r=1/r=2 witnesses reproduced
+
+**Master commit:** `fbc742ae1221d38ef6884c1e68219ab39ac4ab68`  
+**Python Actions:** [run #49055583380](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380) — SUCCESS.  
+**CPU Actions:** [run #49055582962](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055582962) — SUCCESS.
+
+The final master run completed:
+- Python unittest: **159 tests, PASS**.
+- CL-007 BitVec forward-model audit: PASS.
+- Existing elimination stress audit: r=1, r=2 and r=3 all PASS at 10,000 samples per depth.
+- CPU Linux/GCC and Windows/MSVC: PASS.
+
+The unpinned T3 differential search reproduced the canonical r=1 and r=2 witness pairs:
+- r=1: **29.976 ms**, formula SHA-256 `dc1061c3b4e4bfde7d909eae9243d01320300c4b96d9d7c98b008fcf925d1a66`.
+- r=2: **4,090.011 ms**, formula SHA-256 `bf3f9dbd4682bd6c39243b3dab3bc0a04471e02946db363212a2cb48c7eabbea`.
+
+Both passed independent Python-round recompression and the existing Z3 BitVec forward model. The r=2 model returned the canonical PR pair from Section 3; the distinct additional r=2 pair from the earlier master run #49054641895 remains separately recorded in Section 4.2. The same formula may yield different satisfying models across solver runs.
+
+The final master artifact is [#16651900289](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380/artifacts/16651900289). The downloaded ZIP contains 13 entries: six SMT-LIB formulas, six JSON result files and one manifest. The manifest source revision is `fbc742ae1221d38ef6884c1e68219ab39ac4ab68`. All six formula files were re-hashed locally and match the corresponding JSON `formula_sha256`.
+
+Recomputed ZIP SHA-256:
+
+```text
+1701cf77b1b884bad4a66f033b213294e0b49419f1697c30052856f416934c2c
+```
+
+This matches the digest returned by GitHub Actions. Direct fixed-target and bidirectional midpoint controls again returned UNKNOWN after their 10-second solver limits, not UNSAT.
+
 ## 5. What the result establishes
 
 For the specific fixed abc schedule:
