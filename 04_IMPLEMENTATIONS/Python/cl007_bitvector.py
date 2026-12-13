@@ -135,9 +135,9 @@ def compress_bv(
     2**32. Rotation, XOR, AND and NOT are width-preserving bit-vector operators.
     The schedule and SHA-256 K constants are fixed concrete 32-bit words.
     """
-    if len(tuple(state)) != 8:
-        raise ValueError("state must contain exactly eight expressions")
     words = tuple(state)
+    if len(words) != 8:
+        raise ValueError("state must contain exactly eight expressions")
     for index, value in enumerate(words):
         _require_word_expression(value, "state[%d]" % index)
     W = _normalize_schedule(schedule, rounds)
@@ -277,6 +277,9 @@ def solve_fixed_target_second_preimage(
     query: FixedTargetSecondPreimageQuery,
 ) -> FixedTargetSecondPreimageResult:
     """Run a fixed-target search and retain SAT/UNSAT/UNKNOWN without promotion."""
+    # Capture the exact formula after any caller-added constraints.
+    executed_formula = query.solver.to_smt2()
+    executed_formula_sha256 = _formula_digest(executed_formula)
     result = query.solver.check()
 
     if result == z3.unknown:
@@ -287,8 +290,8 @@ def solve_fixed_target_second_preimage(
             known_preimage=query.known_preimage,
             second_preimage=None,
             reason_unknown=query.solver.reason_unknown(),
-            formula_smt2=query.formula_smt2,
-            formula_sha256=query.formula_sha256,
+            formula_smt2=executed_formula,
+            formula_sha256=executed_formula_sha256,
             solver_version=query.solver_version,
         )
 
@@ -300,8 +303,8 @@ def solve_fixed_target_second_preimage(
             known_preimage=query.known_preimage,
             second_preimage=None,
             reason_unknown=None,
-            formula_smt2=query.formula_smt2,
-            formula_sha256=query.formula_sha256,
+            formula_smt2=executed_formula,
+            formula_sha256=executed_formula_sha256,
             solver_version=query.solver_version,
         )
 
@@ -330,8 +333,8 @@ def solve_fixed_target_second_preimage(
         known_preimage=query.known_preimage,
         second_preimage=witness,
         reason_unknown=None,
-        formula_smt2=query.formula_smt2,
-        formula_sha256=query.formula_sha256,
+        formula_smt2=executed_formula,
+            formula_sha256=executed_formula_sha256,
         solver_version=query.solver_version,
     )
 
