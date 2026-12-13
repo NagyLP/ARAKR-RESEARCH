@@ -80,7 +80,7 @@ The SHA-256 implementation and fixed-round proof use **NIST FIPS PUB 180-4**, pa
 - Symbolic forward/backward midpoint engine: `../04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`.
 - Bounded experiment runner: `../04_IMPLEMENTATIONS/Python/cl007_differential_demo.py`; the Python CI workflow runs r=1/r=2 unconstrained T3 differential controls and direct/bidirectional fixed-target controls with a 10 s per-query timeout.
 - Validation: `../05_VALIDATION/test_cl007_differential_bidirectional.py` and `../05_VALIDATION/CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`.
-- Evidence status is branch implementation / CI pending until a specific Actions run is inspected. Formula-acceptance tests pin existing r=1/r=2 witnesses; they are not new collision discoveries. r=3 and 64-round compression claims remain open.
+- Executed result: unpinned T3 differential searches found free-start r=1 and r=2 collision witnesses on the fixed padded-abc schedule. Both passed independent Python round and Z3 BitVec forward checks. Full vectors, formula hashes and controls: `../05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`; experiment run [#49053406522](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053406522). Direct fixed-target and bidirectional controls timed out (UNKNOWN). No r=3 or 64-round result is claimed; independent review remains pending.
 
 ## Bitcoin ECDLP and Poincare distinction
 
