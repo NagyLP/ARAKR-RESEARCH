@@ -175,7 +175,7 @@ def validate_graph_edges(nodes_csv: str, edges_csv: str) -> list[str]:
 
 NEGATIVE_RESULTS_REQUIRED_COLUMNS = (
     "record_id", "research_line", "hypothesis_id", "hypothesis_version",
-    "primary_result_type", "disposition", "status", "preregistered_claim",
+    "disposition", "status", "preregistered_claim",
     "acceptance_criterion", "rejection_criterion", "assumptions_and_scope",
     "source_commit", "implementation_commit", "observed_result",
     "artifact_paths", "limitations", "next_action", "created_utc",
@@ -208,12 +208,14 @@ def validate_negative_results_register(csv_text: str) -> list[str]:
             result_type = (row.get("primary_result_type") or "").strip()
             if disposition not in ALLOWED_DISPOSITIONS:
                 errors.append(f"negative-results row {row_number} has invalid disposition: {disposition}")
-            if result_type not in ALLOWED_NEGATIVE_TYPES:
+            if result_type and result_type not in ALLOWED_NEGATIVE_TYPES:
                 errors.append(f"negative-results row {row_number} has invalid primary_result_type: {result_type}")
             if disposition == "SCIENTIFIC_RESULT" and result_type not in {f"NR-{n:02d}" for n in range(1, 8)}:
                 errors.append(f"negative-results row {row_number}: SCIENTIFIC_RESULT requires NR-01..NR-07 primary type")
             if result_type == "INCONCLUSIVE_SOLVER_QUERY" and disposition != "INCONCLUSIVE":
                 errors.append(f"negative-results row {row_number}: INCONCLUSIVE_SOLVER_QUERY requires INCONCLUSIVE disposition")
+            if disposition in {"TECHNICAL_FAILURE", "NOT_A_RESULT"} and result_type.startswith("NR-"):
+                errors.append(f"negative-results row {row_number}: technical/non-result disposition cannot carry a scientific NR type")
             for column in NEGATIVE_RESULTS_REQUIRED_COLUMNS:
                 if not (row.get(column) or "").strip():
                     errors.append(f"negative-results row {row_number} has empty required field: {column}")
