@@ -128,8 +128,9 @@ Post-merge verification after PR #92: master Python [#49044085971](https://githu
 
 - Implementation: `04_IMPLEMENTATIONS/Python/finite_fiber.py`.
 - Demo: `04_IMPLEMENTATIONS/Python/finite_fiber_demo.py`.
-- Test module: `test_finite_fiber.py` (13 local unit tests passed; PR CI pending at this documentation revision).
+- Test module: `test_finite_fiber.py` (13 local unit tests passed; PR #97 Python Actions #49047311795 and post-merge master #49047389110 both SUCCESS, 126/126 unittest tests including the 13 new tests).
 - Exact toy map: \(X=\mathbb Z_3\times\mathbb Z_3\), \(F(a,b)=(a+b)\bmod 3\). All nine states are enumerated and grouped into the three complete fibers.
 - The model demonstrates that the two source coordinates may each be ambiguous while their observed modular sum is unique. It also tests injectivity, many-to-one collision witnesses, inconsistent observations, and input validation.
-- This is an exhaustive reference oracle for explicit finite domains, not an SMT solver, not a SHA-256 model, and not evidence for CL-007. The backend does not emit UNKNOWN because it does not truncate or time out; future incomplete solver runs must preserve UNKNOWN.
+- PR CPU run #49047311789 and post-merge master run #49047389160 passed both Linux/GCC and Windows/MSVC jobs. The PR SHA-02 #49047311770, full CBlockHeader #49047311753 and TupleHash #49047311778 checks also passed.
+- The CL-007 10k audit remained PASS for r=1,2,3 in PR and master Python runs. This is an exhaustive reference oracle for explicit finite domains, not an SMT solver, not a SHA-256 model, and not evidence for CL-007. The backend does not emit UNKNOWN because it does not truncate or time out; future incomplete solver runs must preserve UNKNOWN.
 - Full model contract and limitations: [FINITE_STATE_FIBER_REFERENCE_MODEL_R1.md](FINITE_STATE_FIBER_REFERENCE_MODEL_R1.md).
