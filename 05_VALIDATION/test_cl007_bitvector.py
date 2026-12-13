@@ -28,7 +28,7 @@ class CL007BitVectorTests(unittest.TestCase):
 
     def test_bitvector_forward_matches_python_for_r1_r2_r3(self):
         rng = random.Random(SEED)
-        for rounds in (1, 2, 3):
+        for rounds in (1, 2, 3, 64):
             for sample in range(12):
                 state = tuple(rng.getrandbits(32) for _ in range(8))
                 with self.subTest(rounds=rounds, sample=sample):
