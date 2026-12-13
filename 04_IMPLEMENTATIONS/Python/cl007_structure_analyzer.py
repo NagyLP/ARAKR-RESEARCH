@@ -23,12 +23,14 @@ class PairDifference:
     modular: tuple[int, ...]
     xor: tuple[int, ...]
 
-def _validate_positions(positions: Sequence[BitPosition]) -> tuple[BitPosition, ...]:
+def _validate_positions(positions: Sequence[BitPosition], *, max_count: int = 8) -> tuple[BitPosition, ...]:
     values = tuple(positions)
     if not values:
         raise ValueError("at least one bit position is required")
-    if len(values) > 8:
-        raise ValueError("at most eight simultaneous bit positions are allowed")
+    if type(max_count) is not int or max_count < 1:
+        raise ValueError("max_count must be a positive integer")
+    if len(values) > max_count:
+        raise ValueError(f"at most {max_count} bit positions are allowed")
     if len(set(values)) != len(values):
         raise ValueError("bit positions must be unique")
     for item in values:
@@ -73,7 +75,7 @@ def one_bit_influence_profile(state: Sequence[int], schedule: Sequence[int], rou
     source = tuple(word & MASK for word in source)
     selected = tuple(positions) if positions is not None else tuple(
         (word, bit) for word in range(8) for bit in range(32))
-    selected = _validate_positions(selected)
+    selected = _validate_positions(selected, max_count=256)
     rows = []
     for word_index, bit_index in selected:
         delta = boolean_derivative(source, word_index, bit_index, schedule, rounds,

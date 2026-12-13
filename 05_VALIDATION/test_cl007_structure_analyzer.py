@@ -34,6 +34,12 @@ class TestDifferentialStructureAnalyzer(unittest.TestCase):
             self.assertEqual(len(row.output_delta_words), 8)
             self.assertTrue(all(0 <= word < 2**32 for word in row.output_delta_words))
 
+    def test_default_profile_covers_all_256_input_bits(self):
+        rows = one_bit_influence_profile(self.state, self.schedule, 0)
+        self.assertEqual(len(rows), 256)
+        self.assertEqual(rows[0].input_position, (0, 0))
+        self.assertEqual(rows[-1].input_position, (7, 31))
+
     def test_modular_and_xor_pair_differences_remain_separate(self):
         result = compare_pair_differences((0,) * 8, (1,) * 8, self.schedule, 1)
         self.assertEqual(len(result.modular), 8)

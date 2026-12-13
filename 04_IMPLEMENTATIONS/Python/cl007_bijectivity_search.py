@@ -2,6 +2,7 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Sequence
+import z3
 from cl007_bitvector import build_fixed_target_alternate_preimage_query, solve_fixed_target_alternate_preimage
 from cl007_bidirectional import build_bidirectional_fixed_target_alternate_preimage_query, solve_bidirectional_fixed_target_alternate_preimage
 from cl007_fixed_point_tracker import compute_fixed_point
@@ -22,12 +23,37 @@ def summarize_r3_result(result: Any) -> PreimageFiberSummary:
 
 def run_two_way_fixed_target_search(known_preimage: Sequence[int], schedule: Sequence[int],
                                     rounds: int, split_round: int,
-                                    timeout_ms: int = 10000) -> TwoWayFiberComparison:
-    """Run direct and midpoint encodings for the same target, sequentially."""
+                                    timeout_ms: int = 10000,
+                                    known_alternate_preimage: Sequence[int] | None = None) -> TwoWayFiberComparison:
+    """Run direct and midpoint encodings for one target.
+
+    If known_alternate_preimage is supplied, pin that already-known witness in
+    both formulas as a cross-encoding regression control. Without a pinned
+    witness, SAT/UNSAT/UNKNOWN are returned as observed, and no search is
+    claimed to finish merely because the timeout is finite.
+    """
     direct_query = build_fixed_target_alternate_preimage_query(
         known_preimage, schedule, rounds, timeout_ms=timeout_ms)
     midpoint_query = build_bidirectional_fixed_target_alternate_preimage_query(
         known_preimage, schedule, rounds, split_round, timeout_ms=timeout_ms)
+
+    if known_alternate_preimage is not None:
+        alternate = tuple(known_alternate_preimage)
+        known = tuple(known_preimage)
+        if len(alternate) != 8 or any(type(word) is not int for word in alternate):
+            raise ValueError("known_alternate_preimage must contain eight integer words")
+        alternate = tuple(word & MASK for word in alternate)
+        if alternate == tuple(word & MASK for word in known):
+            raise ValueError("known alternate preimage must differ from known_preimage")
+        expected_output = compress_r(known, schedule, rounds)
+        if compress_r(alternate, schedule, rounds) != expected_output:
+            raise ValueError("known_alternate_preimage does not map to the fixed target")
+        for query in (direct_query, midpoint_query):
+            query.solver.add(*[
+                query.candidate[i] == z3.BitVecVal(alternate[i], 32)
+                for i in range(8)
+            ])
+
     direct = solve_fixed_target_alternate_preimage(direct_query)
     midpoint = solve_bidirectional_fixed_target_alternate_preimage(midpoint_query)
     direct_status, midpoint_status = direct.status, midpoint.status
