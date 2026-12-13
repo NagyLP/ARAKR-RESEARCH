@@ -829,7 +829,7 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **Validation:** `05_VALIDATION/test_cl007_differential_bidirectional.py`; `05_VALIDATION/CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`; `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`.
 - **Exact differential identity:** (C_r(H+\Delta)-C_r(H)=\Delta+P_r(H+\Delta)-P_r(H)). Therefore collision is equivalent to (P_r(H+\Delta)-P_r(H)=-\Delta) modulo 2^32.
 - **Bidirectional equation:** (P_{0:m}(H)=P_{m:r}^{-1}(C-H)), exact for fixed W/K; the split is not a claimed classical MITM speedup.
-- **Unpinned search results:** r=1 collision found in 27.076 ms; r=2 in 3,814.985 ms, for the fixed padded-`abc` schedule. Formula hashes and full witnesses are in `CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`.
+- **Unpinned search results:** r=1 collision found in 30.428 ms; r=2 in 4,084.922 ms, for the fixed padded-`abc` schedule. Formula hashes and full witnesses are in `CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`.
 - **Independent verification:** both new witnesses recompressed by `sha256_round_inverse.py` and the Z3 BitVec model in `cl007_bitvector.py`; both PASS. canonical Actions run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237); exact formula archive [#16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326).
 - **Regression:** canonical push run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237) executed 159 tests, SUCCESS; Boolean derivative, witness regression, BitVec demo and 10k elimination stress all PASS. The subsequent Boolean derivative test and exact formula artifact are included in the currently running latest-head CI.
 - **Timeouts retained:** direct target and bidirectional midpoint queries returned UNKNOWN / timeout at 10 s. This is not UNSAT.
@@ -846,6 +846,20 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **Target:** `master`, whose pre-merge base was `e311899e13a2d9c2cc8234a02bf42f0eea0146fb`.
 - **PR validation:** all PR jobs passed (159 Python tests, CPU Linux/GCC and Windows/MSVC, SHA-02 Bitcoin Core, CBlockHeader integration and TupleHash).
 - **Research artifact:** [Actions run #49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237), [CL-007 formula archive #16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326); six formula SHA-256 values were checked against downloaded formula contents. ZIP digest matched GitHub's reported digest.
-- **Post-merge CI:** master Python run #49054641895 is in progress; CPU master run #49054641750 passed at the time of this log.
+- **Post-merge master CI:** Python run [#49054641895](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895) SUCCESS (159 tests, BitVec audit and 10k r=1/r=2/r=3 stress PASS); CPU run [#49054641750](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641750) SUCCESS.
+
+- **Additional post-merge r=2 witness:** master run #49054641895 returned a second, distinct r=2 T3 collision pair for the same fixed padded-abc schedule in 4,805.499 ms. Formula SHA-256 remains `bf3f9dbd4682bd6c39243b3dab3bc0a04471e02946db363212a2cb48c7eabbea`; the independent Python-round and Z3 BitVec checks passed. Full H1/H2/Delta/output vector is archived in `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`.
+- **Master formula artifact:** [#16650694181](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895/artifacts/16650694181), 13 entries. All six SMT-LIB formula hashes match JSON metadata. Downloaded ZIP SHA-256 `787024ab4104b6c543544d760c79559fa388d0acaae7d024bb338f29a2d32aae`, matching the digest from GitHub Actions.
 - **Open research gates:** independent T1-T5/differential-model review; r=3 not run; 64-round injectivity remains OPEN_NOT_PROVEN.
 - **Governance:** SHA-03 and ARAKR training remain LOCKED; no agents activated; final architecture remains with Kapitány; `10_RESEARCH_NEGATIVES/` unchanged.
+
+
+## 2026-12-13 — PR #105 MERGED
+
+- **PR:** [#105 — Docs: record PR #104 merge state](https://github.com/NagyLP/ARAKR-RESEARCH/pull/105).
+- **State:** CLOSED / MERGED.
+- **Merge commit:** `2602d362fe20e23ce280e2bbccd69a78c7f04ae6`.
+- **Base:** PR #104 merge commit `6a860adf36af35b27a53adeea77b1b0a10296577`.
+- **Changes:** documentation-only synchronization; root README, PROJECT_STATE and COMMAND_LOG now identify PR #104 as merged and record master validation.
+- **PR checks:** Python suite, CPU Linux/GCC, Windows/MSVC, SHA-02, CBlockHeader and TupleHash all passed.
+- **No implementation or cryptographic formula changed.** SHA-03 and ARAKR training remain LOCKED; no agents activated; canonical negative-results archive unchanged.

@@ -34,7 +34,7 @@ Therefore the declared free bit-vector widths are:
 - r=1: 256 + 64 = **320 bits**;
 - r=2: 256 + 128 = **384 bits**.
 
-These are formula variable widths, not a practical search-space estimate or a complexity bound. Solver propagation and the nonlinear bit-vector constraints determine actual runtime; the measured 27.076 ms and 3,814.985 ms must not be extrapolated as a generic attack cost.
+These are formula variable widths, not a practical search-space estimate or a complexity bound. Solver propagation and the nonlinear bit-vector constraints determine actual runtime; the measured 30.428 ms and 4,084.922 ms in the canonical PR run (and 37.891 ms / 4,805.499 ms in the master rerun) must not be extrapolated as a generic attack cost.
 
 ## 2. r=1 witness
 
@@ -149,6 +149,79 @@ The Actions artifact ZIP was downloaded and inspected in the research runtime:
 - Recomputed ZIP SHA-256: `d4dbae2dcbc0227e5741997f5095c2e142c620ccb297365818a6a424555f6afb`, matching the digest reported by GitHub Actions.
 
 This verifies the integrity and internal linkage of the downloaded experiment archive. It is an artifact-integrity check, not an independent mathematical proof of the SHA-256 model.
+
+## 4.2 Post-merge master execution — second r=2 witness
+
+**Master source commit:** `6a860adf36af35b27a53adeea77b1b0a10296577`  
+**Master Python Actions:** [run #49054641895](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895) — SUCCESS.  
+**Master CPU Actions:** [run #49054641750](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641750) — SUCCESS.
+
+The post-merge master run repeated the experiment:
+- Python unittest: **159 tests, PASS**.
+- CL-007 BitVec forward-model audit: PASS.
+- Existing r=1, r=2, r=3 elimination stress audit: PASS at 10,000 samples per depth, with 10,000 reconstructions, 10,000 eliminated-tail checks and 20,000 residual checks at each depth.
+- The r=1 T3 search returned the same witness recorded in Section 2; 37.891 ms; independent Python-round and BitVec forward checks PASS.
+- The r=2 T3 search returned a **different valid collision pair** for the same fixed padded-`abc` schedule; 4,805.499 ms. It has the same formula SHA-256 as the earlier r=2 query, because the formula is unchanged but Z3 returned a different satisfying model.
+
+### Additional r=2 master witness
+
+Formula SHA-256:
+
+```text
+bf3f9dbd4682bd6c39243b3dab3bc0a04471e02946db363212a2cb48c7eabbea
+```
+
+H1:
+
+```text
+b3c663f0 2443b54f 88263001 4ee51798
+d824b1b5 97e7003a 93001c32 40649292
+```
+
+H2:
+
+```text
+7e6e86fb f755b54f bd7e0cf6 7bd31798
+dbe55209 c4a34f2b 8f3f7bde 13a843a1
+```
+
+Delta = H2 − H1 modulo 2^32:
+
+```text
+caa8230b d3120000 3557dcf5 2cee0000
+03c0a054 2cbc4ef1 fc3f5fac d343b10f
+```
+
+T3 free parameters:
+
+```text
+a=caa8230b, b=d3120000, e=03c0a054, f=2cbc4ef1
+```
+
+Common compression output:
+
+```text
+b12a6879 5a7e2928 3bec93f1 7328cce7
+ece42869 51c4966a 6b24cde7 d84b92cc
+```
+
+The two states are distinct and satisfy the same full eight-word compression output under the declared fixed W/K schedule. Both the independent Python round implementation and the existing Z3 BitVec forward model accepted the pair.
+
+### Master artifact integrity
+
+The master experiment uploaded [artifact #16650694181](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895/artifacts/16650694181).
+
+The downloaded ZIP `cl007-differential-master-postmerge.zip` contains 13 entries: six SMT-LIB formulas, six JSON result files and one manifest. The manifest identifies source revision `6a860adf36af35b27a53adeea77b1b0a10296577`, 64 schedule words and 64 K constants. All six formula files were re-hashed locally; their SHA-256 values match the corresponding JSON `formula_sha256` fields.
+
+Recomputed ZIP SHA-256:
+
+```text
+787024ab4104b6c543544d760c79559fa388d0acaae7d024bb338f29a2d32aae
+```
+
+This matches the digest reported by GitHub Actions for the uploaded artifact. This is a reproducibility/integrity check, not an independent mathematical proof of the cipher model.
+
+The master run's direct fixed-target and bidirectional midpoint control queries remained `UNKNOWN` after 10-second timeouts. They remain UNKNOWN, not UNSAT.
 
 ## 5. What the result establishes
 
