@@ -126,7 +126,7 @@ This is a technical recommendation, not an authorization to open a locked phase.
 All work described here remains research preparation under existing controls. SHA-03 remains LOCKED, ARAKR training remains LOCKED, and final architecture acceptance remains reserved to the Kapitány. This roadmap does not change any phase lock or authorize a new agent.
 
 
-## 6. General reconstruction and identifiability analysis — EXHAUSTIVE REFERENCE + Z3 TOY ADAPTER + CL-007 BIT-VECTOR FORWARD MODEL IMPLEMENTED; CI PENDING
+## 6. General reconstruction and identifiability analysis — EXHAUSTIVE REFERENCE + Z3 TOY ADAPTER + CL-007 BIT-VECTOR FORWARD MODEL IMPLEMENTED; PR/MASTER CI PASS
 
 **Proposal:** [ARAKR-PROP-IDENT-001](ARAKR_IDENTIFIABILITY_ANALYZER_R1.md).
 
@@ -135,11 +135,23 @@ This is a cross-cutting mathematical method, not a new cryptographic primitive. 
 - enumerating the full preimage fiber;
 - determining whether a selected state coordinate or derived property is constant over that fiber.
 
-For a fixed observation y, a property phi is uniquely recoverable exactly when phi has the same value for every x satisfying F(x)=y. The proposed ambiguity query searches for two compatible states x1,x2 with phi(x1) != phi(x2). A witness proves ambiguity; an UNSAT result plus nonempty-fiber evidence proves uniqueness for that property and that observation; timeout/unknown remains UNKNOWN.
+For a fixed observation y, a property phi is uniquely recoverable exactly when phi has the same value for every x satisfying F(x)=y. The ambiguity query searches for two compatible states x1,x2 with phi(x1) != phi(x2). A witness proves ambiguity; an UNSAT result plus nonempty-fiber evidence proves uniqueness for that property and that observation; timeout/unknown remains UNKNOWN.
 
 **CL-007 application:** the current elimination parameterization gives H_C(x) and a reduced map G_(r,C)(x). The zero-residual set S_(r,C) defines the preimage fiber. Per-word recovery is decided by whether each coordinate's value is constant over S_(r,C). A fixed-target collision requires two distinct zero-residual tuples for the same C.
 
-**Current status:** the exhaustive finite-domain reference and Z3 integer toy adapter are implemented and PR/master CI passed 138/138 tests (PR #100 runs #49049104264 and #49049108921). The complete toy fibers and property classifications matched the exhaustive oracle. An exact 32-bit Z3 BitVec forward model for fixed-W/K CL-007 compression rounds r=1..64 is now implemented on branch research/cl007-bitvector-r1 in 04_IMPLEMENTATIONS/Python/cl007_bitvector.py. Its demo and tests are in 04_IMPLEMENTATIONS/Python/cl007_bitvector_demo.py and 05_VALIDATION/test_cl007_bitvector.py. PR/master CI and independent review for this new bit-vector stage are pending. It is not yet an executed CL-007 solver result. The PR #99 missing-dependency failure remains TECHNICAL_FAILURE, not scientific evidence.
+**Current status:**
+- The exhaustive finite-domain reference and Z3 integer toy adapter are implemented; PR #100 and post-merge master CI passed 138/138 tests (runs #49049104264 and #49049108921).
+- The exact 32-bit Z3 BitVec forward model for fixed-W/K CL-007 compression rounds r=1..64 is implemented in 04_IMPLEMENTATIONS/Python/cl007_bitvector.py.
+- PR #102 Python Actions #49050227988 and post-merge master #49050310446 both passed 147/147 tests. The demo passed deterministic Python/BitVec forward equivalence at r=1,2,3 (six states each) and r=64 (two states).
+- Archived r=1/r=2 collision pairs passed through both forward implementations and as pinned alternate-preimage query witnesses. These tests accept known witnesses; they are not unconstrained solver discoveries.
+- PR CPU #49050228145 and master CPU #49050310448 passed Linux/GCC and Windows/MSVC.
+- The PR #99 missing-dependency failure #49048724111 remains TECHNICAL_FAILURE, not scientific evidence.
+- Independent mathematical review remains pending.
 
-**Next gates:** (1) pass PR and post-merge master CI for the exact bit-vector forward-model tests and demo; (2) independent review of the Python/BitVec forward equivalence and query semantics; (3) execute unconstrained r=1/r=2 fixed-target alternate-preimage queries, preserving SAT/UNSAT/UNKNOWN and independently recompressing any witness; (4) after the model/witness gates, run the r=3 fixed-target two-state query; (5) independently verify the full 64-round model before any 64-round two-state injectivity query. No r=3 collision or 64-round injectivity result is implied.
+**Next gates:**
+1. Independent review of the Python/BitVec forward equivalence and query semantics.
+2. Execute unconstrained r=1/r=2 fixed-target alternate-preimage queries, preserving SAT/UNSAT/UNKNOWN and independently recompressing any witness.
+3. After the model/witness gates, run the r=3 fixed-target two-state query for the fixed schedule.
+4. Independently validate the full 64-round formula before any 64-round global two-state injectivity query.
 
+**Non-claims:** the current run did not execute an unconstrained collision search, did not establish an r=3 collision and did not decide 64-round compression injectivity. CL-031 and full CL-007 remain OPEN / NOT PROVEN.
