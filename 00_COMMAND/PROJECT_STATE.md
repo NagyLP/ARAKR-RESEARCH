@@ -84,6 +84,8 @@
 | #119 | Audit master ancestry, merge/rebase constraints and research-evidence state | `c376b6f327420306e6da6c3c1db6851db32f7eeb` | MERGED; documentation/audit baseline; no source or phase-lock change |
 | #120 | Add research-discipline standard, PR template, linear-history/base validator, tests and inconclusive-result register reconciliation | `f52f8aaaadf347accbe53578a5ba5ebe491761db` | MERGED; PR discipline check and post-merge Python/CPU CI PASS; host ruleset enforcement still needs administrator action |
 | #122 | Mandatory evidence-continuity research lifecycle, process mathematics, preregistration/test gates, central evidence graph, CL-022/024 NR-01 entries and CI validators | `c7a65a60cdbafb72116694f86528eacc3d28a3e9` | MERGED; 6/6 PR workflows SUCCESS; post-merge Python/CPU queued at this snapshot |
+| #123 | Synchronize master README, command log and project-state after PR #122 | `d803b318eacd10134ba70c096198509c62f7df1e` | MERGED; documentation/state snapshot synchronization |
+| #124 | Archive preregistered CL-007 complete 64-round two-state solver repeat with 300,000 ms timeout; execution report, INCONCLUSIVE register entry, Evidence Graph and documentation | `0151f55c979198f5098db796d43a0dcebf289d7f` | MERGED; 6/6 PR workflows SUCCESS; post-merge master Python #49154829423 and CPU #49154829496 both SUCCESS |
 
 ## Current research status
 
@@ -844,4 +846,15 @@ stabilization (R2) remain open. No phase lock changed.
 - **Artifact:** #16692358980, 111,689 bytes, ZIP SHA-256 2e6147ae76182a589d14c53478191d8e7d3a3f4f3399670d951840a1c6e776f4; local ZIP rehash and formula-member rehash matched GitHub/API and JSON/manifest.
 - **Status:** added as INCONCLUSIVE_SOLVER_QUERY record CL007-64R-GLOBAL-5MIN-20261213; Evidence Graph TEST/RUN/ARTIFACT links updated. No mathematical claim upgraded.
 - **Review:** independent mathematical review of model/encoding remains pending. No broader schedule, SHA-256 digest, SHA-256d, preimage or security-impact conclusion is claimed.
+- **Phase locks:** SHA-03 LOCKED; ARAKR training LOCKED; no agents activated; final architecture acceptance NOT GRANTED.
+## 2026-12-13 — PR #124 merged; CL-007 five-minute query archived
+
+- **Current master HEAD / merge commit:** 0151f55c979198f5098db796d43a0dcebf289d7f; PR #124 CLOSED / MERGED.
+- **PR scope:** complete preregistration and execution report for the five-minute CL-007 full 64-round query; canonical INCONCLUSIVE register entry; Evidence Graph nodes/edges; README, validation index, command log and project state synchronization.
+- **Experiment:** ARAKR-CL007-64R-GLOBAL-5MIN-20261213; fixed 64-round padded-abc schedule, full 512-bit H1/Delta domain, no T3 restriction; only Z3 timeout increased from 60,000 to 300,000 ms.
+- **Primary execution:** Python Actions #49152680714 SUCCESS; solver result UNKNOWN/timeout after 304267.892 ms wrapper elapsed, timeout_ms=300000, complete_domain_query=true; formula SHA-256 c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa; no SAT witness and no UNSAT proof.
+- **Artifact:** #16692358980, 111,689 bytes, ZIP SHA-256 2e6147ae76182a589d14c53478191d8e7d3a3f4f3399670d951840a1c6e776f4; locally rehashed and matches GitHub. Formula member hash matches JSON/manifest.
+- **PR #124 validation:** all six workflows SUCCESS: Research discipline #49154407953; Python #49154407873; CPU #49154407904; CBlockHeader #49154407887; Bitcoin Core v27 #49154407949; TupleHash #49154407866. PR Python validation uses the ordinary 60,000 ms solver timeout.
+- **Post-merge verification:** master CPU #49154829496 SUCCESS; master Python #49154829423 SUCCESS. A separate push-triggered branch rerun #49154400895 was still running at this synchronization; it is not the primary recorded experiment and is not substituted for run #49152680714.
+- **Scientific classification:** INCONCLUSIVE_SOLVER_QUERY; CL-007 remains OPEN_NOT_PROVEN. This result is for one fixed schedule only and is not a SHA-256/SHA-256d digest collision, preimage or practical security break.
 - **Phase locks:** SHA-03 LOCKED; ARAKR training LOCKED; no agents activated; final architecture acceptance NOT GRANTED.
