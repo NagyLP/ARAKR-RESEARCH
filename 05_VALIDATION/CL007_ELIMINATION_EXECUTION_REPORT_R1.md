@@ -146,3 +146,43 @@ The fast unit-test suite remains at 200 random states per r as a regression laye
 
 The 10k run comprises, across the three depths, 30,000 known-preimage reconstruction cases, 30,000 arbitrary-target/free-word cases and 60,000 residual checks. It is finite deterministic implementation testing, not a proof over all inputs and not a collision search. CL-040 is EXECUTED_PASS; independent review remains pending.
 
+
+
+## 9. PR #92 and post-merge master verification — 10,000-sample audit
+
+PR #92 was squash-merged. Current master HEAD:
+
+40c30a901a177448a9b78e2db9503090055baa8c
+
+The 10,000-iteration-per-depth audit was executed at three stages:
+
+- Branch push #49043850408: SUCCESS.
+- PR validation #49044005750: SUCCESS.
+- Post-merge master #49044085971: SUCCESS.
+
+For both the PR run and post-merge master run:
+- unittest discovery: 113 tests, all PASS.
+- r=1: reconstruction 10,000/10,000; eliminated-tail 10,000/10,000; residual-check 20,000/20,000; PASS.
+- r=2: reconstruction 10,000/10,000; eliminated-tail 10,000/10,000; residual-check 20,000/20,000; PASS.
+- r=3: reconstruction 10,000/10,000; eliminated-tail 10,000/10,000; residual-check 20,000/20,000; PASS.
+- Overall: AUDIT: PASS.
+
+CPU smoke:
+- PR run #49044005744: SUCCESS, Linux and Windows.
+- Post-merge master run #49044086054: SUCCESS, Linux and Windows.
+
+Other PR checks:
+- SHA-02 Core reference #49044005791: all five jobs SUCCESS.
+- Full CBlockHeader integration #49044005752: SUCCESS.
+- TupleHash cross-check #49044005751: SUCCESS.
+
+Post-merge ISR01 artifact:
+- ID: 16645379392.
+- Name: isr01-genesis-trace-40c30a901a177448a9b78e2db9503090055baa8c.
+- Size: 15,753 bytes.
+- Created: 2026-12-13T00:09:52Z.
+- Expires: 2027-03-13T00:09:33Z.
+- GitHub artifact digest: sha256:19ae9bcada0979050612186b01c8bab12a9c2ba1be4a83561468bac0cd7aa178.
+
+CL-040 is EXECUTED_PASS with independent mathematical review pending. The 10k audit remains a finite deterministic implementation test, not a universal proof and not an r=3 collision search. CL-031 remains OPEN; full CL-007 remains OPEN_NOT_PROVEN.
+
