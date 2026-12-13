@@ -161,7 +161,7 @@ For a fixed observation y, a property phi is uniquely recoverable exactly when p
 
 Proposal: `CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
 
-The work separates three exact representations:
+The work separates four exact representations:
 - additive modular difference in ((\mathbb Z/2^{32}\mathbb Z)^8);
 - XOR/Boolean difference;
 - bidirectional midpoint equality for the fixed-W/K working-state permutation.
@@ -177,6 +177,9 @@ New code:
 New validation:
 - `05_VALIDATION/test_cl007_differential_bidirectional.py`
 - `05_VALIDATION/CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`
+- `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`
+
+The experiment runner archives every SMT-LIB query, JSON result, exact schedule and K constants under `build/cl007-differential-results/`, uploaded by GitHub Actions as a 90-day artifact.
 
 **Executed status:** the unpinned T3 differential solver found a free-start compression collision at r=1 (27.076 ms) and r=2 (3,814.985 ms) for the fixed padded-`abc` schedule. Both witnesses passed the independent `sha256_round_inverse.py` Python round path and the `cl007_bitvector.py` Z3 BitVec forward model. See `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md` and Actions run [#49053406522](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053406522).
 
