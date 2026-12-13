@@ -304,7 +304,7 @@ The negative-results policy and empty register are in `10_RESEARCH_NEGATIVES/`; 
 **Latest master verification (PR #95):** master Python [#49044682475](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044682475) and CPU [#49044682938](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044682938) both SUCCESS on `b97d40a563cde27a4633c0679fc507d0765bb321`. The Python run reports 113 unittest tests and the 10k-per-depth CL-007 audit PASS at r=1,2,3. ISR01 artifact #16646850945 is recorded in PROJECT_STATE.
 
 
-## CL-007 differential and bidirectional research — r=1/r=2 differential witnesses EXECUTED; PR #104 OPEN
+## CL-007 differential and bidirectional research — r=1/r=2 differential witnesses EXECUTED; PR #104 MERGED
 
 Research specification: `09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
 

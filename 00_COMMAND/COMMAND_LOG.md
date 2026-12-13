@@ -836,3 +836,16 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **Limits:** no r=3 search; no 64-round compression injectivity query; no message/digest collision or Bitcoin key-recovery result. Independent mathematical review remains pending.
 - **Technical failure preserved:** intermediate commit f8d012... had a test NameError (MASK32 import missing); classified as a test-code technical failure, corrected in f932716... and the corrected PR CI passed. No negative archive entry was created for it.
 - **Governance:** SHA-03 and ARAKR training remain LOCKED; no agents activated; final architecture remains with Kapitány. The canonical `10_RESEARCH_NEGATIVES/` archive is unchanged.
+
+
+## 2026-12-13 — PR #104 MERGED
+
+- **PR:** [#104 — CL-007: add Boolean differential and bidirectional search engines](https://github.com/NagyLP/ARAKR-RESEARCH/pull/104).
+- **State:** CLOSED / MERGED.
+- **Merge commit:** `6a860adf36af35b27a53adeea77b1b0a10296577`.
+- **Target:** `master`, whose pre-merge base was `e311899e13a2d9c2cc8234a02bf42f0eea0146fb`.
+- **PR validation:** all PR jobs passed (159 Python tests, CPU Linux/GCC and Windows/MSVC, SHA-02 Bitcoin Core, CBlockHeader integration and TupleHash).
+- **Research artifact:** [Actions run #49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237), [CL-007 formula archive #16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326); six formula SHA-256 values were checked against downloaded formula contents. ZIP digest matched GitHub's reported digest.
+- **Post-merge CI:** master Python run #49054641895 is in progress; CPU master run #49054641750 passed at the time of this log.
+- **Open research gates:** independent T1-T5/differential-model review; r=3 not run; 64-round injectivity remains OPEN_NOT_PROVEN.
+- **Governance:** SHA-03 and ARAKR training remain LOCKED; no agents activated; final architecture remains with Kapitány; `10_RESEARCH_NEGATIVES/` unchanged.

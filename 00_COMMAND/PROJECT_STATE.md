@@ -652,7 +652,7 @@ stabilization (R2) remain open. No phase lock changed.
 ## 2026-12-13 — CL-007 differential and bidirectional branch
 
 - **Base master:** `e311899e13a2d9c2cc8234a02bf42f0eea0146fb`.
-- **Branch / PR:** `research/cl007-differential-bidirectional-r1`; [PR #104](https://github.com/NagyLP/ARAKR-RESEARCH/pull/104), open at the time of this update.
+- **Branch / PR:** `research/cl007-differential-bidirectional-r1`; [PR #104](https://github.com/NagyLP/ARAKR-RESEARCH/pull/104) MERGED to master. Merge commit: `6a860adf36af35b27a53adeea77b1b0a10296577`.
 - **New differential engine:** `04_IMPLEMENTATIONS/Python/cl007_differential.py`; exact one-bit Boolean derivatives for P_r and C_r, modular/XOR differences, collision identity and T3-constrained Z3 BitVec query.
 - **New bidirectional engine:** `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`; exact forward/inverse working-state rounds and fixed-target midpoint equation.
 - **Experiment runner:** `04_IMPLEMENTATIONS/Python/cl007_differential_demo.py`; 10 s limit per query, independent Python/BitVec witness checks, and exact SMT-LIB + JSON + schedule-manifest output under `build/cl007-differential-results/` for a 90-day Actions artifact.
@@ -663,4 +663,5 @@ stabilization (R2) remain open. No phase lock changed.
 - **Unrun:** no r=3 search; no 64-round compression injectivity query; no SHA-256 digest/message collision.
 - **Independent review:** pending for T1-T5 and the differential/midpoint formula semantics.
 - **Bitcoin terminology:** `02_CRYPTOGRAPHY/BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md` separates address decoding, hash-preimage recovery, secp256k1 ECDLP and the Poincare theorem; classical generic ECDLP scale is approximately 2^128 group operations for a 256-bit prime-order group.
+- **Post-merge master CI:** Python and CPU master workflows are running for merge commit `6a860adf36af35b27a53adeea77b1b0a10296577`; the PR-head validations had all passed.
 - **Governance:** no SHA-03 opening, no ARAKR training, no agent creation/activation, no final-architecture acceptance. The canonical negative-results archive is unchanged.
