@@ -75,3 +75,17 @@ This is distinct from the 10,000-sample r=3 elimination reconstruction/stress te
 ## 7. Next research gate
 
 Preserve this R1 formula and result unchanged. Any next attempt must be a separately identified experiment that changes one documented factor at a time (for example, solver strategy, encoding, or timeout). Before increasing the timeout alone, measure the formula/build cost and define a stop condition. Do not relabel an inconclusive run as a negative or positive mathematical result.
+
+
+## 8. Related r=3 T3-constrained execution history
+
+The r=3 query is a separate necessary-T3 differential search, not the 64-round global pair query in this report. Its bounded executions were:
+
+| Execution | Result | Elapsed | Formula SHA-256 |
+|---|---|---:|---|
+| PR #112 head #49058242006 | UNKNOWN / timeout | 60,008.455 ms | `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80` |
+| PR #112 merge master #49058607156 | UNKNOWN / timeout | 60,011.828 ms | `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80` |
+| PR #114 head #49059829595 | UNKNOWN / timeout | 60,175.362 ms | `3313f92113876b19c1fbf2cf7eb758a06fe27be3b823c07897bd7036541c4108` |
+| PR #114 merge master #49060351343 | UNKNOWN / timeout | 60,013.627 ms | `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80` |
+
+No r=3 collision witness and no UNSAT result was produced. UNKNOWN is inconclusive. The r=3 query is distinct from the 10,000-sample elimination reconstruction/stress audit, which validates reconstruction identities but does not establish a collision.
