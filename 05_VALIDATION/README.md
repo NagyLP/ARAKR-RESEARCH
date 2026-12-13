@@ -173,12 +173,13 @@ The full preimage sets matched the exhaustive oracle for observations (0), (1), 
 - r=2 executed formula SHA-256: 1e3557aee32c90cda6a7f6acd1d1d7dee3d64f8fac026ae17940e3d390835d53.
 - PR CPU #49050228145 and master CPU #49050310448 passed Linux/GCC and Windows/MSVC. PR SHA-02 #49050227990, CBlockHeader #49050228029 and TupleHash #49050228043 passed.
 - The CL-007 10k stress audit remained PASS at r=1,2,3 in both Python runs.
-- Demo reports R3_COLLISION_SEARCH: NOT RUN and 64_ROUND_INJECTIVITY_QUERY: NOT RUN.
+- r=3 T3 search was executed with a 60 s limit on PR #112/#114 and post-merge master; all results UNKNOWN/timeout. Exact formulae and status are in `CL007_64R_GLOBAL_QUERY_RESULTS_R1.md`.
+- Full unrestricted 64-round two-state fixed-schedule query was executed on PR #114 and post-merge master; both UNKNOWN/timeout with `complete_domain_query=true`. Exact SMT-LIB and JSON are in Actions artifacts #16652489452 and #16653129787.
 - Full execution logs and source URLs: 05_VALIDATION/CL007_BITVECTOR_MODEL_R1.md.
 - Scope boundary: W is concrete and fixed; no message-schedule expansion. This is free-start compression, not a SHA-256 digest/message collision. No unconstrained CL-007 alternate-preimage query has been executed. No r=3 collision or 64-round injectivity result is established. Independent review remains pending.
 
 
-## CL-007 differential and bidirectional validation — r=1/r=2 executed witnesses; PR #104 merged; master verified
+## CL-007 differential, r=3 and global 64-round validation — r=1/r=2 witnesses; r=3 and 64r UNKNOWN
 
 - Implementations: `04_IMPLEMENTATIONS/Python/cl007_differential.py` and `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`.
 - Tests: `test_cl007_differential_bidirectional.py`, automatically selected by existing unittest discovery.
@@ -188,3 +189,13 @@ The full preimage sets matched the exhaustive oracle for observations (0), (1), 
 - The unpinned r=1/r=2 T3 differential search produced collision witnesses for fixed padded-abc W/K; both passed an independent Python round implementation and the Z3 BitVec forward model. See canonical run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237), which passed 159 tests and uploaded the exact formula archive [#16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326).
 - Post-merge master run [#49054641895](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895) repeated the search and found a second distinct r=2 witness (4,805.499 ms); both r=2 pairs passed independent Python-round and BitVec forward checks. Master CPU [#49054641750](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641750) passed Linux/GCC and Windows/MSVC. The six-formula master archive [#16650694181](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895/artifacts/16650694181) passed local formula-hash and ZIP-digest verification.
 - The canonical push Python run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237) passed 159 tests, including the Boolean derivative and new witness regression. Direct fixed-target and bidirectional midpoint queries returned UNKNOWN/timeouts, not UNSAT. No r=3 or 64-round search is claimed; independent mathematical review remains pending.
+
+
+## CL-007 full 64-round two-state query
+
+- Preregistration: `CL007_64R_GLOBAL_QUERY_PREREGISTRATION_R1.md`.
+- Results and scope: `CL007_64R_GLOBAL_QUERY_RESULTS_R1.md`.
+- Model: complete unrestricted pair `(H1, Delta)` with 512 symbolic bits, `H2=H1+Delta`, Delta nonzero; no T3 restriction; one fixed full padded-abc W/K schedule.
+- PR #114 run #49059829595: UNKNOWN/timeout 64,885.156 ms; master #49060351343: UNKNOWN/timeout 65,063.122 ms. Both `complete_domain_query=true`, Z3 5.5.0, formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
+- PR archive #16652489452 ZIP SHA-256 `54a024d3d0fa7bdfffb2a3de6ca4e5d389c4d27fcf373cb645d1d1e2fdfe5b38`; master archive #16653129787 ZIP SHA-256 `26d8774024587b30e0cd79243b96afa919b5c0c0bcc30382a88158a9a1920a16`. Downloaded archive digests and internal formula hashes match GitHub / JSON / manifest.
+- Status: INCONCLUSIVE. No global injectivity or non-injectivity conclusion; fixed-schedule CL-007 remains OPEN_NOT_PROVEN. Independent mathematical review pending.
