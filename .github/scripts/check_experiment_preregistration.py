@@ -175,7 +175,7 @@ def validate_graph_edges(nodes_csv: str, edges_csv: str) -> list[str]:
 
 NEGATIVE_RESULTS_REQUIRED_COLUMNS = (
     "record_id", "research_line", "hypothesis_id", "hypothesis_version",
-    "disposition", "status", "preregistered_claim",
+    "primary_result_type", "disposition", "status", "preregistered_claim",
     "acceptance_criterion", "rejection_criterion", "assumptions_and_scope",
     "source_commit", "implementation_commit", "observed_result",
     "artifact_paths", "limitations", "next_action", "created_utc",
@@ -204,6 +204,8 @@ def validate_negative_results_register(csv_text: str) -> list[str]:
                 seen.add(record_id)
             if None in row:
                 errors.append(f"negative-results row {row_number} has more fields than the header")
+            if any(value is None for value in row.values()):
+                errors.append(f"negative-results row {row_number} has fewer fields than the header")
             disposition = (row.get("disposition") or "").strip()
             result_type = (row.get("primary_result_type") or "").strip()
             if disposition not in ALLOWED_DISPOSITIONS:
@@ -217,6 +219,8 @@ def validate_negative_results_register(csv_text: str) -> list[str]:
             if disposition in {"TECHNICAL_FAILURE", "NOT_A_RESULT"} and result_type.startswith("NR-"):
                 errors.append(f"negative-results row {row_number}: technical/non-result disposition cannot carry a scientific NR type")
             for column in NEGATIVE_RESULTS_REQUIRED_COLUMNS:
+                if column == "primary_result_type":
+                    continue  # blank is valid for TECHNICAL_FAILURE / NOT_A_RESULT records
                 if not (row.get(column) or "").strip():
                     errors.append(f"negative-results row {row_number} has empty required field: {column}")
     except csv.Error as exc:
