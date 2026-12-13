@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master baseline for this update after PR #102: `863bbe47a2b6651a4136a01d15f48dde5461f1b7` (verified 2026-12-13 Europe/Budapest).
+- Master base for PR #106: `2602d362fe20e23ce280e2bbccd69a78c7f04ae6` (PR #105 merge commit, verified 2026-12-13 Europe/Budapest).
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
