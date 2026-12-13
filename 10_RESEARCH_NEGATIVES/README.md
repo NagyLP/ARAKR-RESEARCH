@@ -2,7 +2,7 @@
 
 **Archive ID:** ARAKR-RESEARCH-NEGATIVES-R1  
 **Created:** 2026-12-13 (Europe/Budapest)  
-**Status:** REGISTER OPEN — six INCONCLUSIVE solver-query records registered from master run #49064724649; no accepted scientific negative-result record.  
+**Status:** REGISTER OPEN — six INCONCLUSIVE solver-query records and two NR-01 scientific counterexamples (CL-022/CL-024), both REVIEW_PENDING; zero ACCEPTED_IN_SCOPE records.  
 **Governance:** MANDATORY under Kapitány instruction (2026-12-13). This is the single canonical archive; do not create a parallel register.  
 **Rule:** [00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md](https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md).
 
