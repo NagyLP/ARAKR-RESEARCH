@@ -83,7 +83,7 @@ The Poincare theorem concerns the global topology of three-dimensional manifolds
 Authoritative background:
 - Clay Mathematics Institute, Poincare Conjecture: https://www.claymath.org/millennium/poincare-conjecture/
 
-## 5. ARAKR workstream boundary
+## 6. ARAKR workstream boundary
 
 Keep the following modules separate:
 
