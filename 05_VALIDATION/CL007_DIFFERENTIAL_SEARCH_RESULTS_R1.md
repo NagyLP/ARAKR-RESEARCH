@@ -34,7 +34,7 @@ Therefore the declared free bit-vector widths are:
 - r=1: 256 + 64 = **320 bits**;
 - r=2: 256 + 128 = **384 bits**.
 
-These are formula variable widths, not a practical search-space estimate or a complexity bound. Solver propagation and the nonlinear bit-vector constraints determine actual runtime; the measured 27.076 ms and 3,814.985 ms must not be extrapolated as a generic attack cost.
+These are formula variable widths, not a practical search-space estimate or a complexity bound. Solver propagation and the nonlinear bit-vector constraints determine actual runtime; the measured 30.428 ms and 4,084.922 ms in the canonical PR run (and 37.891 ms / 4,805.499 ms in the master rerun) must not be extrapolated as a generic attack cost.
 
 ## 2. r=1 witness
 
