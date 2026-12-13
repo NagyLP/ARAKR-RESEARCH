@@ -724,3 +724,16 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - CL-040 EXECUTED_PASS; independent review pending.
 - 200 remains the quick regression sample; 10,000 per depth is the extended deterministic stress test. Neither sample count substitutes for a symbolic proof.
 
+
+
+## 2026-12-13 — PR #93 status synchronization and PR #94 identifiability proposal
+
+- PR #93 merge commit: 8b60a7c7e2639e966c4e19a30b6efc6dc62adc89; post-merge Python #49044276197 and CPU #49044276162 both SUCCESS.
+- PR #94 (ARAKR-PROP-IDENT-001) was merged by repository owner NagyLP at 2026-12-13T00:13:31Z; merge commit/current master: 836fff1809b14b3f17e6345964ac426d68b86f09.
+- PR #94 Python #49044408951, SHA-02 #49044408950, full CBlockHeader #49044408988, TupleHash #49044408956, CPU #49044408967 all SUCCESS.
+- Post-merge master Python #49044457957 SUCCESS: 113 tests in 0.667s, OK; 10k audit per r=1,2,3 each 10k/10k reconstruction, 10k/10k tail and 20k/20k residual checks; AUDIT: PASS.
+- Post-merge CPU #49044457939 SUCCESS on Linux and Windows/MSVC.
+- Post-merge artifact #16646955556, size 15,751 bytes, GitHub digest sha256:b7bb0201ac40526859a9f1905b9633d17a626c731e432f17b0fefa9749d393b9.
+- PR #94 is a proposal specification only, not implementation. It introduces preimage-fiber and property-wise identifiability definitions, exact ambiguity queries and an UNKNOWN state. No solver API exists.
+- CL-031 remains OPEN; full CL-007 remains OPEN_NOT_PROVEN.
+
