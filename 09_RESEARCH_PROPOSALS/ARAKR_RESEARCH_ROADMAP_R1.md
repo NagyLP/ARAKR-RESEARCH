@@ -124,3 +124,22 @@ This is a technical recommendation, not an authorization to open a locked phase.
 ## Governance
 
 All work described here remains research preparation under existing controls. SHA-03 remains LOCKED, ARAKR training remains LOCKED, and final architecture acceptance remains reserved to the Kapitány. This roadmap does not change any phase lock or authorize a new agent.
+
+
+## 6. General reconstruction and identifiability analysis — PROPOSED
+
+**Proposal:** [ARAKR-PROP-IDENT-001](ARAKR_IDENTIFIABILITY_ANALYZER_R1.md).
+
+This is a cross-cutting mathematical method, not a new cryptographic primitive. It formalizes the difference between:
+- finding one state compatible with an observation;
+- enumerating the full preimage fiber;
+- determining whether a selected state coordinate or derived property is constant over that fiber.
+
+For a fixed observation y, a property phi is uniquely recoverable exactly when phi has the same value for every x satisfying F(x)=y. The proposed ambiguity query searches for two compatible states x1,x2 with phi(x1) != phi(x2). A witness proves ambiguity; an UNSAT result plus nonempty-fiber evidence proves uniqueness for that property and that observation; timeout/unknown remains UNKNOWN.
+
+**CL-007 application:** the current elimination parameterization gives H_C(x) and a reduced map G_(r,C)(x). The zero-residual set S_(r,C) defines the preimage fiber. Per-word recovery is decided by whether each coordinate's value is constant over S_(r,C). A fixed-target collision requires two distinct zero-residual tuples for the same C.
+
+**Current status:** specification only. No SMT solver, identifiability API or per-coordinate classification has been implemented. The current 10k stress audit does not classify solution fibers.
+
+**Next gates:** (1) independent review of the fiber parameterization; (2) toy finite maps with exhaustive truth tables; (3) compare the prototype solver with exhaustive enumeration on small word widths; (4) only then encode the CL-007 bit-vector formulas. No r=3 collision or 64-round injectivity result is implied.
+
