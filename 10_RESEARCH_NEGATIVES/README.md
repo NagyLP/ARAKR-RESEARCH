@@ -2,7 +2,9 @@
 
 **Archive ID:** ARAKR-RESEARCH-NEGATIVES-R1  
 **Created:** 2026-12-13 (Europe/Budapest)  
-**Status:** REGISTER OPEN — no executed negative-result record has been registered yet.
+**Status:** REGISTER OPEN — no executed negative-result record has been registered yet.  
+**Governance:** MANDATORY under Kapitány instruction (2026-12-13). This is the single canonical archive; do not create a parallel register.  
+**Rule:** [00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md](https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md).
 
 ## 1. Purpose
 
