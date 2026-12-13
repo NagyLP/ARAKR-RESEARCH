@@ -40,3 +40,16 @@ jobs:
             --head-ref "$PR_HEAD_REF" \
             --base-sha "$CURRENT_BASE_SHA" \
             --head-sha "$PR_HEAD_SHA"
+
+
+      - name: Validate experiment preregistration and evidence continuity
+        env:
+          PR_BODY: \${{ github.event.pull_request.body }}
+          PR_BASE_REF: \${{ github.event.pull_request.base.ref }}
+          PR_HEAD_SHA: \${{ github.event.pull_request.head.sha }}
+        run: |
+          CURRENT_BASE_SHA="$(git rev-parse "refs/remotes/origin/\${PR_BASE_REF}")"
+          python .github/scripts/check_experiment_preregistration.py \
+            --base-sha "$CURRENT_BASE_SHA" \
+            --head-sha "$PR_HEAD_SHA" \
+            --body "$PR_BODY"
