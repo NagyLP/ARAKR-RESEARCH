@@ -83,3 +83,17 @@ Therefore a PASS result establishes neither r=3 collision existence nor non-inje
 
 This is a finite deterministic implementation stress run. It is not a universal proof and does not search for two distinct zero-residual tuples for the same target.
 
+
+
+## 7. PR and post-merge replication
+
+The same 10,000-per-depth workload was executed on the PR head and on the resulting master:
+
+- PR Python workflow #49044005750: SUCCESS; 113 unittest tests, all PASS; r=1,2,3 each 10k reconstruction, 10k eliminated-tail and 20k residual checks; AUDIT: PASS.
+- Post-merge master Python workflow #49044085971: SUCCESS with the same counts and result.
+- PR CPU #49044005744 and master CPU #49044086054: both SUCCESS, Linux and Windows/MSVC.
+- Master merge commit: 40c30a901a177448a9b78e2db9503090055baa8c.
+- Master ISR01 artifact #16645379392; GitHub digest sha256:19ae9bcada0979050612186b01c8bab12a9c2ba1be4a83561468bac0cd7aa178.
+
+This repeated execution confirms that the workflow change is active on master. It remains finite implementation testing, not a proof over all inputs or a collision search.
+

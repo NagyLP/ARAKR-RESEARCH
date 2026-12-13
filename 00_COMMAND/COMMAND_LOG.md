@@ -710,3 +710,17 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - CL-040 upgraded to EXECUTED_PASS, independent review pending.
 - No universal proof, no r=3 collision search and no change to CL-031 / CL-007 openness.
 
+
+
+## 2026-12-13 — PR #92 merge and 10k stress post-merge verification
+
+- PR #92, title: test(crypto): add 10k CL-007 elimination stress audit; squash merge commit 40c30a901a177448a9b78e2db9503090055baa8c.
+- Current master HEAD verified at 40c30a901a177448a9b78e2db9503090055baa8c.
+- PR Python #49044005750 SUCCESS; post-merge master Python #49044085971 SUCCESS.
+- Both Python runs: 113 unittest tests, OK; explicit 10k per-depth audit: r=1,2,3 each 10,000/10,000 reconstruction, 10,000/10,000 eliminated-tail and 20,000/20,000 residual checks; AUDIT: PASS.
+- PR CPU #49044005744 and post-merge CPU #49044086054 SUCCESS on Linux and Windows/MSVC.
+- SHA-02 reference #49044005791 all 5 jobs SUCCESS; full CBlockHeader #49044005752 SUCCESS; TupleHash #49044005751 SUCCESS.
+- Post-merge ISR01 artifact #16645379392, 15,753 bytes, GitHub digest sha256:19ae9bcada0979050612186b01c8bab12a9c2ba1be4a83561468bac0cd7aa178.
+- CL-040 EXECUTED_PASS; independent review pending.
+- 200 remains the quick regression sample; 10,000 per depth is the extended deterministic stress test. Neither sample count substitutes for a symbolic proof.
+
