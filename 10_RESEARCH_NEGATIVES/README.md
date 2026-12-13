@@ -2,7 +2,7 @@
 
 **Archive ID:** ARAKR-RESEARCH-NEGATIVES-R1  
 **Created:** 2026-12-13 (Europe/Budapest)  
-**Status:** REGISTER OPEN — six INCONCLUSIVE solver-query records registered from master run #49064724649; no accepted scientific negative-result record.  
+**Status:** REGISTER OPEN — six INCONCLUSIVE solver-query records and two NR-01 scientific counterexamples (CL-022/CL-024), both REVIEW_PENDING; zero ACCEPTED_IN_SCOPE records.  
 **Governance:** MANDATORY under Kapitány instruction (2026-12-13). This is the single canonical archive; do not create a parallel register.  
 **Rule:** [00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md](https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md).
 
@@ -72,7 +72,7 @@ No record may claim a universal theorem from a finite parameter sweep or a gener
 
 ## 5. Register and templates
 
-- Register: NEGATIVE_RESULTS_REGISTER.csv. It currently contains six INCONCLUSIVE_SOLVER_QUERY execution records. They preserve completed solver attempts but are not accepted scientific negative results. Do not describe the current register as header-only.
+- Register: NEGATIVE_RESULTS_REGISTER.csv. It currently contains six INCONCLUSIVE_SOLVER_QUERY execution records and two NR-01 SCIENTIFIC_RESULT records (CL-022 and CL-024), each bounded to a reduced-round free-start compression map and each REVIEW_PENDING for independent mathematical review. Do not describe the register as header-only.
 - Template: NEGATIVE_RESULT_TEMPLATE.md.
 - Illustrative sample: examples/EXAMPLE_GI-NR-001_NOT_EXECUTED.md. This file is explicitly not an executed GI experiment and is not included in the register.
 
@@ -98,3 +98,26 @@ Use separate statuses:
 - TECHNICAL_FAILURE — no scientific conclusion is drawn from the failed run.
 
 A later correction may supersede a defective implementation, but it must not delete the original log or retroactively turn a technical failure into a scientific result.
+
+
+## 8. NR-01 — bounded CL-007 mathematical counterexamples
+
+### CL-022 — one-round compression
+
+**Disposition:** SCIENTIFIC_RESULT; **status:** REVIEW_PENDING; **type:** NR-01.  
+**Bounded statement:** for the fixed real SHA-256 constants/message word K0=0x428a2f98 and W0=0x61626380, the one-round free-start feed-forward map C(H)=H+R_W0,K0(H) has two distinct 256-bit chaining states with the same output.
+
+Evidence: the execution report, one-round probe, its regression tests, claim-register CL-022/CL-023 and the corresponding nodes/edges in 11_EVIDENCE_GRAPH/. The report records a bounded 2^18 birthday search and eight valid pairs. Original campaign Run ID, raw log and artifact SHA-256 are NOT_RECORDED in the canonical record. CI #49142546438 is a later witness/regression check, not the original discovery run.
+
+### CL-024 — two-round compression
+
+**Disposition:** SCIENTIFIC_RESULT; **status:** REVIEW_PENDING; **type:** NR-01.  
+**Bounded statement:** for fixed K0=0x428a2f98, K1=0x71374491, W0=0x61626380 and W1=0, the two-round free-start feed-forward map has two distinct 256-bit chaining states with the same eight-word output.
+
+Evidence: the two-round probe, its tests, claim-register CL-024/CL-025, PR #76 historical description and the corresponding nodes/edges in 11_EVIDENCE_GRAPH/. PR #76 reports a 65,536-lane distinguished-point rho search with 3.733e9 evaluations and a plain-Python cross-check. The original campaign Run ID, raw log, exact command and artifact SHA-256 are NOT_RECORDED in the canonical archive. The later CI checks #49142546438 and #49143969289 are witness-regression checks, not a rerun of the original search.
+
+### Scope boundary for both records
+
+These are mathematical counterexamples to injectivity of the specified one-round and two-round reduced maps, with fixed schedules and free-start chaining states. They are **not** collisions of the complete 64-round SHA-256 compression function, are **not** SHA-256 or SHA-256d digest collisions, are **not** preimages and do **not** demonstrate a practical cryptographic attack or general security break. CL-007 for the complete 64-round compression map remains OPEN_NOT_PROVEN. Independent mathematical review is pending for both claims.
+
+The missing original discovery-run metadata is intentionally marked NOT_RECORDED. A later successful regression run must never be substituted for an original search run.

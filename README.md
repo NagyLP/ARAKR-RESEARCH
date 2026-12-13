@@ -6,9 +6,9 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Current master snapshot after PR #120:** `f52f8aaaadf347accbe53578a5ba5ebe491761db` (2026-12-13).  
+**Current master snapshot after PR #121:** `26adc73f39d114c17f85f97e403623ff83e917da` (2026-12-13).  
 **Last source-bearing revision:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; global fixed-schedule 64-round model, runner, tests, preregistration and CI execution).  
-**Latest verified post-merge master CI:** Python [#49142546438](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49142546438) and CPU [#49142546419](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49142546419) — SUCCESS.
+**Latest verified PR #121 checks:** Research discipline [#49143969272](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49143969272), Python [#49143969289](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49143969289), CPU [#49143969316](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49143969316), SHA-02 CBlockHeader [#49143969395](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49143969395), SHA-02 Core reference [#49143969643](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49143969643), TupleHash [#49143969617](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49143969617) — all SUCCESS on PR #121. These are PR checks, not a claim about post-merge push runs.
 
 
 ## 1. Purpose
@@ -17,9 +17,50 @@ This repository is the version-controlled research archive for ARAKR. It separat
 source-backed facts, mathematical derivations, executed tests, independently verified
 results, hypotheses, proposed architectures, and open questions.
 
-Working method: **Data → Patterns → Model → Test → Critique → Refinement → New model**
+Working method (mandatory full cycle): **Adat → Mintázat → Modell → Teszt → Kritika → Új Mintázat (újraértelmezés) → Finomítás → Újabb Teszt → Új modell.**
 
 **Mandatory research rules:** `00_COMMAND/RESEARCH_DISCIPLINE_STANDARD_R1.md` and `00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md`. PRs must use `.github/pull_request_template.md` and pass `.github/workflows/research-discipline.yml`. The sole canonical negative/inconclusive archive is `10_RESEARCH_NEGATIVES/`; no parallel register may be created. The GitHub ruleset still requires administrator configuration before this workflow becomes a non-bypassable merge gate.
+
+
+
+## 1.1 Evidence-continuity research lifecycle model
+
+The lifecycle is a versioned research process, not merely a sequence of headings. Each iteration preserves the prior model and its original evidence, explicitly records reinterpretation, and separates the initial Test from the post-refinement Newer Test.
+
+For iteration k:
+
+\[
+P_k = \Pi(D_k,A_k),\qquad
+M_k=\mathcal{M}(P_k,D_{dev,k};\theta_k)
+\]
+
+\[
+T_k=\mathcal{E}(M_k,D_{test,k},Q_k),\qquad
+C_k=\mathcal{C}(T_k,M_k,P_k,A_k)
+\]
+
+\[
+P_{k+1}=\mathcal{R}(P_k,C_k,E_{\leq k}),\qquad
+M_k^*=\mathcal{F}(M_k,P_{k+1},D_{dev,k};\theta_k,\Delta_k)
+\]
+
+\[
+T_k^*=\mathcal{E}(M_k^*,D_{holdout,k+1},Q_{k+1}),\qquad
+M_{k+1}=\mathcal{V}(M_k^*,T_k^*,G_{k+1})
+\]
+
+Here D is the provenance-identified data/evidence set; P is the versioned pattern/interpretation; M is an immutable model version; T is the initial test; C is critique; M* is a refined candidate; T* is its separately identified post-refinement test; and G is the updated evidence graph. The operators are instantiated per research track; these symbols do not claim a universal numeric law or scientific validity.
+
+**Data discipline:** where data partitions apply, development/refinement, iterative validation and post-refinement holdout/external data must have explicit IDs and provenance. The holdout is not used to refine the candidate before its version is frozen. If its result then influences the next refinement, that holdout is consumed and must be replaced for a later confirmatory test. For formal mathematical work, preregister the exact domain and use independent derivations, implementations, oracles and boundary checks as the justified substitute.
+
+**Evidence continuity invariants:**
+- Each new model carries its parent model ID/version and references to its original evidence; no prior version or record is overwritten.
+- The initial Test occurs before critique/refinement. The Newer Test is separately recorded after refinement.
+- Differential/reference tests belong in the initial Test whenever applicable; they are repeated as regression controls after refinement and do not replace fresh holdout evidence.
+- A consumed holdout cannot be renamed and reused as fresh data.
+- Any accepted claim is bounded by its tested domain, assumptions, inputs, source revision and method. Missing run IDs/checksums are NOT_RECORDED, not inferred.
+
+The formal governance specification is in [RESEARCH_LIFECYCLE_EVIDENCE_CONTINUITY_R1.md](00_COMMAND/RESEARCH_LIFECYCLE_EVIDENCE_CONTINUITY_R1.md). The central traceability graph is indexed at [11_EVIDENCE_GRAPH](11_EVIDENCE_GRAPH/README.md). This lifecycle model is separate from the original ARAKR/GI dynamical equations; it does not replace or reinterpret them.
 
 ## 2. Research progress dashboard
 
@@ -124,6 +165,7 @@ elimination exists there.
   values. They are **NOT** SHA-256 collisions, **NOT** preimages, and **NOT** a security break.
 - A unique fixed point does not imply injectivity; the two results are consistent.
 - **CL-007 (64-round compression bijectivity in the chaining state) remains OPEN_NOT_PROVEN.**
+- CL-022 and CL-024 are registered in 10_RESEARCH_NEGATIVES/ as bounded NR-01 counterexamples; original run metadata is partially NOT_RECORDED and independent review remains pending. See 11_EVIDENCE_GRAPH/.
 - CL-015 (arbitrary SHA-256d preimage recovery) remains OPEN.
 - The generic r=3 residual search retains a 2^48 birthday heuristic. The later bounded r=3 T3 differential query returned UNKNOWN/timeout; no r=3 collision is claimed. No reproducible wall-clock estimate for an exhaustive residual search is asserted.
 - Independent mathematical review of all proofs is still pending.
@@ -212,7 +254,7 @@ SP 800-90B assessment, health tests, conditioner or DRBG.
 
 ### 3.8 Research negative-results archive
 
-The archive at 10_RESEARCH_NEGATIVES/ separates scientific counterexamples, stability failures and empirical null results from technical failures such as implementation defects, missing data or failed reproduction. The canonical CSV retains six INCONCLUSIVE solver-query records from master run #49064724649; they are historical execution records, not accepted scientific negative results. The post-PR #120 master rerun #49142546438 repeated the four fixed-target UNKNOWN controls, the r=3 T3 UNKNOWN query and the full fixed-schedule 64-round UNKNOWN query; the repeated run is documented in the command log and CL-007 execution report without overwriting the original run records. The four controls were not separately preregistered and remain an explicit exploratory-process gap. EXAMPLE_GI-NR-001_NOT_EXECUTED.md remains illustrative and is not a recorded GI experiment.
+The archive at 10_RESEARCH_NEGATIVES/ separates scientific counterexamples, stability failures and empirical null results from technical failures such as implementation defects, missing data or failed reproduction. The canonical CSV retains six INCONCLUSIVE solver-query records from master run #49064724649 and two bounded NR-01 SCIENTIFIC_RESULT counterexamples (CL-022 one-round; CL-024 two-round), both REVIEW_PENDING for independent mathematical review. The post-PR #120 master rerun #49142546438 repeated the four fixed-target UNKNOWN controls, the r=3 T3 UNKNOWN query and the full fixed-schedule 64-round UNKNOWN query; the repeated run is documented in the command log and CL-007 execution report without overwriting the original run records. The four controls were not separately preregistered and remain an explicit historical exploratory-process gap. For CL-022/024, original discovery-run IDs and raw campaign artifact SHA-256 values are NOT_RECORDED; later CI runs are witness-regression evidence only, not substitutes for original campaign runs. Their bounded scope excludes full 64-round SHA-256 compression, SHA-256/SHA-256d digest collisions, preimages and general security breaks. EXAMPLE_GI-NR-001_NOT_EXECUTED.md remains illustrative and is not a recorded GI experiment.
 
 ---
 

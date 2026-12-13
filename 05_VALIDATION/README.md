@@ -222,3 +222,19 @@ The full preimage sets matched the exhaustive oracle for observations (0), (1), 
 - Full unrestricted 64-round query UNKNOWN/timeout at 64,861.136 ms, `complete_domain_query=true`, formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
 - Artifact IDs: differential #16655295495; full64 #16655335732; ISR01 #16654289516. GitHub artifact API digests are recorded in the execution report and command log; this synchronization does not claim a fresh local rehash.
 - The separate finite-state toy adapter's `GLOBAL INJECTIVITY: NONINJECTIVE` output is not the CL-007 full 64-round result. CL-007 remains OPEN_NOT_PROVEN.
+
+
+## Mandatory research-cycle testing and preregistration — R1
+
+All new research iterations follow the complete cycle:
+
+Adat → Mintázat → Modell → Teszt → Kritika → Új Mintázat (újraértelmezés) → Finomítás → Újabb Teszt → Új modell.
+
+- The **initial Test** is executed before critique/refinement. Differential tests, cross-implementation comparisons and authoritative-reference checks belong here whenever applicable, together with boundary, invalid-input, property and regression checks.
+- After reinterpretation and refinement, the candidate receives a separately identified **Newer Test**. Repeat applicable differential and regression checks, then test on previously unused holdout or external data where data-driven confirmation is claimed.
+- Development/refinement, iterative-validation and post-refinement holdout data require stable IDs and provenance. A holdout used to refine a later model is consumed; a subsequent confirmatory cycle must reserve fresh evidence. Byte hashes alone do not prove statistical independence.
+- For formal mathematical/exhaustive work where empirical partitions do not apply, the preregistration must justify NOT_APPLICABLE and identify substitute controls: independent derivation, independent implementation, exact domain/exhaustive check, alternate oracle/encoding or boundary tests.
+- Every new experiment, including exploratory work, requires a completed pre-execution record from docs/EXPERIMENT_TEMPLATE.md. Exploratory means NOT_CONFIRMATORY, not exempt from preregistration.
+- Each material claim and model version must link to the central graph in 11_EVIDENCE_GRAPH/. CI checks graph CSV integrity and, when research artifacts change, validates the referenced preregistration and graph-node IDs.
+
+The process mathematics and immutable-lineage/data-leakage invariants are specified in ../00_COMMAND/RESEARCH_LIFECYCLE_EVIDENCE_CONTINUITY_R1.md. CI completeness is a structural check; it does not certify scientific validity or independent review.
