@@ -653,9 +653,9 @@ stabilization (R2) remain open. No phase lock changed.
 
 - **Base master:** `e311899e13a2d9c2cc8234a02bf42f0eea0146fb`.
 - **Branch / PR:** `research/cl007-differential-bidirectional-r1`; [PR #104](https://github.com/NagyLP/ARAKR-RESEARCH/pull/104), open at the time of this update.
-- **New differential engine:** `04_IMPLEMENTATIONS/Python/cl007_differential.py`; exact modular/XOR differences, collision identity and T3-constrained Z3 BitVec query.
+- **New differential engine:** `04_IMPLEMENTATIONS/Python/cl007_differential.py`; exact one-bit Boolean derivatives for P_r and C_r, modular/XOR differences, collision identity and T3-constrained Z3 BitVec query.
 - **New bidirectional engine:** `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`; exact forward/inverse working-state rounds and fixed-target midpoint equation.
-- **Experiment runner:** `04_IMPLEMENTATIONS/Python/cl007_differential_demo.py`; 10 s limit per query and independent Python/BitVec witness checks.
+- **Experiment runner:** `04_IMPLEMENTATIONS/Python/cl007_differential_demo.py`; 10 s limit per query, independent Python/BitVec witness checks, and exact SMT-LIB + JSON + schedule-manifest output under `build/cl007-differential-results/` for a 90-day Actions artifact.
 - **Executed result:** unpinned T3 search found r=1 and r=2 free-start compression collision witnesses under the fixed padded-`abc` schedule. r=1 27.076 ms, formula SHA-256 `dc1061c3b4e4bfde7d909eae9243d01320300c4b96d9d7c98b008fcf925d1a66`; r=2 3,814.985 ms, formula SHA-256 `bf3f9dbd4682bd6c39243b3dab3bc0a04471e02946db363212a2cb48c7eabbea`.
 - **Independent checks:** both witnesses passed a separate Python round implementation through `sha256_round_inverse.py` and the Z3 BitVec forward model in `cl007_bitvector.py`. Full words and outputs: `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`. Execution run [#49053406522](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053406522).
 - **Direct / backward controls:** direct fixed-target and bidirectional midpoint formulas returned UNKNOWN / timeout at 10 s; no UNSAT result. No speedup claim.
