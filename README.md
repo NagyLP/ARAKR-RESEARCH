@@ -304,7 +304,7 @@ The negative-results policy and empty register are in `10_RESEARCH_NEGATIVES/`; 
 **Latest master verification (PR #109 post-merge):** Python [#49056297347](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347) and CPU [#49056297379](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297379) both SUCCESS on `841a6e8cda7b53cd9124cbfa03a4710252d2c49a`. Python: 159 unittest tests; CL-007 BitVec audit and 10k-per-depth r=1/r=2/r=3 elimination stress PASS; pytest groups PASS (47 scalar-tensor, 14 GI dimensional, 12 CL-007 one-round, 6 CL-007 two-round).
 
 
-## CL-007 differential and bidirectional research — r=1/r=2 differential witnesses EXECUTED; PR #104 MERGED
+## CL-007 differential and bidirectional research — PR #104 engine merged; PR #109 T3 convention aligned
 
 Research specification: `09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
 
