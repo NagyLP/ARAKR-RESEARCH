@@ -6,7 +6,8 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Master snapshot after PR #109:** `841a6e8cda7b53cd9124cbfa03a4710252d2c49a` (T3 Delta convention normalized; post-merge Python and CPU CI PASS).
+**Master HEAD after PR #110:** `86de7e20cd5323a086f5aa6daa9d2471b33f4968` (documentation-only sync; PR CI 5/5 PASS).  
+**Last implementation/runtime-verified snapshot:** `841a6e8cda7b53cd9124cbfa03a4710252d2c49a` (PR #109; post-merge Python and CPU CI PASS).
 
 
 ## 1. Purpose
@@ -301,7 +302,7 @@ The negative-results policy and empty register are in `10_RESEARCH_NEGATIVES/`; 
 
 
 
-**Latest master verification (PR #109 post-merge):** Python [#49056297347](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347) and CPU [#49056297379](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297379) both SUCCESS on `841a6e8cda7b53cd9124cbfa03a4710252d2c49a`. Python: 159 unittest tests; CL-007 BitVec audit and 10k-per-depth r=1/r=2/r=3 elimination stress PASS; pytest groups PASS (47 scalar-tensor, 14 GI dimensional, 12 CL-007 one-round, 6 CL-007 two-round).
+**Latest implementation/runtime master verification (PR #109 post-merge; PR #110 changed documentation only):** Python [#49056297347](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297347) and CPU [#49056297379](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056297379) both SUCCESS on `841a6e8cda7b53cd9124cbfa03a4710252d2c49a`. Python: 159 unittest tests; CL-007 BitVec audit and 10k-per-depth r=1/r=2/r=3 elimination stress PASS; pytest groups PASS (47 scalar-tensor, 14 GI dimensional, 12 CL-007 one-round, 6 CL-007 two-round).
 
 
 ## CL-007 differential and bidirectional research — PR #104 engine merged; PR #109 T3 convention aligned
