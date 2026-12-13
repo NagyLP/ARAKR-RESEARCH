@@ -114,6 +114,10 @@ Therefore:
 - parallel workers may distribute work, but parallelism is not the same as reducing the total number of group operations;
 - if the address only exposes a HASH160 commitment, the hidden public-key preimage problem is a separate layer before the ECDLP instance is even available.
 
+Algorithm references:
+- Handbook of Applied Cryptography, Section 3.6, Algorithm 3.56 (baby-step/giant-step; O(sqrt(n)) operations and O(sqrt(n)) stored group elements): https://www.apprendre-en-ligne.net/crypto/bibliotheque/HAC/about/chap3.pdf
+- RFC 6090, Section 10 (Pollard rho, negligible storage and parallelization): https://www.rfc-editor.org/rfc/rfc6090.html
+
 This is a high-level complexity boundary, not a practical key-recovery procedure. No address-targeted search or private-key recovery is implemented in ARAKR.
 
 ## 7. ARAKR workstream boundary
