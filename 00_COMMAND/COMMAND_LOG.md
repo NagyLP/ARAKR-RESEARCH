@@ -907,3 +907,12 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **Scope:** documentation-only; 4 files (`PROJECT_STATE.md`, root `README.md`, `COMMAND_LOG.md`, `CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`). No source code, solver formula or research model changed.
 - **PR checks:** Python #49056592011, CPU #49056592196, TupleHash #49056592121, SHA-02 #49056592028 and CBlockHeader #49056592025 — all SUCCESS.
 - **Validation boundary:** PR #109 remains the last implementation/runtime-verified snapshot. PR #110 is a documentation sync on top of it; no post-merge push workflow was returned for the docs-only merge.
+
+
+## 2026-12-13 — PR #110 post-merge master CI completed
+
+- **Master commit:** `86de7e20cd5323a086f5aa6daa9d2471b33f4968`.
+- **Python master Actions:** [#49056726171](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056726171) SUCCESS; 159 unittest tests; BitVec forward audit PASS; 10k-per-depth r=1/r=2/r=3 elimination stress PASS; pytest groups PASS (47 scalar-tensor, 14 GI dimensional, 12 CL-007 one-round, 6 CL-007 two-round); ISR01 trace bundle generated and uploaded.
+- **CPU master Actions:** [#49056726160](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056726160) SUCCESS, Linux/GCC and Windows/MSVC.
+- **Bounded CL-007 controls:** r=1/r=2 canonical witnesses reproduced and independently passed Python-round and Z3 BitVec forward checks. Direct fixed-target and bidirectional midpoint controls remained UNKNOWN at 10-second limits; UNKNOWN is not UNSAT.
+- **Scope:** PR #110 changes were documentation-only; these post-merge workflows verify the resulting master snapshot. Last source-bearing revision remains PR #109 `841a6e8cda7b53cd9124cbfa03a4710252d2c49a`.
