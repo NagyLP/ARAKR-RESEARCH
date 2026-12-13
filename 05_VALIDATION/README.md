@@ -187,7 +187,7 @@ The full preimage sets matched the exhaustive oracle for observations (0), (1), 
 - Checks cover modular versus XOR differences, the exact additive differential identity, T3 parameter recovery, symbolic fixed-schedule forward/inverse round trips and midpoint formula acceptance.
 - The unpinned r=1/r=2 T3 differential search produced collision witnesses for fixed padded-abc W/K; both passed an independent Python round implementation and the Z3 BitVec forward model. See canonical run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237), which passed 159 tests and uploaded the exact formula archive [#16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326).
 - Post-merge master run [#49054641895](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895) repeated the search and found a second distinct r=2 witness (4,805.499 ms); both r=2 pairs passed independent Python-round and BitVec forward checks. Master CPU [#49054641750](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641750) passed Linux/GCC and Windows/MSVC. The six-formula master archive [#16650694181](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895/artifacts/16650694181) passed local formula-hash and ZIP-digest verification.
-- The canonical push Python run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237) passed 159 tests, including the Boolean derivative and new witness regression. Direct fixed-target and bidirectional midpoint queries returned UNKNOWN/timeouts, not UNSAT. No r=3 or 64-round search is claimed; independent mathematical review remains pending.
+- The canonical push Python run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237) passed 159 tests, including the Boolean derivative and new witness regression. Direct fixed-target and bidirectional midpoint queries returned UNKNOWN/timeouts, not UNSAT. Subsequent r=3 T3 and complete 64-round fixed-schedule two-state queries were executed and both returned UNKNOWN/timeout; no collision witness or UNSAT result. Independent mathematical review remains pending.
 
 
 ## CL-007 complete fixed-schedule 64-round two-state query — PR #114
@@ -200,3 +200,11 @@ The full preimage sets matched the exhaustive oracle for observations (0), (1), 
 - The same run's r=3 T3 differential query also returned UNKNOWN/timeout at 60 seconds; no r=3 collision witness was produced. Formula archive: [#16653129589](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343/artifacts/16653129589).
 - CPU Actions [#49060351320](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351320) passed Linux/GCC and Windows/MSVC build/smoke jobs.
 - Workflow success records successful execution and upload, not a mathematical proof. CL-007 remains OPEN_NOT_PROVEN; independent review remains pending.
+
+
+## CL-007 r=3 T3-constrained search — PR #112 / PR #114
+
+- PR #112 head #49058242006: UNKNOWN/timeout 60,008.455 ms; merge-master #49058607156: UNKNOWN/timeout 60,011.828 ms.
+- PR #114 head #49059829595: UNKNOWN/timeout 60,175.362 ms; post-merge master #49060351343: UNKNOWN/timeout 60,013.627 ms.
+- No r=3 collision witness and no UNSAT result. The query is INCONCLUSIVE. Seven-formula master archive #16653129589 passed local formula-hash checks; ZIP SHA-256 `3cb8b94b2c74a3d7f26e8ddcd15bed2eaa50ace37df8a623527a7a7eb470ed4a`.
+- Internal T1–T5 re-derivation is not third-party verification; independent external review remains pending.
