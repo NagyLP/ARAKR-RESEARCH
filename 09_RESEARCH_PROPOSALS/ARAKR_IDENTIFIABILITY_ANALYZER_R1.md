@@ -3,7 +3,7 @@
 **Proposal ID:** ARAKR-PROP-IDENT-001  
 **Revision:** R1  
 **Date:** 2026-12-13 (Europe/Budapest)  
-**Status:** PROPOSED — NOT IMPLEMENTED  
+**Status:** EXPERIMENTAL PROTOTYPE — EXHAUSTIVE FINITE-DOMAIN REFERENCE BACKEND IMPLEMENTED; SMT / CL-007 BACKEND NOT IMPLEMENTED  
 **Research basis:** CL-007 elimination/residual-map results and the general question of partial state recovery under information loss.  
 **Governance:** This document does not open a research phase, create an agent, authorize training, or accept a final architecture. Kapitány retains those decisions.
 
@@ -257,13 +257,9 @@ A report is incomplete unless it records the exact source commit, model/domain a
 
 Before coding the CL-007 backend:
 
-1. Build tiny finite toy maps with known fibers, including:
-   - injective maps;
-   - many-to-one maps;
-   - no-preimage observations;
-   - maps where individual coordinates are ambiguous but a derived sum is unique.
-2. Verify all four classifications: UNIQUE, AMBIGUOUS, INCONSISTENT and UNKNOWN.
-3. For small word widths, exhaustively enumerate the complete domain and compare solver classifications with enumeration.
+1. **COMPLETED — reference model:** implement an explicit finite-domain enumerator and toy maps with injective, many-to-one, no-preimage, and coordinate-ambiguous / derived-property-unique cases. See `05_VALIDATION/FINITE_STATE_FIBER_REFERENCE_MODEL_R1.md`.
+2. **COMPLETED — exhaustive classifications:** test UNIQUE, AMBIGUOUS and INCONSISTENT against complete fibers. The exhaustive backend does not return UNKNOWN because it never truncates or times out; UNKNOWN remains required for future incomplete solver executions.
+3. **NEXT — solver equivalence:** implement a solver adapter for the same toy maps and compare feasibility, complete preimages, property classifications and collision witnesses against the exhaustive reference.
 4. Encode the existing CL-007 r=1 and r=2 counterexamples as fixed-target ambiguity witnesses.
 5. For r=3, run a fixed-target two-solution query only after formula equivalence with the Python implementation is established.
 6. Recompress every SAT witness with an independent forward implementation.
@@ -280,5 +276,18 @@ Before coding the CL-007 backend:
 - No r=3 collision is established.
 - No global injectivity result for the full 64-round compression map is established.
 
-**Status:** PROPOSED — NOT IMPLEMENTED.  
-**Next gate:** independent mathematical review of the fiber parameterization, then a small exhaustive toy-model prototype before any SHA-256 solver backend.
+**Status:** EXPERIMENTAL PROTOTYPE — EXHAUSTIVE FINITE-DOMAIN REFERENCE BACKEND IMPLEMENTED; SMT / CL-007 BACKEND NOT IMPLEMENTED.  
+**Next gate:** independent mathematical review of the CL-007 fiber parameterization, followed by solver-to-exhaustive equivalence on the toy models before any SHA-256 bit-vector backend.
+
+
+## 11. Implementation update — finite reference backend
+
+The first executable stage is now implemented:
+
+- `04_IMPLEMENTATIONS/Python/finite_fiber.py` exhaustively indexes every state in an explicitly supplied finite Sequence and stores the complete preimage fibers.
+- `04_IMPLEMENTATIONS/Python/finite_fiber_demo.py` demonstrates \(F(a,b)=(a+b)\bmod 3\) over \(\mathbb Z_3^2\).
+- `05_VALIDATION/test_finite_fiber.py` covers the exact fibers, ambiguous coordinates with a unique derived sum, injective and many-to-one maps, a no-preimage observation, witness validity, and malformed inputs.
+
+The reference backend is deliberately not called an SMT solver. Its exactness is conditional on the supplied finite domain being complete and the forward/property functions matching the declared model. The implementation uses no approximation and no external dependency.
+
+Local execution: 13/13 tests passed. GitHub Actions execution and independent review are pending until their evidence is recorded. No CL-007 formula has been encoded; no r=3 collision or 64-round injectivity conclusion follows from this prototype.

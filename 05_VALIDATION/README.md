@@ -1,7 +1,7 @@
 # Validation
 
 **Documentation snapshot:** 2026-12-13  
-**Master baseline for this refresh (post-PR #92):** `40c30a901a177448a9b78e2db9503090055baa8c` (PR #92 squash merge; verified 2026-12-13 Europe/Budapest).
+**Base master revision for this validation update:** `1c7576f7b81e6cab974d50cbaa64f9b87553cb9c` (post-PR #96; branch base).
 
 ## Evidence labels
 
@@ -122,3 +122,14 @@ The 10k stress protocol is now executed: [run #49043850408](https://github.com/N
 
 
 Post-merge verification after PR #92: master Python [#49044085971](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044085971) and CPU [#49044086054](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044086054) both SUCCESS on master 40c30a901a177448a9b78e2db9503090055baa8c. The Python run repeated 113/113 unittest PASS and the 10k-per-depth audit PASS at r=1,2,3. The post-merge ISR01 artifact is #16645379392 (15,753 bytes; GitHub digest sha256:19ae9bcada0979050612186b01c8bab12a9c2ba1be4a83561468bac0cd7aa178).
+
+
+## Finite-state preimage-fiber reference model R1
+
+- Implementation: `04_IMPLEMENTATIONS/Python/finite_fiber.py`.
+- Demo: `04_IMPLEMENTATIONS/Python/finite_fiber_demo.py`.
+- Test module: `test_finite_fiber.py` (13 local unit tests passed; PR CI pending at this documentation revision).
+- Exact toy map: \(X=\mathbb Z_3\times\mathbb Z_3\), \(F(a,b)=(a+b)\bmod 3\). All nine states are enumerated and grouped into the three complete fibers.
+- The model demonstrates that the two source coordinates may each be ambiguous while their observed modular sum is unique. It also tests injectivity, many-to-one collision witnesses, inconsistent observations, and input validation.
+- This is an exhaustive reference oracle for explicit finite domains, not an SMT solver, not a SHA-256 model, and not evidence for CL-007. The backend does not emit UNKNOWN because it does not truncate or time out; future incomplete solver runs must preserve UNKNOWN.
+- Full model contract and limitations: [FINITE_STATE_FIBER_REFERENCE_MODEL_R1.md](FINITE_STATE_FIBER_REFERENCE_MODEL_R1.md).
