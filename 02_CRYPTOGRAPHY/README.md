@@ -75,12 +75,13 @@ The SHA-256 implementation and fixed-round proof use **NIST FIPS PUB 180-4**, pa
 
 ## CL-007 differential and bidirectional search R1
 
-- Research specification: `SHA256d/../..` is not used as a path alias; canonical proposal: `../09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
+- Research specification: `../09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
 - Exact modular differential identity and T3-constrained solver: `../04_IMPLEMENTATIONS/Python/cl007_differential.py`.
 - Symbolic forward/backward midpoint engine: `../04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`.
+- Bounded experiment runner: `../04_IMPLEMENTATIONS/Python/cl007_differential_demo.py`; the Python CI workflow runs r=1/r=2 unconstrained T3 differential controls and direct/bidirectional fixed-target controls with a 10 s per-query timeout.
 - Validation: `../05_VALIDATION/test_cl007_differential_bidirectional.py` and `../05_VALIDATION/CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`.
 - Evidence status is branch implementation / CI pending until a specific Actions run is inspected. Formula-acceptance tests pin existing r=1/r=2 witnesses; they are not new collision discoveries. r=3 and 64-round compression claims remain open.
 
 ## Bitcoin ECDLP and Poincare distinction
 
-See `BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md`. Address decoding, public-key-hash preimage recovery, secp256k1 ECDLP and the Poincare theorem are separate problems.
+See `BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md`. Address decoding, HASH160/SHA-256 preimage recovery, secp256k1 ECDLP and the Poincare theorem are separate problems. Generic classical ECDLP work on a 256-bit prime-order group is about 2^128 elliptic-curve group operations; this is not a measured runtime.
