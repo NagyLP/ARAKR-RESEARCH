@@ -978,3 +978,19 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - PR #73 merged at `6bbdfe6ecc2797644e1866330f07a9c4b1ff6a2f`; its documented changes derive the reduced scalar sign from the action under (-+++), add the reference-scale dimensional ledger, use velocity-Verlet, and preserve the old runaway path under `legacy_r1`.
 - The post-PR #118 Python run #49063317620 explicitly executed `test_scalar_tensor_probe.py`: 47 passed in 0.32 s.
 - This closes the implementation blocker tracked by Issue #67. It does not certify the full spatial field theory, metric variation, Noether identity or physical noise law; those remain separate research gates.
+
+
+## 2026-12-13 — PR #119 master audit, rebase decision and research-discipline changes
+
+- Audit anchor: master c376b6f327420306e6da6c3c1db6851db32f7eeb; 641 repo commits (verified through API pagination).
+- PR #114 was the last source-bearing CL-007 change (fba7bb38c50394d6760ba5377a8fc0558107deca). PRs #115/#116/#118/#119 were documentation-only. PR #116 integrated the PR #115 master as a parent in commit 62257f6f7bd5...; PR #117 closed without merge. PR #119 merge commit has two parents despite the requested squash option.
+- Rebase recommendation: GitHub rebase-merge is disabled. Never rewrite merged history. Rebase only a private/unmerged work branch onto current master, or rebuild/cherry-pick into a fresh branch. No PR was open at the audit start.
+- Current master Python run #49064724649 and CPU run #49064724577 both SUCCESS. Python: 164 unittest, BitVec audit, 10k-per-depth elimination stress and pytest groups 47/14/12/6 PASS. Linux/GCC and Windows/MSVC build/smoke PASS.
+- Latest CL-007 r=1/r=2 T3 differential queries found bounded free-start reduced-round collision witnesses and passed the independent Python-round and BitVec forward checks. r=3 T3 query UNKNOWN/timeout at 60,012.813 ms; full 64r query UNKNOWN/timeout at 65,060.890 ms. No full SHA-256/SHA-256d/Bitcoin/ECDLP claim follows.
+- Artifacts: differential #16655631479 ZIP SHA 495547cf2ec5ae5ee2686988edd2ba3a2a68e75cf8c9bc5c781be213e34f5f3b; global64 #16655771059 ZIP SHA 74db479dda04124212719998981e28b2ebc836dc62ca7515c2fc1cbb585e8953; ISR01 #16655875671 API SHA 85792a56cdf87331ff89e34c3c3a4ce449982820268a96032b45d26ff2f92847. Differential and global64 ZIPs were locally rehashed; global64 SMT-LIB formula 719,331 bytes, SHA c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa.
+- Formula-hash audit: current r=3 raw formula SHA 31380ddf... differs from previous 17857cada..., but after alpha-normalizing the distinct Z3 ?xNNN temporary binders in first-seen order the full SMT-LIB text is identical; same for r=2 direct and bidirectional controls. No historical hash overwritten. This is a serializer reproducibility gap requiring an additional canonical digest field/test.
+- Six solver control/search outcomes from the latest run were added to the single canonical register with INCONCLUSIVE dispositions. Four r=1/r=2 fixed-target controls were not separately preregistered; this gap is disclosed, not backfilled as preregistration.
+- Issue #75 returns HTTP 410 / deleted; its EFT questions remain unresolved. Issue #67 is closed, scoped to the reduced ODE implementation.
+- Ruleset Elsőtiszt read: only deletion/creation rules; no PR or required status check; GitHub App and owner have always bypass. A PR workflow check can be created, but host-level mandatory enforcement must be enabled by a repository administrator. Branch protection read returned 403 for the connected integration; no ruleset write action was available.
+- Added on this branch: 00_COMMAND/RESEARCH_DISCIPLINE_STANDARD_R1.md, .github/pull_request_template.md, .github/scripts/check_research_discipline.py, .github/workflows/research-discipline.yml, and 05_VALIDATION/test_research_discipline.py.
+- SHA-03 and ARAKR training remain LOCKED; no agents activated; no final architecture accepted.

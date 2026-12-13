@@ -4,7 +4,8 @@
 **Research line:**  
 **Hypothesis ID / version:**  
 **Status:** DRAFT  
-**Primary result type:** NR-01..NR-07  
+**Primary result type:** NR-01..NR-07 or INCONCLUSIVE_SOLVER_QUERY  
+**NR code (leave blank for INCONCLUSIVE/TECHNICAL_FAILURE/NOT_A_RESULT):**  
 **Disposition:** SCIENTIFIC_RESULT / TECHNICAL_FAILURE / INCONCLUSIVE / NOT_A_RESULT
 
 ## 1. Preregistered claim
@@ -50,7 +51,7 @@ If NO, explain why this is exploratory rather than confirmatory.
 
 ## 5. Classification
 
-**NR code(s):**  
+**NR code(s), only for a scientific negative result:**  
 **Disposition:** SCIENTIFIC_RESULT / TECHNICAL_FAILURE / INCONCLUSIVE / NOT_A_RESULT  
 **Interpretation within tested scope:**  
 **What this result does NOT establish:**

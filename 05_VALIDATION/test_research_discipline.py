@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
+import sys
 import unittest
+from pathlib import Path
+
+SCRIPTS_DIR = Path(__file__).resolve().parents[1] / ".github" / "scripts"
+sys.path.insert(0, str(SCRIPTS_DIR))
 
 from check_research_discipline import validate_pr_context
 

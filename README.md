@@ -6,8 +6,9 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Master snapshot synchronized by this update:** `d75391906a11ea7a607f6fb690bbd10a53ca7436` (PR #118 post-merge documentation baseline; source implementation remains PR #114).  
-**Last source-bearing revision:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; global fixed-schedule 64-round model, runner, tests, preregistration and CI execution).
+**Audited master baseline before this governance PR:** `c376b6f327420306e6da6c3c1db6851db32f7eeb` (PR #119 merge; 2026-12-13).  
+**Last source-bearing revision:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; global fixed-schedule 64-round model, runner, tests, preregistration and CI execution).  
+**Latest verified master CI before this PR:** Python #49064724649 and CPU #49064724577 — SUCCESS.
 
 
 ## 1. Purpose
@@ -18,7 +19,7 @@ results, hypotheses, proposed architectures, and open questions.
 
 Working method: **Data → Patterns → Model → Test → Critique → Refinement → New model**
 
-**Mandatory research rule:** `00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md`. The sole canonical negative-results archive is `10_RESEARCH_NEGATIVES/`; no parallel register may be created. Preserve the distinction between scientific results, technical failures, inconclusive outcomes and unexecuted examples.
+**Mandatory research rules:** `00_COMMAND/RESEARCH_DISCIPLINE_STANDARD_R1.md` and `00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md`. PRs must use `.github/pull_request_template.md` and pass `.github/workflows/research-discipline.yml`. The sole canonical negative/inconclusive archive is `10_RESEARCH_NEGATIVES/`; no parallel register may be created. The GitHub ruleset still requires administrator configuration before this workflow becomes a non-bypassable merge gate.
 
 ## 2. Research progress dashboard
 
@@ -35,7 +36,7 @@ average them into a single project percentage.
 | GI candidate coupled closure | **65%** | Conditional 4x4 matrix and rho(A) > 1 theorem; proof limits documented | Independent review (#5); source-backed closure |
 | GI NORMALIZED_VARIANT_R1 (approved operationalization) | **60%** | Kapitány-approved dimensional closure; K0/T0 scales, discrete Luck accumulator, dimensionless gains, K > 0 guard; probe + 14 tests | Stabilization (R2); Jacobian under declared conventions; empirical calibration |
 | Original GI full-system model | **30%** | Partial source reconciliation; dimensional/state-space audit | Recover `gamma(t)`, operational H9 mapping, units, time indexing (GI-S01..S09) |
-| Scalar–tensor / extended field theory | **25%** | Action-derived sign convention (R2); dimensional ledger with reference scale; velocity-Verlet; 47 tests; legacy runaway preserved as evidence | Metric variation, Lambda, Noether identity, noise law, spatial extension (#75) |
+| Scalar–tensor / extended field theory | **25%** | Action-derived sign convention (R2); dimensional ledger with reference scale; velocity-Verlet; 47 tests; legacy runaway preserved as evidence | Metric variation, Lambda, Noether identity, noise law, spatial extension; former Issue #75 was deleted (API 410), no live issue tracks these questions |
 | CPU timing-jitter research | **35%** | RDTSCP probe, CSV validator, descriptive analyzer, 12 tests, cross-platform smoke | Target-hardware campaign; source-specific entropy assessment |
 | Direct oscillator / PLL phase noise | **5%** | Separate physical-source hypothesis | Calibrated instrumentation and measurement protocol |
 | AI model-weight integrity fingerprint | **20%** | Architecture and canonicalization requirements; TupleHash primitive exists | Frozen schema, parser, real checkpoint, signed provenance, independent parser |
@@ -184,9 +185,10 @@ runaway (blow-up time 3.6181 by quadrature). The corrected sign is implemented w
 velocity-Verlet; 47 tests pass; the R1 behaviour stays reproducible under
 `convention="legacy_r1"` so the Issue #67 evidence is preserved, not deleted.
 
-Still open (#75): metric field equation with the f(F) factor, Lambda, the Noether/Bianchi
-identity, a genuine Landau noise law, and any spatial extension. The probe is a 0+1
-dimensional ODE analogy, not a GR solver.
+Still open: metric field equation with the f(F) factor, Lambda, the Noether/Bianchi
+identity, a genuine Landau noise law, and any spatial extension. Former Issue #75 was
+confirmed deleted by GitHub (HTTP 410); these research questions remain open but currently
+lack a live tracking issue. The probe is a 0+1-dimensional ODE analogy, not a GR solver.
 
 ### 3.6 CPU timing-jitter and clock research
 
@@ -210,7 +212,7 @@ SP 800-90B assessment, health tests, conditioner or DRBG.
 
 ### 3.8 Research negative-results archive
 
-The archive at 10_RESEARCH_NEGATIVES/ separates scientific counterexamples, stability failures and empirical null results from technical failures such as implementation defects, missing data or failed reproduction. The register is intentionally empty until an actual experiment has an immutable commit, preregistered scope, run identifier, output artifact and review status. EXAMPLE_GI-NR-001_NOT_EXECUTED.md is explicitly illustrative and is not a recorded GI experiment.
+The archive at 10_RESEARCH_NEGATIVES/ separates scientific counterexamples, stability failures and empirical null results from technical failures such as implementation defects, missing data or failed reproduction. The register now contains six INCONCLUSIVE solver-query records from master run #49064724649: four direct/bidirectional fixed-target controls, the r=3 T3-constrained query, and the complete fixed-schedule 64-round query. These are not accepted scientific negative results. The four control queries were not separately preregistered and are explicitly marked as an exploratory-process gap. EXAMPLE_GI-NR-001_NOT_EXECUTED.md remains illustrative and is not a recorded GI experiment.
 
 ---
 
@@ -243,8 +245,8 @@ Issue states: Issue #7 was rechecked 2026-12-13 and remains OPEN / UNASSIGNED; t
 | #4 | Keccak-f[1600], SHAKE256, TupleHash256 | OPEN, unassigned |
 | #5 | Original GI recurrence, dimensions, conditional stability | OPEN, unassigned |
 | #7 | Bitcoin Core v27.0 SHA-256d and PoW path | OPEN, unassigned |
-| #67 | Scalar-tensor sign convention (probe fixed in #73) | scoped closure pending |
-| #75 | EFT residuals: metric variation, Lambda, Noether, noise law, SPDE | OPEN |
+| #67 | Scalar-tensor sign convention (probe fixed in #73) | CLOSED; 0+1 probe blocker fixed, broader field theory remains open |
+| #75 | EFT residuals: metric variation, Lambda, Noether, noise law, SPDE | DELETED (GitHub API 410); research questions still open, no live issue |
 
 A reviewer profile file is not evidence that a review has occurred. No independent
 verification is claimed until a review report is merged.
@@ -339,7 +341,7 @@ Bitcoin terminology correction: `02_CRYPTOGRAPHY/BITCOIN_ECDLP_AND_POINCARE_DIST
 **Historical post-PR #115 master artefacts (superseded by PR #118):** differential [#16654266142](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16654266142) ZIP SHA-256 `991ad7e3410b578f45f035d5d0d67268e79e8c60763d2ae0db89ff9a73532196`; global 64r [#16653882382](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16653882382) ZIP SHA-256 `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`; ISR01 [#16653408637](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16653408637) ZIP SHA-256 `f6f6c49183694b9a64e322a4bd6fbb96c96acaec13dfdfb812bbfee5fff9a657`. All downloaded ZIP digests matched GitHub; ISR01 has 8/8 manifest-listed files checked and 192 trace records.
 
 
-## 8. Master evidence snapshot after PR #118
+## 8. Historical master evidence snapshot after PR #118 (superseded by PR #119)
 
 The documentation baseline audited for this synchronization is master commit
 `d75391906a11ea7a607f6fb690bbd10a53ca7436`. GitHub reports PR #115 contained
@@ -376,3 +378,17 @@ preserved `legacy_r1` path are distinct from a full spatial field-equation valid
 **Open boundaries remain:** CL-007 is OPEN_NOT_PROVEN; independent external review of
 the mathematical derivations and solver encoding remains pending. SHA-03 and ARAKR
 training remain LOCKED.
+
+
+## 9. Master evidence snapshot after PR #119 — discipline audit
+
+- Audited master HEAD: c376b6f327420306e6da6c3c1db6851db32f7eeb; repository default-branch history: **641 commits** (6 pages × 100 plus 41).
+- PR #119 is merged; it changed documentation only. The merge commit has two parents (d753919... and 9abb8f8...), so the observed commit graph is a merge commit, not a squash commit.
+- PR #116 also integrated PR #115 into its branch through merge commit 62257f6...; PR #117 was closed without merge after divergence. This is the branch-stacking pattern the new discipline gate is designed to reject.
+- Latest Python Actions #49064724649 and CPU Actions #49064724577 both SUCCESS. Python: 164 unittest tests, BitVec audit, 10,000 samples at each elimination depth, pytest groups 47/14/12/6. Linux/GCC and Windows/MSVC smoke jobs PASS.
+- Latest CL-007: r=1/r=2 fixed-schedule free-start reduced-round collision witnesses were independently forward-checked by the second Python round implementation and the Z3 BitVec model. r=3 remains UNKNOWN/timeout (60,012.813 ms); full 64r remains UNKNOWN/timeout (65,060.890 ms). Neither is SAT/UNSAT evidence.
+- The 64r SMT-LIB formula remains 719,331 bytes with raw SHA-256 c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa. The current ZIP artifact #16655771059 was downloaded and locally rehashed; SHA-256 74db479dda04124212719998981e28b2ebc836dc62ca7515c2fc1cbb585e8953 matched GitHub. Differential ZIP #16655631479 likewise matched local SHA-256 495547cf2ec5ae5ee2686988edd2ba3a2a68e75cf8c9bc5c781be213e34f5f3b.
+- **New reproducibility finding:** the r=3 raw SMT-LIB hash changed from 17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80 to 31380ddf12616260bf13f44376aa1f66e24738ef4ea5901accfb392b55735456 although the source implementation is unchanged. The r=2 direct and bidirectional control formula hashes also changed. Replacing each distinct Z3 temporary ?xNNN binder with a deterministic unique name yielded byte-identical normalized text for every changed formula. This points to serializer alpha-renaming, not a discovered mathematical difference; canonical hashing is not yet implemented. Historical raw hashes remain untouched.
+- The previous Issue #75 link is invalid: GitHub API returns HTTP 410, “This issue was deleted”. The associated EFT questions remain open, not solved.
+- Active ruleset Elsőtiszt currently restricts default-branch creation/deletion only; it does not require PRs or checks. Owner and GitHub App are listed as always bypass actors. The new workflow is a check, not yet a technically mandatory host gate. Repository administration must require the check and PRs and remove routine unrestricted bypass.
+- SHA-03 and ARAKR training remain LOCKED; no phase or final architecture acceptance is changed.
