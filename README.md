@@ -302,3 +302,16 @@ The negative-results policy and empty register are in `10_RESEARCH_NEGATIVES/`; 
 
 
 **Latest master verification (PR #95):** master Python [#49044682475](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044682475) and CPU [#49044682938](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49044682938) both SUCCESS on `b97d40a563cde27a4633c0679fc507d0765bb321`. The Python run reports 113 unittest tests and the 10k-per-depth CL-007 audit PASS at r=1,2,3. ISR01 artifact #16646850945 is recorded in PROJECT_STATE.
+
+
+## CL-007 differential and bidirectional research — branch implementation / CI pending
+
+New research specification: `09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_SEARCH_R1.md`.
+
+- Exact additive difference identity: (P_r(H+\Delta)-P_r(H)=-\Delta) is equivalent to a collision of (C_r(H)=H+P_r(H)).
+- T3-constrained Z3 BitVec model: `04_IMPLEMENTATIONS/Python/cl007_differential.py`.
+- Exact bidirectional midpoint model: `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`.
+- New deterministic validation: `05_VALIDATION/test_cl007_differential_bidirectional.py`; execution report: `05_VALIDATION/CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`.
+- The new branch tests accept already-published r=1/r=2 witnesses with constraints pinned. This is formula acceptance, not unconstrained discovery. No r=3 search or 64-round injectivity query is claimed.
+
+Bitcoin terminology correction: `02_CRYPTOGRAPHY/BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md` separates address decoding, hash-preimage questions, secp256k1 ECDLP and the Poincare theorem.
