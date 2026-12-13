@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Current master HEAD after PR #92: `40c30a901a177448a9b78e2db9503090055baa8c` (verified 2026-12-13 Europe/Budapest).
+- Current master HEAD after PR #94: `836fff1809b14b3f17e6345964ac426d68b86f09` (verified 2026-12-13 Europe/Budapest).
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -56,6 +56,8 @@
 | #90 | Explicit CL-007 r=1,2,3 elimination reconstruction/residual maps, full-output tests, claim-register extension and research negative-results archive | `2dd4e2d1e48432319f76b8a34139cc4b305d5bfe` | MERGED BY REPOSITORY OWNER |
 | #91 | Post-PR #90 project-state and validation-document synchronization | `091eadf9ed0450b35837b918e19c753963c09df6` | MERGED (SQUASH) |
 | #92 | Add 10,000-iteration-per-depth CL-007 elimination stress audit to Python CI; CL-040 | `40c30a901a177448a9b78e2db9503090055baa8c` | MERGED (SQUASH) |
+| #93 | Post-PR #92 README, validation and evidence synchronization | `8b60a7c7e2639e966c4e19a30b6efc6dc62adc89` | MERGED BY REPOSITORY OWNER |
+| #94 | General reconstruction and identifiability analyzer R1 specification; proposal-only | `836fff1809b14b3f17e6345964ac426d68b86f09` | MERGED BY REPOSITORY OWNER; PROPOSED ONLY |
 
 ## Current research status
 
@@ -546,4 +548,17 @@ stabilization (R2) remain open. No phase lock changed.
 - Post-merge ISR01 artifact #16645379392, 15,753 bytes; GitHub digest sha256:19ae9bcada0979050612186b01c8bab12a9c2ba1be4a83561468bac0cd7aa178; expires 2027-03-13.
 - CL-040 remains EXECUTED_PASS; independent mathematical review remains pending.
 - The 10k deterministic finite audit does not prove a universal identity and does not search for an r=3 collision. CL-031 remains OPEN; full CL-007 remains OPEN_NOT_PROVEN.
+
+
+
+## PR #93 and #94 — post-merge verification — 2026-12-13
+
+- PR #93 merge commit: 8b60a7c7e2639e966c4e19a30b6efc6dc62adc89. Post-merge Python #49044276197 and CPU #49044276162 both SUCCESS.
+- PR #94 merged by repository owner NagyLP at 2026-12-13T00:13:31Z; merge commit / current master HEAD: 836fff1809b14b3f17e6345964ac426d68b86f09.
+- PR #94 checks: Python #49044408951 SUCCESS; SHA-02 Core reference #49044408950 SUCCESS; full CBlockHeader #49044408988 SUCCESS; TupleHash #49044408956 SUCCESS; CPU #49044408967 SUCCESS (Linux and Windows).
+- Post-merge master Python #49044457957 SUCCESS: 113 unittest tests in 0.667s, OK; 10k stress audit at each r=1,2,3 passed: 10,000/10,000 reconstruction, 10,000/10,000 tail and 20,000/20,000 residual checks.
+- Post-merge master CPU #49044457939 SUCCESS on Linux and Windows/MSVC.
+- Post-merge ISR01 artifact #16646955556, 15,751 bytes, GitHub digest sha256:b7bb0201ac40526859a9f1905b9633d17a626c731e432f17b0fefa9749d393b9; expires 2027-03-13.
+- PR #94 adds a proposal only: ARAKR-PROP-IDENT-001. It is NOT IMPLEMENTED and does not open a research phase. It distinguishes feasibility, one-candidate reconstruction, full inversion and property-wise identifiability over the complete preimage fiber.
+- No solver-based per-coordinate recovery result or r=3 collision is claimed. CL-031 remains OPEN; full CL-007 remains OPEN_NOT_PROVEN.
 
