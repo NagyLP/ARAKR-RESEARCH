@@ -23,6 +23,7 @@ from cl007_differential import (
 )
 from cl007_multirc_probe import (
     MASK,
+    K,
     COUNTEREXAMPLE_R1,
     COUNTEREXAMPLE_R2,
     abc_schedule,
@@ -202,7 +203,7 @@ class TestCL007BidirectionalModel(unittest.TestCase):
                 from sha256_round_inverse import inverse_round
                 for t in range(rounds - 1, split - 1, -1):
                     backward_mid = inverse_round(backward_mid, self.W[t],
-                                                 __import__("cl007_multirc_probe").K[t])
+                                                 K[t])
                 with self.subTest(rounds=rounds, split=split):
                     self.assertEqual(forward_mid, backward_mid)
                     self.assertEqual(
