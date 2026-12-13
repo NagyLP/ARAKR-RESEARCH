@@ -3,7 +3,7 @@
 **Proposal ID:** ARAKR-PROP-IDENT-001  
 **Revision:** R1  
 **Date:** 2026-12-13 (Europe/Budapest)  
-**Status:** EXPERIMENTAL PROTOTYPE — EXHAUSTIVE FINITE-DOMAIN REFERENCE BACKEND IMPLEMENTED; SMT / CL-007 BACKEND NOT IMPLEMENTED  
+**Status:** EXPERIMENTAL PROTOTYPE — EXHAUSTIVE REFERENCE AND Z3 FINITE-INTEGER TOY ADAPTER IMPLEMENTED; CI VALIDATION PENDING; CL-007 BIT-VECTOR BACKEND NOT IMPLEMENTED  
 **Research basis:** CL-007 elimination/residual-map results and the general question of partial state recovery under information loss.  
 **Governance:** This document does not open a research phase, create an agent, authorize training, or accept a final architecture. Kapitány retains those decisions.
 
@@ -291,3 +291,25 @@ The first executable stage is now implemented:
 The reference backend is deliberately not called an SMT solver. Its exactness is conditional on the supplied finite domain being complete and the forward/property functions matching the declared model. The implementation uses no approximation and no external dependency.
 
 Local execution: 13/13 tests passed. PR #97 Python Actions #49047311795 and post-merge master #49047389110 both completed SUCCESS with 126/126 unittest tests, including the 13 finite-fiber tests; the CL-007 10k stress audit passed at r=1,2,3 in both runs. PR CPU #49047311789 and master CPU #49047389160 passed Linux/GCC and Windows/MSVC jobs. Independent mathematical review remains pending. No CL-007 formula has been encoded; no r=3 collision or 64-round injectivity conclusion follows from this prototype.
+
+
+## 12. Z3 solver adapter — finite toy-model equivalence stage
+
+The second executable stage is implemented in:
+
+- 04_IMPLEMENTATIONS/Python/finite_fiber_z3.py
+- 04_IMPLEMENTATIONS/Python/finite_fiber_z3_demo.py
+- 05_VALIDATION/test_finite_fiber_z3.py
+- 05_VALIDATION/FINITE_FIBER_Z3_ADAPTER_R1.md
+
+The adapter uses the pinned Python package z3-solver==5.5.0.0. It supports explicitly declared finite Cartesian products of integer domains. For each fixed observation it enumerates all Z3 models with blocking clauses, compares the complete sorted fiber against finite_fiber.py, and preserves UNKNOWN if model enumeration does not complete.
+
+It additionally implements:
+- scalar property ambiguity through a separate two-state query;
+- global injectivity/non-injectivity over the declared finite domain;
+- Python recomputation of every returned witness;
+- SMT-LIB query text and SHA-256 formula digest in result metadata.
+
+**Theory boundary:** this adapter uses Z3 integer arithmetic for the Z3 toy model over Z3 x Z3. It is not a bit-vector model of SHA-256 and is not evidence for CL-007. The next solver gate is a clean PR/master CI execution and independent review of the Python/symbolic correspondence. Only after that gate should CL-007 r=1/r=2 witness queries and the r=3 32-bit bit-vector formula be implemented.
+
+**Preserved execution issue:** PR #99 Python Actions run #49048724111 failed before executing any solver query because the CI environment did not install the new Z3 dependency (ModuleNotFoundError: No module named z3). This is classified as TECHNICAL_FAILURE, not a scientific negative result. The source and test are retained; the workflow correction pins z3-solver==5.5.0.0. Revalidation is pending.
