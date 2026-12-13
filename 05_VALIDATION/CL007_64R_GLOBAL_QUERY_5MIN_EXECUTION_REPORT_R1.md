@@ -87,3 +87,8 @@ The increased resource budget did not resolve the solver query. This is an empir
 - UNKNOWN is neither UNSAT nor evidence of injectivity.
 - CL-007 remains OPEN_NOT_PROVEN; independent mathematical review of the model, encoding and interpretation remains pending.
 - Do not silently extend the timeout again. A further attempt requires a separate preregistration and a reasoned change to solver strategy, encoding, or another declared factor.
+
+
+## 7. Relationship to the PR validation rerun
+
+The preregistered five-minute experiment is the dedicated push workflow run #49152680714. The branch-specific workflow condition sets 300,000 ms only for a push event to research/cl007-64r-global-5min-20261213. A pull_request event falls back to the standard 60,000 ms limit. Therefore, any Python workflow rerun triggered by PR #124 validates the branch and repository tests under the normal PR configuration; it is not a second five-minute solver execution and must not replace the registered five-minute run.
