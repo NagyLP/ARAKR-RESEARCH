@@ -311,7 +311,7 @@ Research specification: `09_RESEARCH_PROPOSALS/CL007_DIFFERENTIAL_BIDIRECTIONAL_
 - Exact additive difference identity: (P_r(H+\Delta)-P_r(H)=-\Delta) is equivalent to a collision of (C_r(H)=H+P_r(H)).
 - T3-constrained Z3 BitVec model and one-bit Boolean derivative diagnostic: `04_IMPLEMENTATIONS/Python/cl007_differential.py`.
 - Exact bidirectional midpoint model: `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`.
-- Experiment runner: `04_IMPLEMENTATIONS/Python/cl007_differential_demo.py`.
+- Experiment runner: `04_IMPLEMENTATIONS/Python/cl007_differential_demo.py`; exact SMT-LIB formulas, JSON query results and schedule manifest are uploaded as a GitHub Actions artifact.
 - Results: `05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`; test protocol: `05_VALIDATION/CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`.
 
 **Executed:** the unpinned global T3 differential query found a free-start compression collision at r=1 (27.076 ms) and r=2 (3,814.985 ms) for the fixed padded-`abc` W/K schedule. Both witnesses passed the independent `sha256_round_inverse.py` round implementation and the `cl007_bitvector.py` Z3 BitVec forward model. Python Actions run [#49053406522](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053406522) contains the full logs and artifact.
