@@ -341,7 +341,7 @@ The positive collision witnesses do not depend on assuming that all T3 subgroup 
 - No claim is made about Bitcoin addresses, private keys or ECDLP.
 - Independent mathematical review of T1–T5 and the new solver encodings remains pending.
 
-The next gate is to independently review the T3 derivation and the exact SMT equations, then benchmark several midpoint splits and encodings under matched resource limits. Only after these gates should an r=3 differential query be attempted.
+The next gate is independent review of T1–T5 and the exact QF_BV query construction, followed by improving the r=3 and 64-round solver encodings/resource strategy while preserving all UNKNOWN results. The r=3 and full 64-round queries have already been executed; further runs are separate experiments and must retain exact formulas, timeouts and artefacts.
 
 ## 7. Reproduction
 
