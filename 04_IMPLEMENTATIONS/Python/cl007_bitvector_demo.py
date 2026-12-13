@@ -11,9 +11,9 @@ import z3
 
 import cl007_multirc_probe as python_ref
 from cl007_bitvector import (
-    build_fixed_target_second_preimage_query,
+    build_fixed_target_alternate_preimage_query,
     evaluate_compress_bv,
-    solve_fixed_target_second_preimage,
+    solve_fixed_target_alternate_preimage,
     verify_collision_pair,
 )
 
@@ -60,7 +60,7 @@ def main() -> int:
 
         # The alternate state is pinned deliberately. This checks that the
         # exact symbolic query accepts the archived Python collision witness.
-        query = build_fixed_target_second_preimage_query(
+        query = build_fixed_target_alternate_preimage_query(
             example["H1"], schedule, rounds, timeout_ms=10000
         )
         query.solver.add(
@@ -69,10 +69,10 @@ def main() -> int:
                 for i in range(8)
             ]
         )
-        result = solve_fixed_target_second_preimage(query)
+        result = solve_fixed_target_alternate_preimage(query)
         ok = (
-            result.status == "SECOND_PREIMAGE_FOUND"
-            and result.second_preimage == example["H2"]
+            result.status == "ALTERNATE_PREIMAGE_FOUND"
+            and result.alternate_preimage == example["H2"]
             and result.target == example["C"]
         )
         print(
