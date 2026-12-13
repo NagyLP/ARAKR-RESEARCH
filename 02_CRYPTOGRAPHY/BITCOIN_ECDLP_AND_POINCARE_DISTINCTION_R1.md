@@ -96,7 +96,27 @@ This generic work factor is not a claim that every address requires ECDLP:
 - P2WSH commits to a script hash, not directly one public key.
 - P2TR exposes the x-only output public key, so the private-key problem is directly an ECDLP instance for that output key.
 
-## 6. ARAKR workstream boundary
+## 6. Two-sided search and meet-in-the-middle limits
+
+The equation Q=dG can be split algebraically, but splitting the scalar does not remove the generic square-root work factor.
+
+For example, write d=a+2^k b. Then:
+
+    Q = aG + b(2^k G).
+
+A classical baby-step/giant-step construction can match the two sides. With a balanced split for a roughly 256-bit subgroup order, the generic scale is approximately 2^128 elliptic-curve group operations and approximately 2^128 stored group elements for the large table. The memory requirement is itself prohibitive in practice.
+
+Pollard rho also has expected generic work O(sqrt(n)) ≈ 2^128 group operations, but uses substantially less memory. Parallel distinguished-point variants can reduce elapsed wall-clock time with more processors; they do not turn two workers into a lower-exponent algorithm or remove the total generic work requirement.
+
+Therefore:
+- one AI evaluating candidate scalars d and another trying to reason backward from Q does not create new mathematical information;
+- a genuine meet-in-the-middle split is possible in principle, but its generic classical time/memory tradeoff remains at the 2^128 scale;
+- parallel workers may distribute work, but parallelism is not the same as reducing the total number of group operations;
+- if the address only exposes a HASH160 commitment, the hidden public-key preimage problem is a separate layer before the ECDLP instance is even available.
+
+This is a high-level complexity boundary, not a practical key-recovery procedure. No address-targeted search or private-key recovery is implemented in ARAKR.
+
+## 7. ARAKR workstream boundary
 
 Keep the following modules separate:
 
