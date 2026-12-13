@@ -194,3 +194,10 @@ The r=3 T3-constrained search ran with 60 s timeouts on PR #112 head/merge maste
 The complete 64-round two-state query for the fixed padded-abc W/K schedule uses 512 unrestricted symbolic bits (H1 and nonzero Delta), with H2=H1+Delta. No T3 restriction is imposed. PR #114 and post-merge master both returned UNKNOWN/timeout with `complete_domain_query=true` and the same exact formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`.
 
 The complete fixed-schedule injectivity question remains OPEN_NOT_PROVEN. No all-schedules theorem or message/digest collision follows. Internal T1–T5 re-derivation does not replace independent external mathematical review.
+
+
+## 7.3 PR #115 post-merge master reproducibility — 2026-12-13
+
+Post-PR #115 master push Python #49061454241 SUCCESS (164 tests, BitVec audit, elimination stress, four targeted pytest groups and archive uploads); CPU #49061453961 SUCCESS on Linux/GCC and Windows/MSVC. The source-bearing code remains PR #114 `fba7bb38c50394d6760ba5377a8fc0558107deca`.
+
+The r=3 T3 query again returned UNKNOWN/timeout at 60,012.554 ms. The full unrestricted 64-round fixed padded-abc two-state query returned UNKNOWN/timeout at 64,371.706 ms with `complete_domain_query=true`, formula SHA `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`. No collision witness or injectivity proof was obtained. CL-007 remains OPEN_NOT_PROVEN.
