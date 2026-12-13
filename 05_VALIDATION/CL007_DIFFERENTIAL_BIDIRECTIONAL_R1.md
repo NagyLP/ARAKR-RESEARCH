@@ -54,26 +54,29 @@ The T3 solver tests pin the already-published r=1/r=2 state and difference param
 
 They are NOT unconstrained collision discoveries. The test output must not be presented as a new collision search.
 
-## 5. Pending execution
+## 5. Executed experiment and CI evidence
 
-No CI result is asserted in this file before the GitHub Actions run for this branch/PR is observed.
+Unpinned differential search and independent witness verification were executed in:
+- [Python Actions run #49053406522](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053406522)
+- Executed demo source commit: `be4c00035728d17be4d55fd3cdcf27ce7ae50aea`.
+- Solver: Z3 5.5.0; workflow dependency pinned to `z3-solver==5.5.0.0`.
+- Fixed schedule: padded single-block `abc`; free-start reduced-round compression.
+- r=1: `DIFFERENTIAL_COLLISION_FOUND`, 27.076 ms.
+- r=2: `DIFFERENTIAL_COLLISION_FOUND`, 3,814.985 ms.
+- Both witnesses passed the independent `sha256_round_inverse.py` Python round path and `cl007_bitvector.py` Z3 BitVec forward recompression.
+- Formula digests, exact H1/H2/Delta/output vectors and direct/bidirectional timeout controls are in `CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`.
 
-When CI completes, record:
-- exact tested head SHA;
-- workflow run ID and link;
-- unittest count and result;
-- test names and runtime;
-- any failures with exact logs;
-- Python/Z3 version;
-- formula hashes only for formulas actually executed;
-- all UNKNOWN/timeout outcomes without promotion.
+The regression test was corrected and the resulting PR Python run:
+- [PR Actions run #49053641755](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053641755): 158 unittest tests, SUCCESS; the new `test_unconstrained_r1_r2_solver_witnesses_regression` passed.
+- The same workflow's BitVec forward-model audit passed.
+- The pre-existing 10,000-per-depth elimination stress audit passed at r=1,2,3.
 
-If CI fails, preserve the run and classify it correctly. Do not write EXECUTED_PASS until the relevant jobs actually pass.
+This records a positive reduced-round free-start compression witness, not a SHA-256 message/digest collision. The direct fixed-target and midpoint query statuses are UNKNOWN after 10-second timeouts, not UNSAT.
 
 ## 6. Non-claims
 
-- No r=3 collision has been found by this work.
-- No unconstrained r=1/r=2 search is claimed.
+- No r=3 collision search was run by this work.
+- Unpinned r=1/r=2 T3 differential collision searches were executed and independently forward-verified; these are reduced-round free-start compression collisions only.
 - No 64-round compression injectivity result is produced.
 - Fixed-W/K round inversion does not invert arbitrary SHA-256 messages or complete feed-forward compression by itself.
 - The midpoint encoding is an exact reformulation; no MITM speedup is assumed.
