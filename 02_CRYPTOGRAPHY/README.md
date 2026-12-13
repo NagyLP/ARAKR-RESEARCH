@@ -85,3 +85,10 @@ The SHA-256 implementation and fixed-round proof use **NIST FIPS PUB 180-4**, pa
 ## Bitcoin ECDLP and Poincare distinction
 
 See `BITCOIN_ECDLP_AND_POINCARE_DISTINCTION_R1.md`. Address decoding, HASH160/SHA-256 preimage recovery, secp256k1 ECDLP and the Poincare theorem are separate problems. Generic classical ECDLP work on a 256-bit prime-order group is about 2^128 elliptic-curve group operations; this is not a measured runtime. A balanced baby-step/giant-step split retains the same generic 2^128 work scale with about 2^128 stored points; Pollard rho has the same expected group-operation scale with much lower memory. Two AI workers do not reduce that exponent. See Section 6 of the Bitcoin/ECDLP reference.
+
+
+## CL-007 r=3 execution status — 2026-12-13
+
+- The fixed padded-abc, free-start r=3 T3-constrained search was run on PR #112 and PR #114 PR/master. All results UNKNOWN/timeout at 60 s; no collision witness or UNSAT result.
+- The complete unrestricted 64-round two-state fixed-schedule query is documented in `../05_VALIDATION/CL007_64R_GLOBAL_QUERY_EXECUTION_REPORT_R1.md`; PR and master runs both UNKNOWN/timeout with `complete_domain_query=true`.
+- CL-007 remains OPEN_NOT_PROVEN. T3 is necessary, not sufficient; the 64-round result applies only to the fixed padded-abc schedule; no all-schedules, message/digest or SHA-256d collision claim follows.
