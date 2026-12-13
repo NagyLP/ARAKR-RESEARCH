@@ -863,3 +863,15 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **Changes:** documentation-only synchronization; root README, PROJECT_STATE and COMMAND_LOG now identify PR #104 as merged and record master validation.
 - **PR checks:** Python suite, CPU Linux/GCC, Windows/MSVC, SHA-02, CBlockHeader and TupleHash all passed.
 - **No implementation or cryptographic formula changed.** SHA-03 and ARAKR training remain LOCKED; no agents activated; canonical negative-results archive unchanged.
+
+## 2026-12-13 — PR #106 MERGED
+
+- PR: https://github.com/NagyLP/ARAKR-RESEARCH/pull/106 — Docs: archive post-merge CL-007 master witness.
+- State: CLOSED / MERGED by squash. Repository rejects rebase merges (HTTP 405); squash succeeded.
+- Merge commit: fbc742ae1221d38ef6884c1e68219ab39ac4ab68.
+- PR-head checks: Python run #49055457798 SUCCESS (159 tests); CPU, Bitcoin Core, CBlockHeader and TupleHash all SUCCESS.
+- Post-merge master: Python run #49055583380 SUCCESS (159 tests, BitVec audit, 10k elimination stress at r=1/2/3); CPU run #49055582962 SUCCESS.
+- Repeated search: r=1 29.976 ms and r=2 4,090.011 ms; canonical witnesses reappeared, each passing independent Python-round and Z3 BitVec forward verification.
+- Master formula archive: https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380/artifacts/16651900289. 13 entries; all six SMT-LIB file hashes match the respective JSON metadata; ZIP SHA-256 1701cf77b1b884bad4a66f033b213294e0b49419f1697c30052856f416934c2c, matching the GitHub Actions digest.
+- Research limits: no r=3 search, no 64-round compression injectivity query, independent T1-T5/differential-model review remains pending.
+- Governance: SHA-03 and ARAKR training remain LOCKED; no agents activated; final architecture remains with Kapitány; 10_RESEARCH_NEGATIVES/ unchanged.
