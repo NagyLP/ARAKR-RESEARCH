@@ -83,6 +83,19 @@ The Poincare theorem concerns the global topology of three-dimensional manifolds
 Authoritative background:
 - Clay Mathematics Institute, Poincare Conjecture: https://www.claymath.org/millennium/poincare-conjecture/
 
+## 5. Generic classical work factors
+
+The secp256k1 base-point subgroup order n is approximately 2^256. Generic discrete-logarithm algorithms such as Pollard rho require O(sqrt(n)) group operations. Thus the classical generic baseline is approximately 2^128 elliptic-curve group operations, not 2^128 SHA evaluations and not a wall-clock duration.
+
+RFC 6090, Section 10, records the O(sqrt(n)) generic Pollard-rho work factor and its parallelization property: https://www.rfc-editor.org/rfc/rfc6090.html. BIP340 specifies the secp256k1 group parameters and the ECDLP hardness assumption: https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki.
+
+For ideal hash-function preimage work, the generic scale is approximately 2^160 trials for a fixed 160-bit HASH160 target and approximately 2^256 trials for a fixed 256-bit SHA-256 target. These are idealized work-factor estimates, not measured runtimes or claims of a practical attack. Do not confuse a hash collision search (birthday scale) with a preimage search for one specified target.
+
+This generic work factor is not a claim that every address requires ECDLP:
+- P2PKH/P2WPKH hash commitments first hide the public-key serialization behind HASH160. The hash-preimage task is distinct.
+- P2WSH commits to a script hash, not directly one public key.
+- P2TR exposes the x-only output public key, so the private-key problem is directly an ECDLP instance for that output key.
+
 ## 6. ARAKR workstream boundary
 
 Keep the following modules separate:
