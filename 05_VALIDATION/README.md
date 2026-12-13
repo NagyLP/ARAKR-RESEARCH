@@ -178,10 +178,12 @@ The full preimage sets matched the exhaustive oracle for observations (0), (1), 
 - Scope boundary: W is concrete and fixed; no message-schedule expansion. This is free-start compression, not a SHA-256 digest/message collision. No unconstrained CL-007 alternate-preimage query has been executed. No r=3 collision or 64-round injectivity result is established. Independent review remains pending.
 
 
-## CL-007 differential and bidirectional validation — branch implementation / CI pending
+## CL-007 differential and bidirectional validation — r=1/r=2 executed witnesses; PR #104 validation
 
 - Implementations: `04_IMPLEMENTATIONS/Python/cl007_differential.py` and `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`.
 - Tests: `test_cl007_differential_bidirectional.py`, automatically selected by existing unittest discovery.
 - Protocol and limits: `CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`.
-- Exact checks cover modular versus XOR differences, the additive differential identity, T3 parameter recovery, pinned archived r=1/r=2 formula acceptance, symbolic fixed-schedule forward/inverse round trips, and fixed-target midpoint formula acceptance.
-- Status remains CI_PENDING until branch and PR Actions logs are read. The pinned-witness tests are not unconstrained searches; no r=3 or 64-round result is claimed.
+- Executed result vectors, formula SHA-256 values, timings and direct/bidirectional UNKNOWN controls: `CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`.
+- Checks cover modular versus XOR differences, the exact additive differential identity, T3 parameter recovery, symbolic fixed-schedule forward/inverse round trips and midpoint formula acceptance.
+- The unpinned r=1/r=2 T3 differential search produced collision witnesses for fixed padded-abc W/K; both passed an independent Python round implementation and the Z3 BitVec forward model. See run [#49053406522](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053406522).
+- The corrected PR Python run [#49053641755](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49053641755) passed 158 tests, including the new witness regression. Direct fixed-target and bidirectional midpoint queries returned UNKNOWN/timeouts, not UNSAT. No r=3 or 64-round search is claimed; independent mathematical review remains pending.
