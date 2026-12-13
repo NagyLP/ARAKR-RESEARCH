@@ -1,4 +1,5 @@
 """Exact bit-vector/Python equivalence tests for the CL-007 forward model."""
+import hashlib
 import random
 import unittest
 from unittest.mock import Mock
@@ -70,6 +71,10 @@ class CL007BitVectorTests(unittest.TestCase):
         self.assertEqual(result.second_preimage, ce["H2"])
         self.assertEqual(result.target, ce["C"])
         self.assertEqual(len(result.formula_sha256), 64)
+        self.assertEqual(
+            result.formula_sha256,
+            hashlib.sha256(query.solver.to_smt2().encode("utf-8")).hexdigest(),
+        )
 
     def test_fixed_target_query_accepts_known_r2_second_preimage(self):
         ce = python_ref.COUNTEREXAMPLE_R2
@@ -88,13 +93,10 @@ class CL007BitVectorTests(unittest.TestCase):
         self.assertEqual(result.second_preimage, ce["H2"])
         self.assertEqual(result.target, ce["C"])
 
-    def test_fixed_target_query_rejects_non_preimage_claim(self):
-        ce = python_ref.COUNTEREXAMPLE_R1
-        wrong = list(ce["H1"])
-        wrong[0] ^= 1
-        with self.assertRaisesRegex(ValueError, "must be a preimage"):
+    def test_fixed_target_query_rejects_wrong_state_arity(self):
+        with self.assertRaisesRegex(ValueError, "exactly eight words"):
             build_fixed_target_second_preimage_query(
-                wrong, self.schedule, rounds=1
+                (1, 2, 3), self.schedule, rounds=1
             )
 
     def test_solver_unknown_is_preserved(self):
