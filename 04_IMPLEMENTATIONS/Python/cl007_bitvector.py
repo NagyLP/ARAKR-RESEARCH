@@ -291,7 +291,7 @@ def solve_fixed_target_alternate_preimage(
             alternate_preimage=None,
             reason_unknown=query.solver.reason_unknown(),
             formula_smt2=executed_formula,
-            formula_sha256=executed_formula_sha256,
+        formula_sha256=executed_formula_sha256,
             solver_version=query.solver_version,
         )
 
