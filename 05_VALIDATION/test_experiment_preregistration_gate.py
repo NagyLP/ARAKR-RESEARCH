@@ -158,5 +158,13 @@ class NegativeResultsRegisterGateTests(unittest.TestCase):
         self.assertTrue(any("requires INCONCLUSIVE disposition" in error
                             for error in validate_negative_results_register(csv_text)))
 
+    def test_technical_failure_may_leave_nr_type_blank(self):
+        row = VALID_NEGATIVE_ROW.replace("NR-01", "").replace(
+            "SCIENTIFIC_RESULT", "TECHNICAL_FAILURE"
+        )
+        csv_text = NEGATIVE_HEADER + "\n" + row + "\n"
+        self.assertEqual(validate_negative_results_register(csv_text), [])
+
+
 if __name__ == "__main__":
     unittest.main()
