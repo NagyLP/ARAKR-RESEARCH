@@ -10,8 +10,8 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master source baseline at PR #115 creation: `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; post-merge Python #49060351343 and CPU #49060351320 SUCCESS).
-- Last source-bearing revision: `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; adds the global fixed-schedule 64-round solver, runner, tests and preregistration). Latest master runtime verification: Python #49060351343 and CPU #49060351320 both SUCCESS.
+- Master HEAD after PR #115: `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a` (documentation-only merge; PR #115 five checks PASS).
+- Last source-bearing and runtime-verified revision: `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; global fixed-schedule 64-round solver, runner, tests and preregistration). Master Python #49060351343 and CPU #49060351320 both SUCCESS; PR #115 changes documentation only.
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -74,7 +74,10 @@
 | #107 | Clarify Bitcoin ECDLP two-sided search/MITM limits; synchronize CL-007 master evidence | `05a03e30e725105a004455b7eda314a08effef91` | MERGED; documentation only |
 | #109 | Normalize CL-007 T3 collision-difference sign convention (`Delta = H2 - H1`) | `841a6e8cda7b53cd9124cbfa03a4710252d2c49a` | MERGED; PR/master CI PASS |
 | #110 | Synchronize project state, README and CL-007 final master evidence | `86de7e20cd5323a086f5aa6daa9d2471b33f4968` | MERGED; 5/5 PR CI + post-merge master Python/CPU CI PASS; documentation only |
+| #111 | Separate PR #110 master HEAD from last source-bearing revision | `195770f54d53203fc32765becdd97d612eb0b0c6` | MERGED; PR/MASTER CI PASS; documentation only |
+| #112 | Preregister and execute r=3 T3-constrained differential query; internal T1–T5 re-derivation | `9f0418146d72d7f92c582b21d6cd8f5152e607fc` | MERGED; r=3 UNKNOWN/timeout in PR and master runs |
 | #114 | Complete fixed-schedule 64-round global two-state query: solver module, runner, tests, preregistration and CI artifact | `fba7bb38c50394d6760ba5377a8fc0558107deca` | MERGED; PR checks PASS; post-merge Python/CPU CI PASS; 64-round result UNKNOWN/timeout, archived |
+| #115 | Record PR #114 CL-007 64-round query outcome, execution report and archive integrity | `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a` | MERGED; 5/5 PR CI PASS; documentation only |
 
 ## Current research status
 
@@ -90,8 +93,10 @@
 | ISR01 single SHA-256 round inversion | DERIVATION SPECIFIED; 9 local tests PASS; independent proof review pending |
 | ISR01 fixed 64-round working-state schedule | COMPOSITION OF BIJECTIONS; bidirectional tests PASS; independent proof review pending |
 | SHA-256 compression bijectivity in initial chaining state | OPEN / NOT PROVEN (CL-007); feed-forward operand depends on the initial state |
-| CL-007 exact 32-bit BitVec forward model | IMPLEMENTED; post-PR #109 master CI PASS (159/159 unittest tests); BitVec audit PASS; r=1/r=2/r=3 elimination stress PASS at 10,000 samples per depth; independent review pending |
-| CL-007 differential / bidirectional engine | IMPLEMENTED; r=1/r=2 free-start, fixed padded-abc schedule witnesses passed independent Python-round and Z3 BitVec forward checks; two distinct r=2 witness pairs archived; direct and midpoint fixed-target controls UNKNOWN at 10 s; r=3 T3 differential query executed but UNKNOWN/timeout at 60 s; complete fixed-schedule 64-round two-state query executed but UNKNOWN/timeout at 60 s; independent mathematical review pending |
+| CL-007 exact 32-bit BitVec forward model | IMPLEMENTED; PR #114 master CI PASS (164/164 unittest tests); BitVec audit PASS; r=1/r=2/r=3 elimination stress PASS at 10,000 samples per depth; targeted pytest groups PASS (47/14/12/6); independent review pending |
+| CL-007 differential / bidirectional engine | IMPLEMENTED; r=1/r=2 free-start fixed padded-abc schedule witnesses pass independent Python-round and Z3 BitVec forward checks; two distinct r=2 pairs archived; direct and midpoint fixed-target controls UNKNOWN at 10 s. r=3 T3-constrained search executed repeatedly (PR #112 and PR #114 PR/master), all UNKNOWN/timeout at 60 s; no r=3 witness or UNSAT result. Independent mathematical review pending |
+| CL-007 global 64-round two-state query | IMPLEMENTED / EXECUTED; complete unrestricted two-state QF_BV query (512 symbolic bits; no T3 restriction) for one fixed full padded-abc schedule. PR and master runs UNKNOWN/timeout at 60 s with `complete_domain_query=true`; formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`; injectivity remains OPEN / NOT PROVEN |
+| CL-007 T1–T5 re-derivation | INTERNAL REVIEW / DERIVATION by Elsőtiszt; no algebraic counterexample found; not a third-party review; independent external mathematical review remains pending |
 | Bitcoin ECDLP two-sided-search boundary | DOCUMENTED / ANALYSIS ONLY; generic 256-bit prime-order ECDLP remains ~2^128 group operations; BSGS has ~2^128 storage, Pollard rho low memory; no private-key recovery implementation or result |
 | Finite-state preimage-fiber + Z3 toy solver adapter | IMPLEMENTED; PR/master CI PASS, 138/138 tests; exact complete fibers for four observations match exhaustive reference; independent review pending |
 | ISR01-1.0 trace bundle | IMPLEMENTED; 4 local tests PASS; Actions run #47929012416 generated and uploaded 192-record ISR01 artifact; PR #66 explicitly runs pytest-style scalar tests |
@@ -732,3 +737,19 @@ stabilization (R2) remain open. No phase lock changed.
 - Commits `72fbace183f43265d3c62579fae4e30fe90aea22` and `59cb7411ea1fa54a59100ce26ef29098a24a48da` removed the orphaned test and demo files to restore a coherent baseline. This was an implementation/dependency cleanup, **not** a mathematical disproof, solver result, or rejection of the research question.
 - The complete feature was subsequently added through PR #114, with the missing solver module, corrected test fixture, demo runner, preregistration, CI execution and archived result. The demo file is present on current master again.
 - Communication correction: the cleanup commit message did not explain the missing dependency; the technical reason is now recorded here. No scientific claim follows from the deletion itself.
+
+
+## 2026-12-13 — PR #112: r=3 T3-constrained search executed
+
+- **PR #112:** [Research: execute preregistered r=3 T3 collision query](https://github.com/NagyLP/ARAKR-RESEARCH/pull/112), merge commit `9f0418146d72d7f92c582b21d6cd8f5152e607fc`.
+- **PR #112 head run:** Python #49058242006 returned UNKNOWN/timeout at 60,008.455 ms; master rerun #49058607156 returned UNKNOWN/timeout at 60,011.828 ms. Neither produced a collision witness or UNSAT result.
+- **PR #114 rerun:** PR-head Python #49059829595 returned UNKNOWN/timeout at 60,175.362 ms, formula SHA `3313f92113876b19c1fbf2cf7eb758a06fe27be3b823c07897bd7036541c4108`; post-merge master Python #49060351343 returned UNKNOWN/timeout at 60,013.627 ms, formula SHA `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80`.
+- **Interpretation:** T3 remains a necessary restriction, not a sufficient collision construction. These bounded queries are INCONCLUSIVE. No r=3 collision and no UNSAT exclusion has been established.
+- **Internal theorem review:** `CL007_XO_MATHEMATICAL_REREDERIVATION_R1.md` records Elsőtiszt's internal T1–T5 re-derivation. No algebraic counterexample was found, but this is not third-party certification; independent review remains pending.
+
+## 2026-12-13 — PR #115 MERGED; current documentation snapshot
+
+- **PR #115:** [Docs: record PR114 CL007 64-round query outcome](https://github.com/NagyLP/ARAKR-RESEARCH/pull/115), squash merge commit `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a`; five PR checks SUCCESS.
+- **Current master HEAD:** `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a` (documentation-only). Last source-bearing commit remains PR #114 `fba7bb38c50394d6760ba5377a8fc0558107deca`.
+- **Scope:** updates PROJECT_STATE, README, COMMAND_LOG, validation index and 64-round execution report; no source or solver formula change.
+- **Master post-PR #115 push validation:** Python #49061454241 was still running when this record was prepared; CPU master #49061453961 SUCCESS. Do not mark the Python push run successful until its final status is observed.
