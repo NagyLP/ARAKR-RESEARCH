@@ -19,6 +19,9 @@ This directory contains designs and hypotheses that have not yet been accepted a
 - CPU execution-time jitter: instrumentation and descriptive analysis implemented; no ARAKR entropy assessment.
 - Direct oscillator / PLL phase-noise research: separate physical-source hypothesis; no calibrated phase-noise measurement.
 
+### General reconstruction / identifiability proposals
+- General Reconstruction and Identifiability Analyzer (ARAKR-PROP-IDENT-001): PROPOSED, NOT IMPLEMENTED. Defines the complete preimage fiber, property-wise uniqueness, SAT ambiguity witnesses, and exact CL-007 residual-map application. It explicitly distinguishes candidate reconstruction from full identifiability and preserves UNKNOWN when a solver cannot decide.
+
 ### AI integrity and architecture proposals
 - AI model-weight integrity fingerprint: DESIGN ONLY; canonicalization requirements documented, but no frozen schema, parser or real checkpoint fingerprint.
 - Integrated AI–GI–CRYPTO architecture: PROPOSED; layer responsibilities documented, but no versioned interfaces or end-to-end implementation.
