@@ -44,7 +44,7 @@ reason_unknown=timeout
 
 **Classification: INCONCLUSIVE.** The solver did not return SAT or UNSAT within the configured limit. No collision witness was produced. No injectivity proof was produced. CL-007 remains **OPEN_NOT_PROVEN**.
 
-The elapsed duration reported by the runner (65,063.122 ms) includes solver/API overhead around the configured 60,000 ms timeout; it is not evidence that the solver completed the search.
+The runner measures elapsed time around the entire `solve_global_two_state_injectivity_query()` call. That interval includes SMT-LIB serialization, formula-digest computation and the solver check; the 60,000 ms limit is the timeout configured on Z3. Therefore, 65,063.122 ms is the wrapper-call duration, not a pure measurement of solver search time.
 
 ## 4. Archived evidence and integrity
 
