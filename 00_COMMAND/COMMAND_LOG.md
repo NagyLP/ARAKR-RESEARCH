@@ -916,3 +916,18 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **CPU master Actions:** [#49056726160](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49056726160) SUCCESS, Linux/GCC and Windows/MSVC.
 - **Bounded CL-007 controls:** r=1/r=2 canonical witnesses reproduced and independently passed Python-round and Z3 BitVec forward checks. Direct fixed-target and bidirectional midpoint controls remained UNKNOWN at 10-second limits; UNKNOWN is not UNSAT.
 - **Scope:** PR #110 changes were documentation-only; these post-merge workflows verify the resulting master snapshot. Last source-bearing revision remains PR #109 `841a6e8cda7b53cd9124cbfa03a4710252d2c49a`.
+
+
+## 2026-12-13 — PR #114: CL-007 full-domain fixed-schedule 64-round query
+
+- PR #114 merged at `fba7bb38c50394d6760ba5377a8fc0558107deca`; the source unit includes the unrestricted two-state solver, paired runner, five regression tests, preregistration and an Actions archive step.
+- Master Python run #49060351343: 164 unittest tests PASS; the 64-round query returned `UNKNOWN` / timeout (Z3 5.5.0, configured 60,000 ms, elapsed 65,063.122 ms, `complete_domain_query=true`). This produced neither SAT collision witness nor UNSAT injectivity proof.
+- Query archive #16653129787: GitHub ZIP digest `26d8774024587b30e0cd79243b96afa919b5c0c0bcc30382a88158a9a1920a16`; recomputed digest matched. Archived 719,331-byte SMT-LIB formula digest `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa` matched the JSON and manifest.
+- Related r=3 T3 differential query returned UNKNOWN/timeout after 60,013.627 ms; no collision witness. CPU run #49060351320 passed Linux/GCC and Windows/MSVC smoke jobs.
+- Interpretation boundary: UNKNOWN is inconclusive; CI PASS covers test/runner/archive execution only. CL-007 remains OPEN_NOT_PROVEN; independent review remains pending; SHA-03 and ARAKR training stay LOCKED.
+
+## 2026-12-13 — Explanation of the temporary CL-007 64r demo removal
+
+- At commit `5a9a436bce90296d31306d3716ae8685cdb03d95`, `cl007_64r_injectivity_demo.py` and its accompanying test existed but both imported `cl007_global_injectivity.py`, which was absent from that master tree. The pair was consequently an incomplete, non-runnable implementation unit at that revision.
+- Commits `72fbace183f43265d3c62579fae4e30fe90aea22` and `59cb7411ea1fa54a59100ce26ef29098a24a48da` removed the orphaned test and demo as a dependency cleanup to restore a coherent baseline. The commit subjects did not explain this dependency reason; no mathematical rejection or experimental conclusion was intended or established by those deletions.
+- PR #114 later restored the complete feature, including the missing solver module and corrected regression tests. Current master contains the runner again. See `05_VALIDATION/CL007_64R_GLOBAL_QUERY_EXECUTION_REPORT_R1.md`.
