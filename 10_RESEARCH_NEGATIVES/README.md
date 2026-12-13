@@ -2,7 +2,7 @@
 
 **Archive ID:** ARAKR-RESEARCH-NEGATIVES-R1  
 **Created:** 2026-12-13 (Europe/Budapest)  
-**Status:** REGISTER OPEN — no executed negative-result record has been registered yet.  
+**Status:** REGISTER OPEN — six INCONCLUSIVE solver-query records registered from master run #49064724649; no accepted scientific negative-result record.  
 **Governance:** MANDATORY under Kapitány instruction (2026-12-13). This is the single canonical archive; do not create a parallel register.  
 **Rule:** [00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md](https://github.com/NagyLP/ARAKR-RESEARCH/blob/master/00_COMMAND/RESEARCH_NEGATIVE_RESULTS_RULE.md).
 
@@ -77,6 +77,10 @@ No record may claim a universal theorem from a finite parameter sweep or a gener
 - Illustrative sample: examples/EXAMPLE_GI-NR-001_NOT_EXECUTED.md. This file is explicitly not an executed GI experiment and is not included in the register.
 
 The illustrative sample must never be cited as evidence that GI R1 was tested or failed.
+
+## 7. Current inconclusive records — master run #49064724649
+
+The register contains six INCONCLUSIVE solver-query records: direct fixed-target r=1, bidirectional fixed-target r=1 midpoint m0, direct fixed-target r=2, bidirectional fixed-target r=2 midpoint m1, the preregistered r=3 T3-constrained query, and the preregistered full 64-round fixed-padded-abc two-state query. These records are execution-history entries, not accepted scientific negative results. The r=1/r=2 fixed-target controls did not have separate preregistration records; they are marked as exploratory controls and constitute a process gap. The r=3 and 64-round queries have separate preregistrations. All six returned UNKNOWN/timeout; none returned UNSAT.
 
 ## 6. Status discipline
 
