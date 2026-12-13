@@ -24,16 +24,11 @@ import z3
 from cl007_multirc_probe import (
     K,
     MASK,
-    abc_schedule,
     compress_r,
-    COUNTEREXAMPLE_R1,
-    COUNTEREXAMPLE_R2,
 )
 
 
 WORD_BITS = 32
-WORD_SORT = z3.BitVecSort(WORD_BITS)
-
 
 class BitVectorModelContractError(RuntimeError):
     """Raised when the symbolic model disagrees with the Python reference."""
