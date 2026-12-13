@@ -3,7 +3,7 @@
 **Proposal ID:** ARAKR-PROP-IDENT-001  
 **Revision:** R1  
 **Date:** 2026-12-13 (Europe/Budapest)  
-**Status:** EXPERIMENTAL PROTOTYPE — EXHAUSTIVE REFERENCE + Z3 FINITE-INTEGER TOY ADAPTER IMPLEMENTED; PR AND MASTER CI PASS; INDEPENDENT REVIEW PENDING; CL-007 EXACT 32-BIT BIT-VECTOR FORWARD MODEL IMPLEMENTED; PR/MASTER CI PENDING  
+**Status:** EXPERIMENTAL PROTOTYPE — EXHAUSTIVE REFERENCE + Z3 FINITE-INTEGER TOY ADAPTER IMPLEMENTED; PR AND MASTER CI PASS; INDEPENDENT REVIEW PENDING; CL-007 EXACT 32-BIT BIT-VECTOR FORWARD MODEL IMPLEMENTED; PR/MASTER CI PASS; INDEPENDENT REVIEW PENDING  
 **Research basis:** CL-007 elimination/residual-map results and the general question of partial state recovery under information loss.  
 **Governance:** This document does not open a research phase, create an agent, authorize training, or accept a final architecture. Kapitány retains those decisions.
 
@@ -335,7 +335,7 @@ The full run evidence, complete preimage sets, solver statuses, formula SHA-256 
 This validates the Z3 adapter against the exhaustive reference only for the declared finite integer toy models. Independent review remains pending. It is not evidence about the SHA-256 compression function, CL-007 r=3, or 64-round injectivity.
 
 
-## 14. CL-007 32-bit bit-vector forward model — IMPLEMENTED, CI PENDING
+## 14. CL-007 32-bit bit-vector forward model — PR AND MASTER CI PASS; INDEPENDENT REVIEW PENDING
 
 Implementation paths:
 
@@ -344,16 +344,28 @@ Implementation paths:
 - 05_VALIDATION/test_cl007_bitvector.py
 - 05_VALIDATION/CL007_BITVECTOR_MODEL_R1.md
 
-The new module encodes the fixed-W/K free-start SHA-256 compression function using exact 32-bit Z3 bit-vectors. Forward evaluation is compared against the existing Python implementation at r=1,2,3 and 64. The archived r=1/r=2 collision pairs are passed through both forward implementations and used as pinned alternate-preimage query witnesses.
+The module encodes the fixed-W/K free-start SHA-256 compression function using exact 32-bit Z3 bit-vectors. Forward evaluation was compared against the Python reference with seed 20261213:
+- r=1: 6 states, PASS;
+- r=2: 6 states, PASS;
+- r=3: 6 states, PASS;
+- r=64: 2 states, PASS.
 
-This is not yet a collision search. The r=1/r=2 SAT tests constrain the candidate to an already known alternate state; they verify that the formula accepts the stored pair. The demo does not perform an unconstrained search. No r=3 query or 64-round injectivity query is executed.
+PR #102 Python Actions #49050227988 and post-merge master #49050310446 both passed 147/147 tests. The demo also passed on both. PR CPU #49050228145 and master CPU #49050310448 passed Linux/GCC and Windows/MSVC.
 
-Current status: code and tests implemented on branch research/cl007-bitvector-r1; PR/CI validation pending. Local Z3 execution is not claimed. The repository workflow installs the pinned z3-solver==5.5.0.0 package and includes a dedicated demo step.
+The archived r=1/r=2 alternate states were explicitly pinned in the fixed-target query tests. Both queries returned ALTERNATE_PREIMAGE_FOUND and the states passed symbolic and Python recompression. This is formula acceptance of existing witnesses, not a new unconstrained collision discovery.
 
-After PR and master CI:
-1. independently review the bit-vector forward model and Python equivalence;
-2. run unconstrained r=1/r=2 fixed-target alternate-preimage queries and check the returned witnesses;
-3. only then attempt the r=3 fixed-target two-state query;
-4. keep the full 64-round injectivity question separate.
+The demo explicitly reports:
+- R3_COLLISION_SEARCH: NOT RUN.
+- 64_ROUND_INJECTIVITY_QUERY: NOT RUN.
 
-No result about r=3 or 64-round injectivity follows from the present forward-model implementation.
+Current boundary: this is fixed-W/K free-start compression, not a SHA-256 digest/message collision. It does not expand the message schedule. PR/master CI validates tested forward states, not a universal proof over all 2^256 chaining states. Independent review remains pending.
+
+Full execution records, formula hashes, full source URLs and reproduction commands are in 05_VALIDATION/CL007_BITVECTOR_MODEL_R1.md.
+
+Next gates:
+1. independent review of the Python/BitVec model and query semantics;
+2. unconstrained r=1/r=2 fixed-target alternate-preimage queries, preserving SAT/UNSAT/UNKNOWN;
+3. only then the r=3 fixed-target two-state query;
+4. the 64-round global injectivity query remains a separate proof/search line.
+
+No r=3 collision or 64-round injectivity result is established.
