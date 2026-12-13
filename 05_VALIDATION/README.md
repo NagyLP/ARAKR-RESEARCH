@@ -178,7 +178,7 @@ The full preimage sets matched the exhaustive oracle for observations (0), (1), 
 - Scope boundary: W is concrete and fixed; no message-schedule expansion. This is free-start compression, not a SHA-256 digest/message collision. No unconstrained CL-007 alternate-preimage query has been executed. No r=3 collision or 64-round injectivity result is established. Independent review remains pending.
 
 
-## CL-007 differential and bidirectional validation — r=1/r=2 executed witnesses; PR #104 validation
+## CL-007 differential and bidirectional validation — r=1/r=2 executed witnesses; PR #104 merged; master verified
 
 - Implementations: `04_IMPLEMENTATIONS/Python/cl007_differential.py` and `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`.
 - Tests: `test_cl007_differential_bidirectional.py`, automatically selected by existing unittest discovery.
@@ -186,4 +186,5 @@ The full preimage sets matched the exhaustive oracle for observations (0), (1), 
 - Executed result vectors, formula SHA-256 values, timings and direct/bidirectional UNKNOWN controls: `CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`. Exact query formulae and JSON results are now preserved in a 90-day GitHub Actions artifact.
 - Checks cover modular versus XOR differences, the exact additive differential identity, T3 parameter recovery, symbolic fixed-schedule forward/inverse round trips and midpoint formula acceptance.
 - The unpinned r=1/r=2 T3 differential search produced collision witnesses for fixed padded-abc W/K; both passed an independent Python round implementation and the Z3 BitVec forward model. See canonical run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237), which passed 159 tests and uploaded the exact formula archive [#16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326).
+- Post-merge master run [#49054641895](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895) repeated the search and found a second distinct r=2 witness (4,805.499 ms); both r=2 pairs passed independent Python-round and BitVec forward checks. Master CPU [#49054641750](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641750) passed Linux/GCC and Windows/MSVC. The six-formula master archive [#16650694181](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895/artifacts/16650694181) passed local formula-hash and ZIP-digest verification.
 - The canonical push Python run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237) passed 159 tests, including the Boolean derivative and new witness regression. Direct fixed-target and bidirectional midpoint queries returned UNKNOWN/timeouts, not UNSAT. No r=3 or 64-round search is claimed; independent mathematical review remains pending.
