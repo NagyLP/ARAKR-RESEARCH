@@ -852,3 +852,14 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **Master formula artifact:** [#16650694181](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054641895/artifacts/16650694181), 13 entries. All six SMT-LIB formula hashes match JSON metadata. Downloaded ZIP SHA-256 `787024ab4104b6c543544d760c79559fa388d0acaae7d024bb338f29a2d32aae`, matching the digest from GitHub Actions.
 - **Open research gates:** independent T1-T5/differential-model review; r=3 not run; 64-round injectivity remains OPEN_NOT_PROVEN.
 - **Governance:** SHA-03 and ARAKR training remain LOCKED; no agents activated; final architecture remains with Kapitány; `10_RESEARCH_NEGATIVES/` unchanged.
+
+
+## 2026-12-13 — PR #105 MERGED
+
+- **PR:** [#105 — Docs: record PR #104 merge state](https://github.com/NagyLP/ARAKR-RESEARCH/pull/105).
+- **State:** CLOSED / MERGED.
+- **Merge commit:** `2602d362fe20e23ce280e2bbccd69a78c7f04ae6`.
+- **Base:** PR #104 merge commit `6a860adf36af35b27a53adeea77b1b0a10296577`.
+- **Changes:** documentation-only synchronization; root README, PROJECT_STATE and COMMAND_LOG now identify PR #104 as merged and record master validation.
+- **PR checks:** Python suite, CPU Linux/GCC, Windows/MSVC, SHA-02, CBlockHeader and TupleHash all passed.
+- **No implementation or cryptographic formula changed.** SHA-03 and ARAKR training remain LOCKED; no agents activated; canonical negative-results archive unchanged.
