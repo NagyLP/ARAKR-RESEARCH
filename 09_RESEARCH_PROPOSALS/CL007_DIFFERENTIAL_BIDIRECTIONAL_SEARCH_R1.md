@@ -65,7 +65,19 @@ For word vectors x,y in R^8:
 
 This is the difference convention used by the T3 additive subgroup and by the feed-forward equations.
 
-### 3.2 XOR/Boolean difference
+### 3.2 One-bit Boolean derivative
+
+For a single input bit indexed by word j and bit k, define the exact Boolean derivative of a vector-valued map F:
+
+    D_(j,k) F(H) = F(H) XOR F(H XOR e_(j,k)).
+
+Here e_(j,k) is zero in every word except word j, where it has bit k set. The implementation measures this both for the working-state permutation P_r and for the feed-forward compression map C_r.
+
+This is the discrete/Boolean analogue worth using when the perturbation is a bit flip. It is not a real partial derivative and it is not the additive T3 difference parameterization. The Boolean derivative is a local finite-difference diagnostic; by itself it does not solve a preimage or collision problem.
+
+Implementation: `04_IMPLEMENTATIONS/Python/cl007_differential.py::boolean_derivative`. The test compares it with direct forward evaluation for selected words/bits and r=1,3.
+
+### 3.3 XOR/Boolean difference
 
 For word vectors x,y:
 
