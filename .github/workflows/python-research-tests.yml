@@ -50,6 +50,8 @@ jobs:
         run: >-
           python 04_IMPLEMENTATIONS/Python/cl007_differential_demo.py
           --timeout-ms 10000
+          --include-r3
+          --r3-timeout-ms 60000
           --output-dir build/cl007-differential-results
           --source-revision "$GITHUB_SHA"
 

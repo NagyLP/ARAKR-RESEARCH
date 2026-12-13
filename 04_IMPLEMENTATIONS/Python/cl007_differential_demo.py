@@ -102,6 +102,8 @@ def main() -> int:
         description="Bounded CL-007 differential and bidirectional control searches"
     )
     parser.add_argument("--timeout-ms", type=int, default=10000)
+    parser.add_argument("--include-r3", action="store_true", help="run the T3-constrained r=3 collision query")
+    parser.add_argument("--r3-timeout-ms", type=int, default=60000, help="solver timeout for optional r=3 T3 query")
     parser.add_argument(
         "--output-dir",
         default="build/cl007-differential-results",
@@ -114,24 +116,31 @@ def main() -> int:
     args = parser.parse_args()
     if args.timeout_ms <= 0:
         parser.error("--timeout-ms must be positive")
+    if args.r3_timeout_ms <= 0:
+        parser.error("--r3-timeout-ms must be positive")
 
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     schedule = abc_schedule()
-    examples = ((1, COUNTEREXAMPLE_R1), (2, COUNTEREXAMPLE_R2))
+    examples = [(1, COUNTEREXAMPLE_R1), (2, COUNTEREXAMPLE_R2)]
+    if args.include_r3:
+        examples.append((3, None))
     print("CL007 DIFFERENTIAL / BIDIRECTIONAL CONTROL EXPERIMENT")
     print("scope=free-start fixed-W/K compression, abc schedule")
-    print("timeout_ms_per_query=%d" % args.timeout_ms)
+    print("timeout_ms_default=%d" % args.timeout_ms)
+    print("r3_timeout_ms=%s" % (args.r3_timeout_ms if args.include_r3 else "NOT_USED"))
     print("source_revision=%s" % args.source_revision)
-    print("no r=3 or 64-round search is run")
+    print("R3_COLLISION_SEARCH=%s" % ("ENABLED" if args.include_r3 else "NOT_RUN"))
+    print("64_ROUND_INJECTIVITY_QUERY=NOT_RUN")
 
     records = []
     for rounds, example in examples:
         print("\nROUND_DEPTH=%d" % rounds)
 
+        query_timeout_ms = args.r3_timeout_ms if rounds == 3 else args.timeout_ms
         differential_query = build_t3_differential_collision_query(
-            schedule, rounds, timeout_ms=args.timeout_ms
+            schedule, rounds, timeout_ms=query_timeout_ms
         )
         differential_name = "T3_DIFFERENTIAL_UNCONSTRAINED_R%d" % rounds
         differential_result, elapsed = _timed(
@@ -140,7 +149,7 @@ def main() -> int:
         )
         records.append(_archive_result(
             output_dir, differential_name, differential_result, elapsed,
-            args.timeout_ms,
+            query_timeout_ms,
         ))
 
         if differential_result.status == "DIFFERENTIAL_COLLISION_FOUND":
@@ -170,6 +179,11 @@ def main() -> int:
             ):
                 raise RuntimeError("new differential witness failed independent forward checks")
             print("%s: independent_round_impl=PASS bitvector_model=PASS" % differential_name)
+
+        # The r=3 stage is deliberately limited to the global T3-constrained
+        # collision query. Fixed-target/midpoint controls remain separate r=1/r=2 tests.
+        if example is None:
+            continue
 
         direct_query = build_fixed_target_alternate_preimage_query(
             example["H1"], schedule, rounds, timeout_ms=args.timeout_ms
@@ -217,7 +231,9 @@ def main() -> int:
         "source_revision": args.source_revision,
         "scope": "free-start fixed-W/K reduced-round SHA-256 compression",
         "message_schedule_label": "single-block padded abc message",
-        "timeout_ms_per_query": args.timeout_ms,
+        "timeout_ms_default_for_r1_r2_controls": args.timeout_ms,
+        "r3_timeout_ms": args.r3_timeout_ms if args.include_r3 else None,
+        "rounds_searched": [rounds for rounds, _ in examples],
         "python_version": sys.version,
         "platform": platform.platform(),
         "solver_version": records[0]["solver_version"] if records else None,
@@ -226,7 +242,8 @@ def main() -> int:
         "results": records,
         "interpretation": (
             "SAT witnesses are reduced-round free-start compression collisions. "
-            "UNKNOWN is not UNSAT. No r=3 or 64-round search is run."
+            "UNKNOWN is not UNSAT. The r=3 search is included only when explicitly enabled. "
+            "The 64-round injectivity query is not run by this script."
         ),
     }
     (output_dir / "manifest.json").write_text(
@@ -235,6 +252,8 @@ def main() -> int:
     )
     print("ARCHIVE_DIR=%s" % output_dir)
     print("ARCHIVED_FORMULAE=%d" % len(records))
+    print("R3_COLLISION_SEARCH=%s" % ("EXECUTED" if args.include_r3 else "NOT_RUN"))
+    print("64_ROUND_INJECTIVITY_QUERY=NOT_RUN")
     print("EXPERIMENT_COMPLETED: all outcomes retained; UNKNOWN is not UNSAT")
     return 0
 
