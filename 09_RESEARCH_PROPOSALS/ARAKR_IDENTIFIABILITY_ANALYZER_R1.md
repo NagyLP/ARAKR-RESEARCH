@@ -3,7 +3,7 @@
 **Proposal ID:** ARAKR-PROP-IDENT-001  
 **Revision:** R1  
 **Date:** 2026-12-13 (Europe/Budapest)  
-**Status:** EXPERIMENTAL PROTOTYPE — EXHAUSTIVE REFERENCE AND Z3 FINITE-INTEGER TOY ADAPTER IMPLEMENTED; CI VALIDATION PENDING; CL-007 BIT-VECTOR BACKEND NOT IMPLEMENTED  
+**Status:** EXPERIMENTAL PROTOTYPE — EXHAUSTIVE REFERENCE + Z3 FINITE-INTEGER TOY ADAPTER IMPLEMENTED; PR AND MASTER CI PASS; INDEPENDENT REVIEW PENDING; CL-007 BIT-VECTOR BACKEND NOT IMPLEMENTED  
 **Research basis:** CL-007 elimination/residual-map results and the general question of partial state recovery under information loss.  
 **Governance:** This document does not open a research phase, create an agent, authorize training, or accept a final architecture. Kapitány retains those decisions.
 
@@ -310,6 +310,24 @@ It additionally implements:
 - Python recomputation of every returned witness;
 - SMT-LIB query text and SHA-256 formula digest in result metadata.
 
-**Theory boundary:** this adapter uses Z3 integer arithmetic for the Z3 toy model over Z3 x Z3. It is not a bit-vector model of SHA-256 and is not evidence for CL-007. The next solver gate is a clean PR/master CI execution and independent review of the Python/symbolic correspondence. Only after that gate should CL-007 r=1/r=2 witness queries and the r=3 32-bit bit-vector formula be implemented.
+**Theory boundary:** this adapter uses Z3 integer arithmetic for the Z3 toy model over Z3 x Z3. It is not a bit-vector model of SHA-256 and is not evidence for CL-007. Corrected PR and master CI each passed 138/138 unittest tests and all four full fibers matched the exhaustive reference. Independent review of the Python/symbolic correspondence is still pending. The next technical stage is the exact CL-007 32-bit bit-vector model, with the r=1/r=2 collision witnesses used as initial formula-equivalence tests before attempting r=3.
 
-**Preserved execution issue:** PR #99 Python Actions run #49048724111 failed before executing any solver query because the CI environment did not install the new Z3 dependency (ModuleNotFoundError: No module named z3). This is classified as TECHNICAL_FAILURE, not a scientific negative result. The source and test are retained; the workflow correction pins z3-solver==5.5.0.0. Revalidation is pending.
+**Preserved execution issue:** PR #99 Python Actions run #49048724111 failed before executing any solver query because the CI environment did not install the new Z3 dependency (ModuleNotFoundError: No module named z3). This is classified as TECHNICAL_FAILURE, not a scientific negative result. The source and test are retained. The corrected workflow pins z3-solver==5.5.0.0; PR #100 run #49049104264 and post-merge master run #49049108921 subsequently passed.
+
+
+## 13. Corrected CI execution — exact toy-model equivalence PASS
+
+PR #100 was merged at 0b4f6bdc129f71ac23aa05570b72eed33ba77130. The corrected dependency and demonstration step were executed on both the PR head and resulting master:
+
+- PR Python Actions #49049104264: 138 tests, 0.735 s, OK.
+- Post-merge master Python Actions #49049108921: 138 tests, 0.829 s, OK.
+- All 12 tests in 05_VALIDATION/test_finite_fiber_z3.py passed in both runs.
+- The demo compared the complete Z3 fibers with the exhaustive reference for four observations. All four comparisons returned MATCH; three targets had three preimages each; target 9 had no preimage.
+- For target 1, the solver classified a and b as AMBIGUOUS and (a+b) mod 3 as UNIQUE.
+- Global injectivity of the toy map was classified NONINJECTIVE, with the forward-verified witness ((1,1),(2,0)).
+
+PR CPU #49049104245, post-merge master CPU #49049108847, PR SHA-02 #49049104205, PR CBlockHeader #49049104222 and PR TupleHash #49049104253 all passed.
+
+The full run evidence, complete preimage sets, solver statuses, formula SHA-256 values and reproducible commands are recorded in 05_VALIDATION/FINITE_FIBER_Z3_ADAPTER_R1.md.
+
+This validates the Z3 adapter against the exhaustive reference only for the declared finite integer toy models. Independent review remains pending. It is not evidence about the SHA-256 compression function, CL-007 r=3, or 64-round injectivity.
