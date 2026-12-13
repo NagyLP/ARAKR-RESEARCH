@@ -176,3 +176,12 @@ The full preimage sets matched the exhaustive oracle for observations (0), (1), 
 - Demo reports R3_COLLISION_SEARCH: NOT RUN and 64_ROUND_INJECTIVITY_QUERY: NOT RUN.
 - Full execution logs and source URLs: 05_VALIDATION/CL007_BITVECTOR_MODEL_R1.md.
 - Scope boundary: W is concrete and fixed; no message-schedule expansion. This is free-start compression, not a SHA-256 digest/message collision. No unconstrained CL-007 alternate-preimage query has been executed. No r=3 collision or 64-round injectivity result is established. Independent review remains pending.
+
+
+## CL-007 differential and bidirectional validation — branch implementation / CI pending
+
+- Implementations: `04_IMPLEMENTATIONS/Python/cl007_differential.py` and `04_IMPLEMENTATIONS/Python/cl007_bidirectional.py`.
+- Tests: `test_cl007_differential_bidirectional.py`, automatically selected by existing unittest discovery.
+- Protocol and limits: `CL007_DIFFERENTIAL_BIDIRECTIONAL_R1.md`.
+- Exact checks cover modular versus XOR differences, the additive differential identity, T3 parameter recovery, pinned archived r=1/r=2 formula acceptance, symbolic fixed-schedule forward/inverse round trips, and fixed-target midpoint formula acceptance.
+- Status remains CI_PENDING until branch and PR Actions logs are read. The pinned-witness tests are not unconstrained searches; no r=3 or 64-round result is claimed.
