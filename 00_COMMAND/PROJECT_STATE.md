@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Master base for PR #106: `2602d362fe20e23ce280e2bbccd69a78c7f04ae6` (PR #105 merge commit, verified 2026-12-13 Europe/Budapest).
+- Master HEAD after PR #106: `fbc742ae1221d38ef6884c1e68219ab39ac4ab68` (PR #106 merge commit; post-merge master Python and CPU workflows both SUCCESS).
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -66,6 +66,10 @@
 | #100 | Pin Z3 dependency, execute solver demo in CI, synchronize rule and adapter documentation | `0b4f6bdc129f71ac23aa05570b72eed33ba77130` | MERGED; PR AND MASTER CI PASS |
 | #101 | Synchronize mandatory negative-results rule and Z3 solver-equivalence evidence | `624daaa934e04fd6dcfddabd9deb1fcdf84f9060` | MERGED (SQUASH) |
 | #102 | Exact CL-007 32-bit BitVec forward model, tests and CI demo | `863bbe47a2b6651a4136a01d15f48dde5461f1b7` | MERGED; PR/MASTER CI PASS |
+| #103 | Record CL-007 BitVec PR and master validation evidence | `e311899e13a2d9c2cc8234a02bf42f0eea0146fb` | MERGED |
+| #104 | CL-007 Boolean differential and bidirectional search engines | `6a860adf36af35b27a53adeea77a78c7f04ae6` | MERGED; reduced-round r=1/r=2 witnesses |
+| #105 | Post-PR #104 merge-state documentation synchronization | `2602d362fe20e23ce280e2bbccd69a78c7f04ae6` | MERGED |
+| #106 | Archive post-merge CL-007 master second r=2 witness; artifact verification and state synchronization | `fbc742ae1221d38ef6884c1e68219ab39ac4ab68` | MERGED; PR/master CI PASS |
 
 ## Current research status
 
@@ -81,7 +85,8 @@
 | ISR01 single SHA-256 round inversion | DERIVATION SPECIFIED; 9 local tests PASS; independent proof review pending |
 | ISR01 fixed 64-round working-state schedule | COMPOSITION OF BIJECTIONS; bidirectional tests PASS; independent proof review pending |
 | SHA-256 compression bijectivity in initial chaining state | OPEN / NOT PROVEN (CL-007); feed-forward operand depends on the initial state |
-| CL-007 exact 32-bit BitVec forward model | IMPLEMENTED; PR/master CI PASS, 147/147 tests; forward equivalence PASS at r=1,2,3,64; archived r=1/r=2 witness checks PASS; independent review pending |
+| CL-007 exact 32-bit BitVec forward model | IMPLEMENTED; PR/master CI PASS; latest post-PR #106 master suite 159/159 unittest tests; forward-model audit PASS at r=1,2,3,64; independent review pending |
+| CL-007 differential / bidirectional engine | IMPLEMENTED; PR #104 and evidence PR #106 MERGED; unconstrained T3-subgroup searches found fixed-schedule free-start r=1/r=2 collisions; two distinct r=2 pairs have dual forward checks; direct/midpoint fixed-target controls UNKNOWN at 10 s; independent mathematical review pending; r=3 and 64-round injectivity remain unrun |
 | Finite-state preimage-fiber + Z3 toy solver adapter | IMPLEMENTED; PR/master CI PASS, 138/138 tests; exact complete fibers for four observations match exhaustive reference; independent review pending |
 | ISR01-1.0 trace bundle | IMPLEMENTED; 4 local tests PASS; Actions run #47929012416 generated and uploaded 192-record ISR01 artifact; PR #66 explicitly runs pytest-style scalar tests |
 | Scalar-tensor numerical probe from PR #63 | BLOCKED: explicit pytest run #47929456813 and master run #47930512450 each report 6 passed / 1 failed (seeded runaway to Inf); Issue #67 open; no source/model correction authorized |
@@ -675,3 +680,19 @@ stabilization (R2) remain open. No phase lock changed.
 - **Merge commit:** `2602d362fe20e23ce280e2bbccd69a78c7f04ae6`.
 - **Changes:** root README and project/command state identify PR #104 as merged.
 - **PR validation:** Python, CPU Linux/GCC, Windows/MSVC, SHA-02, CBlockHeader and TupleHash checks passed.
+
+
+## 2026-12-13 — PR #106 MERGED; post-merge master validation
+
+- **PR:** [#106 — Docs: archive post-merge CL-007 master witness](https://github.com/NagyLP/ARAKR-RESEARCH/pull/106).
+- **State:** CLOSED / MERGED. The GitHub PR state records the merge; no local native Git pull is claimed.
+- **Merge commit / current master snapshot:** `fbc742ae1221d38ef6884c1e68219ab39ac4ab68`.
+- **Base:** PR #105 merge commit `2602d362fe20e23ce280e2bbccd69a78c7f04ae6`.
+- **Changes:** documentation/evidence only; no implementation, solver formula or research model changed. README and PROJECT_STATE master-base references were corrected to the actual PR #105 base before merge.
+- **PR checks on the final PR head:** Python run [#49055457798](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055457798), SHA-02 [#49055457855](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055457855), CBlockHeader [#49055457861](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055457861), TupleHash [#49055457803](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055457803) and CPU [#49055457946](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055457946) — all SUCCESS.
+- **Post-merge master CI:** Python [#49055583380](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380) — SUCCESS, 159 unittest tests; CPU [#49055582962](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055582962) — SUCCESS.
+- **Post-merge stress and targeted tests:** CL-007 BitVec audit PASS; 10,000 reconstructions, 10,000 eliminated-tail checks and 20,000 residual checks at each of r=1,2,3 PASS; pytest modules PASS (scalar-tensor 47, GI dimensional 14, CL-007 one-round 12, CL-007 two-round 6).
+- **Post-merge differential execution:** fixed padded-abc W/K schedule; r=1 witness PASS at 29.976 ms and r=2 witness PASS at 4,090.011 ms. Both passed independent Python-round and Z3 BitVec forward verification. These reproduce the canonical r=1/r=2 witnesses; the distinct second r=2 witness remains the separate result from master run #49054641895, not a new witness from run #49055583380.
+- **Control status:** direct fixed-target and bidirectional midpoint queries returned UNKNOWN / timeout at 10 s; UNKNOWN is not UNSAT and no midpoint speedup is claimed.
+- **Artifacts:** CL-007 archive [#16651900289](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380/artifacts/16651900289), 13 entries, ZIP SHA-256 `1701cf77b1b884bad4a66f033b213294e0b49419f1697c30052856f416934c2c`; locally downloaded ZIP digest matched GitHub and all six SMT-LIB hashes matched their JSON records. ISR01 trace [#16650764720](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49055583380/artifacts/16650764720), 192 round records, RESULT=PASS, ZIP SHA-256 `c6e8a0a5025d81bf23dda6c54e2c2047c1785fa76169b13147e35ee6e69fe8a0`.
+- **Open gates:** independent review of T1–T5 and the differential/midpoint semantics remains pending; no r=3 search and no 64-round injectivity query were executed. SHA-03 and ARAKR training remain LOCKED; no agents activated; canonical negative-results archive unchanged.
