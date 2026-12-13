@@ -337,3 +337,21 @@ No run returned a collision witness or UNSAT. UNKNOWN is inconclusive; it is not
 PR #114 master differential archive [#16653129589](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49060351343/artifacts/16653129589) contains seven SMT-LIB formulas and seven JSON result records; all 7 formula hashes matched their JSON metadata. The ZIP SHA-256 is `3cb8b94b2c74a3d7f26e8ddcd15bed2eaa50ace37df8a623527a7a7eb470ed4a`.
 
 PR #112 and PR #114 also generated an internal T1–T5 re-derivation. It remains an internal assistant review, not independent third-party verification. External mathematical review remains pending.
+
+
+## 4.6 PR #115 post-merge master rerun — r=3 and 64-round reproduced
+
+**Master documentation HEAD:** `3fd59f6940c1ee1a4be47fd7a9f9963e883e8a9a`; source-bearing code baseline remains PR #114 `fba7bb38c50394d6760ba5377a8fc0558107deca`.  
+**Python:** [#49061454241](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241) — SUCCESS, 164 unittest tests.  
+**CPU:** [#49061453961](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061453961) — SUCCESS (Linux/GCC and Windows/MSVC).
+
+The bounded r=3 T3 query returned UNKNOWN/timeout after **60,012.554 ms** (Z3 5.5.0), formula SHA-256 `17857cadaeb3d7001501e8d2dfeba7477dd1f99faa5e683918a9df03d1e0ce80`. No r=3 collision witness and no UNSAT result.
+
+The full unrestricted 64-round two-state query returned UNKNOWN/timeout after **64,371.706 ms**, Z3 5.5.0, `complete_domain_query=true`, formula SHA-256 `c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa`. This is the complete pair-domain formula for one fixed padded-abc schedule; it produced neither SAT witness nor UNSAT proof.
+
+Master artifacts from this push run:
+- Differential [#16654266142](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16654266142), ZIP SHA-256 `991ad7e3410b578f45f035d5d0d67268e79e8c60763d2ae0db89ff9a73532196`; 15 entries; SMT-LIB/JSON archive retained.
+- Global 64-round [#16653882382](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16653882382), ZIP SHA-256 `82a1074531c6f0a3c1c66c20861d45ee672a8bea46e5b8ff1c7ef9f498e8468c`; downloaded hash and exact formula/JSON/manifest match verified locally.
+- ISR01 [#16653408637](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49061454241/artifacts/16653408637), ZIP SHA-256 `f6f6c49183694b9a64e322a4bd6fbb96c96acaec13dfdfb812bbfee5fff9a657`; 10 entries, nine manifest-listed files checked by size/SHA-256, three compression traces (192 records total).
+
+The Python run also logged `GLOBAL INJECTIVITY: NONINJECTIVE` from the separate finite-state preimage-fiber toy adapter demonstration. That message is not the CL-007 64-round SHA-256 query; the dedicated global query is the one returning UNKNOWN above.
