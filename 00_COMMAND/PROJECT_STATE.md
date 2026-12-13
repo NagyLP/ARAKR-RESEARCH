@@ -10,7 +10,7 @@
 - Repository: https://github.com/NagyLP/ARAKR-RESEARCH
 - Visibility: PUBLIC, explicitly retained by the Kapitány for multi-agent discoverability.
 - Default branch: `master`
-- Current master HEAD after PR #90: `2dd4e2d1e48432319f76b8a34139cc4b305d5bfe` (verified 2026-12-13 Europe/Budapest).
+- Current master HEAD after PR #92: `40c30a901a177448a9b78e2db9503090055baa8c` (verified 2026-12-13 Europe/Budapest).
 - GitHub connector read/write permission: confirmed.
 - Local native `git ls-remote` from the assistant's execution container: BLOCKED by DNS resolution failure. GitHub API file reads/writes and GitHub Actions checkout have been successful. Do not describe the local runtime as having completed a native `git pull`.
 
@@ -54,6 +54,8 @@
 | #88 | Consolidate multi-round probe, tests and structural record | `d5022b56705e960b123bbdc132376e19c1d1e386` | MERGED |
 | #89 | Synchronize SHA-256 compression structure README | `a1ac9bc4a80b26d393ce0bd4cd06fb3cb8ef2c7c` | MERGED |
 | #90 | Explicit CL-007 r=1,2,3 elimination reconstruction/residual maps, full-output tests, claim-register extension and research negative-results archive | `2dd4e2d1e48432319f76b8a34139cc4b305d5bfe` | MERGED BY REPOSITORY OWNER |
+| #91 | Post-PR #90 project-state and validation-document synchronization | `091eadf9ed0450b35837b918e19c753963c09df6` | MERGED (SQUASH) |
+| #92 | Add 10,000-iteration-per-depth CL-007 elimination stress audit to Python CI; CL-040 | `40c30a901a177448a9b78e2db9503090055baa8c` | MERGED (SQUASH) |
 
 ## Current research status
 
@@ -531,4 +533,17 @@ stabilization (R2) remain open. No phase lock changed.
 - ISR01 artifact #16645758188: 15,753 bytes; GitHub digest sha256:fac28b0409f15738bb72a9135cb32b4978344e5152d7fe962d17f4e12a91e516.
 - Claim CL-040: EXECUTED_PASS; independent mathematical review remains pending.
 - Interpretation limit: the 10k run is deterministic finite implementation testing. It is not a universal proof and not an r=3 collision search.
+
+
+
+## PR #92 — 10,000-sample CL-007 stress audit and post-merge verification — 2026-12-13
+
+- PR #92 was squash-merged at 40c30a901a177448a9b78e2db9503090055baa8c. Current master HEAD verified at the same SHA.
+- Python PR check #49044005750 and post-merge master check #49044085971: SUCCESS. Both report 113 unittest tests passing and the explicit 10k stress step passing.
+- At each r=1,2,3: 10,000/10,000 known-preimage reconstructions; 10,000/10,000 eliminated-tail constraints; 20,000/20,000 residual checks; AUDIT: PASS.
+- CPU PR check #49044005744 and post-merge master check #49044086054: SUCCESS, Linux and Windows/MSVC.
+- SHA-02 Core reference #49044005791 all five jobs SUCCESS; full CBlockHeader #49044005752 SUCCESS; TupleHash #49044005751 SUCCESS.
+- Post-merge ISR01 artifact #16645379392, 15,753 bytes; GitHub digest sha256:19ae9bcada0979050612186b01c8bab12a9c2ba1be4a83561468bac0cd7aa178; expires 2027-03-13.
+- CL-040 remains EXECUTED_PASS; independent mathematical review remains pending.
+- The 10k deterministic finite audit does not prove a universal identity and does not search for an r=3 collision. CL-031 remains OPEN; full CL-007 remains OPEN_NOT_PROVEN.
 
