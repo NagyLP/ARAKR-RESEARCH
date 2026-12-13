@@ -6,7 +6,7 @@
 **Project lead:** Kapitány  
 **Research assistant:** Elsőtiszt / Navigátor  
 **Status snapshot:** 2026-12-13 (Europe/Budapest)  
-**Master baseline at this snapshot (post-PR #95):** `b97d40a563cde27a4633c0679fc507d0765bb321` — PR #95 docs sync merged; post-merge Python and CPU workflows SUCCESS.
+**Base master revision for the finite-fiber prototype:** `1c7576f7b81e6cab974d50cbaa64f9b87553cb9c` (post-PR #96; branch base).
 
 
 ## 1. Purpose
@@ -139,9 +139,9 @@ Primary files:
 - `05_VALIDATION/test_cl007_elimination_verification.py`
 - `08_AGENTS/REVIEWS/CL007_MULTIRC_PRELIMINARY_REVIEW_R1.md` (preliminary only; not independent certification)
 
-### 3.3 General reconstruction and identifiability — PROPOSAL ONLY
+### 3.3 General reconstruction and identifiability — FINITE REFERENCE BACKEND IMPLEMENTED; CL-007 SOLVER OPEN
 
-`09_RESEARCH_PROPOSALS/ARAKR_IDENTIFIABILITY_ANALYZER_R1.md` defines a model-aware method to distinguish one-candidate reconstruction from unique recoverability over the complete preimage fiber. A property is uniquely recoverable only when it is constant across every state compatible with the observation. The proposal specifies an exact two-solution ambiguity query and SAT/UNSAT/UNKNOWN status discipline. No solver or API is implemented. The current CL-007 10k stress audit does not classify the full zero-residual solution set; CL-031 and full CL-007 remain open.
+`09_RESEARCH_PROPOSALS/ARAKR_IDENTIFIABILITY_ANALYZER_R1.md` defines property-wise uniqueness over the complete preimage fiber. The exhaustive finite-domain reference backend is implemented in `04_IMPLEMENTATIONS/Python/finite_fiber.py`, with a `Z_3 x Z_3` model and 13 tests. This is a complete oracle for explicitly supplied small finite domains, not an SMT/bit-vector solver. No CL-007 solver integration or full-fiber classification of `G_(r,C)` is implemented. No r=3 collision or 64-round injectivity result is implied; CL-031 and full CL-007 remain open.
 
 ### 3.4 SHAKE256 / TupleHash256
 
