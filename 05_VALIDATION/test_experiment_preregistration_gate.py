@@ -12,6 +12,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 from check_experiment_preregistration import (
     is_experiment_change,
     validate_graph_edges,
+    validate_negative_results_register,
     validate_preregistration_context,
     validate_preregistration_document,
 )
@@ -112,6 +113,50 @@ MODEL-TEST,MODEL,test,README.md,NOT_RECORDED,NOT_RECORDED,NOT_RECORDED,PLANNED,s
         nodes = "node_id\nA\n"
         edges = "from_node_id,relation,to_node_id\nA,TESTS,B\n"
         self.assertTrue(any("unknown target node" in error for error in validate_graph_edges(nodes, edges)))
+
+
+NEGATIVE_HEADER = (
+    "record_id,research_line,hypothesis_id,hypothesis_version,primary_result_type,"
+    "secondary_result_types,disposition,status,preregistered_claim,acceptance_criterion,"
+    "rejection_criterion,assumptions_and_scope,parameter_domain,initial_conditions,"
+    "source_commit,implementation_commit,run_id,command,environment,dependencies,"
+    "expected_result,observed_result,artifact_paths,artifact_sha256,log_path,"
+    "reproduction_status,reviewer,independence_statement,review_decision,limitations,"
+    "next_action,created_utc"
+)
+VALID_NEGATIVE_ROW = (
+    "R-001,CL-007,H-1,v1,NR-01,,SCIENTIFIC_RESULT,REVIEW_PENDING,"
+    "A falsifiable claim,Distinct witness,No witness is inconclusive,Fixed scope,"
+    "Finite domain,Fixed initial state,NOT_RECORDED,NOT_RECORDED,NOT_RECORDED,"
+    "NOT_RECORDED,NOT_RECORDED,NOT_RECORDED,Expected witness,Observed witness,"
+    "report.md,NOT_RECORDED,NOT_RECORDED,NOT_PERFORMED,NOT_PERFORMED,"
+    "Independent review pending,PENDING,Limited claim,Review next,2026-12-13"
+)
+
+
+class NegativeResultsRegisterGateTests(unittest.TestCase):
+    def test_valid_scientific_nr01_record_passes(self):
+        csv_text = NEGATIVE_HEADER + "\\n" + VALID_NEGATIVE_ROW + "\\n"
+        self.assertEqual(validate_negative_results_register(csv_text), [])
+
+    def test_duplicate_record_ids_fail(self):
+        csv_text = NEGATIVE_HEADER + "\\n" + VALID_NEGATIVE_ROW + "\\n" + VALID_NEGATIVE_ROW + "\\n"
+        self.assertTrue(any("duplicate negative-results record_id" in error
+                            for error in validate_negative_results_register(csv_text)))
+
+    def test_scientific_result_requires_nr_code(self):
+        bad = VALID_NEGATIVE_ROW.replace("NR-01", "INCONCLUSIVE_SOLVER_QUERY").replace(
+            "SCIENTIFIC_RESULT", "INCONCLUSIVE"
+        ).replace("INCONCLUSIVE,REVIEW_PENDING", "INCONCLUSIVE,REVIEW_PENDING")
+        csv_text = NEGATIVE_HEADER + "\\n" + bad + "\\n"
+        self.assertTrue(any("INCONCLUSIVE_SOLVER_QUERY" in error
+                            for error in validate_negative_results_register(csv_text)))
+
+    def test_inconclusive_query_cannot_be_scientific_result(self):
+        bad = VALID_NEGATIVE_ROW.replace("NR-01", "INCONCLUSIVE_SOLVER_QUERY")
+        csv_text = NEGATIVE_HEADER + "\\n" + bad + "\\n"
+        self.assertTrue(any("requires INCONCLUSIVE disposition" in error
+                            for error in validate_negative_results_register(csv_text)))
 
 
 if __name__ == "__main__":
