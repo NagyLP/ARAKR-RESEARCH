@@ -1,0 +1,48 @@
+name: CL-007 r3 fixed-target reduced-residual experiment
+
+on:
+  push:
+    branches:
+      - research/cl007-2adic-residual-r1
+
+permissions:
+  contents: read
+
+jobs:
+  fixed-target-residual:
+    if: startsWith(github.event.head_commit.message, '[ARAKR-CL007-R3-FIXED-TARGET-60S]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout preregistered source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install frozen solver
+        run: python -m pip install --disable-pip-version-check z3-solver==5.5.0.0
+      - name: Verify the reduced-residual and 2-adic unit tests
+        env:
+          PYTHONPATH: 04_IMPLEMENTATIONS/Python
+        run: |
+          python -m unittest -v \
+            05_VALIDATION.test_cl007_reduced_residual_solver \
+            05_VALIDATION.test_two_adic_linear
+      - name: Run the one preregistered fixed-target query
+        env:
+          PYTHONPATH: 04_IMPLEMENTATIONS/Python
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          python 04_IMPLEMENTATIONS/Python/cl007_r3_residual_demo.py \
+            --timeout-ms 60000 \
+            --output-dir build/cl007-r3-fixed-target-residual \
+            --source-revision "$GITHUB_SHA"
+      - name: Upload exact formula and result manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ARAKR-CL007-R3-FIXED-TARGET-RESIDUAL-R1
+          path: build/cl007-r3-fixed-target-residual/
+          if-no-files-found: error
+          retention-days: 90
