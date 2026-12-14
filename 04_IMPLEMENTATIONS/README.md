@@ -51,7 +51,7 @@ This directory contains reference and experimental code. Experimental implementa
 - Fixed-target r=3 alternate-preimage solver: Python/cl007_reduced_residual_solver.py. It searches only the three free 32-bit words after exact elimination, i.e. 96 symbolic bits for one fixed target and schedule. It does not use a T3 pair-difference restriction.
 - Runner: Python/cl007_r3_residual_demo.py. It archives the exact SMT-LIB, JSON result and execution manifest.
 - Scalar 2-adic linear congruence solver: Python/two_adic_linear.py. It solves ax=b modulo 2^n and consumes an already diagonalized Smith form to count kernels; general matrix Smith reduction is not implemented.
-- Tests: ../05_VALIDATION/test_cl007_reduced_residual_solver.py and ../05_VALIDATION/test_two_adic_linear.py. Execution is pending until the preregistered workflow run is observed.
+- Tests: ../05_VALIDATION/test_cl007_reduced_residual_solver.py and ../05_VALIDATION/test_two_adic_linear.py. The preregistered preflight completed 12/12 PASS. The fixed-target Z3 query then returned UNKNOWN/timeout after 60,004.999 ms; no witness was produced. See ../05_VALIDATION/CL007_R3_FIXED_TARGET_RESIDUAL_EXECUTION_REPORT_R1.md.
 
 ## SHA-256d graph model
 
