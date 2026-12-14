@@ -62,6 +62,24 @@ class TestSha256dGraphModel(unittest.TestCase):
         self.assertTrue(graph.to_dot().startswith("digraph SHA256d {"))
         self.assertEqual(graph.to_dict()["schema_version"], "ARAKR-SHA256D-GRAPH-R1")
 
+    def test_schedule_recurrence_dependency_edges(self):
+        graph = build_bitcoin_genesis_graph()
+        edges_by_target = {}
+        for edge in graph.edges:
+            edges_by_target.setdefault(edge.target, set()).add(edge.source)
+        for prefix in ("inner.C0", "inner.C1", "outer.C0"):
+            for t in range(16, 64):
+                expected = {
+                    f"{prefix}.W{t - 2:02d}",
+                    f"{prefix}.W{t - 7:02d}",
+                    f"{prefix}.W{t - 15:02d}",
+                    f"{prefix}.W{t - 16:02d}",
+                }
+                self.assertTrue(
+                    expected.issubset(edges_by_target.get(f"{prefix}.W{t:02d}", set())),
+                    f"schedule dependency mismatch: {prefix} W[{t}]",
+                )
+
     def test_round_nodes_bind_each_schedule_index_and_constant(self):
         graph = build_bitcoin_genesis_graph()
         rounds = [node for node in graph.nodes if node.kind == "round"]
