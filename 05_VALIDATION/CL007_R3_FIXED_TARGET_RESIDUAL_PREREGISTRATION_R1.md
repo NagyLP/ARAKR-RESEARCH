@@ -13,7 +13,7 @@
 **Claim class:** EXECUTED_TEST / INCONCLUSIVE_SOLVER_QUERY unless a verified SAT witness or sound UNSAT result is produced.
 **Experiment class:** CONFIRMATORY
 **Research cycle stage:** Adat → Mintázat → Modell → Teszt.
-**Exact falsifiable question:** For one frozen padded-abc message schedule and one frozen 8-word target C0 generated from the fixed initial state H0 below, does there exist a second three-round free-start chaining state H1 != H0 satisfying C3(H1)=C0?
+**Research question / falsifiable claim:** For one frozen padded-abc message schedule and one frozen 8-word target C0 generated from the fixed initial state H0 below, does there exist a second three-round free-start chaining state H1 != H0 satisfying C3(H1)=C0?
 **Hypothesis and version:** H-CL007-R3-ALT-PREIMAGE-FIXED-TARGET-R1. No prior expectation of SAT or UNSAT is assumed.
 **Parent model ID:** ARAKR-CL007-ELIMINATION-R1 / ARAKR-CL007-BITVECTOR-R1
 **Model/specification ID and version:** ARAKR-CL007-R3-FIXED-TARGET-RESIDUAL-R1
@@ -43,6 +43,14 @@
 **Metrics, tolerances, measurement resolution and statistical power (if empirical):** Solver status; exact configured timeout 60,000 ms; elapsed wall-clock milliseconds; Z3 version; 96 symbolic bits; formula byte count and SHA-256; fixed target and free tuple. No statistical sampling.
 **Independent implementation/oracle and comparison method:** For SAT, recompute both H0 and alternate H1 with the Python reference compression, the separate sha256_round_inverse.forward_round implementation, and the Z3 BitVec forward model. The exact residual builder is tested against the existing Python elimination reference.
 **Acceptance criteria:** SAT is reported only when H1 != H0, all 8 words of C3(H1) equal C0 under all independent forward checks, and the exact SMT-LIB/JSON/manifest are archived. UNSAT is reported only as NO_ALTERNATE_PREIMAGE_FOR_THIS_TARGET for this one C0, one schedule and three rounds, conditional on model/solver correctness. UNKNOWN remains inconclusive.
+**Rejection criteria:** Any reconstruction/residual mismatch, failed forward check, formula-scope mismatch, missing target state, or corrupted archive is a technical failure, not a scientific negative.
+**Stop conditions and technical-failure classification:** Stop at Z3's configured 60,000 ms timeout. Do not silently repeat with a longer timeout or substitute a new target. Any new target, encoding, solver strategy or timeout requires a separately identified preregistration.
+**Rules for UNKNOWN, timeout, missing data and failed reproduction:** UNKNOWN/timeout is INCONCLUSIVE, neither UNSAT nor evidence for injectivity/non-injectivity. Preserve reason_unknown and exact formula. Missing dependencies or failed forward checks are TECHNICAL_FAILURE.
+**What result would falsify the stated injectivity-for-this-target claim:** A verified distinct alternate state H1 with C3(H1)=C0 disproves uniqueness of the preimage for this target. UNSAT establishes only target-specific uniqueness.
+
+## Acceptance, rejection and stop conditions
+
+**Acceptance criteria:** SAT is reported only when H1 differs from H0, all eight C3 output words equal C0 under the Python reference, the independent round implementation and the Z3 BitVec forward model, and the exact SMT-LIB/JSON/manifest are archived. UNSAT is reported only as NO_ALTERNATE_PREIMAGE_FOR_THIS_TARGET for this one C0, schedule and r=3, conditional on model/solver correctness. UNKNOWN remains inconclusive.
 **Rejection criteria:** Any reconstruction/residual mismatch, failed forward check, formula-scope mismatch, missing target state, or corrupted archive is a technical failure, not a scientific negative.
 **Stop conditions and technical-failure classification:** Stop at Z3's configured 60,000 ms timeout. Do not silently repeat with a longer timeout or substitute a new target. Any new target, encoding, solver strategy or timeout requires a separately identified preregistration.
 **Rules for UNKNOWN, timeout, missing data and failed reproduction:** UNKNOWN/timeout is INCONCLUSIVE, neither UNSAT nor evidence for injectivity/non-injectivity. Preserve reason_unknown and exact formula. Missing dependencies or failed forward checks are TECHNICAL_FAILURE.
