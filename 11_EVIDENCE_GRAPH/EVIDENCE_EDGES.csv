@@ -24,8 +24,8 @@ CLAIM-CL007-R3-FIXED-TARGET,MODELED_BY,MODEL-CL007-R3-RESIDUAL,Fixed-target 96-b
 MODEL-CL007-R3-RESIDUAL,IMPLEMENTED_BY,IMPL-CL007-R3-RESIDUAL,Exact Z3 BitVec reconstruction and residual equations.
 TEST-CL007-R3-RESIDUAL,TESTS_MODEL,MODEL-CL007-R3-RESIDUAL,Symbolic reconstruction and residual-equivalence tests.
 TEST-CL007-R3-RESIDUAL,VALIDATES_CLAIM,CLAIM-CL007-R3-FIXED-TARGET,Bounded to the single preregistered target and schedule.
-TEST-CL007-R3-RESIDUAL,EXECUTED_IN,RUN-CL007-R3-RESIDUAL,One preregistered solver run pending.
-RUN-CL007-R3-RESIDUAL,PRODUCED,ART-CL007-R3-RESIDUAL,Exact formula and result manifest pending.
+TEST-CL007-R3-RESIDUAL,EXECUTED_IN,RUN-CL007-R3-RESIDUAL,Preflight tests passed 12/12; fixed-target solver returned UNKNOWN/timeout in run #49190652514.
+RUN-CL007-R3-RESIDUAL,PRODUCED,ART-CL007-R3-RESIDUAL,Artifact #16708206428 with SMT-LIB result and manifest; ZIP locally rehashed and matched GitHub digest.
 MODEL-CL007-2ADIC-SCALAR-R1,IMPLEMENTED_BY,IMPL-CL007-2ADIC-SCALAR-R1,Exact scalar congruence and diagonal-system kernel routine.
 TEST-CL007-2ADIC-SCALAR-R1,TESTS_MODEL,MODEL-CL007-2ADIC-SCALAR-R1,Exhaustive small-modulus and coefficient-2 checks.
 
