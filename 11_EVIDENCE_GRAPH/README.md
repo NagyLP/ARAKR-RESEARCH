@@ -38,6 +38,14 @@ The graph is a provenance index, not a certificate of truth. Structural CI check
 
 The graph contains a separate TEST / RUN / ARTIFACT lineage for experiment ARAKR-CL007-64R-GLOBAL-5MIN-20261213. It links the unchanged complete 512-bit model and fixed padded-abc schedule to the prior 60-second baseline and the new five-minute execution. Run #49152680714 returned UNKNOWN/timeout (300,000 ms configured; 304,267.892 ms wrapper elapsed). Artifact #16692358980 was locally rehashed; ZIP digest 2e6147ae76182a589d14c53478191d8e7d3a3f4f3399670d951840a1c6e776f4. The 719,331-byte formula digest remained c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa. This is inconclusive solver evidence and does not change CL-007's OPEN_NOT_PROVEN status.
 
+## CL-007 fixed-target r=3 residual model R1
+
+A separate claim/model/implementation/test/run/artifact lineage is registered for ARAKR-CL007-R3-FIXED-TARGET-RESIDUAL-20261214. The frozen target is C0=C3(H0) under the padded-abc schedule. The solver variables are the three r=3 free words only; the five eliminated output coordinates are exact identities from the existing reconstruction. The query contains 96 symbolic bits and excludes the known free tuple. It is not the 448-bit unpinned T3 differential query. Run and artifact nodes remain PLANNED until the one preregistered workflow executes.
+
+## CL-007 2-adic scalar method R1
+
+The evidence graph separately indexes the scalar congruence routine and tests. The method is restricted to isolated linear congruences over Z/(2^n Z) and a supplied Smith-diagonal form. No general Smith matrix reduction or SHA solver constraint pruning is claimed.
+
 ## SHA-256d hierarchical graph model R1
 
 A separate claim/model/implementation/test lineage is registered for ARAKR-SHA256D-GRAPH-MODEL-R1. It represents the two nested SHA-256 invocations as a typed DAG and defines a local Boolean tensor-factor catalogue. The Genesis 80-byte header is the fixed conformance input; R1 expects three compression modules and 192 round nodes. The graph is operation-level only: no full tensor contraction, solver speedup, or cryptanalytic claim is made. Run and artifact nodes remain PLANNED until CI executes.
