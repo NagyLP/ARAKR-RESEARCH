@@ -1098,6 +1098,17 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **Expected evidence:** exact SMT-LIB, JSON result and manifest in the named GitHub Actions artifact.
 - **Scientific status before execution:** NOT_YET_EXECUTED. No SAT, UNSAT or UNKNOWN result is asserted in this entry.
 
+## 2026-12-14 — CL-007 fixed-target r=3 residual query result archived
+
+- **Experiment:** ARAKR-CL007-R3-FIXED-TARGET-RESIDUAL-20261214.
+- **Preregistration:** 05_VALIDATION/CL007_R3_FIXED_TARGET_RESIDUAL_PREREGISTRATION_R1.md.
+- **Execution:** GitHub Actions #49190652514, source revision 77c7e55f7300556355643c221d5d96bd835c2dac.
+- **Preflight:** 12/12 tests PASS.
+- **Solver:** Z3 5.5.0, configured timeout 60,000 ms; elapsed 60,004.999 ms; status UNKNOWN; reason_unknown=timeout; 96 symbolic bits; formula SHA-256 e14c0bace95fbee2b2c1f5e476f0199f163da8d40abd1be3e99f456d9438a67d.
+- **Artifact:** #16708206428; GitHub ZIP digest sha256:62835994f2d1776ae6bff9062af62dee70dfb115295efd1ffe2ba85fb693d779; downloaded and locally recomputed digest matched. Exact formula, result JSON and manifest archived.
+- **Disposition:** canonical negative-results register entry CL007-R3-FIXED-TARGET-RESIDUAL-20261214 recorded as INCONCLUSIVE_SOLVER_QUERY. No alternate preimage, no UNSAT proof, no general r=3 injectivity conclusion.
+- **Status:** CL-031 remains OPEN; CL-007 remains OPEN_NOT_PROVEN. Any new solver encoding requires its own preregistration and independent exactness checks.
+
 ## 2026-12-14 — Authorized SHA-256d graph model R1
 
 - **Authorization:** Kapitány authorized the initial graph model and related mathematical work on 2026-12-14.
