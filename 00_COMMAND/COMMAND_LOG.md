@@ -1089,6 +1089,15 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **Validation and execution:** tests and one marker-gated 60-second query are defined on the branch. At this command-log entry, no CI execution has been observed and no SAT, UNSAT or UNKNOWN solver result is claimed.
 - **Interpretation guard:** UNKNOWN is inconclusive; UNSAT is scoped to the one target and schedule; SAT requires three separate exact forward checks. No change is made to CL-031 or the full CL-007 scientific status.
 
+## 2026-12-14 — One preregistered CL-007 r=3 fixed-target query trigger
+
+- **Experiment ID:** ARAKR-CL007-R3-FIXED-TARGET-RESIDUAL-20261214.
+- **Frozen model:** one padded-abc schedule; target C0=C3(H0) from the preregistered known state; exact r=3 elimination reconstruction; three free 32-bit words (96 symbolic bits); known free tuple excluded.
+- **Execution guard:** .github/workflows/cl007-r3-fixed-target-residual.yml runs only on this branch when the commit message starts with [ARAKR-CL007-R3-FIXED-TARGET-60S]. Timeout is exactly 60,000 ms.
+- **Pre-execution controls:** scalar 2-adic congruence tests; symbolic reconstruction vs Python elimination; reduced residual vs first three exact output discrepancies; fixed-target known-root check; three independent SAT witness forward checks.
+- **Expected evidence:** exact SMT-LIB, JSON result and manifest in the named GitHub Actions artifact.
+- **Scientific status before execution:** NOT_YET_EXECUTED. No SAT, UNSAT or UNKNOWN result is asserted in this entry.
+
 ## 2026-12-14 — Authorized SHA-256d graph model R1
 
 - **Authorization:** Kapitány authorized the initial graph model and related mathematical work on 2026-12-14.
