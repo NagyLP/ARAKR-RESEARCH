@@ -44,6 +44,8 @@
 **Regression, boundary and invalid-input tests:** Empty and padding-boundary messages; one- and two-block messages; wrong input type; duplicate node IDs; unresolved edge endpoints; cycle detection; incorrect module count; incorrect round count.
 **Metrics, tolerances, measurement resolution and statistical power (if empirical):** Exact integer/byte equality; zero tolerance; graph node and edge counts; topological-sort success; raw digest equality. No statistical sampling.
 **Independent implementation/oracle and comparison method:** Python hashlib.sha256 applied twice is the independent digest oracle. The known Bitcoin Genesis raw digest and displayed hash are compared with the archived Bitcoin Core v27.0 record. The graph builder's schedule generator is separately checked by exact recurrence and known schedule words from the existing reference implementation.
+## Acceptance, rejection and stop conditions
+
 **Acceptance criteria:** Every structural invariant passes; every padding block is byte-exact; Genesis graph has 3 compression modules and 192 round nodes; raw digest equals 6fe28c0ab6f1b372c1a6a246ae63f74f931e8365e15a089c68d6190000000000; displayed hash equals 000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f.
 **Rejection criteria:** Any edge omission, cycle, invalid node reference, incorrect padding, wrong block/schedule/round order, digest mismatch, or ambiguous node/port semantics. A graph that only matches counts but not exact dependency rules is rejected.
 **Stop conditions and technical-failure classification:** Stop if the graph schema cannot represent a dependency exactly or if an oracle comparison fails. Missing dependencies, CI infrastructure failures, or failed test invocation are TECHNICAL_FAILURE, not a scientific negative. Preserve failing artefacts.
@@ -61,7 +63,7 @@
 **Output/log/artifact paths:** 04_IMPLEMENTATIONS/Python/sha256d_graph_model.py; 05_VALIDATION/test_sha256d_graph_model.py; 02_CRYPTOGRAPHY/SHA256d/SHA256D_GRAPH_MODEL_R1.md; GitHub Actions Python research test log.
 **Artifact SHA-256 after execution or NOT_RECORDED before execution:** NOT_RECORDED before CI execution; source commit SHA and workflow run are authoritative identities.
 **Owner and authorization / phase-lock check:** Elsőtiszt, under Kapitány authorization 2026-12-14; SHA-03 remains LOCKED; ARAKR training remains LOCKED; no agents activated; final architecture not accepted.
-**Evidence graph node IDs:** CLAIM-SHA256D-GRAPH-R1, DATA-SHA256D-GENESIS-80B, MODEL-SHA256D-GRAPH-R1, IMPL-SHA256D-GRAPH-R1, TEST-SHA256D-GRAPH-R1, RUN-SHA256D-GRAPH-R1, ART-SHA256D-GRAPH-R1.
+**Evidence graph node IDs:** CLAIM-SHA256D-GRAPH-R1, DATA-SHA256D-GENESIS-80B, MODEL-SHA256D-GRAPH-R1, IMPL-SHA256D-GRAPH-R1, TEST-SHA256D-GRAPH-R1, RUN-SHA256D-GRAPH-R1, ART-SHA256D-GRAPH-R1
 
 ## Evidence graph and archive plan
 
