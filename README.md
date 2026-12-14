@@ -506,7 +506,7 @@ training remain LOCKED.
 
 A separate branch, research/cl007-2adic-residual-r1, adds a preregistered fixed-target r=3 alternate-preimage query and an exact scalar 2-adic congruence utility. The r=3 query uses the existing elimination identities: five output words are satisfied by construction, leaving three 32-bit residual equations and 96 symbolic bits for one fixed target. It is not the earlier general 448-bit T3 differential query. A second preimage witness would disprove uniqueness only for that target; UNSAT would establish only target-specific uniqueness; UNKNOWN remains inconclusive.
 
-The 2-adic utility solves isolated linear congruences over Z/(2^n Z) and counts kernels of an already diagonalized form. It does not implement a general Smith normal form or claim that arbitrary SHA-256 round operations can be lifted modulo 2^k. All work remains on the research branch; the registered solver run and CI validation are pending.
+The 2-adic utility solves isolated linear congruences over Z/(2^n Z) and counts kernels of an already diagonalized form. It does not implement a general Smith normal form or claim that arbitrary SHA-256 round operations can be lifted modulo 2^k. The scalar and residual preflight tests passed 12/12; the one preregistered fixed-target query returned UNKNOWN/timeout after 60,004.999 ms. Its formula and artifact are archived. The work remains on the research branch; no full r=3 or 64-round claim is promoted.
 
 ## 2026-12-14 — SHA-256d first hierarchical graph model (PR branch)
 
