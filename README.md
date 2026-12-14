@@ -10,6 +10,27 @@
 **Last source-bearing revision:** `fba7bb38c50394d6760ba5377a8fc0558107deca` (PR #114; global fixed-schedule 64-round model, runner, tests, preregistration and CI execution).  
 **PR #122 — lifecycle governance validation:** Research discipline [#49150532040](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532040), Python [#49150532072](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532072), CPU [#49150532102](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532102), SHA-02 CBlockHeader [#49150532047](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532047), SHA-02 Core reference [#49150532100](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532100), TupleHash [#49150532084](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49150532084) — all SUCCESS on PR #122. Post-merge master Python/CPU runs #49151336830 and #49151336868 were queued at this snapshot; no post-merge result is asserted here.
 
+## 0. Reuse, Attribution and Research Feedback
+
+If you use, reproduce, adapt, implement, or derive from any code, mathematical construction, dataset, research result, or documentation in this repository, please provide clear attribution and feedback.
+
+Please include:
+
+1. Repository URL: https://github.com/NagyLP/ARAKR-RESEARCH
+2. Exact commit SHA and file path(s) used.
+3. The relevant research claim, experiment ID, or artifact ID.
+4. What was reused, modified, extended, or independently derived.
+5. Your test environment, methods, results, and any discrepancies.
+6. A link to your derivative work or publication, where applicable.
+
+Please report reuse and findings through a GitHub Issue or another clearly attributable project communication.
+
+Do not present an unverified hypothesis, incomplete experiment, or UNKNOWN solver result as an established mathematical or cryptographic result.
+
+Please preserve the distinction between original ARAKR material, independent contributions, and independently verified findings.
+
+**This notice requests attribution, traceability, and research feedback. It does not itself grant a software or content license.**
+
 
 ## 1. Purpose
 
