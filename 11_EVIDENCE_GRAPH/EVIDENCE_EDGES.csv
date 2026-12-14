@@ -19,3 +19,11 @@ TEST-CL007-64R-5MIN,REPEATS_BASELINE,TEST-CL007-64R-60S-BASELINE,Same assertions
 TEST-CL007-64R-5MIN,TESTS_MODEL,MODEL-CL007-64R-GLOBAL,Full pair-domain query.
 TEST-CL007-64R-5MIN,EXECUTED_IN,RUN-CL007-64R-5MIN,GitHub Actions Python research test suite run #49152680714; UNKNOWN/timeout at the preregistered 300000ms limit.
 RUN-CL007-64R-5MIN,PRODUCED,ART-CL007-64R-5MIN,Artifact #16692358980; locally rehashed ZIP digest and matching formula digest recorded in execution report.
+
+CLAIM-SHA256D-GRAPH-R1,INPUTS_FIXED,DATA-SHA256D-GENESIS-80B,Deterministic Bitcoin Genesis block header known-answer input.
+CLAIM-SHA256D-GRAPH-R1,MODELED_BY,MODEL-SHA256D-GRAPH-R1,Hierarchical SHA-256d graph and local tensor-factor specification.
+MODEL-SHA256D-GRAPH-R1,IMPLEMENTED_BY,IMPL-SHA256D-GRAPH-R1,Executable Python graph builder.
+TEST-SHA256D-GRAPH-R1,TESTS_MODEL,MODEL-SHA256D-GRAPH-R1,Structural and known-answer conformance tests.
+TEST-SHA256D-GRAPH-R1,VALIDATES_CLAIM,CLAIM-SHA256D-GRAPH-R1,Bounded to the R1 graph representation and fixed tests.
+TEST-SHA256D-GRAPH-R1,EXECUTED_IN,RUN-SHA256D-GRAPH-R1,Execution pending CI.
+RUN-SHA256D-GRAPH-R1,PRODUCED,ART-SHA256D-GRAPH-R1,Output pending.
