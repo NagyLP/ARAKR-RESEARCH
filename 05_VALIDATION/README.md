@@ -259,7 +259,7 @@ The process mathematics and immutable-lineage/data-leakage invariants are specif
 - Solver model: exactly three 32-bit free words (96 symbolic bits); five of eight output equations are satisfied by the existing r=3 elimination reconstruction.
 - Implementation: ../04_IMPLEMENTATIONS/Python/cl007_reduced_residual_solver.py; runner: ../04_IMPLEMENTATIONS/Python/cl007_r3_residual_demo.py.
 - Validation protocol: CL007_R3_FIXED_TARGET_RESIDUAL_VALIDATION_R1.md; tests: test_cl007_reduced_residual_solver.py.
-- Execution: pending the one commit-marker-gated 60-second run. SAT/UNSAT/UNKNOWN must remain scoped to this fixed target and schedule.
+- Execution: GitHub Actions #49190652514; preflight 12/12 PASS; Z3 5.5.0 returned UNKNOWN/timeout at 60,000 ms. No alternate preimage and no UNSAT proof. Execution report: CL007_R3_FIXED_TARGET_RESIDUAL_EXECUTION_REPORT_R1.md. Formula and manifest artifact #16708206428; ZIP SHA-256 62835994f2d1776ae6bff9062af62dee70dfb115295efd1ffe2ba85fb693d779, independently rehashed locally.
 
 ## CL-007 2-adic scalar congruence tests
 
