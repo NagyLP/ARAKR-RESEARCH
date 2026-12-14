@@ -502,6 +502,12 @@ training remain LOCKED.
 - **Post-merge verification:** master CPU workflow #49154829496 SUCCESS; master Python workflow #49154829423 SUCCESS. A separate push-triggered repeat on the experiment branch (#49154400895) was still running when this note was synchronized; it is not substituted for the primary registered five-minute run #49152680714.
 - **Interpretation:** fixed padded-abc schedule only; no universal SHA-256 injectivity result, SHA-256/SHA-256d digest collision, preimage or practical security break. Independent mathematical review remains pending.
 
+## 2026-12-14 — CL-007 fixed-target residual and 2-adic methods (branch work)
+
+A separate branch, research/cl007-2adic-residual-r1, adds a preregistered fixed-target r=3 alternate-preimage query and an exact scalar 2-adic congruence utility. The r=3 query uses the existing elimination identities: five output words are satisfied by construction, leaving three 32-bit residual equations and 96 symbolic bits for one fixed target. It is not the earlier general 448-bit T3 differential query. A second preimage witness would disprove uniqueness only for that target; UNSAT would establish only target-specific uniqueness; UNKNOWN remains inconclusive.
+
+The 2-adic utility solves isolated linear congruences over Z/(2^n Z) and counts kernels of an already diagonalized form. It does not implement a general Smith normal form or claim that arbitrary SHA-256 round operations can be lifted modulo 2^k. All work remains on the research branch; the registered solver run and CI validation are pending.
+
 ## 2026-12-14 — SHA-256d first hierarchical graph model (PR branch)
 
 The first SHA-256d operation-level DAG and local Boolean tensor-factor catalogue are specified in 02_CRYPTOGRAPHY/SHA256d/SHA256D_GRAPH_MODEL_R1.md and implemented in 04_IMPLEMENTATIONS/Python/sha256d_graph_model.py. The fixed Bitcoin Genesis conformance target is three compression blocks and 192 rounds. Preregistration and validation are separate; no tensor-network contraction or cryptanalytic result is claimed. This work is on research/sha256d-graph-model-r1 and is not merged into master at this snapshot.
