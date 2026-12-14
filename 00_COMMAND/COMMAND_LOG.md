@@ -1078,6 +1078,37 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **Result classification:** INCONCLUSIVE_SOLVER_QUERY; the archive contains seven inconclusive solver-query records and two bounded NR-01 mathematical counterexamples. CL-007 remains OPEN_NOT_PROVEN.
 - **Phase locks:** SHA-03 LOCKED; ARAKR training LOCKED; no agents activated; final architecture acceptance NOT GRANTED.
 
+## 2026-12-14 — CL-007 fixed-target residual and 2-adic method development
+
+- **Authorization:** Kapitány authorized continuation of CL-007 mathematical work on 2026-12-14.
+- **Branch:** research/cl007-2adic-residual-r1, isolated from master.
+- **Preregistration:** ARAKR-CL007-R3-FIXED-TARGET-RESIDUAL-20261214 committed before the solver implementation and experiment workflow.
+- **Fixed-target question:** one padded-abc schedule; C0=C3(H0) for a frozen H0; find another preimage by solving the exact G3 residual over three free 32-bit words (96 symbolic bits), excluding the known tuple. No T3 collision-pair condition is imposed.
+- **Mathematical basis:** the existing r=3 elimination reconstruction exactly satisfies output coordinates 3..7; the new solver constrains only coordinates 0..2. Symbolic reconstruction must match the existing Python reconstruction and residual map before solver execution.
+- **2-adic method:** a scalar congruence solver and a kernel-cardinality helper for an already supplied Smith-diagonal system were added. General matrix Smith reduction, nonlinear SHA lifting and any solver-driven domain pruning remain unimplemented.
+- **Validation and execution:** tests and one marker-gated 60-second query are defined on the branch. At this command-log entry, no CI execution has been observed and no SAT, UNSAT or UNKNOWN solver result is claimed.
+- **Interpretation guard:** UNKNOWN is inconclusive; UNSAT is scoped to the one target and schedule; SAT requires three separate exact forward checks. No change is made to CL-031 or the full CL-007 scientific status.
+
+## 2026-12-14 — One preregistered CL-007 r=3 fixed-target query trigger
+
+- **Experiment ID:** ARAKR-CL007-R3-FIXED-TARGET-RESIDUAL-20261214.
+- **Frozen model:** one padded-abc schedule; target C0=C3(H0) from the preregistered known state; exact r=3 elimination reconstruction; three free 32-bit words (96 symbolic bits); known free tuple excluded.
+- **Execution guard:** .github/workflows/cl007-r3-fixed-target-residual.yml runs only on this branch when the commit message starts with [ARAKR-CL007-R3-FIXED-TARGET-60S]. Timeout is exactly 60,000 ms.
+- **Pre-execution controls:** scalar 2-adic congruence tests; symbolic reconstruction vs Python elimination; reduced residual vs first three exact output discrepancies; fixed-target known-root check; three independent SAT witness forward checks.
+- **Expected evidence:** exact SMT-LIB, JSON result and manifest in the named GitHub Actions artifact.
+- **Scientific status before execution:** NOT_YET_EXECUTED. No SAT, UNSAT or UNKNOWN result is asserted in this entry.
+
+## 2026-12-14 — CL-007 fixed-target r=3 residual query result archived
+
+- **Experiment:** ARAKR-CL007-R3-FIXED-TARGET-RESIDUAL-20261214.
+- **Preregistration:** 05_VALIDATION/CL007_R3_FIXED_TARGET_RESIDUAL_PREREGISTRATION_R1.md.
+- **Execution:** GitHub Actions #49190652514, source revision 77c7e55f7300556355643c221d5d96bd835c2dac.
+- **Preflight:** 12/12 tests PASS.
+- **Solver:** Z3 5.5.0, configured timeout 60,000 ms; elapsed 60,004.999 ms; status UNKNOWN; reason_unknown=timeout; 96 symbolic bits; formula SHA-256 e14c0bace95fbee2b2c1f5e476f0199f163da8d40abd1be3e99f456d9438a67d.
+- **Artifact:** #16708206428; GitHub ZIP digest sha256:62835994f2d1776ae6bff9062af62dee70dfb115295efd1ffe2ba85fb693d779; downloaded and locally recomputed digest matched. Exact formula, result JSON and manifest archived.
+- **Disposition:** canonical negative-results register entry CL007-R3-FIXED-TARGET-RESIDUAL-20261214 recorded as INCONCLUSIVE_SOLVER_QUERY. No alternate preimage, no UNSAT proof, no general r=3 injectivity conclusion.
+- **Status:** CL-031 remains OPEN; CL-007 remains OPEN_NOT_PROVEN. Any new solver encoding requires its own preregistration and independent exactness checks.
+
 ## 2026-12-14 — Authorized SHA-256d graph model R1
 
 - **Authorization:** Kapitány authorized the initial graph model and related mathematical work on 2026-12-14.

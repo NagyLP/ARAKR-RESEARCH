@@ -859,6 +859,28 @@ stabilization (R2) remain open. No phase lock changed.
 - **Scientific classification:** INCONCLUSIVE_SOLVER_QUERY; CL-007 remains OPEN_NOT_PROVEN. This result is for one fixed schedule only and is not a SHA-256/SHA-256d digest collision, preimage or practical security break.
 - **Phase locks:** SHA-03 LOCKED; ARAKR training LOCKED; no agents activated; final architecture acceptance NOT GRANTED.
 
+## 2026-12-14 — CL-007 r=3 fixed-target residual and 2-adic branch work
+
+- **Branch:** research/cl007-2adic-residual-r1, based on master 051623a79ebb3a6621a03c86d1e79a69c7aa8318.
+- **Preregistration:** ARAKR-CL007-R3-FIXED-TARGET-RESIDUAL-20261214; fixed padded-abc schedule, fixed target C0=C3(H0), known tuple x0=(e,f,g), exact 96-bit free-tuple domain.
+- **Model:** existing r=3 elimination reconstructs five output coordinates identically; solver constrains only the remaining three residual words and excludes x0. This is a fixed-target alternate-preimage query, not the general T3 two-state differential query.
+- **Implementation:** exact Z3 BitVec reconstruction, SAT witness checks through Python reference, separate Python forward-round implementation and Z3 BitVec model; runner archives formula, result and manifest.
+- **2-adic work:** exact scalar congruence solver over Z/(2^n Z); exact solution multiplicity for nonunits; helper counts kernels for an already diagonalized Smith form. General Smith reduction is not implemented.
+- **Validation:** deterministic identity tests and exhaustive small-modulus scalar tests are on the branch. CI execution pending; no solver result or test pass is claimed yet.
+- **Governance:** no search constraint may be used for pruning until its mathematical statement is independently derived and tested. SHA-03 and ARAKR training remain LOCKED; no agents activated; final architecture not accepted.
+
+## 2026-12-14 — CL-007 fixed-target r=3 residual query executed
+
+- **Branch execution revision:** 77c7e55f7300556355643c221d5d96bd835c2dac; branch research/cl007-2adic-residual-r1.
+- **Preregistration:** ARAKR-CL007-R3-FIXED-TARGET-RESIDUAL-20261214; fixed padded-abc schedule; target C0=C3(H0); known free tuple x0 excluded.
+- **Preflight:** GitHub Actions run #49190652514 passed 12/12 preflight tests, including symbolic reconstruction vs Python elimination, reduced-residual equivalence, fixed-target known-root check, and scalar 2-adic congruence tests.
+- **Solver result:** Z3 5.5.0; timeout 60,000 ms; elapsed 60,004.999 ms; 96 symbolic bits; result UNKNOWN / reason_unknown=timeout. Formula SHA-256 e14c0bace95fbee2b2c1f5e476f0199f163da8d40abd1be3e99f456d9438a67d. No alternate preimage and no UNSAT proof.
+- **Artifact:** #16708206428, 2,618 bytes; ZIP SHA-256 62835994f2d1776ae6bff9062af62dee70dfb115295efd1ffe2ba85fb693d779. Downloaded and locally rehashed; digest matches GitHub API. Formula archive 7,173 bytes; its hash matches result and manifest.
+- **Canonical disposition:** added to 10_RESEARCH_NEGATIVES/NEGATIVE_RESULTS_REGISTER.csv as INCONCLUSIVE_SOLVER_QUERY / INCONCLUSIVE / REVIEW_PENDING.
+- **Scientific interpretation:** the result is for one target, one padded-abc schedule and r=3 only. It is not UNSAT, does not establish target-specific uniqueness, and does not resolve general r=3 injectivity. CL-031 remains OPEN; full CL-007 remains OPEN_NOT_PROVEN.
+- **2-adic scalar utility:** preflight tests passed; scalar congruence and supplied Smith-diagonal kernel helper are tested. General Smith normal form and nonlinear SHA lifting remain unimplemented.
+- **Next gate:** a materially different exact encoding (for example direct Boolean/CNF carry constraints) needs a separate preregistration. Do not extend timeout alone or add solver pruning constraints derived only from observed patterns.
+
 ## 2026-12-14 — SHA-256d hierarchical graph model R1 (branch work)
 
 - Base master at branch creation: 051623a79ebb3a6621a03c86d1e79a69c7aa8318.

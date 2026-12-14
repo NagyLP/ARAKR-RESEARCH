@@ -35,4 +35,9 @@ A proposal may be promoted only through a documented review. Final architecture 
 - GI dimensional closure / NORMALIZED_VARIANT_R1 (ARAKR-PROP-DIM-001): APPROVED by Kapitány
   2026-12-08; research operationalization registered (spec + probe + 14 tests); original-source
   reconstruction, gamma(t) recovery and stabilization remain open.
-  
+
+### CL-007 exact residual and 2-adic search support
+
+- Fixed-target r=3 reduced residual alternate-preimage query: PREREGISTERED / IMPLEMENTED ON BRANCH / EXECUTION PENDING. It solves one fixed target using the exact r=3 elimination map in 96 symbolic bits. No general r=3 injectivity claim is made.
+- 2-adic scalar linear elimination: SPECIFIED / IMPLEMENTED / EXECUTED_PASS for scalar congruence and diagonal-kernel helper tests (run #49190652514). The current helper consumes an already diagonalized matrix form; it does not compute a general Smith normal form.
+- Full bit-level tensor-network expansion and contraction remain future work; the SHA-256d graph R1 is only operation-level.

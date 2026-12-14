@@ -252,6 +252,22 @@ The process mathematics and immutable-lineage/data-leakage invariants are specif
 - **Workflow validation:** 187 unittest tests PASS; BitVec model audit PASS; 10k-per-depth r=1,2,3 elimination audit PASS; focused pytest groups 47/14/12/6 PASS; CPU build/smoke PASS.
 - **Interpretation:** timeout is INCONCLUSIVE, not UNSAT. The additional four minutes of solver budget did not resolve the fixed-schedule query. CL-007 remains OPEN_NOT_PROVEN; independent mathematical review remains pending.
 
+## CL-007 r=3 fixed-target reduced-residual query R1
+
+- Preregistration: CL007_R3_FIXED_TARGET_RESIDUAL_PREREGISTRATION_R1.md.
+- Exact scope: one fixed padded-abc schedule and one target generated from a known H0; solve G_(3,C0)(e,f,g)=0 with the known tuple excluded.
+- Solver model: exactly three 32-bit free words (96 symbolic bits); five of eight output equations are satisfied by the existing r=3 elimination reconstruction.
+- Implementation: ../04_IMPLEMENTATIONS/Python/cl007_reduced_residual_solver.py; runner: ../04_IMPLEMENTATIONS/Python/cl007_r3_residual_demo.py.
+- Validation protocol: CL007_R3_FIXED_TARGET_RESIDUAL_VALIDATION_R1.md; tests: test_cl007_reduced_residual_solver.py.
+- Execution: GitHub Actions #49190652514; preflight 12/12 PASS; Z3 5.5.0 returned UNKNOWN/timeout at 60,000 ms. No alternate preimage and no UNSAT proof. Execution report: CL007_R3_FIXED_TARGET_RESIDUAL_EXECUTION_REPORT_R1.md. Formula and manifest artifact #16708206428; ZIP SHA-256 62835994f2d1776ae6bff9062af62dee70dfb115295efd1ffe2ba85fb693d779, independently rehashed locally.
+
+## CL-007 2-adic scalar congruence tests
+
+- Specification: ../02_CRYPTOGRAPHY/SHA256d/CL007_2ADIC_ELIMINATION_R1.md.
+- Implementation: ../04_IMPLEMENTATIONS/Python/two_adic_linear.py.
+- Tests: test_two_adic_linear.py, exhaustive brute-force comparison for small powers of two plus 32-bit coefficient-2 cases.
+- These tests do not establish a general Smith normal form algorithm or justify applying new constraints to SHA-256.
+
 ## SHA-256d hierarchical graph model R1
 
 - Preregistration: SHA256D_GRAPH_MODEL_PREREGISTRATION_R1.md.
