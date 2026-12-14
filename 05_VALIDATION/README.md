@@ -251,3 +251,11 @@ The process mathematics and immutable-lineage/data-leakage invariants are specif
 - **Artifact:** [#16692358980](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49152680714/artifacts/16692358980), 111,689 bytes; ZIP SHA-256 2e6147ae76182a589d14c53478191d8e7d3a3f4f3399670d951840a1c6e776f4. ZIP and formula hashes were downloaded/recomputed locally and match GitHub plus manifest/JSON.
 - **Workflow validation:** 187 unittest tests PASS; BitVec model audit PASS; 10k-per-depth r=1,2,3 elimination audit PASS; focused pytest groups 47/14/12/6 PASS; CPU build/smoke PASS.
 - **Interpretation:** timeout is INCONCLUSIVE, not UNSAT. The additional four minutes of solver budget did not resolve the fixed-schedule query. CL-007 remains OPEN_NOT_PROVEN; independent mathematical review remains pending.
+
+## SHA-256d hierarchical graph model R1
+
+- Preregistration: SHA256D_GRAPH_MODEL_PREREGISTRATION_R1.md.
+- Executable model: ../04_IMPLEMENTATIONS/Python/sha256d_graph_model.py.
+- Tests: test_sha256d_graph_model.py.
+- Scope: exact padding, schedule dependencies, compression/round graph, feed-forward, inner-to-outer digest edge, DAG integrity and Genesis known-answer comparison.
+- Acceptance target for the 80-byte Genesis header: two inner blocks + one outer block = three compression modules = 192 round nodes. CI outcome must be recorded before upgrading status.
