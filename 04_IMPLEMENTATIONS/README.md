@@ -45,3 +45,10 @@ This directory contains reference and experimental code. Experimental implementa
 - Bounded experiment runner: `Python/cl007_differential_demo.py`; runs unpinned T3 differential searches for r=1/r=2 and direct/bidirectional fixed-target controls with a 10 s per-query timeout. It preserves UNKNOWN and cross-checks each SAT witness with an independent Python round implementation plus `cl007_bitvector.py`. It writes each executed SMT-LIB formula, JSON result, exact schedule/constants and a manifest under `build/cl007-differential-results/` for the Actions artifact.
 - Executed r=1/r=2 witnesses and formula digests: `../05_VALIDATION/CL007_DIFFERENTIAL_SEARCH_RESULTS_R1.md`; canonical run [#49054173237](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237), 159 tests PASS; exact formula archive [#16650448326](https://github.com/NagyLP/ARAKR-RESEARCH/actions/runs/49054173237/artifacts/16650448326). No r=3 search is included.
 - Regression tests: `../05_VALIDATION/test_cl007_differential_bidirectional.py`.
+
+## SHA-256d graph model
+
+- Hierarchical operation-level SHA-256d DAG builder: Python/sha256d_graph_model.py.
+- It emits typed graph nodes and edges, validates uniqueness and acyclicity, and serializes to JSON and Graphviz DOT.
+- It includes local Boolean tensor-factor metadata for XOR, AND, NOT, Ch, Maj and full-adder relations. It does not yet expand the full bit-level graph or contract a tensor network.
+- Genesis 80-byte reference graph: exactly three compression modules and 192 round nodes; CI validation is tracked in ../05_VALIDATION/SHA256D_GRAPH_MODEL_VALIDATION_R1.md.

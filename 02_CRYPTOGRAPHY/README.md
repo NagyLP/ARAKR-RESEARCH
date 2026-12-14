@@ -107,3 +107,7 @@ the last source-bearing implementation revision remains PR #114
 - Current master artifacts: differential #16655295495, global 64r #16655335732, ISR01 #16654289516. Their GitHub artifact API digests are recorded in the command log; no local rehash is claimed here.
 
 The separate finite-state toy adapter's `GLOBAL INJECTIVITY: NONINJECTIVE` line is not a result for the SHA-256 64-round query. CL-007 remains OPEN_NOT_PROVEN; no all-schedules theorem, full SHA-256 message/digest collision, SHA-256d collision or Bitcoin result follows.
+
+## SHA-256d hierarchical graph model R1
+
+A first typed directed-acyclic graph representation is specified in SHA256d/SHA256D_GRAPH_MODEL_R1.md and implemented in ../04_IMPLEMENTATIONS/Python/sha256d_graph_model.py. The model exposes the inner and outer SHA-256 padding, per-block 64-word schedules, 64 round transitions, feed-forward boundaries and digest serialization. Its local Boolean factor catalogue defines XOR, AND, NOT, Ch, Maj and full-adder indicator relations. The Bitcoin Genesis 80-byte header is the fixed conformance instance: two inner compression blocks plus one outer block, hence three compression modules and 192 round nodes. R1 is an operation-level graph, not a fully expanded tensor network; no tensor contraction complexity or cryptanalytic result is claimed. Preregistration and status: ../05_VALIDATION/SHA256D_GRAPH_MODEL_PREREGISTRATION_R1.md.

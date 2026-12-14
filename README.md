@@ -501,3 +501,7 @@ training remain LOCKED.
 - **Archive:** canonical negative-results register now has seven INCONCLUSIVE solver-query records and two bounded NR-01 results. The five-minute run is classified as INCONCLUSIVE_SOLVER_QUERY; the Evidence Graph has separate test, run and artifact nodes.
 - **Post-merge verification:** master CPU workflow #49154829496 SUCCESS; master Python workflow #49154829423 SUCCESS. A separate push-triggered repeat on the experiment branch (#49154400895) was still running when this note was synchronized; it is not substituted for the primary registered five-minute run #49152680714.
 - **Interpretation:** fixed padded-abc schedule only; no universal SHA-256 injectivity result, SHA-256/SHA-256d digest collision, preimage or practical security break. Independent mathematical review remains pending.
+
+## 2026-12-14 — SHA-256d first hierarchical graph model (PR branch)
+
+The first SHA-256d operation-level DAG and local Boolean tensor-factor catalogue are specified in 02_CRYPTOGRAPHY/SHA256d/SHA256D_GRAPH_MODEL_R1.md and implemented in 04_IMPLEMENTATIONS/Python/sha256d_graph_model.py. The fixed Bitcoin Genesis conformance target is three compression blocks and 192 rounds. Preregistration and validation are separate; no tensor-network contraction or cryptanalytic result is claimed. This work is on research/sha256d-graph-model-r1 and is not merged into master at this snapshot.

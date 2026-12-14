@@ -37,3 +37,7 @@ The graph is a provenance index, not a certificate of truth. Structural CI check
 ## CL-007 64-round five-minute solver repeat
 
 The graph contains a separate TEST / RUN / ARTIFACT lineage for experiment ARAKR-CL007-64R-GLOBAL-5MIN-20261213. It links the unchanged complete 512-bit model and fixed padded-abc schedule to the prior 60-second baseline and the new five-minute execution. Run #49152680714 returned UNKNOWN/timeout (300,000 ms configured; 304,267.892 ms wrapper elapsed). Artifact #16692358980 was locally rehashed; ZIP digest 2e6147ae76182a589d14c53478191d8e7d3a3f4f3399670d951840a1c6e776f4. The 719,331-byte formula digest remained c246312cff994200e86a0c3647400d116525d6cdf3c8f316000f191fa9b9d3aa. This is inconclusive solver evidence and does not change CL-007's OPEN_NOT_PROVEN status.
+
+## SHA-256d hierarchical graph model R1
+
+A separate claim/model/implementation/test lineage is registered for ARAKR-SHA256D-GRAPH-MODEL-R1. It represents the two nested SHA-256 invocations as a typed DAG and defines a local Boolean tensor-factor catalogue. The Genesis 80-byte header is the fixed conformance input; R1 expects three compression modules and 192 round nodes. The graph is operation-level only: no full tensor contraction, solver speedup, or cryptanalytic claim is made. Run and artifact nodes remain PLANNED until CI executes.

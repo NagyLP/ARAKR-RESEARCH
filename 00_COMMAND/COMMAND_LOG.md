@@ -1077,3 +1077,13 @@ NOT accepted. Independent review: Issue #5 remains open; this record is not inde
 - **Post-merge verification at this synchronization:** CPU master run #49154829496 SUCCESS; master Python run #49154829423 still running. A separate push-triggered repeat #49154400895 was also running; it is not substituted for the primary preregistered run.
 - **Result classification:** INCONCLUSIVE_SOLVER_QUERY; the archive contains seven inconclusive solver-query records and two bounded NR-01 mathematical counterexamples. CL-007 remains OPEN_NOT_PROVEN.
 - **Phase locks:** SHA-03 LOCKED; ARAKR training LOCKED; no agents activated; final architecture acceptance NOT GRANTED.
+
+## 2026-12-14 — Authorized SHA-256d graph model R1
+
+- **Authorization:** Kapitány authorized the initial graph model and related mathematical work on 2026-12-14.
+- **Base:** master 051623a79ebb3a6621a03c86d1e79a69c7aa8318; isolated branch research/sha256d-graph-model-r1.
+- **Preregistration:** ARAKR-SHA256D-GRAPH-MODEL-20261214, committed before model implementation.
+- **Model:** hierarchical operation-level DAG covering independent inner/outer padding, block chaining, 64-word schedules, 64 round nodes per block, feed-forward, digest serialization and inner-to-outer dependency.
+- **Tensor layer:** local Boolean indicator-factor specifications for XOR, AND, NOT, Ch, Maj and full adder. Full bit-level graph expansion and contraction are explicitly out of scope for R1.
+- **Genesis target:** 80-byte serialized header; expected two inner compression blocks and one outer block; expected 3 compression modules and 192 round nodes; raw digest cross-checked against hashlib and archived Core value by tests.
+- **Implementation and tests:** files added to branch; CI execution and external review are pending. No test pass is claimed yet.
