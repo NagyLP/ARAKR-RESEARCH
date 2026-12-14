@@ -79,3 +79,14 @@ For exact Boolean modeling, F_2 gate equations and carry variables can represent
 - No use of arbitrary odd-prime modular arithmetic as a substitute for 32-bit SHA-256 operations.
 - No solver search-space reduction until the exact constraint is proved and regression-tested.
 - No independent mathematical review is claimed.
+
+
+## 7. Scalar implementation and CI evidence — 2026-12-14
+
+- Implementation: 04_IMPLEMENTATIONS/Python/two_adic_linear.py.
+- Tests: 05_VALIDATION/test_two_adic_linear.py.
+- GitHub Actions preflight run: #49190652514; the combined reduced-residual and scalar 2-adic test command completed 12/12 PASS.
+- Tested scalar rule includes the modulo-2^32 coefficient-2 cases: even right-hand side has exactly two solutions differing by 2^31; odd right-hand side has no solution.
+- The diagonal-system helper consumes a supplied Smith-diagonal form; it is not a general Smith normal form implementation.
+- No SHA-256 solver pruning is derived from these tests. The full SHA-256 Boolean/rotation function is not treated as a naive 2-adic lift.
+
