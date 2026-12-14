@@ -63,7 +63,7 @@
 **Output/log/artifact paths:** build/cl007-r3-fixed-target-residual/; GitHub Actions artifact ARAKR-CL007-R3-FIXED-TARGET-RESIDUAL-R1.
 **Artifact SHA-256 after execution or NOT_RECORDED before execution:** NOT_RECORDED before execution; fill from the actual uploaded artifact after the one preregistered run.
 **Owner and authorization / phase-lock check:** Elsőtiszt under Kapitány authorization 2026-12-14; no phase lock is changed.
-**Evidence graph node IDs:** CLAIM-CL007-R3-FIXED-TARGET,DATA-CL007-R3-TARGET,MODEL-CL007-R3-RESIDUAL,IMPL-CL007-R3-RESIDUAL,TEST-CL007-R3-RESIDUAL,RUN-CL007-R3-RESIDUAL,ART-CL007-R3-RESIDUAL,MODEL-CL007-2ADIC-SCALAR-R1,IMPL-CL007-2ADIC-SCALAR-R1,TEST-CL007-2ADIC-SCALAR-R1.
+**Evidence graph node IDs:** CLAIM-CL007-R3-FIXED-TARGET,DATA-CL007-R3-TARGET,MODEL-CL007-R3-RESIDUAL,IMPL-CL007-R3-RESIDUAL,TEST-CL007-R3-RESIDUAL,RUN-CL007-R3-RESIDUAL,ART-CL007-R3-RESIDUAL,MODEL-CL007-2ADIC-SCALAR-R1,IMPL-CL007-2ADIC-SCALAR-R1,TEST-CL007-2ADIC-SCALAR-R1
 
 ## Evidence graph and archive plan
 
