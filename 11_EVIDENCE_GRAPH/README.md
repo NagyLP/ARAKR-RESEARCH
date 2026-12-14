@@ -40,7 +40,7 @@ The graph contains a separate TEST / RUN / ARTIFACT lineage for experiment ARAKR
 
 ## CL-007 fixed-target r=3 residual model R1
 
-A separate claim/model/implementation/test/run/artifact lineage is registered for ARAKR-CL007-R3-FIXED-TARGET-RESIDUAL-20261214. The frozen target is C0=C3(H0) under the padded-abc schedule. The solver variables are the three r=3 free words only; the five eliminated output coordinates are exact identities from the existing reconstruction. The query contains 96 symbolic bits and excludes the known free tuple. It is not the 448-bit unpinned T3 differential query. Run and artifact nodes remain PLANNED until the one preregistered workflow executes.
+A separate claim/model/implementation/test/run/artifact lineage is registered for ARAKR-CL007-R3-FIXED-TARGET-RESIDUAL-20261214. The frozen target is C0=C3(H0) under the padded-abc schedule. The solver variables are the three r=3 free words only; the five eliminated output coordinates are exact identities from the existing reconstruction. The query contains 96 symbolic bits and excludes the known free tuple. It is not the 448-bit unpinned T3 differential query. Run #49190652514 is recorded as INCONCLUSIVE/UNKNOWN-timeout; artifact #16708206428 is uploaded and its ZIP digest is independently rehashed.
 
 ## CL-007 2-adic scalar method R1
 
