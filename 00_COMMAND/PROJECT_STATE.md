@@ -858,3 +858,14 @@ stabilization (R2) remain open. No phase lock changed.
 - **Post-merge verification:** master CPU #49154829496 SUCCESS; master Python #49154829423 SUCCESS. A separate push-triggered branch rerun #49154400895 was still running at this synchronization; it is not the primary recorded experiment and is not substituted for run #49152680714.
 - **Scientific classification:** INCONCLUSIVE_SOLVER_QUERY; CL-007 remains OPEN_NOT_PROVEN. This result is for one fixed schedule only and is not a SHA-256/SHA-256d digest collision, preimage or practical security break.
 - **Phase locks:** SHA-03 LOCKED; ARAKR training LOCKED; no agents activated; final architecture acceptance NOT GRANTED.
+
+## 2026-12-14 — SHA-256d hierarchical graph model R1 (branch work)
+
+- Base master at branch creation: 051623a79ebb3a6621a03c86d1e79a69c7aa8318.
+- Branch: research/sha256d-graph-model-r1.
+- Preregistration: 05_VALIDATION/SHA256D_GRAPH_MODEL_PREREGISTRATION_R1.md; experiment ID ARAKR-SHA256D-GRAPH-MODEL-20261214.
+- Added the exact hierarchical SHA-256d DAG specification and local Boolean tensor-factor catalogue.
+- Added a standard-library Python graph builder with padding, schedule expansion, per-block compression/round/feed-forward nodes, inner-to-outer digest edge, DAG validation, JSON and DOT serialization.
+- Added Genesis known-answer and graph-structure tests; execution remains pending until CI is observed.
+- Scope: Genesis 80-byte header; expected 2 inner compression blocks + 1 outer block = 3 compression modules and 192 round nodes. The graph is operation-level, not a full tensor contraction. No cryptanalytic claim.
+- Phase locks unchanged: SHA-03 LOCKED; ARAKR training LOCKED; no agents activated; final architecture not accepted.
