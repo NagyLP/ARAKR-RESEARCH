@@ -13,6 +13,8 @@
 **Claim class:** EXECUTED_TEST / INCONCLUSIVE_SOLVER_QUERY unless a verified SAT witness or sound UNSAT result is produced.
 **Experiment class:** CONFIRMATORY
 **Research cycle stage:** Adat → Mintázat → Modell → Teszt.
+## Research question and model lineage
+
 **Research question / falsifiable claim:** For one frozen padded-abc message schedule and one frozen 8-word target C0 generated from the fixed initial state H0 below, does there exist a second three-round free-start chaining state H1 != H0 satisfying C3(H1)=C0?
 **Hypothesis and version:** H-CL007-R3-ALT-PREIMAGE-FIXED-TARGET-R1. No prior expectation of SAT or UNSAT is assumed.
 **Parent model ID:** ARAKR-CL007-ELIMINATION-R1 / ARAKR-CL007-BITVECTOR-R1
@@ -61,7 +63,7 @@
 **Output/log/artifact paths:** build/cl007-r3-fixed-target-residual/; GitHub Actions artifact ARAKR-CL007-R3-FIXED-TARGET-RESIDUAL-R1.
 **Artifact SHA-256 after execution or NOT_RECORDED before execution:** NOT_RECORDED before execution; fill from the actual uploaded artifact after the one preregistered run.
 **Owner and authorization / phase-lock check:** Elsőtiszt under Kapitány authorization 2026-12-14; no phase lock is changed.
-**Evidence graph node IDs:** CLAIM-CL007-R3-FIXED-TARGET,DATA-CL007-R3-TARGET,MODEL-CL007-R3-RESIDUAL,IMPL-CL007-R3-RESIDUAL,TEST-CL007-R3-RESIDUAL,RUN-CL007-R3-RESIDUAL,ART-CL007-R3-RESIDUAL.
+**Evidence graph node IDs:** CLAIM-CL007-R3-FIXED-TARGET,DATA-CL007-R3-TARGET,MODEL-CL007-R3-RESIDUAL,IMPL-CL007-R3-RESIDUAL,TEST-CL007-R3-RESIDUAL,RUN-CL007-R3-RESIDUAL,ART-CL007-R3-RESIDUAL,MODEL-CL007-2ADIC-SCALAR-R1,IMPL-CL007-2ADIC-SCALAR-R1,TEST-CL007-2ADIC-SCALAR-R1.
 
 ## Evidence graph and archive plan
 
@@ -70,3 +72,8 @@
 **Negative-results disposition and archive destination:** UNKNOWN is added to 10_RESEARCH_NEGATIVES/NEGATIVE_RESULTS_REGISTER.csv as INCONCLUSIVE_SOLVER_QUERY only after the actual run; a technical failure is NOT_A_RESULT/TECHNICAL_FAILURE as appropriate.
 **Model/version lineage destination:** CL007_MULTIRC_ELIMINATION_R1 parent; new fixed-target residual model R1.
 **Independent reviewer / independence requirement:** Python reference + separate round implementation + Z3 BitVec; independent external proof review remains required for promotion beyond this bounded experiment.
+
+
+## Administrative evidence-linkage addendum — 2026-12-14 (post-execution)
+
+This addendum corrects two metadata omissions detected by the repository's PR discipline gate after the preregistered run: the required section heading is now explicit, and the 2-adic utility's MODEL/IMPLEMENTATION/TEST nodes are included alongside the r=3 residual experiment nodes. This is a documentation/linkage correction only. It does not change the frozen target, schedule, equations, 96-bit variable domain, timeout, acceptance criteria, solver formula, or observed UNKNOWN result. The scientific question and execution result remain as preregistered.
